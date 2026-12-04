@@ -8,7 +8,7 @@ pages_build_output_dir = "dist"
 
 [vars]
 CHAT_ENABLED = "true"
-DAILY_CHAT_LIMIT = "20"
+DAILY_CHAT_LIMIT = "100"
 
 [[kv_namespaces]]
 binding = "RATE_LIMIT_KV"

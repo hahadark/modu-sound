@@ -337,7 +337,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
         const data = (await res.json()) as ChatApiResponse;
 
         if (data?.quota && typeof data.quota.remaining === 'number') {
-          setQuota({ remaining: data.quota.remaining, limit: data.quota.limit || 20 });
+          setQuota({ remaining: data.quota.remaining, limit: data.quota.limit || 100 });
         }
 
         if (!res.ok) {
@@ -474,7 +474,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
                 {mode === 'emergency' ? '🚨 방송실 응급실 AI' : 'AI 음향 팀장'}
               </h2>
               <p className="m-0 text-[11px] text-[var(--ink-muted)]">
-                {quota ? `오늘 남은 질문 ${quota.remaining} / ${quota.limit}회` : '우리 교회 장비 맞춤 · X32/M32 기준'}
+                {quota ? `오늘 남은 질문 ${quota.remaining} / ${quota.limit}회` : '우리 교회 장비 맞춤 · 하루 100회 질문 가능'}
               </p>
             </div>
           </div>

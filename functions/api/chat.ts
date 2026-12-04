@@ -298,7 +298,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   }
 
   // 4. KV 기반 IP별 일일 횟수 제한
-  const dailyLimit = Math.max(1, Number(env.DAILY_CHAT_LIMIT || 20));
+  const dailyLimit = Math.max(1, Number(env.DAILY_CHAT_LIMIT || 100));
   const kstDate = getKstDateString();
   const clientIp = getClientIp(request);
   const rlKey = `rl:${kstDate}:${clientIp}`;
