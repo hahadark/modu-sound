@@ -61,6 +61,16 @@ export function dispatchSimulatorAction(detail: SimulatorActionEventDetail): boo
 
   const targetEl = document.querySelector(`[data-simulator-id="${detail.simId}"]`);
   if (targetEl) {
+    // 랩의 카테고리 필터로 숨겨진 섹션이면 다시 보이게 한다
+    targetEl.closest('.sim-section')?.classList.remove('hidden');
+
+    // client:visible 섬이 아직 hydrate 전이면 이벤트가 유실되므로, 저장해 두고 스크롤로 hydrate를 유도한다
+    if (targetEl.closest('astro-island')?.hasAttribute('ssr')) {
+      window.sessionStorage.setItem(PENDING_SIM_KEY, JSON.stringify(detail));
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return true;
+    }
+
     window.dispatchEvent(new CustomEvent<SimulatorActionEventDetail>(SIM_EVENT_NAME, { detail }));
     targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return true;
