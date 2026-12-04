@@ -1,0 +1,215 @@
+---
+id: 'm2-04'
+moduleId: 'm2'
+order: 11
+title: '게인 스테이징(Gain Staging)의 정석'
+subtitle: '페이더를 올리기 전에 끝내는 깨끗한 소리 설계'
+duration: '24분'
+summary: '게인(Gain)과 페이더(Fader)의 역할 차이, 노이즈 플로어와 헤드룸 사이의 스위트 스팟(-18dBFS), PFL 솔로 미터로 정확한 게인을 맞추는 실전 루틴을 배웁니다.'
+behringerFocus: 'X32 HA Gain 노브, Trim, Clip LED 확인 및 PFL 미터링'
+simulatorIds: ['gain-staging']
+learningGoals:
+  - 'Gain과 Fader의 역할 차이를 예를 들어 설명할 수 있다.'
+  - '노이즈 플로어와 헤드룸의 의미를 알고 -18dBFS를 목표로 삼는 이유를 말할 수 있다.'
+  - 'PFL 미터를 보며 5단계 루틴으로 채널 게인을 맞출 수 있다.'
+---
+
+import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
+import PracticeBox from '../../../components/edu/PracticeBox.astro';
+import BehringerTip from '../../../components/edu/BehringerTip.astro';
+import Term from '../../../components/edu/Term.tsx';
+import QuizBlock from '../../../components/edu/QuizBlock.tsx';
+import GainStagingSimulator from '../../../components/simulators/GainStagingSimulator.tsx';
+
+## 1. 첫 단추를 잘못 끼우면
+
+믹서에서 가장 자주 일어나는 두 가지 장면이 있습니다.
+
+- 페이더를 맨 위까지 올렸는데도 설교가 작고, 뒤에서 ‘쉬—’ 소리가 들립니다.
+- 페이더를 거의 내렸는데도 보컬이 ‘지직’ 하고 깨지며, 조금만 움직여도 음량이 확 변합니다.
+
+둘 다 페이더 문제가 아닙니다. <strong><Term client:visible id="gain-staging">게인 스테이징</Term></strong>, 곧 신호가 지나가는 각 단계의 크기를 알맞게 맞추는 일이 어긋난 것입니다.
+
+---
+
+## 2. Gain과 Fader는 완전히 다른 노브입니다
+
+| 구분 | HA Gain (프리앰프) | Channel Fader |
+| :--- | :--- | :--- |
+| 위치 | 신호 흐름의 <strong>맨 앞</strong> | 채널 처리 <strong>뒤</strong> |
+| 목적 | 장비가 일하기 좋은 크기 만들기 | 음악적·예배적 <strong>균형</strong> 맞추기 |
+| 영향 | EQ·컴프·모니터·FX·방송 모두 | 주로 Main과 Post-Fader 목적지 |
+| 조정 시점 | 사운드체크 | 예배 내내 |
+| 비유 | 수도관에 들어오는 <strong>수압</strong> 맞추기 | 컵에 따르는 <strong>수도꼭지</strong> |
+
+“소리를 크게 하고 싶다”면 <strong>페이더</strong>, “입력이 너무 작거나 깨진다”면 <strong>Gain</strong>입니다.
+
+---
+
+## 3. 노이즈 플로어와 헤드룸 사이
+
+모든 장비에는 두 개의 벽이 있습니다.
+
+- <strong>바닥 — <Term client:visible id="noise-floor">노이즈 플로어</Term>:</strong> 신호가 없어도 깔려 있는 잡음. 신호가 여기에 가까우면, 나중에 키울 때 잡음도 함께 커집니다.
+- <strong>천장 — 0<Term client:visible id="dbfs">dBFS</Term>:</strong> 디지털이 담을 수 있는 최대치. 넘으면 파형이 잘리는 <Term client:visible id="clipping">클리핑</Term>이 납니다.
+
+좋은 게인은 바닥에서 충분히 멀고, 천장까지 <strong><Term client:visible id="headroom">헤드룸</Term></strong>이 넉넉한 곳입니다.
+
+<figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+  <svg viewBox="0 0 700 300" class="w-full h-auto" role="img" aria-label="헤드룸과 노이즈 플로어 사이의 스위트 스팟 비교 도해">
+    <line x1="90" y1="45" x2="680" y2="45" stroke="var(--danger)" stroke-width="2.5" />
+    <text x="80" y="49" text-anchor="end" font-size="11" font-weight="700" fill="var(--danger)">0 dBFS</text>
+    <line x1="90" y1="117" x2="680" y2="117" stroke="var(--accent)" stroke-dasharray="5 4" />
+    <text x="80" y="121" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent)">-18</text>
+    <rect x="90" y="245" width="590" height="22" fill="var(--surface-subtle)" />
+    <line x1="90" y1="245" x2="680" y2="245" stroke="var(--ink-muted)" />
+    <text x="80" y="249" text-anchor="end" font-size="11" fill="var(--ink-muted)">잡음 바닥</text>
+    <path d="M110 232 q15 -18 30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="var(--amber)" stroke-width="2.5" />
+    <path d="M110 240 l8 -6 l7 9 l9 -8 l8 7 l9 -9 l8 8 l9 -6 l8 7 l9 -9 l8 8 l9 -6 l8 5 l9 -7 l8 6 l9 -5 l8 6 l9 -4" fill="none" stroke="var(--ink-muted)" />
+    <text x="185" y="285" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--amber)">너무 낮음: 잡음에 묻힘</text>
+    <path d="M310 117 q15 -75 30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#059669" stroke-width="3" />
+    <line x1="470" y1="49" x2="470" y2="113" stroke="var(--accent)" stroke-width="2" />
+    <text x="478" y="86" font-size="11" font-weight="700" fill="var(--accent)">헤드룸 18dB</text>
+    <text x="385" y="285" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">적정: 평균 -18dBFS</text>
+    <path d="M540 117 C545 45 548 45 552 45 H566 C572 45 574 117 578 117 C583 189 586 189 590 189 H604 C610 189 612 117 616 117 C621 45 624 45 628 45 H642 C648 45 650 117 654 117" fill="none" stroke="var(--danger)" stroke-width="3" />
+    <text x="598" y="285" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--danger)">너무 높음: 잘림(CLIP)</text>
+  </svg>
+  <figcaption>그림 2-6. 낮으면 바닥 잡음과 가까워지고, 높으면 천장에서 파형이 잘립니다. -18dBFS 평균은 양쪽에 여유를 둔 자리입니다.</figcaption>
+</figure>
+
+<PrincipleCard title="-18dBFS는 법이 아니라 넉넉한 출발점" tag="SWEET SPOT">
+  <p>평균이 -18dBFS 부근이면 갑작스러운 “아멘!”과 찬양 클라이맥스를 받아 낼 공간이 남고, 잡음 바닥에서도 충분히 멉니다. X32에서 -18dBFS는 아날로그 0dBu에 대응합니다.</p>
+  <p>미터는 계속 움직이므로 정확히 한 눈금에 고정할 필요는 없습니다. <strong>평균은 -18 부근, 가장 큰 순간도 -6dBFS를 넘지 않게</strong>를 기억하세요.</p>
+</PrincipleCard>
+
+---
+
+## 4. 잘못 맞추면 뒤에서 벌어지는 일
+
+### Gain이 너무 낮을 때
+- 페이더를 끝까지 올려도 여유가 없어 예배 중 대응할 수 없습니다.
+- 뒤쪽 장비(출력, 앰프)를 더 올리게 되어 잡음이 드러납니다.
+- 컴프레서의 Threshold까지 신호가 닿지 않아 설정이 동작하지 않습니다.
+- 방송과 녹음이 지나치게 작아집니다.
+
+### Gain이 너무 높을 때
+- 입력(A/D)에서 파형이 잘립니다. <strong>페이더를 내려도 일그러짐은 사라지지 않습니다.</strong>
+- 게이트가 잘 닫히지 않고, 모니터 센드가 조금만 올라가도 커집니다.
+- 마이크가 주변 소리까지 크게 올라온 상태가 되어 <Term client:visible id="feedback">하울링</Term> 여유가 줄어든 것처럼 느껴집니다.
+
+### 유니티 게인과의 관계
+Gain이 잘 맞으면 중요한 채널의 페이더가 자연스럽게 <strong><Term client:visible id="unity-gain">0dB(유니티)</Term></strong> 근처에 놓입니다. 이 구간은 눈금이 촘촘해 미세 조정이 쉽습니다. 단, 페이더를 0에 맞추려고 예배 중 Gain을 돌리지는 마세요.
+
+---
+
+## 5. 직접 해 보기: 게인 스테이징 미터 랩
+
+1. `강한 찬양 보컬`을 고르고 <strong>소리 들어보기</strong>를 누릅니다. (기기 볼륨은 낮게 시작하세요.)
+2. HA Gain을 <strong>+50dB</strong>까지 올려 파형이 빨갛게 잘리고 음색이 거칠어지는 것을 확인한 뒤, 페이더를 내려 봅니다. 음량은 줄어도 거친 소리는 그대로입니다.
+3. Gain을 <strong>-12dB</strong>로 낮추면 같은 크기로 보정해 들을 때 ‘쉬—’ 잡음이 얼마나 드러나는지 비교합니다. (`작은 속삭임 설교`에서 더 뚜렷합니다.)
+4. <strong>자동으로 -18dBFS 스위트 스팟 맞추기</strong>를 눌러 세 음원의 Gain 값이 얼마나 다른지 적어 보세요.
+
+<GainStagingSimulator client:load />
+
+시뮬레이터는 낮은 Gain의 음질을 비교할 수 있도록 음량을 보정해 들려줍니다. 실제 현장에서는 그 보정을 페이더·출력·앰프가 하게 되고, 그때 잡음도 함께 커집니다.
+
+---
+
+## 6. PFL로 맞추는 5단계 실전 루틴
+
+<strong><Term client:visible id="pre-post-fader">프리 페이더</Term></strong> 지점의 신호를 확인하는 PFL(Pre-Fader Listen)을 쓰면, 회중석에 영향을 주지 않고 입력 크기만 볼 수 있습니다.
+
+1. <strong>준비:</strong> 페이더를 내리고, Gain을 가장 낮게 둔 뒤, 필요한 마이크만 48V를 켭니다.
+2. <strong>솔로:</strong> 해당 채널의 <strong>Solo(PFL)</strong>를 누릅니다. 헤드폰 볼륨은 낮게 시작합니다.
+3. <strong>실전 크기로 소리 내기:</strong> 연주자·설교자에게 <strong>본 예배에서 가장 큰 크기</strong>로 부탁합니다. “아, 아” 작은 소리로 맞추면 본 예배에서 넘칩니다.
+4. <strong>Gain 올리기:</strong> 평균이 <strong>-18dBFS</strong> 부근, 가장 큰 순간이 -6dBFS 아래가 되도록 천천히 올립니다.
+5. <strong>마무리:</strong> Solo를 끄고, <Term client:visible id="hpf">HPF</Term>를 설정한 뒤, 페이더를 올려 균형을 맞춥니다. EQ·컴프레서로 크게 바꿨다면 미터를 한 번 더 확인합니다.
+
+### 설교 마이크의 특별한 사정
+설교자는 도입부에서는 조용히, 결론에서는 힘 있게 말합니다. 리허설이 어렵다면 <strong>조금 여유 있게(약간 낮게)</strong> 시작하고, 첫 몇 분 동안 미터를 지켜보되 Gain 대신 페이더로 대응하는 것을 원칙으로 합니다.
+
+### 예배 중 클립이 뜬다면
+모니터가 함께 변한다는 점을 알고, 필요하면 Gain을 <strong>조금만(3~6dB)</strong> 낮추고 페이더를 같은 만큼 올립니다. 찬양팀 모니터도 작아질 수 있으니 바로 살펴 주세요.
+
+---
+
+## 7. 단계마다 확인하는 습관
+
+| 지점 | 확인할 것 | 목표 |
+| :--- | :--- | :--- |
+| 무선 수신기·DI·건반 | 출력 볼륨, Pad 스위치 | 매주 같은 위치 |
+| 채널 입력 (PFL) | 평균·피크 | -18 평균, 피크 -6 이하 |
+| 컴프레서 뒤 | Gain Reduction, Make-up | 과한 보상 증폭 없음 |
+| Bus·Main | 합쳐진 레벨 | CLIP 없음 |
+| 앰프 입력 | 감쇠 노브, Clip LED | 클립 LED가 켜지지 않음 |
+
+채널이 모두 -18이어도 <strong>여러 채널이 합쳐지면</strong> Main은 더 커집니다. Main 미터도 꼭 확인하세요.
+
+<BehringerTip title="X32의 HA Gain · Trim · Clip · PFL" console="X32 / M32 / XR18">
+  <ul>
+    <li><strong>HA Gain</strong>(-12~+60dB)은 아날로그 프리앰프를 조절합니다. 채널 <code>SELECT</code> 후 <code>Config/Preamp</code> 섹션의 Gain 노브를 씁니다.</li>
+    <li>USB 카드처럼 이미 디지털로 들어온 입력에는 HA 대신 <strong>Trim</strong>(디지털 증감)이 나타납니다. 버추얼 사운드체크 때 이 차이를 기억하세요.</li>
+    <li><strong>Clip LED</strong>가 켜지면 페이더가 아니라 Gain(또는 문제 단계의 증폭량)을 먼저 낮춥니다.</li>
+    <li><code>Solo</code>를 누르고 <code>Monitor</code> 화면에서 채널 솔로가 <strong>PFL</strong>인지 확인하세요. 확인 후에는 <code>Clear Solo</code>로 모두 해제합니다.</li>
+    <li>XR18은 앱(X AIR Edit, Mixing Station)에서 Gain과 미터를 확인합니다. 지원 범위는 입력 종류마다 다릅니다.</li>
+  </ul>
+</BehringerTip>
+
+<PracticeBox mode="solo" title="혼자 해 보기: 세 음원의 게인 감각 익히기">
+  <ol>
+    <li>위 미터 랩에서 세 음원마다 <strong>손으로</strong> -18dBFS를 맞춘 뒤, 자동 버튼 결과와 비교해 보세요.</li>
+    <li>“입력 클리핑 상태에서 페이더를 내리면 어떻게 되는가”를 자신의 말로 한 문장 적어 보세요.</li>
+  </ol>
+</PracticeBox>
+
+<PracticeBox mode="leader" title="팀장과 함께: 주일 채널 게인 점검표">
+  <ol>
+    <li>사운드체크에서 설교·인도·보컬·건반 채널을 PFL로 하나씩 확인하고 <strong>Gain 값과 피크</strong>를 점검표에 적습니다.</li>
+    <li>평소와 6dB 이상 다른 채널이 있다면 원인(수신기 볼륨, 건반 볼륨, 마이크 거리)을 함께 찾은 뒤, 확정된 값을 Scene으로 저장합니다.</li>
+  </ol>
+</PracticeBox>
+
+<QuizBlock
+  client:visible
+  questions={[
+    {
+      question: '입력에서 이미 클리핑이 난 채널의 페이더만 내리면?',
+      options: [
+        '일그러짐이 사라진다',
+        '음량은 줄지만 잘린 파형(왜곡)은 남는다',
+        '노이즈가 완전히 없어진다',
+        '48V가 꺼진다',
+      ],
+      answerIndex: 1,
+      explanation: '파형은 페이더 앞 입력 단계에서 이미 잘렸습니다. HA Gain을 낮춰야 합니다.',
+    },
+    {
+      question: '평균 -18dBFS로 맞췄을 때 0dBFS까지의 헤드룸은?',
+      options: ['0dB', '6dB', '18dB', '60dB'],
+      answerIndex: 2,
+      explanation: '0 - (-18) = 18dB의 여유가 갑작스러운 큰 소리를 받아 냅니다.',
+    },
+    {
+      question: 'PFL로 게인을 맞출 때 연주자에게 부탁할 소리의 크기는?',
+      options: [
+        '속삭이는 크기',
+        '본 예배에서 가장 크게 부를 때의 크기',
+        '아무 소리도 내지 않기',
+        '마이크를 두드리기',
+      ],
+      answerIndex: 1,
+      explanation: '가장 큰 순간을 기준으로 맞춰야 본 예배에서 클리핑되지 않습니다.',
+    },
+    {
+      question: '게인이 너무 낮아 뒤 단계에서 크게 키우면 어떤 문제가 생깁니까?',
+      options: [
+        '바닥 잡음도 함께 커진다',
+        '입력 파형이 잘린다',
+        '지향성이 바뀐다',
+        '레이턴시가 사라진다',
+      ],
+      answerIndex: 0,
+      explanation: '신호와 잡음의 간격이 좁은 상태에서 키우면 ‘쉬—’ 소리가 같이 올라옵니다.',
+    },
+  ]}
+/>

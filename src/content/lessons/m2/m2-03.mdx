@@ -1,0 +1,233 @@
+---
+id: 'm2-03'
+moduleId: 'm2'
+order: 10
+title: '전체 신호 흐름(Signal Flow) 한눈에 보기'
+subtitle: '입력·프리앰프·프로세싱·버스·출력까지의 지도'
+duration: '25분'
+summary: '소리가 나지 않을 때 당황하지 않고 원인을 10초 안에 추적할 수 있도록 입력에서 스피커까지의 신호 지도와 Pre/Post Fader 분기점을 완전히 익힙니다.'
+behringerFocus: 'X32 블록 다이어그램과 Routing 탭(Input / Out 1-16 / AES50) 이해'
+simulatorIds: ['signal-flow']
+learningGoals:
+  - '마이크에서 스피커까지의 신호 경로를 순서대로 말하고 그릴 수 있다.'
+  - 'Mic·Line·Speaker 레벨을 구분해 잘못된 연결을 피할 수 있다.'
+  - 'Pre-Fader와 Post-Fader 분기점의 차이를 이해하고 “소리 안 남”을 순서대로 추적할 수 있다.'
+---
+
+import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
+import PracticeBox from '../../../components/edu/PracticeBox.astro';
+import BehringerTip from '../../../components/edu/BehringerTip.astro';
+import Term from '../../../components/edu/Term.tsx';
+import QuizBlock from '../../../components/edu/QuizBlock.tsx';
+import SignalFlowSimulator from '../../../components/simulators/SignalFlowSimulator.tsx';
+
+## 1. 신호 흐름은 방송실의 ‘지도’입니다
+
+“마이크가 안 나와요!” 예배 직전에 이 말을 들으면 누구나 노브를 이것저것 돌리고 싶어집니다. 하지만 숙련된 봉사자는 노브를 돌리기 전에 머릿속의 <strong>지도</strong>를 폅니다.
+
+<strong><Term client:visible id="signal-flow">신호 흐름(Signal Flow)</Term></strong>이란 소리가 들어와서 나가기까지 <strong>어떤 장비와 기능을 어떤 순서로 지나는가</strong>를 말합니다. 신호는 물처럼 <strong>위에서 아래로</strong> 흐릅니다. 위가 막혀 있으면 아래의 밸브를 아무리 열어도 물은 나오지 않습니다.
+
+---
+
+## 2. 전체 지도
+
+<figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+  <svg viewBox="0 0 720 330" class="w-full h-auto" role="img" aria-label="입력에서 프리앰프, 채널, 버스, 매트릭스, 스피커까지의 전체 신호 지도">
+    <defs>
+      <marker id="m203-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--ink-muted)" />
+      </marker>
+    </defs>
+    {[
+      { x: 10, label: '마이크 · DI', sub: '입력 소스' },
+      { x: 130, label: '스테이지박스', sub: 'S16' },
+      { x: 250, label: '프리앰프', sub: 'Gain · 48V' },
+      { x: 370, label: '채널 처리', sub: 'HPF·Gate·Dyn·EQ' },
+      { x: 490, label: '페이더 · Mute', sub: 'DCA · Mute Grp' },
+      { x: 610, label: 'Main L/R', sub: '메인 믹스' },
+    ].map((b) => (
+      <g key={b.x}>
+        <rect x={b.x} y="60" width="100" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" />
+        <text x={b.x + 50} y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">{b.label}</text>
+        <text x={b.x + 50} y="100" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)">{b.sub}</text>
+      </g>
+    ))}
+    {[110, 230, 350, 470, 590].map((x) => (
+      <line key={x} x1={x} y1="86" x2={x + 19} y2="86" stroke="var(--ink-muted)" stroke-width="1.5" marker-end="url(#m203-arrow)" />
+    ))}
+    <path d="M480 86 V170 H430" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#m203-arrow)" />
+    <path d="M600 86 V170 H550" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#m203-arrow)" />
+    <rect x="300" y="145" width="130" height="50" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" />
+    <text x="365" y="167" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">모니터 버스</text>
+    <text x="365" y="184" text-anchor="middle" font-size="10" fill="var(--amber)">Pre-Fader</text>
+    <rect x="450" y="145" width="100" height="50" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" />
+    <text x="500" y="167" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">FX · 방송</text>
+    <text x="500" y="184" text-anchor="middle" font-size="10" fill="var(--accent)">Post-Fader</text>
+    <line x1="660" y1="112" x2="660" y2="144" stroke="var(--ink-muted)" stroke-width="1.5" marker-end="url(#m203-arrow)" />
+    <rect x="610" y="145" width="100" height="50" rx="8" fill="var(--surface-subtle)" stroke="var(--border)" />
+    <text x="660" y="167" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Matrix · 출력</text>
+    <text x="660" y="184" text-anchor="middle" font-size="10" fill="var(--ink-muted)">XLR Out</text>
+    <line x1="660" y1="195" x2="660" y2="229" stroke="var(--ink-muted)" stroke-width="1.5" marker-end="url(#m203-arrow)" />
+    <rect x="610" y="230" width="100" height="40" rx="8" fill="var(--surface-subtle)" stroke="var(--border)" />
+    <text x="660" y="255" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">파워앰프</text>
+    <line x1="610" y1="250" x2="551" y2="250" stroke="var(--ink-muted)" stroke-width="1.5" marker-end="url(#m203-arrow)" />
+    <rect x="450" y="230" width="100" height="40" rx="8" fill="var(--surface-subtle)" stroke="var(--border)" />
+    <text x="500" y="255" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">스피커</text>
+    <rect x="10" y="295" width="340" height="24" rx="5" fill="var(--accent-soft)" />
+    <text x="180" y="311" text-anchor="middle" font-size="10.5" fill="var(--ink)">입력~프리앰프 앞: Mic 레벨 (아주 작음)</text>
+    <rect x="360" y="295" width="220" height="24" rx="5" fill="var(--surface-subtle)" />
+    <text x="470" y="311" text-anchor="middle" font-size="10.5" fill="var(--ink)">콘솔 안: 디지털 / 출력: Line</text>
+    <rect x="590" y="295" width="120" height="24" rx="5" fill="var(--amber-soft)" />
+    <text x="650" y="311" text-anchor="middle" font-size="10.5" fill="var(--ink)">앰프 뒤: Speaker</text>
+    <text x="60" y="40" font-size="12" font-weight="700" fill="var(--accent)">신호는 왼쪽에서 오른쪽으로 →</text>
+  </svg>
+  <figcaption>그림 2-5. 교회 음향의 기본 지도. 점선 두 갈래가 페이더 앞(Pre)과 뒤(Post)의 분기점입니다.</figcaption>
+</figure>
+
+---
+
+## 3. 세 가지 신호 레벨
+
+| 레벨 | 대략적인 크기 | 어디에 있나 | 케이블 |
+| :--- | :--- | :--- | :--- |
+| <strong>Mic 레벨</strong> | 수 mV (약 -60~-40dBu) | 마이크·DI → 프리앰프 | 밸런스드 XLR |
+| <strong>Line 레벨</strong> | 약 1V 안팎 (+4dBu 또는 -10dBV) | 믹서 출력 → 앰프·액티브 스피커 | XLR·TRS·RCA |
+| <strong>Speaker 레벨</strong> | 수십 V, 큰 전류 | 앰프 → 패시브 스피커 | 굵은 스피커 케이블 |
+
+레벨은 <strong>서로 건너뛸 수 없습니다.</strong>
+
+- 마이크를 라인 입력에 꽂으면 → 소리가 아주 작게 들립니다.
+- 라인 출력을 마이크 입력에 꽂으면 → 과입력으로 쉽게 <Term client:visible id="clipping">클리핑</Term>됩니다.
+- 스피커 레벨을 믹서 입력에 꽂으면 → <strong>장비가 파손됩니다.</strong>
+
+---
+
+## 4. 채널 하나를 따라 걷기
+
+1. <strong>마이크/DI:</strong> 소리를 전기로 바꿉니다. 스위치, 배터리, 48V 필요 여부를 확인합니다.
+2. <strong><Term client:visible id="stagebox">스테이지박스</Term>:</strong> 무대의 XLR을 모아 <Term client:visible id="aes50">AES50</Term>으로 콘솔에 보냅니다.
+3. <strong>프리앰프:</strong> <Term client:visible id="gain-staging">게인</Term>으로 작업하기 좋은 크기를 만듭니다.
+4. <strong>채널 처리:</strong> <Term client:visible id="hpf">HPF</Term> → <Term client:visible id="noise-gate">게이트</Term> → <Term client:visible id="compressor">컴프레서</Term>·<Term client:visible id="eq">EQ</Term>. (X32는 EQ와 컴프레서의 순서를 바꿀 수 있습니다.)
+5. <strong>페이더·Mute:</strong> 이 채널을 얼마나 들려줄지 정합니다.
+6. <strong>버스:</strong> 모니터·이펙트·방송처럼 다른 목적지로 나눠 보냅니다.
+7. <strong>Main LR → Matrix → 출력:</strong> 회중석과 보조 공간으로 나갑니다.
+8. <strong>앰프 → 스피커:</strong> 전기가 다시 소리가 됩니다.
+
+<PrincipleCard title="콘솔 미터가 움직여도 소리가 난다는 보장은 없습니다" tag="TRACE">
+  <p>미터는 <strong>그 지점까지</strong> 신호가 왔다는 뜻입니다. 신호가 마지막으로 살아 있는 곳과 처음 사라진 곳 사이에 원인이 있습니다.</p>
+  <p>입력부터 차례대로 보되, 급할 때는 <strong>가운데(채널 PFL)</strong>를 먼저 찍어 앞쪽 문제인지 뒤쪽 문제인지 반으로 나누면 빠릅니다.</p>
+</PrincipleCard>
+
+---
+
+## 5. Pre-Fader와 Post-Fader 분기점
+
+<strong><Term client:visible id="pre-post-fader">Pre/Post Fader</Term></strong>는 “버스로 가는 샛길을 페이더 앞에서 낼 것인가, 뒤에서 낼 것인가”입니다.
+
+| 조작 | 모니터(Pre) | FX·방송(Post) | 회중석 Main |
+| :--- | :--- | :--- | :--- |
+| 채널 페이더 내림 | <strong>그대로</strong> | 함께 줄어듦 | 함께 줄어듦 |
+| Main LR 페이더 내림 | 그대로 | 그대로 | 줄어듦 |
+| 채널 Mute (X32) | 끊김 | 끊김 | 끊김 |
+| HA Gain 변경 | <strong>함께 변함</strong> | 함께 변함 | 함께 변함 |
+
+- <strong>모니터는 Pre:</strong> 엔지니어가 회중석 균형을 바꿔도 연주자 귀는 흔들리지 않아야 합니다.
+- <strong>리버브는 Post:</strong> 보컬 페이더를 내렸는데 리버브만 남으면 어색합니다.
+- <strong>방송은 대개 Post:</strong> 예배당 믹스의 흐름을 따라가야 하기 때문입니다. 필요에 따라 따로 설계합니다.
+
+콘솔 기종과 설정에 따라 Mute가 Pre 센드에 미치는 영향은 다를 수 있으므로, 우리 콘솔에서 한 번 직접 확인해 두세요.
+
+---
+
+## 6. 직접 해 보기: 신호 흐름 진단 보드
+
+- <strong>모드 1:</strong> 블록을 눌러 역할과 X32 메뉴를 확인하고, 채널 페이더·Main 페이더·Mute를 하나씩 움직여 세 개의 미터가 어떻게 다르게 반응하는지 보세요.
+- <strong>모드 2:</strong> 증상을 읽고 블록을 찍어 PFL 미터를 확인한 뒤, 고장 원인을 지목합니다. 적게 찍고 맞힐수록 좋습니다.
+
+<SignalFlowSimulator client:load />
+
+---
+
+## 7. “소리 안 나옴” 10초 점검 순서
+
+1. <strong>전부 안 나오는가, 하나만 안 나오는가?</strong> 전부라면 Main·출력·앰프부터, 하나라면 그 채널부터 봅니다.
+2. <strong>입력:</strong> 마이크 스위치, 무선 배터리, 케이블, 신호 LED
+3. <strong>프리앰프:</strong> Gain, 48V
+4. <strong>차단 장치:</strong> 채널 Mute, <Term client:visible id="mute-group">Mute Group</Term>, <Term client:visible id="dca">DCA</Term> 페이더, 게이트
+5. <strong>경로:</strong> Main LR 할당, 버스 센드 양
+6. <strong>출력:</strong> Main 페이더, Routing, 앰프·액티브 스피커 전원
+
+> 고친 뒤에는 <strong>무엇이 원인이었는지 한 줄로 기록</strong>해 두세요. 같은 문제는 대개 다시 옵니다.
+
+---
+
+## 8. X32의 Routing — 지도 위의 길 바꾸기
+
+디지털 콘솔에서는 “몇 번 단자가 몇 번 채널인가”가 고정되어 있지 않습니다. <strong>Routing</strong>이 소프트웨어 패치베이 역할을 합니다. 편리하지만, 한 번 잘못 바꾸면 모든 채널이 사라진 것처럼 보일 수 있습니다.
+
+- <strong>입력(Input):</strong> 채널이 Local 단자를 듣는지, AES50(S16)을 듣는지, USB 카드를 듣는지 (8채널 단위 블록)
+- <strong>Out 1-16:</strong> 콘솔 뒤 XLR 출력마다 무엇(Main L/R, Bus, Matrix)을 내보낼지
+- <strong>AES50-A/B:</strong> 스테이지박스 출력 단자로 무엇을 보낼지
+
+<BehringerTip title="X32 블록 다이어그램과 Routing 탭 읽기" console="X32 / M32">
+  <ul>
+    <li>X32 설명서 뒤쪽의 <strong>Block Diagram</strong>은 이 강의의 지도를 콘솔 전체로 확장한 것입니다. 처음에는 입력 채널 한 줄만 따라가 보세요.</li>
+    <li><code>ROUTING</code> 버튼 → <code>Home</code>(입력), <code>Out 1-16</code>, <code>AES50-A</code>, <code>AES50-B</code> 탭을 순서대로 확인합니다.</li>
+    <li>각 버스의 Pre/Post 탭 지점은 채널 <code>SELECT</code> → <code>Mix Bus</code> 화면과 Bus의 Config에서 확인합니다.</li>
+    <li>Routing을 바꾸기 전에는 반드시 현재 상태를 <Term client:visible id="scene-snippet">Scene</Term>으로 저장하세요.</li>
+  </ul>
+</BehringerTip>
+
+<PracticeBox mode="solo" title="혼자 해 보기: 우리 교회 신호 지도 그리기">
+  <ol>
+    <li>A4 한 장에 <strong>설교 마이크 → 스피커</strong>까지 실제로 지나가는 장비를 빠짐없이 적고 화살표로 잇습니다.</li>
+    <li>화살표마다 레벨(Mic / Line / Speaker / 디지털)을 적어 보세요. 모르는 구간이 바로 팀장에게 물어볼 항목입니다.</li>
+  </ol>
+</PracticeBox>
+
+<PracticeBox mode="leader" title="팀장과 함께: 고장 숨기기 게임">
+  <ol>
+    <li>예배가 없는 시간에 앰프 볼륨을 낮추고, 팀장이 <strong>Mute · Main 할당 · 센드 양</strong> 중 하나를 몰래 바꿉니다.</li>
+    <li>10초 점검 순서를 소리 내어 말하며 찾아 보세요. 끝나면 저장해 둔 Scene을 불러 원상 복구합니다.</li>
+  </ol>
+</PracticeBox>
+
+<QuizBlock
+  client:visible
+  questions={[
+    {
+      question: '엔지니어가 보컬 채널 페이더를 내렸을 때, Pre-Fader 모니터 버스의 보컬 음량은?',
+      options: ['함께 줄어든다', '변하지 않는다', '2배 커진다', '리버브만 남는다'],
+      answerIndex: 1,
+      explanation: 'Pre-Fader 센드는 페이더보다 앞에서 갈라지므로 채널 페이더의 영향을 받지 않습니다.',
+    },
+    {
+      question: '믹서의 XLR 메인 출력에서 파워앰프 입력으로 가는 신호의 레벨은?',
+      options: ['Mic 레벨', 'Line 레벨', 'Speaker 레벨', '광신호'],
+      answerIndex: 1,
+      explanation: '믹서 출력과 앰프 입력 사이는 라인 레벨입니다. 앰프를 지나야 스피커 레벨이 됩니다.',
+    },
+    {
+      question: '채널 PFL 미터는 정상인데 그 채널만 회중석에 안 나옵니다. 가장 먼저 의심할 곳은?',
+      options: [
+        '마이크 케이블 단선',
+        '48V 팬텀파워',
+        '그 채널의 Mute·페이더·Main LR 할당',
+        '파워앰프 전원',
+      ],
+      answerIndex: 2,
+      explanation: 'PFL이 정상이면 입력 쪽은 살아 있습니다. 다른 채널은 나오므로 앰프보다는 그 채널의 PFL 뒤쪽 경로를 봅니다.',
+    },
+    {
+      question: '예배 중 HA Gain을 크게 바꾸면 안 되는 이유는?',
+      options: [
+        '회중석 소리만 변하기 때문',
+        '모니터·방송·이펙트로 가는 크기까지 함께 변하기 때문',
+        '콘솔이 재부팅되기 때문',
+        '샘플레이트가 바뀌기 때문',
+      ],
+      answerIndex: 1,
+      explanation: 'Gain은 모든 분기점보다 앞에 있어, 바꾸면 하류의 모든 목적지가 함께 변합니다.',
+    },
+  ]}
+/>
