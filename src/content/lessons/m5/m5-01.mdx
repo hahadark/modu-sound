@@ -1,0 +1,143 @@
+---
+id: 'm5-01'
+moduleId: 'm5'
+order: 24
+title: '설교·기도·사회 마이크 최적화 실전'
+subtitle: '목소리가 선명하고 편안하게 들리는 말씀 음향'
+duration: '24분'
+summary: '구즈넥·핀·이어셋·핸드 마이크별 위치와 HPF/EQ/컴프레서 출발점, 목회자 발성 변화에 흔들리지 않는 페이더 라이딩 요령을 배웁니다.'
+behringerFocus: '설교 채널 전용 DCA 배치와 Mute Group 분리'
+simulatorIds: ['eq-lab', 'compressor-lab']
+learningGoals:
+  - '마이크 종류별 올바른 위치와 각도를 안내할 수 있다.'
+  - 'HPF·EQ·컴프레서를 출발점 값에서 시작해 목소리에 맞게 다듬을 수 있다.'
+  - '페이더 라이딩과 DCA·Mute Group 분리로 설교를 안정적으로 운용할 수 있다.'
+---
+
+import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
+import PracticeBox from '../../../components/edu/PracticeBox.astro';
+import BehringerTip from '../../../components/edu/BehringerTip.astro';
+import Term from '../../../components/edu/Term.tsx';
+import QuizBlock from '../../../components/edu/QuizBlock.tsx';
+
+## 1. 말씀이 들리는 것이 첫 번째입니다
+
+예배 음향에서 하나만 잘해야 한다면 **설교의 명료도**입니다. 그리고 명료도의 대부분은 EQ가 아니라 **마이크가 입에서 얼마나, 어디에 있는가**로 결정됩니다.
+
+---
+
+## 2. 마이크 종류별 위치와 각도
+
+<figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+  <svg viewBox="0 0 700 220" class="w-full h-auto" role="img" aria-label="구즈넥, 핀, 이어셋, 핸드 마이크의 권장 위치">
+    {[
+      { x: 10, name: '구즈넥', mx: 108, my: 118, a: '입에서 15~30cm', b: '아래에서 입을 향해' },
+      { x: 183, name: '핀(라발리에)', mx: 78, my: 142, a: '명치 위, 가슴 중앙', b: '옷깃 마찰 피하기' },
+      { x: 356, name: '이어셋(헤드셋)', mx: 94, my: 101, a: '입가 옆 1~2cm', b: '숨결 정면은 피함' },
+      { x: 529, name: '핸드', mx: 92, my: 107, a: '입에서 5~10cm', b: '헤드를 감싸 쥐지 않기' },
+    ].map((m) => (
+      <g>
+        <rect x={m.x} y="10" width="161" height="200" rx="10" fill="var(--surface-subtle)" stroke="var(--border)" />
+        <text x={m.x + 80} y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">{m.name}</text>
+        <circle cx={m.x + 66} cy="78" r="28" fill="var(--surface)" stroke="var(--ink-muted)" stroke-width="2" />
+        <line x1={m.x + 74} y1="92" x2={m.x + 86} y2="92" stroke="var(--ink-muted)" stroke-width="2" />
+        <path d={`M ${m.x + 30} 158 Q ${m.x + 66} 96 ${m.x + 102} 158`} fill="none" stroke="var(--ink-muted)" stroke-width="2" />
+        <circle cx={m.x + m.mx} cy={m.my} r="7" fill="var(--accent)" />
+        <text x={m.x + 80} y="182" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">{m.a}</text>
+        <text x={m.x + 80} y="200" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">{m.b}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>그림 5-1. 파란 점이 마이크 위치입니다. 거리가 2배가 되면 마이크가 받는 목소리는 약 6dB 작아집니다.</figcaption>
+</figure>
+
+- **구즈넥**: 대개 <Term client:visible id="condenser-mic">콘덴서</Term>라 <Term client:visible id="phantom-power">48V</Term>가 필요합니다. 설교자가 고개를 돌릴 범위를 생각해 중앙에 둡니다. 두 개를 나란히 모두 켜지 않습니다.
+- **핀**: 입에서 멀어 <Term client:visible id="feedback">하울링</Term>에 가장 불리합니다. 단추 하나만큼만 위로 올려도 크게 달라집니다.
+- **이어셋**: 고개를 돌려도 거리가 일정해 음량이 가장 안정적입니다.
+- **핸드**: 가깝게 잡을수록 좋지만 <Term client:visible id="proximity-effect">근접 효과</Term>로 저음이 늘어납니다.
+
+---
+
+## 3. 출발점 세팅 표
+
+아래 값은 **정답이 아니라 출발점**입니다. 공간·목소리·장비에 따라 귀로 조정하세요.
+
+| 마이크 | HPF | EQ 출발점 | 컴프레서 |
+| --- | --- | --- | --- |
+| 구즈넥 | 100~120Hz | 250Hz -2~-4dB, 필요 시 3kHz +1~2dB | 3:1, GR 3~6dB, A 10~20ms, R 150ms |
+| 핀 | 120~150Hz | 300~600Hz -3dB(가슴 울림), 4kHz +2dB | 3:1, GR 3~6dB |
+| 이어셋 | 100~120Hz | 필요 시 5~7kHz -2dB | 2.5:1~3:1, GR 3~5dB |
+| 핸드 | 100~130Hz | 200~300Hz -2~-3dB | 3:1, GR 3~6dB |
+
+순서는 항상 **마이크 위치 → <Term client:visible id="gain-staging">게인</Term> → <Term client:visible id="hpf">HPF</Term> → 감산 <Term client:visible id="eq">EQ</Term> → <Term client:visible id="compressor">컴프레서</Term>** 입니다. 게인은 평소 말소리가 -18dBFS 부근, 큰 소리에도 <Term client:visible id="headroom">여유</Term>가 남게 맞춥니다. 설교 마이크에 <Term client:visible id="noise-gate">게이트</Term>를 깊게 걸면 첫 음절과 조용한 기도가 잘립니다.
+
+---
+
+## 4. 페이더 라이딩
+
+컴프레서는 순간의 크기를 다듬고, **<span>페이더 라이딩</span>** 은 흐름의 변화를 따라갑니다.
+
+- 손가락을 설교 페이더(또는 DCA)에 올려 두고 **눈은 설교자**를 봅니다. 숨을 크게 들이쉬면 큰 소리가 옵니다.
+- 한 번에 1~2dB씩. 성도가 움직임을 느끼면 너무 큰 것입니다.
+- 속삭임·기도 구간은 조금 올리되, 평소 값으로 **돌아올 위치**를 표시해 둡니다.
+- 하울링 한계보다 3~6dB 아래를 평소 위치로 둡니다.
+
+## 5. 발성 특성별 대처
+
+| 특성 | 증상 | 대처 |
+| --- | --- | --- |
+| 갑자기 외치는 설교 | 회중이 놀람 | 컴프 Threshold 확인, 라이딩으로 미리 대비. 게인이 클리핑하지 않게 |
+| 작고 낮은 목소리 | 뒷자리에서 안 들림 | 마이크를 가깝게(먼저), 200~300Hz 정리 후 음량 확보 |
+| 말끝이 흐려짐 | 문장 끝이 사라짐 | 컴프 Release 확인, 문장 끝에서 살짝 올려 주기 |
+| 치찰음이 강함 | “ㅅ”이 쏨 | <Term client:visible id="de-esser">디에서</Term>, 마이크 각도를 입 정면에서 약간 비키기 |
+| 마이크에서 자주 벗어남 | 음량 널뛰기 | 이어셋 권유, 구즈넥 위치 재조정, 정중한 안내 |
+
+<PrincipleCard title="목회자께는 이렇게 말씀드리세요" tag="COMMUNICATION">
+  <p>“마이크를 가까이 해 주세요”보다 <strong>“성경 보실 때도 이 높이면 성도님들이 훨씬 편하게 들으십니다”</strong> 처럼 이유와 함께, 예배 전에 조용히 부탁드립니다.</p>
+</PrincipleCard>
+
+<BehringerTip title="설교 전용 DCA와 Mute Group 분리" console="X32 / M32">
+  <ul>
+    <li>설교·사회 마이크는 <strong>DCA 1</strong>처럼 항상 같은 자리에 배정해 어느 레이어에서도 손이 닿게 합니다.</li>
+    <li>“찬양팀” <Term client:visible id="mute-group">Mute Group</Term>에 설교 마이크가 섞여 있지 않은지 반드시 확인합니다.</li>
+    <li>쓰지 않는 마이크는 뮤트합니다. 열린 마이크가 적을수록 말소리가 맑아집니다.</li>
+  </ul>
+</BehringerTip>
+
+<PracticeBox mode="solo" title="혼자 해 보기: 내 목소리로 거리 비교">
+  <ol>
+    <li>스피커 볼륨을 낮춘 상태에서 5cm, 15cm, 40cm에서 같은 문장을 읽으며 입력 미터를 기록합니다.</li>
+    <li>HPF를 80Hz와 130Hz로 바꿔 들으며 웅웅거림과 목소리 두께의 변화를 비교합니다.</li>
+  </ol>
+</PracticeBox>
+
+<PracticeBox mode="leader" title="팀장과 함께: 설교자별 메모 만들기">
+  <ol>
+    <li>설교자마다 게인 위치, 자주 쓰는 마이크, 목소리가 커지는 패턴을 한 줄로 기록합니다.</li>
+    <li>필요하면 설교자별 채널 프리셋을 저장해 둡니다.</li>
+  </ol>
+</PracticeBox>
+
+<QuizBlock
+  client:visible
+  questions={[
+    {
+      question: '설교가 작게 들리고 자꾸 하울링이 납니다. 가장 먼저 점검할 것은?',
+      options: ['리버브를 더한다.', '마이크와 입의 거리·위치를 확인한다.', 'Main 페이더를 끝까지 올린다.', '게이트를 강하게 건다.'],
+      answerIndex: 1,
+      explanation: '마이크가 입에 가까울수록 필요한 게인이 줄어 하울링 여유와 명료도가 함께 좋아집니다.',
+    },
+    {
+      question: '설교 채널의 컴프레서 GR 출발점으로 적절한 것은?',
+      options: ['0dB로 절대 작동하지 않게', '약 3~6dB', '15~20dB', '항상 30dB'],
+      answerIndex: 1,
+      explanation: '3~6dB 정도면 음량 기복을 다듬으면서 자연스러움을 지킵니다. 과압축은 하울링 위험을 키웁니다.',
+    },
+    {
+      question: '“찬양팀 Mute”를 눌렀더니 설교까지 꺼졌습니다. 원인은?',
+      options: ['설교 채널이 찬양팀 Mute Group에 함께 배정되어 있다.', 'HPF가 높다.', 'Pan이 중앙이다.', '샘플레이트가 48kHz다.'],
+      answerIndex: 0,
+      explanation: 'Mute Group 배정을 확인해 설교 마이크를 분리해야 합니다.',
+    },
+  ]}
+/>
