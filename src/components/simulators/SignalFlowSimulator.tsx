@@ -24,17 +24,17 @@ interface Block {
 }
 
 const BLOCKS: Record<BlockId, Block> = {
-  source: { id: 'source', name: '마이크 / DI', sub: '입력 소스', level: 'Mic 레벨', role: '목소리와 악기를 아주 작은 전기 신호로 바꿉니다. DI는 건반·기타 신호를 밸런스드 마이크 레벨로 바꿉니다.', x32: '믹서 메뉴가 아니라 현장 장비입니다. 마이크 스위치, 무선 배터리, DI 설정을 눈으로 확인합니다.' },
-  stagebox: { id: 'stagebox', name: '스테이지박스', sub: 'S16', level: 'Mic 레벨', role: '무대에서 마이크 신호를 받아 증폭·디지털 변환한 뒤 AES50 랜선으로 방송실에 보냅니다.', x32: 'Routing → 입력 블록이 AES50 A/B 인지 확인. 상단 AES50 표시등이 초록색이어야 합니다.' },
-  preamp: { id: 'preamp', name: '프리앰프', sub: 'HA Gain / 48V', level: '디지털 (dBFS)', role: '작은 마이크 신호를 작업하기 좋은 크기로 키웁니다. 콘덴서 마이크용 48V도 여기서 켭니다.', x32: '채널 SELECT → Config/Preamp 섹션의 Gain 노브와 48V 버튼. 원격 프리앰프는 S16 안에서 동작합니다.' },
-  process: { id: 'process', name: '채널 프로세싱', sub: 'HPF·Gate·Dyn·EQ', level: '디지털 (dBFS)', role: '불필요한 저음을 자르고 잡음·다이내믹·음색을 다듬습니다.', x32: '채널 스트립의 Gate, Dynamics, Equalizer 섹션과 각 VIEW 화면.' },
-  fader: { id: 'fader', name: '페이더 & Mute', sub: '채널 음량', level: '디지털 (dBFS)', role: '이 채널을 얼마나 섞을지 정합니다. Mute, Mute Group, DCA가 여기에 함께 작용합니다.', x32: '입력 채널 페이더, Mute 버튼, 우측 하단 Mute Group 1~6, DCA 1~8.' },
-  monbus: { id: 'monbus', name: '모니터 버스', sub: 'Pre-Fader', level: '디지털 (dBFS)', role: '찬양팀이 듣는 별도의 믹스입니다. 채널 페이더를 움직여도 변하지 않습니다.', x32: 'Mix Bus 선택 → Sends on Fader. Bus Config에서 Pre-Fader 지정.' },
-  fxbus: { id: 'fxbus', name: 'FX·방송 버스', sub: 'Post-Fader', level: '디지털 (dBFS)', role: '리버브나 방송 송출용 믹스입니다. 채널 페이더를 따라 함께 커지고 작아집니다.', x32: 'Mix Bus 13~16(FX) 또는 방송용 Bus를 Post-Fader로 지정.' },
-  main: { id: 'main', name: 'Main L/R', sub: '할당 & 마스터', level: '디지털 (dBFS)', role: '회중석으로 나가는 최종 믹스입니다. 채널이 Main LR에 할당되어 있어야 들어옵니다.', x32: '채널 SELECT → Main Bus 섹션의 LR 할당 버튼, 우측 Main LR 마스터 페이더.' },
-  matrix: { id: 'matrix', name: 'Matrix', sub: '로비·유아실', level: '디지털 (dBFS)', role: 'Main LR 등을 다시 받아 보조 공간용으로 따로 조절합니다.', x32: 'Matrix 1~6. Main LR 선택 후 Sends on Fader로 보냅니다.' },
-  amp: { id: 'amp', name: '파워앰프', sub: 'Line → Speaker', level: 'Speaker 레벨', role: '콘솔에서 온 라인 신호를 스피커를 움직일 큰 전력으로 키웁니다. 액티브 스피커는 내부에 들어 있습니다.', x32: 'X32 XLR Out → 앰프 입력(Line). 앰프의 전원·보호 LED·입력 볼륨을 확인합니다.' },
-  speaker: { id: 'speaker', name: '스피커', sub: '회중석', level: '공기 중 소리', role: '전기 신호를 다시 공기의 진동으로 바꿉니다.', x32: 'Routing → Out 1-16 에서 어느 XLR 출력이 Main L/R인지 확인합니다(초기값은 보통 15·16).' },
+  source: { id: 'source', name: '마이크 / DI', sub: '입력 소스', level: 'Mic 레벨', role: '목소리와 악기 소리를 아주 작은 전기 신호로 바꾼다. DI는 건반·기타 신호를 밸런스드 마이크 레벨로 바꾼다.', x32: '믹서 메뉴에 해당하지 않는 현장 장비다. 마이크 스위치, 무선 배터리, DI 설정을 눈으로 확인한다.' },
+  stagebox: { id: 'stagebox', name: '스테이지박스', sub: 'S16', level: 'Mic 레벨', role: '무대에서 마이크 신호를 받아 증폭·디지털 변환한 뒤 AES50 랜선으로 방송실에 보낸다.', x32: 'Routing → 입력 블록이 AES50 A/B 인지 확인. 상단 AES50 표시등이 초록색이어야 한다.' },
+  preamp: { id: 'preamp', name: '프리앰프', sub: 'HA Gain / 48V', level: '디지털 (dBFS)', role: '작은 마이크 신호를 작업하기 좋은 크기로 키운다. 콘덴서 마이크용 48V도 여기서 켠다.', x32: '채널 SELECT → Config/Preamp 섹션의 Gain 노브와 48V 버튼. 원격 프리앰프는 S16 안에서 동작한다.' },
+  process: { id: 'process', name: '채널 프로세싱', sub: 'HPF·Gate·Dyn·EQ', level: '디지털 (dBFS)', role: '불필요한 저음을 자르고 잡음·다이내믹·음색을 다듬는다.', x32: '채널 스트립의 Gate, Dynamics, Equalizer 섹션과 각 VIEW 화면.' },
+  fader: { id: 'fader', name: '페이더 & Mute', sub: '채널 음량', level: '디지털 (dBFS)', role: '이 채널을 얼마나 섞을지 정한다. Mute, Mute Group, DCA가 여기에 함께 작용한다.', x32: '입력 채널 페이더, Mute 버튼, 우측 하단 Mute Group 1~6, DCA 1~8.' },
+  monbus: { id: 'monbus', name: '모니터 버스', sub: 'Pre-Fader', level: '디지털 (dBFS)', role: '찬양팀이 듣는 별도의 믹스다. 채널 페이더를 움직여도 변하지 않는다.', x32: 'Mix Bus 선택 → Sends on Fader. Bus Config에서 Pre-Fader 지정.' },
+  fxbus: { id: 'fxbus', name: 'FX·방송 버스', sub: 'Post-Fader', level: '디지털 (dBFS)', role: '리버브나 방송 송출용 믹스다. 채널 페이더를 따라 함께 커지고 작아진다.', x32: 'Mix Bus 13~16(FX) 또는 방송용 Bus를 Post-Fader로 지정.' },
+  main: { id: 'main', name: 'Main L/R', sub: '할당 & 마스터', level: '디지털 (dBFS)', role: '회중석으로 나가는 최종 믹스다. 채널이 Main LR에 할당되어 있어야 신호가 들어온다.', x32: '채널 SELECT → Main Bus 섹션의 LR 할당 버튼, 우측 Main LR 마스터 페이더.' },
+  matrix: { id: 'matrix', name: 'Matrix', sub: '로비·유아실', level: '디지털 (dBFS)', role: 'Main LR 등을 다시 받아 보조 공간용으로 따로 조절한다.', x32: 'Matrix 1~6. Main LR 선택 후 Sends on Fader로 보낸다.' },
+  amp: { id: 'amp', name: '파워앰프', sub: 'Line → Speaker', level: 'Speaker 레벨', role: '콘솔에서 온 라인 신호를 스피커를 움직일 큰 전력으로 키운다. 액티브 스피커는 앰프가 내부에 들어 있다.', x32: 'X32 XLR Out → 앰프 입력(Line). 앰프의 전원·보호 LED·입력 볼륨을 확인한다.' },
+  speaker: { id: 'speaker', name: '스피커', sub: '회중석', level: '공기 중 소리', role: '전기 신호를 다시 공기의 진동으로 바꾼다.', x32: 'Routing → Out 1-16 에서 어느 XLR 출력이 Main L/R인지 확인한다(초기값은 보통 15·16).' },
 };
 
 const CHAIN: BlockId[] = ['source', 'stagebox', 'preamp', 'process', 'fader'];
@@ -52,66 +52,66 @@ interface Scenario {
 const SCENARIOS: Scenario[] = [
   {
     title: '고장 1',
-    symptom: '성가대 콘덴서 마이크 소리가 회중석에도 모니터에도 전혀 나오지 않습니다. 케이블은 새것으로 꽂혀 있습니다.',
+    symptom: '성가대 콘덴서 마이크 소리가 회중석과 모니터 어디에서도 나오지 않는다. 케이블은 새것으로 꽂혀 있다.',
     fault: 'preamp',
     dead: ['source', 'stagebox', 'preamp', 'process', 'fader', 'monbus', 'fxbus', 'main', 'matrix', 'amp', 'speaker'],
     readings: {
-      source: '성가대는 노래하는 중. 콘덴서 마이크의 전원 표시등이 꺼져 있습니다.',
-      stagebox: 'S16 Sig LED가 켜지지 않습니다. AES50 연결등은 정상입니다.',
-      preamp: 'PFL 미터 무반응. Gain은 +35dB로 평소 값입니다. 48V 표시를 보니 꺼져 있습니다.',
+      source: '성가대는 노래하는 중. 콘덴서 마이크의 전원 표시등이 꺼져 있다.',
+      stagebox: 'S16 Sig LED가 켜지지 않는다. AES50 연결등은 정상이다.',
+      preamp: 'PFL 미터 무반응. Gain은 평소 값인 +35dB다. 48V 표시는 꺼져 있다.',
     },
-    solution: '48V 팬텀파워가 꺼져 콘덴서 마이크가 동작하지 못했습니다. 채널을 Mute 한 뒤 48V를 켜고, 몇 초 뒤 Mute를 해제합니다.',
+    solution: '48V 팬텀파워가 꺼져 있어 콘덴서 마이크가 동작하지 않았다. 채널을 Mute 한 뒤 48V를 켜고, 몇 초 뒤 Mute를 해제한다.',
   },
   {
     title: '고장 2',
-    symptom: '찬양 시작인데 보컬 소리가 안 나옵니다. 채널 위쪽 신호 LED는 노래에 맞춰 움직입니다.',
+    symptom: '찬양이 시작됐는데 보컬 소리가 나오지 않는다. 채널 위쪽 신호 LED는 노래에 맞춰 움직인다.',
     fault: 'fader',
     dead: ['monbus', 'fxbus', 'main', 'matrix', 'amp', 'speaker'],
     readings: {
-      preamp: 'PFL 미터 -18 dBFS. 입력은 건강합니다.',
-      process: '프로세싱 뒤 신호 정상. Gate도 열려 있습니다.',
-      fader: '페이더는 0dB인데 Mute 버튼이 빨간색입니다. Mute Group 1(찬양보컬)이 눌려 있습니다.',
+      preamp: 'PFL 미터 -18 dBFS. 입력 레벨은 정상이다.',
+      process: '프로세싱 뒤 신호 정상. Gate도 열려 있다.',
+      fader: '페이더는 0dB인데 Mute 버튼이 빨간색이다. Mute Group 1(찬양보컬)이 눌려 있다.',
     },
-    solution: 'Mute Group이 눌려 있었습니다. Mute Group 버튼을 해제합니다. 채널 Mute는 X32에서 모니터 센드까지 함께 끊습니다.',
+    solution: 'Mute Group이 눌려 있었다. Mute Group 버튼을 해제한다. X32에서 채널 Mute는 모니터 센드까지 함께 끊는다.',
   },
   {
     title: '고장 3',
-    symptom: '모니터에서는 인도자 목소리가 잘 들리는데 회중석 스피커에서만 안 나옵니다. 다른 채널은 회중석에 잘 나옵니다.',
+    symptom: '모니터에서는 인도자 목소리가 들리는데 회중석 스피커에서만 나오지 않는다. 다른 채널은 회중석에 정상으로 나온다.',
     fault: 'main',
     dead: ['main', 'matrix', 'amp', 'speaker'],
     readings: {
       fader: '페이더 0dB, Mute 해제. 페이더 뒤 신호 정상.',
-      fxbus: 'Post-Fader 버스에 신호가 들어옵니다. 페이더까지는 문제가 없습니다.',
-      main: '이 채널만 Main LR 미터에 반영되지 않습니다. LR 할당 표시가 꺼져 있습니다.',
-      amp: '이 채널의 소리는 앰프에 도착하지 않습니다. 다른 채널 신호는 정상입니다.',
+      fxbus: 'Post-Fader 버스에 신호가 들어온다. 페이더까지는 문제가 없다.',
+      main: '이 채널만 Main LR 미터에 반영되지 않는다. LR 할당 표시가 꺼져 있다.',
+      amp: '이 채널의 소리는 앰프에 도착하지 않는다. 다른 채널 신호는 정상이다.',
     },
-    solution: '채널의 Main LR 할당이 해제되어 있었습니다. SELECT → Main Bus 섹션에서 LR 할당을 켭니다.',
+    solution: '채널의 Main LR 할당이 해제되어 있었다. SELECT → Main Bus 섹션에서 LR 할당을 켠다.',
   },
   {
     title: '고장 4',
-    symptom: '회중석에는 건반 소리가 잘 나오는데, 싱어 웨지 모니터에서는 건반이 안 들립니다. 모니터의 다른 소리는 나옵니다.',
+    symptom: '회중석에는 건반 소리가 나오는데 싱어 웨지 모니터에서는 건반이 들리지 않는다. 모니터의 다른 소리는 나온다.',
     fault: 'monbus',
     dead: ['monbus'],
     readings: {
-      fader: '페이더와 Mute 모두 정상입니다.',
-      monbus: '싱어 모니터 버스를 Sends on Fader로 보니 건반 센드가 -∞ 입니다.',
-      main: 'Main LR에는 건반이 정상으로 들어옵니다.',
+      fader: '페이더와 Mute 모두 정상이다.',
+      monbus: '싱어 모니터 버스를 Sends on Fader로 확인하면 건반 센드가 -∞ 이다.',
+      main: 'Main LR에는 건반이 정상으로 들어온다.',
     },
-    solution: 'Pre-Fader 모니터 센드가 0(-∞)이었습니다. 해당 버스를 선택하고 Sends on Fader에서 건반 페이더를 올린 뒤 SOF를 끕니다.',
+    solution: 'Pre-Fader 모니터 센드가 0(-∞)이었다. 해당 버스를 선택하고 Sends on Fader에서 건반 페이더를 올린 뒤 SOF를 끈다.',
   },
   {
     title: '고장 5',
-    symptom: '주일 아침, 믹서 미터는 전부 춤추는데 예배당 메인 스피커에서 아무 소리도 안 납니다.',
+    symptom: '주일 아침, 믹서 미터는 모두 움직이는데 예배당 메인 스피커에서 아무 소리도 나지 않는다.',
     fault: 'amp',
     dead: ['amp', 'speaker'],
     readings: {
       preamp: 'PFL 미터 정상.',
-      main: 'Main LR 미터가 힘차게 움직입니다.',
-      matrix: '로비 Matrix 스피커에서는 소리가 납니다.',
-      amp: '메인 앰프의 전원 LED가 꺼져 있습니다.',
-      speaker: '스피커에 귀를 대도 ‘쉬—’ 소리조차 없습니다.',
+      main: 'Main LR 미터가 크게 움직인다.',
+      matrix: '로비 Matrix 스피커에서는 소리가 난다.',
+      amp: '메인 앰프의 전원 LED가 꺼져 있다.',
+      speaker: '스피커에 귀를 대도 히스 잡음조차 들리지 않는다.',
     },
-    solution: '파워앰프 전원이 꺼져 있었습니다. Main 페이더를 내린 상태에서 앰프를 켠 뒤 천천히 올립니다.',
+    solution: '파워앰프 전원이 꺼져 있었다. Main 페이더를 내린 상태에서 앰프를 켠 뒤 페이더를 천천히 올린다.',
   },
 ];
 
@@ -209,7 +209,7 @@ export default function SignalFlowSimulator() {
   const meterDb = mode === 'explore' ? level : dead ? null : -18;
   const meterPct = meterDb === null ? 0 : Math.max(0, Math.min(100, ((meterDb + 60) / 60) * 100));
   const reading =
-    scenario.readings[selected] ?? (dead ? '이 지점에서는 신호가 잡히지 않습니다.' : '이 지점은 정상입니다.');
+    scenario.readings[selected] ?? (dead ? '이 지점에서는 신호가 잡히지 않는다.' : '이 지점은 정상이다.');
 
   return (
     <div
@@ -233,7 +233,7 @@ export default function SignalFlowSimulator() {
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">신호 흐름(Signal Flow) 진단 보드</h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            블록을 눌러 역할을 살펴보고, 고장 진단 모드에서 “소리 안 나옴”의 원인을 찾아보세요.
+            블록을 누르면 역할이 표시된다. 고장 진단 모드에서는 소리가 나지 않는 원인을 찾는다.
           </p>
         </div>
         <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--bg)] p-1">
@@ -294,7 +294,7 @@ export default function SignalFlowSimulator() {
             <strong className="text-[var(--amber)]">증상:</strong> {scenario.symptom}
           </p>
           <p className="m-0 mt-1 text-[11px] text-[var(--ink-muted)]">
-            블록을 눌러 PFL·미터를 찍어 보세요. 확인한 지점: <span className="font-mono-num">{probed.length}</span>곳
+            블록을 누르면 해당 지점의 PFL·미터 값이 표시된다. 확인한 지점: <span className="font-mono-num">{probed.length}</span>곳
           </p>
         </div>
       )}
@@ -409,7 +409,7 @@ export default function SignalFlowSimulator() {
             <span className="mb-2 block h-2 overflow-hidden rounded-full bg-[var(--surface-subtle)]">
               <span className="block h-full bg-emerald-500 transition-all" style={{ width: `${meterPct}%` }} />
             </span>
-            <p className="m-0 text-xs leading-relaxed text-[var(--ink)]">{solved ? '수리 후 신호가 정상으로 흐릅니다.' : reading}</p>
+            <p className="m-0 text-xs leading-relaxed text-[var(--ink)]">{solved ? '수리 후 신호가 정상으로 흐른다.' : reading}</p>
             {!solved && (
               <button
                 type="button"
@@ -421,7 +421,7 @@ export default function SignalFlowSimulator() {
             )}
           </>
         ) : (
-          <p className="m-0 text-xs text-[var(--ink-muted)]">위 흐름도에서 확인할 블록을 눌러 PFL 미터를 찍어 보세요.</p>
+          <p className="m-0 text-xs text-[var(--ink-muted)]">위 흐름도에서 확인할 블록을 누르면 PFL 미터 값이 표시된다.</p>
         )}
 
         {mode === 'quiz' && answer && (
@@ -437,8 +437,8 @@ export default function SignalFlowSimulator() {
             )}
             <span>
               {solved
-                ? `정답! ${probed.length}곳을 확인해 찾았습니다. ${scenario.solution}`
-                : `‘${BLOCKS[answer].name}’은(는) 원인이 아닙니다. 신호가 마지막으로 살아 있는 지점과 처음 사라지는 지점을 비교해 보세요.`}
+                ? `정답. ${probed.length}곳을 확인해 원인을 찾았다. ${scenario.solution}`
+                : `‘${BLOCKS[answer].name}’은(는) 원인이 아니다. 신호가 마지막으로 살아 있는 지점과 처음 사라지는 지점을 비교한다.`}
             </span>
           </div>
         )}

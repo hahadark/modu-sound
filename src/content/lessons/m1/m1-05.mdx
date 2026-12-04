@@ -5,14 +5,14 @@ order: 7
 title: '아날로그와 디지털 오디오'
 subtitle: '샘플레이트·비트 뎁스·레이턴시·디지털 클리핑'
 duration: '24분'
-summary: '연속된 아날로그 전기 신호가 48kHz·24bit 디지털 숫자로 변환되는 원리, 인이어 모니터에서 지연(레이턴시)이 느껴지는 이유, 아날로그 포화와 디지털 클리핑의 치명적 차이를 정리합니다.'
+summary: '연속된 아날로그 전기 신호가 48kHz·24bit 디지털 숫자로 변환되는 원리, 인이어 모니터에서 지연(레이턴시)이 느껴지는 원인, 아날로그 포화와 디지털 클리핑의 차이를 다룬다.'
 behringerFocus: 'X32 내부 48kHz/40bit 부동소수점 처리와 AES50 클럭 동기화'
 simulatorIds: []
 learningGoals:
-  - '아날로그 전기 파형이 ADC/DAC를 거쳐 디지털 숫자로 바뀌고 복원되는 과정을 이해한다.'
+  - '아날로그 전기 파형이 ADC/DAC를 거쳐 디지털 숫자로 바뀌고 복원되는 과정을 설명할 수 있다.'
   - '샘플레이트(48kHz, 나이퀴스트 이론)와 비트 뎁스(24bit, 다이내믹 레인지)의 역할을 구분해 설명할 수 있다.'
-  - '디지털 레이턴시(지연)가 발생하는 원인과 찬양팀 인이어 모니터에서의 체감 한계를 이해한다.'
-  - '아날로그 포화와 디지털 클리핑의 결정적 차이를 알고 0dBFS를 지키는 이유를 정리한다.'
+  - '디지털 레이턴시(지연)의 발생 원인과 찬양팀 인이어 모니터에서의 허용 한계를 설명할 수 있다.'
+  - '아날로그 포화와 디지털 클리핑의 차이, 0dBFS를 넘기지 않아야 하는 이유를 설명할 수 있다.'
 ---
 
 import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
@@ -21,48 +21,48 @@ import BehringerTip from '../../../components/edu/BehringerTip.astro';
 import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 
-## 1. 마이크에서 나온 소리는 어떻게 ‘0과 1’이 될까요?
+## 1. 아날로그 신호의 디지털 변환
 
-목사님의 목소리가 마이크 진동판을 흔들면, 마이크 안에서는 공기의 압력 모양을 그대로 닮은 **연속적인 전압 파형**이 만들어집니다. 이것이 **아날로그(Analog) 오디오**입니다.
+목사님의 목소리가 마이크 진동판을 움직이면 마이크 안에서 공기 압력 변화와 같은 모양의 연속적인 전압 파형이 만들어진다. 이 신호가 <strong>아날로그(Analog) 오디오</strong>이다.
 
-반면 우리가 교회 방송실에서 쓰는 **베링거 X32, M32, XR18, WING** 같은 디지털 믹서는 내부에서 전기를 직접 섞지 않고, 이 연속적인 파형을 **엄청나게 빠른 속도로 사진 찍듯 쪼개어 숫자(0과 1)로 바꾼 뒤** 컴퓨터처럼 계산합니다.
+베링거 X32, M32, XR18, WING 같은 디지털 믹서는 내부에서 전기 신호를 직접 섞지 않는다. 연속 파형을 매우 빠른 속도로 잘게 나누어 측정하고, 그 값을 숫자(0과 1)로 바꾼 뒤 계산한다.
 
-- **ADC (Analog-to-Digital Converter):** 마이크 프리앰프 바로 뒤에서 아날로그 전압을 디지털 숫자로 변환하는 입구.
-- **DSP (Digital Signal Processor):** 믹서 내부 두뇌. EQ, 컴프레서, 리버브, 버스 라우팅을 모두 수학 계산으로 처리합니다.
-- **DAC (Digital-to-Analog Converter):** 계산이 끝난 숫자를 다시 아날로그 전압으로 복원해 앰프와 스피커로 보내는 출구.
+- **ADC (Analog-to-Digital Converter):** 마이크 프리앰프 바로 뒤에서 아날로그 전압을 디지털 숫자로 변환하는 입구 단계.
+- **DSP (Digital Signal Processor):** 믹서 내부의 처리 장치. EQ, 컴프레서, 리버브, 버스 라우팅을 모두 수학 계산으로 처리한다.
+- **DAC (Digital-to-Analog Converter):** 계산이 끝난 숫자를 아날로그 전압으로 복원해 앰프와 스피커로 보내는 출구 단계.
 
-디지털 사진의 화질이 ‘가로 픽셀 수’와 ‘색상 단계’로 결정되듯, 디지털 오디오의 정밀도도 딱 두 가지 숫자로 결정됩니다. 바로 <strong>샘플레이트(가로 해상도)</strong>와 <strong>비트 뎁스(세로 해상도)</strong>입니다.
+디지털 오디오의 정밀도는 두 가지 숫자로 결정된다. 디지털 사진의 가로 픽셀 수에 해당하는 샘플레이트(가로 해상도)와 색상 단계에 해당하는 비트 뎁스(세로 해상도)이다.
 
 ---
 
-## 2. 샘플레이트(48kHz)와 나이퀴스트 이론 — 가로로 얼마나 촘촘히 찍을까?
+## 2. 샘플레이트(48kHz)와 나이퀴스트 이론
 
-<strong><Term client:visible id="sample-rate">샘플레이트 (Sample Rate)</Term></strong>는 아날로그 파형을 **1초에 몇 번 측정(샘플링)할지** 나타내는 숫자입니다.
+<strong><Term client:visible id="sample-rate">샘플레이트 (Sample Rate)</Term></strong>는 아날로그 파형을 1초에 몇 번 측정(샘플링)하는지 나타내는 값이다.
 
-- **CD 표준:** `44.1 kHz` (1초에 44,100번 측정)
-- **방송 · 영상 · 라이브 콘솔 표준 (X32/M32):** <strong><code>48 kHz</code></strong> (1초에 48,000번 측정)
-- **고해상도 녹음 / 고급 라이브 (WING 일부·스튜디오):** `96 kHz` (1초에 96,000번 측정)
+- CD 표준: `44.1 kHz` (1초에 44,100번 측정)
+- 방송 · 영상 · 라이브 콘솔 표준 (X32/M32): <code>48 kHz</code> (1초에 48,000번 측정)
+- 고해상도 녹음 / 고급 라이브 (WING 일부·스튜디오): `96 kHz` (1초에 96,000번 측정)
 
-### 왜 하필 44.1kHz, 48kHz일까요? — 나이퀴스트 이론
-사람의 귀는 최대 `20,000Hz (20kHz)`까지 들을 수 있습니다. 수학자 나이퀴스트(Nyquist)는 <strong>“어떤 파형을 왜곡 없이 완벽하게 기록하고 복원하려면, 그 최고 주파수의 최소 2배 이상 속도로 샘플링해야 한다”</strong>는 정리를 증명했습니다.
+### 44.1kHz·48kHz 표준의 근거와 나이퀴스트 이론
+사람의 귀는 최대 `20,000Hz (20kHz)`까지 듣는다. 수학자 나이퀴스트(Nyquist)가 증명한 <strong>나이퀴스트 정리</strong>에 따르면, 파형을 왜곡 없이 기록하고 복원하려면 그 최고 주파수의 최소 2배 이상 속도로 샘플링해야 한다.
 
 - 인간 가청 한계 `20kHz × 2 = 40kHz`
-- 여기에 필터 여유분을 더해 탄생한 표준이 바로 <strong><code>44.1kHz</code></strong>와 영상 프레임(24/30/60fps)과 깔끔하게 떨어지는 <strong><code>48kHz</code></strong>입니다.
+- 여기에 필터 여유분을 더한 표준이 <code>44.1kHz</code>이다. 영상 프레임(24/30/60fps)과 맞아떨어지도록 정한 표준이 <code>48kHz</code>이다.
 
-> **교회를 위한 실전 기준:** 유튜브 송출(OBS), 카메라 영상, 베링거 X32/M32, 디지털 스테이지박스 모두 <strong><code>48kHz</code></strong>로 통일하는 것이 가장 안정적이고 호환성이 뛰어납니다. (장비끼리 44.1kHz와 48kHz가 어긋나면 ‘탁탁!’ 잡음이 나거나 소리가 안 납니다.)
+> 교회 실무 기준: 유튜브 송출(OBS), 카메라 영상, 베링거 X32/M32, 디지털 스테이지박스는 모두 <code>48kHz</code>로 통일한다. 이 구성이 가장 안정적이고 호환성이 높다. 장비 사이에서 44.1kHz와 48kHz가 어긋나면 ‘탁탁’ 하는 잡음이 나거나 소리가 나지 않는다.
 
 ---
 
-## 3. 비트 뎁스(24bit) — 세로(크기)를 얼마나 세밀하게 기록할까?
+## 3. 비트 뎁스(24bit)
 
-<strong><Term client:visible id="bit-depth">비트 뎁스 (Bit Depth)</Term></strong>는 한 번 사진을 찍을 때 **파형의 높이(음량)를 몇 단계의 숫자로 기록할지** 정하는 정밀도입니다.
+<strong><Term client:visible id="bit-depth">비트 뎁스 (Bit Depth)</Term></strong>는 한 번 샘플링할 때 파형의 높이(음량)를 몇 단계의 숫자로 기록하는지 정하는 정밀도이다.
 
-- **16bit (CD):** 높이를 65,536단계로 구분 → 다이내믹 레인지 약 **96 dB**
-- **24bit (X32/M32·프로 오디오 표준):** 높이를 **1,677만 7,216단계**로 구분 → 다이내믹 레인지 약 **144 dB**
+- 16bit (CD): 높이를 65,536단계로 구분 → 다이내믹 레인지 약 96 dB
+- 24bit (X32/M32·프로 오디오 표준): 높이를 1,677만 7,216단계로 구분 → 다이내믹 레인지 약 144 dB
 
-(간단한 공식: `1 bit ≈ 6 dB`의 다이내믹 레인지!)
+환산식: `1 bit ≈ 6 dB`의 다이내믹 레인지.
 
-24bit가 교회 라이브 현장에서 축복인 이유는 명확합니다. 16bit 시절에는 아주 작게 녹음하면 바닥 잡음에 묻힐까 봐 아슬아슬하게 `0dBFS` 근처까지 게인을 바짝 올려야 했습니다. 하지만 **24bit는 표현 폭이 무려 144dB로 어마어마하게 넓기 때문에**, 평소 <strong><code>-18 dBFS</code></strong>처럼 넉넉한 헤드룸을 남겨 두고 안전하게 운영해도 작은 숨소리까지 잡음 없이 깨끗하게 담아낼 수 있습니다.
+16bit에서는 작게 녹음하면 신호가 바닥 잡음에 묻힌다. 그래서 게인을 `0dBFS` 근처까지 올려야 했다. 24bit의 표현 폭은 144dB이다. 따라서 교회 라이브 현장에서 평소 <code>-18 dBFS</code>의 헤드룸을 남겨 두고 운영해도 작은 숨소리까지 잡음 없이 기록할 수 있다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
   <svg viewBox="0 0 680 220" class="w-full h-auto" role="img" aria-label="아날로그 파형의 디지털 샘플링과 비트 뎁스 격자 도해">
@@ -111,33 +111,33 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
     <text x="462" y="50" font-size="12" font-weight="700" fill="var(--ink)">교회 표준 규격 요약</text>
     <text x="462" y="78" font-size="11" font-weight="700" fill="var(--accent)">• 48 kHz (샘플레이트)</text>
     <text x="472" y="96" font-size="10.5" fill="var(--ink-muted)">최대 24kHz까지 기록 가능</text>
-    <text x="472" y="112" font-size="10.5" fill="var(--ink-muted)">유튜브·영상 장비와 완벽 호환</text>
+    <text x="472" y="112" font-size="10.5" fill="var(--ink-muted)">유튜브·영상 장비와 호환</text>
     <text x="462" y="140" font-size="11" font-weight="700" fill="var(--amber)">• 24 bit (비트 뎁스)</text>
-    <text x="472" y="158" font-size="10.5" fill="var(--ink-muted)">144dB의 광활한 다이내믹</text>
+    <text x="472" y="158" font-size="10.5" fill="var(--ink-muted)">144dB 다이내믹 레인지</text>
     <text x="472" y="172" font-size="10.5" fill="var(--ink-muted)">-18dBFS 여유 운영 가능</text>
   </svg>
-  <figcaption>그림 1-7. 점선(아날로그 파형)을 가로(샘플레이트)와 세로(비트 뎁스)로 정밀하게 측정해 숫자로 담습니다.</figcaption>
+  <figcaption>그림 1-7. 점선(아날로그 파형)을 가로(샘플레이트)와 세로(비트 뎁스) 간격으로 측정해 숫자로 기록한다.</figcaption>
 </figure>
 
 ---
 
-## 4. 레이턴시(Latency): 인이어 모니터에서 느껴지는 묘한 이질감의 정체
+## 4. 레이턴시(Latency)와 인이어 모니터
 
-아날로그 믹서는 전기가 빛의 속도에 가깝게 통과하므로 지연이 사실상 `0ms`입니다. 반면 디지털 장비는 **ADC 변환 → DSP 계산 → DAC 복원** 과정을 거치기 때문에 아주 미세한 시간 지연인 <strong><Term client:visible id="latency">레이턴시 (Latency)</Term></strong>가 필연적으로 생깁니다.
+아날로그 믹서에서는 전기 신호가 빛의 속도에 가깝게 통과하므로 지연이 사실상 `0ms`이다. 디지털 장비는 ADC 변환 → DSP 계산 → DAC 복원 과정을 거친다. 이 과정에서 미세한 시간 지연인 <strong><Term client:visible id="latency">레이턴시 (Latency)</Term></strong>가 반드시 생긴다.
 
-- **X32 로컬 입력 → 메인 출력:** 약 **0.8 ms** (공기 중에서 27cm 떨어진 거리와 같음 — 인간이 전혀 못 느낌!)
-- **스테이지박스(S16/DL32) + X32:** 약 **1.1 ms** (여전히 완벽히 자연스러움)
-- **여기에 디지털 무선 마이크(~3ms) + 디지털 무선 인이어(~3ms) + PC 플러그인(Waves 등 ~6ms)이 겹치면?** → 합계 **12~15 ms**!
+- X32 로컬 입력 → 메인 출력: 약 0.8 ms. 공기 중에서 27cm 떨어진 거리의 전달 시간과 같으며, 사람이 감지하지 못한다.
+- 스테이지박스(S16/DL32) + X32: 약 1.1 ms. 감지되지 않는 수준이다.
+- 여기에 디지털 무선 마이크(~3ms), 디지털 무선 인이어(~3ms), PC 플러그인(Waves 등 ~6ms)이 더해지면 합계 12~15 ms가 된다.
 
-노래하는 싱어는 자기 입에서 나온 소리가 **두개골 뼈를 통해 0ms로 귀에 울리는 동시에**, 12ms 늦게 인이어 이어폰으로 들어오는 자기 목소리를 같이 듣게 됩니다. 두 소리가 머리 안에서 만나면 바로 앞 강의에서 배운 <strong>콤 필터링(위상 간섭)</strong>이 생겨 “내 목소리가 멍하고 이상하게 들린다”는 답답함을 느끼게 됩니다.
+싱어는 자기 목소리를 두개골 뼈를 통해 0ms에 듣는다. 동시에 인이어 이어폰으로 12ms 늦게 도착한 자기 목소리를 듣는다. 두 신호가 겹치면 바로 앞 강의에서 다룬 콤 필터링(위상 간섭)이 생긴다. 이때 싱어는 “내 목소리가 멍하고 이상하게 들린다”는 답답함을 느낀다.
 
-> **기억할 기준:** 인이어(IEM) 모니터 체인 전체의 총 레이턴시는 <strong>10ms 이하(이상적으로는 5ms 이하)</strong>로 유지하는 것이 좋습니다. 특히 PC 오디오 인터페이스나 OBS 모니터링 출력을 찬양팀 모니터로 돌려주는 것은 지연이 30~100ms 이상 생겨 연주 자체가 불가능하므로 절대 피해야 합니다.
+> 기준: 인이어(IEM) 모니터 체인 전체의 총 레이턴시는 10ms 이하(이상적으로는 5ms 이하)로 유지한다. <strong>PC 오디오 인터페이스나 OBS 모니터링 출력을 찬양팀 모니터로 보내지 않는다.</strong> 이 경로는 지연이 30~100ms 이상 생겨 연주가 불가능하다.
 
 ---
 
-## 5. 아날로그 피크 vs 디지털 클리핑 — 절대 선을 넘지 마라
+## 5. 아날로그 피크와 디지털 클리핑
 
-아날로그 장비에서 오래 봉사하다 디지털 믹서로 넘어온 분들이 가장 많이 놀라는 지점이 바로 **피크(Peak)를 대하는 태도**입니다.
+아날로그 장비를 오래 다루다 디지털 믹서로 옮겨 온 봉사자가 가장 많이 혼동하는 부분은 피크(Peak)를 다루는 방식이다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
   <svg viewBox="0 0 680 180" class="w-full h-auto" role="img" aria-label="아날로그 소프트 클리핑과 디지털 하드 클리핑 파형 비교">
@@ -147,42 +147,42 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
     <line x1="36" y1="62" x2="304" y2="62" stroke="var(--amber)" stroke-dasharray="3 3" stroke-opacity="0.6" />
     <line x1="36" y1="130" x2="304" y2="130" stroke="var(--amber)" stroke-dasharray="3 3" stroke-opacity="0.6" />
     <path d="M 36 96 C 54 56, 98 56, 116 96 C 134 136, 178 136, 196 96 C 214 56, 258 56, 276 96 L 304 96" fill="none" stroke="var(--amber)" stroke-width="2.6" />
-    <text x="170" y="152" text-anchor="middle" font-size="10" fill="var(--ink-muted)">봉우리가 둥글게 눌림 (살짝 넘어도 귀에 덜 거슬림)</text>
+    <text x="170" y="152" text-anchor="middle" font-size="10" fill="var(--ink-muted)">피크가 둥글게 눌림 (약간 넘어도 덜 거슬림)</text>
 
     {/* 디지털 */}
     <rect x="356" y="16" width="308" height="148" rx="10" fill="var(--bg)" stroke="var(--danger)" stroke-width="1.8" />
-    <text x="510" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">디지털 0dBFS 초과 (Hard Clipping!)</text>
+    <text x="510" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">디지털 0dBFS 초과 (Hard Clipping)</text>
     <line x1="376" y1="62" x2="644" y2="62" stroke="var(--danger)" stroke-dasharray="4 3" />
     <line x1="376" y1="130" x2="644" y2="130" stroke="var(--danger)" stroke-dasharray="4 3" />
     <path d="M 376 96 L 392 62 L 444 62 L 460 96 L 476 130 L 528 130 L 544 96 L 560 62 L 612 62 L 628 96" fill="none" stroke="var(--danger)" stroke-width="2.8" />
-    <text x="510" y="152" text-anchor="middle" font-size="10" font-weight="600" fill="var(--danger)">0dBFS 위가 칼처럼 잘려 날카로운 ‘찌지직’ 잡음 폭발!</text>
+    <text x="510" y="152" text-anchor="middle" font-size="10" font-weight="600" fill="var(--danger)">0dBFS 위가 잘려 날카로운 왜곡 잡음 발생</text>
   </svg>
-  <figcaption>그림 1-8. 아날로그 테이프·진공관은 피크가 둥글게 압축되지만, 디지털은 0dBFS를 넘는 순간 사각파처럼 잘려 귀를 찢는 왜곡이 발생합니다.</figcaption>
+  <figcaption>그림 1-8. 아날로그 테이프·진공관에서는 피크가 둥글게 압축된다. 디지털에서는 0dBFS를 넘는 순간 파형이 사각파처럼 잘려 심한 왜곡이 생긴다.</figcaption>
 </figure>
 
-<PrincipleCard title="디지털 클리핑의 핵심 원칙" tag="DIGITAL RULE">
-  <p>디지털 믹서에서 가장 위험한 지점은 <strong>가장 첫 번째 관문인 ADC(프리앰프 입력단)</strong>입니다. 프리앰프 게인이 너무 높아 ADC에서 이미 <code>0dBFS</code>를 넘어 잘려 버린 소리는, 그 뒤에 아무리 페이더를 내리고 컴프레서를 걸어도 <strong>절대 복구되지 않습니다.</strong></p>
-  <p>따라서 빨간 <code>CLIP</code> 불이 뜨면 페이더가 아니라 <strong>반드시 프리앰프 HA Gain을 먼저 낮추어야 합니다.</strong></p>
+<PrincipleCard title="디지털 클리핑 원칙" tag="DIGITAL RULE">
+  <p>디지털 믹서에서 가장 위험한 지점은 신호 경로의 첫 단계인 ADC(프리앰프 입력단)이다. 프리앰프 게인이 너무 높아 ADC에서 <code>0dBFS</code>를 넘어 잘린 소리는 <strong>이후에 페이더를 내리거나 컴프레서를 걸어도 복구되지 않는다.</strong></p>
+  <p>따라서 빨간 <code>CLIP</code> 불이 켜지면 <strong>페이더가 아니라 프리앰프 HA Gain을 먼저 낮춰야 한다.</strong></p>
 </PrincipleCard>
 
-<BehringerTip title="X32의 40bit 내부 연산과 AES50 클럭 동기화 체크" console="X32 / M32">
+<BehringerTip title="X32의 40bit 내부 연산과 AES50 클럭 동기화 점검" console="X32 / M32">
   <ul>
-    <li><strong>입력만 안 깨지면 내부는 끄떡없습니다:</strong> X32/M32의 ADC는 24bit이지만, 내부 믹싱 엔진은 <strong>40bit 부동소수점</strong>으로 계산합니다. 즉, 입력 프리앰프(HA Gain)만 `-18dBFS` 부근으로 깨끗하게 받아 놓으면 내부에서 EQ나 버스를 거쳐도 쉽게 깨지지 않습니다. 마지막 출력(Main LR / Broadcast Bus)만 `0dBFS`를 넘지 않게 관리하면 됩니다.</li>
-    <li><strong>샘플레이트 &amp; 클럭 확인:</strong> <code>Setup → Config</code> 화면에서 <strong>Sample Rate = 48kHz</strong>, <strong>Synchronization = Internal</strong>(단독 콘솔 기준)으로 되어 있는지 확인하세요. <Term client:visible id="aes50">AES50</Term>으로 S16/DL32 스테이지박스를 연결했다면 화면 맨 위 상태바의 `A` 또는 `B` 아이콘이 <strong>초록색</strong>으로 안정되어 있어야 클럭 동기화가 정상입니다.</li>
+    <li>입력단과 내부 연산: X32/M32의 ADC는 24bit이고, 내부 믹싱 엔진은 <strong>40bit 부동소수점</strong>으로 계산한다. 입력 프리앰프(HA Gain)를 `-18dBFS` 부근으로 받아 두면 내부에서 EQ나 버스를 거쳐도 클리핑이 잘 생기지 않는다. 최종 출력(Main LR / Broadcast Bus)이 `0dBFS`를 넘지 않게 관리하면 된다.</li>
+    <li>샘플레이트와 클럭 확인: <code>Setup → Config</code> 화면에서 Sample Rate = 48kHz, Synchronization = Internal(단독 콘솔 기준)로 설정되어 있는지 확인한다. <Term client:visible id="aes50">AES50</Term>으로 S16/DL32 스테이지박스를 연결한 경우, 화면 맨 위 상태바의 `A` 또는 `B` 아이콘이 초록색으로 유지되어야 클럭 동기화가 정상이다.</li>
   </ul>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 해 보기: 우리 교회 디지털 장비 샘플레이트 통일 점검">
+<PracticeBox mode="solo" title="혼자 해 보기: 디지털 장비 샘플레이트 통일 점검">
   <ol>
-    <li>우리 교회 방송실에 있는 <strong>디지털 믹서, 송출 PC(OBS 설정 → 오디오), USB 오디오 인터페이스(Windows 소리 설정)</strong>가 모두 <strong>48kHz</strong>로 맞춰져 있는지 확인해 보세요.</li>
-    <li>만약 믹서는 48kHz인데 송출 PC만 44.1kHz로 되어 있다면, 주중에 미리 48kHz로 통일해 두면 미세한 틱 노이즈와 싱크 밀림을 예방할 수 있습니다.</li>
+    <li>방송실의 디지털 믹서, 송출 PC(OBS 설정 → 오디오), USB 오디오 인터페이스(Windows 소리 설정)가 모두 48kHz로 설정되어 있는지 확인한다.</li>
+    <li>믹서는 48kHz인데 송출 PC만 44.1kHz로 되어 있으면 주중에 48kHz로 통일한다. 통일하면 미세한 틱 노이즈와 싱크 밀림을 예방할 수 있다.</li>
   </ol>
 </PracticeBox>
 
 <PracticeBox mode="leader" title="팀장과 함께: X32 Setup → Config & AES50 상태 확인">
   <ol>
-    <li>팀장과 함께 X32의 <code>Setup → Config</code> 화면을 열어 현재 Sample Rate(48kHz)와 Clock Source가 어떻게 설정되어 있는지 눈으로 확인하세요.</li>
-    <li>만약 S16/DL32 스테이지박스를 쓰고 있다면, 연결된 랜선이 일반 사무용 랜선(UTP)인지 금속 쉴드가 감긴 <strong>차폐 케이블(STP + EtherCON)</strong>인지 함께 점검해 보세요.</li>
+    <li>팀장과 함께 X32의 <code>Setup → Config</code> 화면을 열고 현재 Sample Rate(48kHz)와 Clock Source 설정을 확인한다.</li>
+    <li>S16/DL32 스테이지박스를 쓰는 경우, 연결된 랜선이 일반 사무용 랜선(UTP)인지 금속 쉴드가 감긴 <strong>차폐 케이블(STP + EtherCON)</strong>인지 함께 점검한다.</li>
   </ol>
 </PracticeBox>
 
@@ -190,7 +190,7 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
   client:visible
   questions={[
     {
-      question: '사람의 가청 주파수(최대 20kHz)를 왜곡 없이 디지털로 기록하기 위해 44.1kHz 또는 48kHz 이상의 샘플레이트가 필요한 근거는?',
+      question: '사람의 가청 주파수(최대 20kHz)를 왜곡 없이 디지털로 기록하는 데 44.1kHz 또는 48kHz 이상의 샘플레이트가 필요한 근거는?',
       options: [
         '역제곱 법칙: 거리가 2배 멀어지면 6dB 줄어든다.',
         '나이퀴스트 이론: 최고 주파수의 최소 2배 이상 속도로 샘플링해야 원래 파형을 복원할 수 있다.',
@@ -198,21 +198,21 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
         '등청감 곡선: 작은 음량에서는 저음이 잘 들리지 않는다.',
       ],
       answerIndex: 1,
-      explanation: '나이퀴스트 정리에 따라 20kHz까지의 소리를 온전히 담으려면 최소 40kHz 이상의 샘플링 속도가 필요하며, 방송·영상·디지털 콘솔 표준은 48kHz입니다.',
+      explanation: '나이퀴스트 정리에 따라 20kHz까지의 소리를 담으려면 최소 40kHz 이상의 샘플링 속도가 필요하다. 방송·영상·디지털 콘솔 표준은 48kHz이다.',
     },
     {
-      question: '디지털 오디오에서 24bit 비트 뎁스를 사용할 때의 가장 큰 실전 장점은 무엇인가요?',
+      question: '디지털 오디오에서 24bit 비트 뎁스를 사용할 때의 가장 큰 실무상 장점은?',
       options: [
         '소리의 속도가 24배 빨라져 레이턴시가 0ms가 된다.',
-        '약 144dB의 매우 넓은 다이내믹 레인지를 제공해 -18dBFS 여유 헤드룸으로 안전하게 운영해도 잡음이 거의 없다.',
-        '0dBFS를 넘겨도 절대 클리핑이 생기지 않는다.',
+        '약 144dB의 넓은 다이내믹 레인지를 제공해 -18dBFS 헤드룸으로 운영해도 잡음이 거의 없다.',
+        '0dBFS를 넘겨도 클리핑이 생기지 않는다.',
         '마이크에 48V 팬텀파워를 켤 필요가 없어진다.',
       ],
       answerIndex: 1,
-      explanation: '1비트당 약 6dB의 다이내믹 레인지가 확보되므로 24bit는 약 144dB라는 넉넉한 폭을 제공해, 바닥 잡음 걱정 없이 충분한 헤드룸(-18dBFS)을 지킬 수 있습니다.',
+      explanation: '1비트당 약 6dB의 다이내믹 레인지가 확보되므로 24bit는 약 144dB의 폭을 제공한다. 따라서 바닥 잡음 문제 없이 헤드룸(-18dBFS)을 유지할 수 있다.',
     },
     {
-      question: '예배 중 설교 채널 상단의 빨간색 CLIP LED가 계속 깜빡이며 소리가 찢어집니다. 가장 먼저 손대야 할 곳은?',
+      question: '예배 중 설교 채널 상단의 빨간색 CLIP LED가 계속 깜빡이고 소리가 찢어진다. 가장 먼저 조정해야 할 곳은?',
       options: [
         '해당 채널의 페이더를 6dB 내린다.',
         '메인 LR 출력 페이더를 내린다.',
@@ -220,7 +220,7 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
         'EQ에서 고음 10kHz를 깎는다.',
       ],
       answerIndex: 2,
-      explanation: '디지털 입력단(ADC)에서 0dBFS를 넘어 이미 파형이 잘린(클리핑) 신호는 뒤쪽 페이더를 내려도 찢어진 채로 작아질 뿐입니다. 반드시 맨 앞단 HA Gain을 낮춰야 합니다.',
+      explanation: '디지털 입력단(ADC)에서 0dBFS를 넘어 파형이 이미 잘린(클리핑) 신호는 뒤쪽 페이더를 내려도 찢어진 채로 작아질 뿐이다. 맨 앞단의 HA Gain을 낮춰야 한다.',
     },
   ]}
 />

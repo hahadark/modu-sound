@@ -39,12 +39,12 @@ export default function LessonComplete({ slug, lessonTitle }: LessonCompleteProp
         )}
         <div>
           <p className="m-0 text-sm font-bold text-[var(--ink)]">
-            {completed ? '이 강의를 마쳤습니다!' : '학습을 마치셨나요?'}
+            {completed ? '이 강의를 완료했다.' : '이 강의는 아직 완료하지 않았다.'}
           </p>
           <p className="m-0 mt-0.5 text-xs text-[var(--ink-muted)]">
             {completed
-              ? `‘${lessonTitle}’ 완료 기록이 브라우저에 저장되었습니다.`
-              : '체크하면 전체 커리큘럼 진도율에 바로 반영됩니다.'}
+              ? `‘${lessonTitle}’ 완료 기록이 브라우저에 저장되었다.`
+              : '체크하면 전체 커리큘럼 진도율에 바로 반영된다.'}
           </p>
         </div>
       </div>
@@ -58,7 +58,7 @@ export default function LessonComplete({ slug, lessonTitle }: LessonCompleteProp
             : 'bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]'
         }`}
       >
-        {completed ? '완료 취소' : '이 강의를 마쳤습니다'}
+        {completed ? '완료 취소' : '이 강의 완료'}
       </button>
     </div>
   );

@@ -2,16 +2,16 @@
 id: 'm4-04'
 moduleId: 'm4'
 order: 22
-title: 'XR18·X-Air와 WING 핵심 차이 가이드'
-subtitle: '태블릿 믹서 XR18과 차세대 WING 사용자 실전 팁'
+title: 'XR18·X-Air와 WING의 차이'
+subtitle: 'XR18 태블릿 믹서와 WING의 실무 운용 팁'
 duration: '22분'
-summary: '소형 교회에서 널리 쓰는 XR18/MR18의 Wi-Fi 공유기 안정화 및 Mixing Station 활용, WING의 Source-Channel 분리 개념을 X32와 비교해 설명합니다.'
+summary: '소형 교회에서 널리 쓰는 XR18/MR18의 Wi-Fi 공유기 안정화와 Mixing Station 활용, WING의 Source-Channel 분리 개념을 X32와 비교해 설명한다.'
 behringerFocus: 'XR18 외부 5GHz 공유기 연결, X32-Edit / Mixing Station 단축 레이어'
 simulatorIds: []
 learningGoals:
   - 'X32·XR18·WING의 규모와 조작 방식 차이를 설명할 수 있다.'
   - 'XR18을 외부 공유기에 안정적으로 연결하는 구성을 만들 수 있다.'
-  - '봉사자용 간소화 레이어와 WING의 Source-Channel 개념을 이해한다.'
+  - '봉사자용 간소화 레이어와 WING의 Source-Channel 개념을 설명할 수 있다.'
 ---
 
 import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
@@ -20,9 +20,9 @@ import BehringerTip from '../../../components/edu/BehringerTip.astro';
 import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 
-## 1. 원리는 같고, 손잡이가 다릅니다
+## 1. 세 계열의 공통점과 차이
 
-앞에서 배운 게인·HPF·EQ·컴프·버스·DCA는 세 계열 모두에 있습니다. 다른 점은 **규모**와 **손이 닿는 방식**입니다.
+앞에서 다룬 게인·HPF·EQ·컴프·버스·DCA는 세 계열 모두에 있다. 차이는 규모와 조작 방식이다.
 
 | 항목 | X32 / M32 | XR18 / MR18 | WING (풀사이즈) |
 | --- | --- | --- | --- |
@@ -34,16 +34,16 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 | DCA / Mute Group | 8 / 6 | 4 / 4 | 16 / 8 |
 | 전용 편집 프로그램 | X32-Edit | X AIR Edit | WING-Edit |
 
-수치는 대표 모델 기준이며 파생 모델·펌웨어에 따라 다를 수 있으니 구매·설계 전에는 제조사 사양서를 확인하세요.
+수치는 대표 모델 기준이다. 파생 모델·펌웨어에 따라 다를 수 있다. 구매·설계 전에는 제조사 사양서를 확인해야 한다.
 
 ---
 
-## 2. XR18: 내장 Wi-Fi 대신 외부 5GHz 공유기를 쓰는 이유
+## 2. XR18의 외부 5GHz 공유기 사용 이유
 
-XR18의 내장 Wi-Fi는 **2.4GHz**이고 안테나가 작습니다. 예배당에 성도 수백 명의 휴대폰, 블루투스 기기, 교회 Wi-Fi가 모이면 2.4GHz 대역은 매우 붐빕니다. 연습 때는 멀쩡하다가 **예배 시간에만 끊기는** 이유입니다.
+XR18의 내장 Wi-Fi는 2.4GHz이고 안테나가 작다. 예배당에 성도 수백 명의 휴대폰, 블루투스 기기, 교회 Wi-Fi가 모이면 2.4GHz 대역이 혼잡해진다. 이 때문에 연습 때 정상이던 연결이 예배 시간에만 끊기는 현상이 생긴다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 700 230" class="w-full h-auto" role="img" aria-label="XR18의 이더넷 포트에 외부 5GHz 공유기를 유선 연결하고 태블릿이 무선으로 접속하는 구성">
+  <svg viewBox="0 0 700 230" class="w-full h-auto" role="img" aria-label="XR18 이더넷 포트에 외부 5GHz 공유기를 유선으로 연결하고 태블릿이 무선으로 접속하는 구성">
     <rect x="20" y="80" width="170" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" />
     <text x="105" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">XR18</text>
     <text x="105" y="132" text-anchor="middle" font-size="11" fill="var(--ink-muted)">무대 옆 · 내장 Wi-Fi 미사용</text>
@@ -60,61 +60,61 @@ XR18의 내장 Wi-Fi는 **2.4GHz**이고 안테나가 작습니다. 예배당에
     <line x1="450" y1="130" x2="540" y2="170" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5" />
     <text x="495" y="119" text-anchor="middle" font-size="11" fill="var(--ink-muted)">5GHz 무선</text>
   </svg>
-  <figcaption>그림 4-5. 믹서와 공유기는 유선으로, 조작 기기만 무선으로 연결합니다.</figcaption>
+  <figcaption>그림 4-5. 믹서와 공유기는 유선으로, 조작 기기만 무선으로 연결한다.</figcaption>
 </figure>
 
 ### 설치 체크리스트
-- XR18의 이더넷 포트와 공유기를 LAN 케이블로 연결하고, 본체의 네트워크 모드 스위치를 **LAN**에 둡니다.
-- 공유기는 **믹싱 전용**으로 씁니다. 교회 공용 Wi-Fi와 분리하고 비밀번호를 겁니다.
-- 공유기는 바닥이나 금속 랙 안이 아니라 **시야가 트인 높은 곳**에 둡니다.
-- 가장 중요한 조작 기기 한 대는 가능하면 **유선**으로도 접속할 수 있게 준비합니다.
-- 태블릿의 절전·자동 잠금, 알림을 예배 모드로 설정합니다.
+- XR18의 이더넷 포트와 공유기를 LAN 케이블로 연결한다. 본체의 네트워크 모드 스위치는 LAN에 둔다.
+- 공유기는 믹싱 전용으로 쓴다. 교회 공용 Wi-Fi와 분리하고 비밀번호를 설정한다.
+- 공유기는 바닥이나 금속 랙 안에 두지 않는다. 시야가 트인 높은 곳에 둔다.
+- 가장 중요한 조작 기기 한 대는 가능하면 유선으로도 접속할 수 있게 준비한다.
+- 태블릿의 절전·자동 잠금, 알림을 예배 모드로 설정한다.
 
-<PrincipleCard title="무선이 끊겨도 소리는 나옵니다" tag="CALM">
-  <p>태블릿 연결이 끊겨도 믹서는 마지막 설정대로 계속 동작합니다. 당황해서 본체 전원을 끄지 마세요. <strong>조작만 잠시 못 할 뿐</strong>입니다. 급하게 소리를 줄여야 할 때를 대비해 스피커 쪽 볼륨 위치도 알아 두세요.</p>
+<PrincipleCard title="무선 연결 끊김 시 믹서 동작" tag="CALM">
+  <p>태블릿 연결이 끊겨도 믹서는 마지막 설정대로 계속 동작한다. 끊기는 것은 조작뿐이다. <strong>본체 전원을 끄지 않는다.</strong> 급하게 소리를 줄여야 할 때를 대비해 스피커 쪽 볼륨 위치를 파악해 둔다.</p>
 </PrincipleCard>
 
 ---
 
-## 3. X32-Edit · Mixing Station으로 레이어 커스텀
+## 3. X32-Edit · Mixing Station 레이어 구성
 
-초보 봉사자에게 전체 화면은 너무 많습니다. **예배에 필요한 8개 안팎의 페이더만** 보여 주면 실수가 줄어듭니다.
+전체 화면에는 초보 봉사자에게 필요 없는 항목이 많다. 예배에 필요한 8개 안팎의 페이더만 표시하면 조작 실수가 줄어든다.
 
-- **X32-Edit**(X32/M32), **X AIR Edit**(XR 계열): 제조사 공식 프로그램. 콘솔 없이도 설정을 연습할 수 있습니다.
-- **<span>Mixing Station</span>**: 두 계열과 WING을 지원하는 서드파티 앱. 원하는 채널·DCA만 모은 사용자 레이어를 만들 수 있습니다.
+- X32-Edit(X32/M32), X AIR Edit(XR 계열): 제조사 공식 프로그램. 콘솔 없이도 설정을 연습할 수 있다.
+- <span>Mixing Station</span>: 두 계열과 WING을 지원하는 서드파티 앱. 원하는 채널·DCA만 모은 사용자 레이어를 만들 수 있다.
 
 | 봉사자 기본 레이어 예시 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 배치 | 설교 | 기도·사회 | 인도자 | 보컬 DCA | 악기 DCA | 영상·PC | 성가대 | Main |
 
-X32 본체 자체에도 사용자 할당(Assign) 버튼·노브 구역이 있어 자주 쓰는 뮤트나 파라미터를 배정할 수 있습니다.
+X32 본체에도 사용자 할당(Assign) 버튼·노브 구역이 있다. 자주 쓰는 뮤트나 파라미터를 이 구역에 배정할 수 있다.
 
 ---
 
 ## 4. WING의 Source–Channel 분리
 
-X32에서는 이름·색·처리 설정이 “채널 번호”에 붙어 있다고 느끼기 쉽습니다. <Term client:visible id="signal-flow">신호 흐름</Term> 관점에서 WING은 둘을 확실히 나눕니다.
+X32에서는 이름·색·처리 설정이 채널 번호에 함께 묶여 있는 구조로 보인다. <Term client:visible id="signal-flow">신호 흐름</Term> 관점에서 WING은 둘을 분리한다.
 
-- <strong>Source(소스)</strong>: 물리 입력의 신분증. 이름·색·아이콘, 게인·48V, 모노/스테레오 정보가 여기 있습니다.
-- <strong>Channel(채널)</strong>: 믹싱 작업대. EQ·다이내믹스·전송을 담당하고, 어떤 소스를 받을지 고릅니다.
+- <strong>Source(소스)</strong>: 물리 입력의 속성 정보. 이름·색·아이콘, 게인·48V, 모노/스테레오 정보를 담는다.
+- <strong>Channel(채널)</strong>: 믹싱 처리 단위. EQ·다이내믹스·전송을 담당하고, 받을 소스를 선택한다.
 
-그래서 한 소스를 두 채널(예: 현장용과 방송용)에 연결해 서로 다른 EQ를 걸기 쉽습니다. 단, 게인과 48V는 소스에 속하므로 **한쪽에서 게인을 바꾸면 두 채널 모두에 영향**을 줍니다. 또한 대체(Alt) 소스로 전환하는 기능은 녹음 재생 연습에 편리합니다.
+따라서 한 소스를 두 채널(예: 현장용과 방송용)에 연결해 서로 다른 EQ를 적용할 수 있다. 게인과 48V는 소스에 속한다. <strong>한쪽에서 게인을 바꾸면 두 채널 모두에 적용된다.</strong> 대체(Alt) 소스 전환 기능은 녹음 재생 연습에 유용하다.
 
-<BehringerTip title="X32에서 WING·XR18로 옮겨 갈 때" console="XR18 / WING">
-  <p>Scene 파일이 서로 그대로 호환된다고 기대하지 마세요. <strong>채널표·버스 배치·EQ 출발값을 문서</strong>로 만들어 두면 어떤 콘솔로 바꿔도 하루 만에 재구성할 수 있습니다.</p>
+<BehringerTip title="X32에서 WING·XR18로 이전" console="XR18 / WING">
+  <p>콘솔 간 Scene 파일이 그대로 호환된다고 전제하지 않는다. 채널표·버스 배치·EQ 출발값을 문서로 만들어 두면 어떤 콘솔로 바꿔도 하루 만에 재구성할 수 있다.</p>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 해 보기: 오프라인 편집기 둘러보기">
+<PracticeBox mode="solo" title="개인 실습: 오프라인 편집기 구조 확인">
   <ol>
-    <li>우리 교회 콘솔에 맞는 공식 편집 프로그램을 개인 PC에 설치합니다.</li>
-    <li>연결 없이 채널 이름과 색을 지정하고, 버스 1에 몇 채널을 보내 보며 화면 구조를 익힙니다.</li>
+    <li>교회 콘솔에 맞는 공식 편집 프로그램을 개인 PC에 설치한다.</li>
+    <li>연결 없이 채널 이름과 색을 지정하고, 버스 1에 몇 채널을 보내면서 화면 구조를 익힌다.</li>
   </ol>
 </PracticeBox>
 
-<PracticeBox mode="leader" title="팀장과 함께: 무선 연결 스트레스 테스트">
+<PracticeBox mode="leader" title="팀장 실습: 무선 연결 부하 테스트">
   <ol>
-    <li>성도가 있는 시간대에 방송석·본당 뒤·무대에서 태블릿 반응 속도를 확인합니다.</li>
-    <li>연결이 끊겼을 때 누가 무엇을 할지(유선 접속 기기, 스피커 볼륨 위치) 정해 둡니다.</li>
+    <li>성도가 있는 시간대에 방송석·본당 뒤·무대에서 태블릿 반응 속도를 확인한다.</li>
+    <li>연결이 끊겼을 때의 역할 분담(유선 접속 기기, 스피커 볼륨 위치)을 정해 둔다.</li>
   </ol>
 </PracticeBox>
 
@@ -123,21 +123,21 @@ X32에서는 이름·색·처리 설정이 “채널 번호”에 붙어 있다�
   questions={[
     {
       question: 'XR18을 예배에서 쓸 때 외부 5GHz 공유기를 권하는 가장 큰 이유는?',
-      options: ['음질이 24bit에서 32bit가 되어서', '내장 2.4GHz Wi-Fi는 혼잡한 환경에서 끊기기 쉬워서', '마이크 게인이 늘어나서', '48V를 공급해 주어서'],
+      options: ['음질이 24bit에서 32bit로 바뀌기 때문', '내장 2.4GHz Wi-Fi는 혼잡한 환경에서 끊기기 쉽기 때문', '마이크 게인이 늘어나기 때문', '48V를 공급하기 때문'],
       answerIndex: 1,
-      explanation: '성도들의 휴대폰과 주변 기기가 몰리는 2.4GHz 대신 덜 붐비는 5GHz 전용망이 안정적입니다.',
+      explanation: '성도들의 휴대폰과 주변 기기가 몰리는 2.4GHz보다 덜 혼잡한 5GHz 전용망이 안정적이다.',
     },
     {
       question: 'WING에서 마이크 게인과 48V가 속한 곳은?',
       options: ['Source', 'DCA', 'Matrix', 'Mute Group'],
       answerIndex: 0,
-      explanation: 'WING은 입력 장치 정보와 프리앰프 설정을 Source에, 믹싱 처리를 Channel에 둡니다.',
+      explanation: 'WING은 입력 장치 정보와 프리앰프 설정을 Source에, 믹싱 처리를 Channel에 둔다.',
     },
     {
-      question: '태블릿과 믹서의 무선 연결이 예배 중 끊겼습니다. 올바른 판단은?',
+      question: '예배 중 태블릿과 믹서의 무선 연결이 끊겼을 때 올바른 판단은?',
       options: ['믹서 전원을 즉시 껐다 켠다.', '소리는 유지되므로 침착하게 재접속하거나 유선 기기를 쓴다.', '모든 마이크 케이블을 뽑는다.', '공장 초기화를 한다.'],
       answerIndex: 1,
-      explanation: '조작 연결이 끊겨도 믹서의 오디오 처리는 계속됩니다. 전원을 끄면 오히려 무음이 됩니다.',
+      explanation: '조작 연결이 끊겨도 믹서의 오디오 처리는 계속된다. 전원을 끄면 무음이 된다.',
     },
   ]}
 />

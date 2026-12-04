@@ -3,10 +3,10 @@ id: 'm6-03'
 moduleId: 'm6'
 order: 31
 title: '영상·자막(PC) 오디오 연동과 립싱크 맞추기'
-subtitle: 'OBS·ATEM·노트북 소리를 노이즈 없이 받기'
+subtitle: 'OBS·ATEM·노트북 오디오의 무잡음 연결'
 duration: '20분'
-summary: '노트북 전원 어댑터 험 노이즈를 없애는 USB 오디오 인터페이스·스테레오 DI 활용, 카메라 지연과 오디오 싱크(Delay ms) 맞추는 법을 다룹니다.'
-behringerFocus: 'X32 Aux In 1-6 활용 및 출력 딜레이(ms) 립싱크 보정'
+summary: '노트북 전원 어댑터 험 노이즈는 USB 오디오 인터페이스·스테레오 DI로 제거하고, 카메라 지연은 오디오 싱크(Delay ms)로 보정한다.'
+behringerFocus: 'X32 Aux In 1-6 활용, 출력 딜레이(ms)를 이용한 립싱크 보정'
 simulatorIds: []
 learningGoals:
   - '영상·자막 노트북을 믹서에 직결할 때 60Hz 험 노이즈가 생기는 그라운드 루프 원인을 설명할 수 있다.'
@@ -21,35 +21,39 @@ import BehringerTip from '../../../components/edu/BehringerTip.astro';
 import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 
-## 1. 노트북 3.5mm 케이블을 꽂자마자 들리는 “웅~” 소리의 정체
+## 1. 노트북 3.5mm 직결 시 발생하는 험 노이즈의 원인
 
-주일 예배 광고 영상이나 찬송가 반주를 틀기 위해 방송실 자막 노트북의 **3.5mm 이어폰 단자**에 변환 케이블을 꽂아 믹서에 연결하는 순간, 본당 스피커에서 기분 나쁜 저음 잡음(<strong>“웅———”</strong>)이나 마우스를 움직일 때마다 <strong>“찌지직—”</strong> 거리는 고주파 잡음이 날 때가 많습니다.
+주일 예배 광고 영상이나 찬송가 반주를 재생하기 위해 방송실 자막 노트북의 3.5mm 이어폰 단자를 변환 케이블로 믹서에 연결하면 본당 스피커에서 잡음이 발생하는 경우가 많다. 잡음의 종류는 다음과 같다.
 
-신기하게도 **노트북 전원 어댑터를 뽑고 배터리로만 돌리면 잡음이 싹 사라집니다!** 왜 그럴까요? 바로 <strong><Term client:visible id="ground-loop">그라운드 루프</Term>(Ground Loop, 60Hz 전기 험)</strong> 때문입니다.
+- 저음 잡음(“웅———”)
+- 마우스를 움직일 때마다 나는 고주파 잡음(“찌지직—”)
 
-- 노트북 전원 어댑터는 220V 콘센트의 접지(Ground)에 연결되어 있고, 믹서(X32)와 앰프도 또 다른 콘센트의 접지에 연결되어 있습니다.
-- 이때 3.5mm 언밸런스드(Unbalanced) 케이블로 노트북과 믹서를 직결하면, 두 장비의 접지 전압 미세 차이로 인해 **오디오 신호선 겉면(쉴드)을 타고 60Hz 교류 전류가 빙글빙글 흐릅니다.**
-- 게다가 실수로 X32 해당 채널에 <strong><Term client:visible id="phantom-power">48V 팬텀파워</Term></strong>가 켜져 있으면 3.5mm 단자로 고전압이 역류해 노트북 사운드 카드가 타 버릴 위험까지 있습니다!
+노트북 전원 어댑터를 뽑고 배터리로만 구동하면 잡음은 사라진다. 원인은 <strong><Term client:visible id="ground-loop">그라운드 루프</Term>(Ground Loop, 60Hz 전기 험)</strong>이다.
+
+- 노트북 전원 어댑터는 220V 콘센트의 접지(Ground)에 연결된다.
+- 믹서(X32)와 앰프는 다른 콘센트의 접지에 연결된다.
+- 이 상태에서 3.5mm 언밸런스드(Unbalanced) 케이블로 노트북과 믹서를 직결하면 두 장비 사이의 미세한 접지 전압 차이 때문에 오디오 신호선 겉면(쉴드)을 따라 60Hz 교류 전류가 순환한다.
+- X32 해당 채널에 <strong><Term client:visible id="phantom-power">48V 팬텀파워</Term></strong>가 켜져 있으면 3.5mm 단자로 고전압이 역류한다. 이 경우 <strong>노트북 사운드 카드가 손상될 수 있다.</strong>
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 700 285" class="w-full h-auto" role="img" aria-label="노트북 60Hz 그라운드 루프 차단 3가지 안전한 연결 방법">
+  <svg viewBox="0 0 700 285" class="w-full h-auto" role="img" aria-label="노트북 60Hz 그라운드 루프 차단을 위한 3가지 연결 방법">
     {/* 위험한 직결 */}
     <rect x="20" y="16" width="660" height="72" rx="10" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1.4" />
-    <text x="36" y="38" font-size="12" font-weight="700" fill="var(--danger)">❌ 피해야 할 연결: 노트북 3.5mm 이어폰 단자 → 믹서 직결</text>
-    <text x="36" y="58" font-size="11" fill="var(--ink)">노트북 어댑터 접지 + 믹서 접지 충돌 → 60Hz ‘웅~’ 험 발생 + 48V 역류 시 노트북 사운드칩 손상 위험</text>
-    <text x="36" y="75" font-size="10.5" font-weight="600" fill="var(--danger)">※ 절대 전원 콘센트 접지 단자를 테이프로 막지 마세요! (감전 사고 위험)</text>
+    <text x="36" y="38" font-size="12" font-weight="700" fill="var(--danger)">피해야 할 연결: 노트북 3.5mm 이어폰 단자 → 믹서 직결</text>
+    <text x="36" y="58" font-size="11" fill="var(--ink)">노트북 어댑터 접지 + 믹서 접지 충돌 → 60Hz 험 발생 + 48V 역류 시 노트북 사운드칩 손상 위험</text>
+    <text x="36" y="75" font-size="10.5" font-weight="600" fill="var(--danger)">※ 전원 콘센트 접지 단자를 테이프로 막지 않는다 (감전 사고 위험)</text>
 
     {/* 안전한 3가지 해법 */}
-    <text x="20" y="114" font-size="12.5" font-weight="700" fill="var(--accent)">✅ 노이즈 없는 3가지 표준 해결책 (오디오 경로에서 접지 분리 &amp; 밸런스드 전환)</text>
+    <text x="20" y="114" font-size="12.5" font-weight="700" fill="var(--accent)">3가지 표준 해결책 (오디오 경로에서 접지 분리 &amp; 밸런스드 전환)</text>
 
     {/* 방법 1 */}
     <rect x="20" y="128" width="210" height="142" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
     <rect x="32" y="138" width="68" height="20" rx="5" fill="var(--accent)" />
-    <text x="66" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">가장 추천</text>
+    <text x="66" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">권장</text>
     <text x="125" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">① USB 오디오 인터페이스</text>
     <text x="125" y="196" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">USB → 밸런스드 TRS 출력</text>
     <text x="125" y="214" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">→ X32 Aux In 1/2 (TRS)</text>
-    <text x="125" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="var(--accent)">음질 최고 · 물리 볼륨 노브</text>
+    <text x="125" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="var(--accent)">고음질 · 물리 볼륨 노브</text>
     <text x="125" y="257" text-anchor="middle" font-size="10" fill="var(--ink-muted)">(48V 영향 안 받음)</text>
 
     {/* 방법 2 */}
@@ -59,7 +63,7 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
     <text x="350" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">② 스테레오 패시브 DI 박스</text>
     <text x="350" y="196" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">3.5mm/TRS → DI (GND LIFT)</text>
     <text x="350" y="214" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">→ 스테이지박스 XLR 입력</text>
-    <text x="350" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="var(--amber)">Ground Lift로 60Hz 즉시 차단</text>
+    <text x="350" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="var(--amber)">Ground Lift로 60Hz 차단</text>
     <text x="350" y="257" text-anchor="middle" font-size="10" fill="var(--ink-muted)">(긴 케이블도 잡음 없음)</text>
 
     {/* 방법 3 */}
@@ -69,75 +73,91 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
     <text x="575" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">③ 1:1 오디오 절연 트랜스</text>
     <text x="575" y="196" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">PC / 인터페이스 출력 중간에</text>
     <text x="575" y="214" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">그라운드 루프 아이솔레이터 삽입</text>
-    <text x="575" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">전기적 접지 완전 분리</text>
+    <text x="575" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">전기적 접지 분리</text>
     <text x="575" y="257" text-anchor="middle" font-size="10" fill="var(--ink-muted)">(자기장 유도 방식으로 전달)</text>
   </svg>
-  <figcaption>그림 6-3. 노트북의 60Hz 전기 험은 전원 어댑터를 빼거나 콘센트 접지를 뜯어서 해결하는 것이 아니라, 오디오 신호선 사이에 인터페이스·<Term client:visible id="di-box">DI 박스</Term>·절연 트랜스를 두어 해결합니다.</figcaption>
+  <figcaption>그림 6-3. 노트북의 60Hz 전기 험은 오디오 신호선 사이에 인터페이스·<Term client:visible id="di-box">DI 박스</Term>·절연 트랜스를 두어 해결한다. 전원 어댑터를 빼거나 콘센트 접지를 제거하는 방식은 해결책으로 쓰지 않는다.</figcaption>
 </figure>
 
 ---
 
 ## 2. OBS · ATEM 스위처 오디오 입력 레벨 기준 (-20dBFS)
 
-반대로 믹서에서 영상 송출 장비(OBS 설치 PC 또는 Blackmagic ATEM 비디오 스위처)로 소리를 보낼 때도 레벨 매칭이 틀어져 소리가 찢어지거나 너무 작아지는 사고가 잦습니다.
+믹서에서 영상 송출 장비(OBS 설치 PC 또는 Blackmagic ATEM 비디오 스위처)로 소리를 보낼 때 레벨 매칭이 맞지 않으면 소리가 찢어지거나 너무 작아진다.
 
 ### 기준점: 디지털 평균 `-20 ~ -18 dBFS` (피크 `-6 dBFS` 이하)
-- **X32 → 오디오 인터페이스 → OBS PC 연결 시:**
-  - X32 출력은 프로용 라인 레벨(`+4 dBu`)입니다. 만약 이를 노트북의 분홍색/콤보 <strong>마이크 단자(Mic In)</strong>에 꽂으면 과도한 증폭으로 소리가 100% 찢어집니다. 반드시 <strong>USB 오디오 인터페이스의 Line Input(또는 Pad 켠 상태)</strong>이나 X32 `X-USB`로 직접 받아야 합니다.
-  - OBS 오디오 믹서에서 <strong>초록색~노란색 경계(<code>-20 ~ -12 dBFS</code>)</strong>에 평소 말이 오도록 맞추고, 최대 찬양 피크가 노란색 상단(`-6 dBFS`)을 넘지 않고 빨간색(`0 dBFS`)에 닿지 않게 유지합니다.
-- **ATEM Mini / Television Studio 등 비디오 스위처 입력 시:**
-  - ATEM Mini 시리즈의 3.5mm Mic 1/2 단자는 기본적으로 Mic 레벨 또는 민감한 언밸런스 라인 레벨인 경우가 많습니다. ATEM Software Control의 <strong>Audio 탭(기어 아이콘)</strong>에서 해당 입력을 반드시 **Line Level**로 설정하세요.
-  - 참고로 OBS에서 캠코더 HDMI/캡처보드 오디오와 믹서 오디오 인터페이스가 동시에 켜져 있으면, 소리가 두 번 겹쳐 동굴처럼 울리므로 <strong>사용하지 않는 캡처보드·웹캠 마이크·데스크톱 오디오는 반드시 음소거(Mute)</strong> 해야 합니다!
+
+#### X32 → 오디오 인터페이스 → OBS PC 연결
+
+- X32 출력은 프로용 라인 레벨(`+4 dBu`)이다.
+- 이 신호를 노트북의 분홍색/콤보 마이크 단자(Mic In)에 연결하면 과도한 증폭으로 소리가 100% 찢어진다.
+- 신호는 <strong>USB 오디오 인터페이스의 Line Input(또는 Pad 켠 상태)이나 X32 <code>X-USB</code>로 직접 받아야 한다.</strong>
+- OBS 오디오 믹서에서 평소 말소리가 초록색~노란색 경계(<code>-20 ~ -12 dBFS</code>)에 오도록 맞춘다.
+- 최대 찬양 피크는 노란색 상단(`-6 dBFS`)을 넘지 않고 빨간색(`0 dBFS`)에 닿지 않게 유지한다.
+
+#### ATEM Mini / Television Studio 등 비디오 스위처 입력
+
+- ATEM Mini 시리즈의 3.5mm Mic 1/2 단자는 기본적으로 Mic 레벨 또는 민감한 언밸런스 라인 레벨인 경우가 많다.
+- ATEM Software Control의 Audio 탭(기어 아이콘)에서 해당 입력을 반드시 **Line Level**로 설정한다.
+
+#### OBS 중복 오디오 소스
+
+- OBS에서 캠코더 HDMI/캡처보드 오디오와 믹서 오디오 인터페이스가 동시에 켜져 있으면 소리가 두 번 겹쳐 동굴처럼 울린다.
+- <strong>사용하지 않는 캡처보드·웹캠 마이크·데스크톱 오디오는 반드시 음소거(Mute)해야 한다.</strong>
 
 ---
 
-## 3. 카메라 지연 보정: X32 출력 딜레이(ms)로 립싱크 맞추기
+## 3. X32 출력 딜레이(ms)를 이용한 카메라 지연 보정
 
-유튜브 예배를 모니터링하다 보면 이런 현상을 자주 봅니다.
-> *“목사님이 입을 다물었는데도 ‘아멘’ 소리가 0.1초 먼저 들렸다가 입 모양이 뒤따라와요!”*
+유튜브 예배 모니터링 시 소리가 입 모양보다 0.1초 먼저 들리는 현상이 자주 나타난다. 예를 들어 목사님이 입을 다문 뒤에 ‘아멘’ 소리가 먼저 들리고 입 모양이 뒤따른다.
 
-이유는 물리적 처리 속도의 차이 때문입니다.
-- **소리 경로:** 마이크 → X32(약 `0.8ms`) → 송출 PC/스위처. 소리는 <strong>거의 실시간(1~2ms)</strong>으로 도착합니다.
-- **영상 경로:** 카메라 센서 → SDI/HDMI 전송 → ATEM 비디오 스위처 → USB 캡처보드 → OBS 인코딩. 영상은 수십~수백만 화소 이미지를 계산하느라 보통 <strong><code>60ms ~ 150ms</code> (약 2~5프레임)</strong> 늦게 도착합니다.
+원인은 소리와 영상의 처리 속도 차이이다.
 
-결국 **소리가 영상보다 0.1초 먼저 도착**하므로, **방송으로 가는 오디오에만 의도적으로 `ms`(밀리초) 딜레이를 걸어 영상이 도착할 때까지 기다려 주어야** 입 모양과 소리가 딱 맞아떨어집니다!
+| 경로 | 신호 흐름 | 도착 시간 |
+| --- | --- | --- |
+| 소리 | 마이크 → X32(약 `0.8ms`) → 송출 PC/스위처 | 거의 실시간(1~2ms) |
+| 영상 | 카메라 센서 → SDI/HDMI 전송 → ATEM 비디오 스위처 → USB 캡처보드 → OBS 인코딩 | 보통 <code>60ms ~ 150ms</code> (약 2~5프레임) 지연 |
 
-### 간단한 립싱크 테스트 및 계산법
-1. 방송실이나 무대에서 카메라가 보이도록 서서 <strong>크고 또렷하게 손뼉을 3번(“짝! 짝! 짝!”)</strong> 치며 녹화하거나 송출 모니터를 봅니다. (예배 중이라면 목사님의 `ㅂ, ㅍ, ㅁ` 같은 파열음 입술 움직임을 관찰합니다.)
-2. 영상 프레임 기준 지연 시간 계산:
-   - `30fps` 방송에서 소리가 **3프레임** 먼저 들린다면 → `3 × 33.3ms ≈ 100ms` 딜레이 필요!
-   - `60fps` 방송에서 소리가 **5프레임** 먼저 들린다면 → `5 × 16.7ms ≈ 85ms` 딜레이 필요!
-3. **어디에 딜레이를 걸어야 할까요?**
-   - **방법 A (X32 출력 딜레이):** `Routing → Out 1-16`(또는 `Aux Out`)에서 **오직 유튜브 방송으로 나가는 출력 포트에만** `Delay`를 켜고 `80~120ms`를 줍니다. *(주의: 본당 스피커 출력에 걸면 예배당 현장이 울립니다!)*
-   - **방법 B (OBS Sync Offset):** OBS 오디오 믹서 → 톱니바퀴 → `오디오 고급 속성` → 방송 입력 채널의 <strong><code>동기화 오프셋(ms)</code></strong>에 `+80 ~ +120`을 입력합니다.
-   - *(Tip: OBS에 직접 걸면 X32에서 본당 녹음이나 다른 출력에 영향 없이 방송 영상에만 깔끔하게 맞출 수 있어 편리하고, ATEM 스위처로 직접 유튜브를 송출하는 교회라면 X32 출력 포트 딜레이가 필수입니다!)*
+영상은 수십~수백만 화소 이미지를 처리하므로 늦게 도착한다. 따라서 소리가 영상보다 약 0.1초 먼저 도착한다. 방송으로 가는 오디오에만 `ms`(밀리초) 딜레이를 걸어 영상 도착 시점에 맞추면 입 모양과 소리가 일치한다.
 
-<PrincipleCard title="단 한 가지 주의: ‘모니터 헤드폰’과 ‘유튜브 출력’ 딜레이 분리" tag="PRO TIP">
-  <p>X32 방송 출력 포트(<code>Out 13/14</code> 등)에 <code>100ms</code> 딜레이를 걸어 두면, 방송실 엔지니어가 헤드폰으로 <code>Broadcast Bus</code>를 Solo로 들을 때는 지연 없는 깔끔한 실시간 소리로 믹싱할 수 있고, 실제 ATEM/유튜브로 나가는 최종 단자에서만 영상과 립싱크가 정확히 맞물리게 됩니다.</p>
+### 립싱크 테스트 및 계산법
+
+1. 방송실이나 무대에서 카메라에 보이는 위치에 서서 손뼉을 크고 또렷하게 3번 친다. 이를 녹화하거나 송출 모니터로 확인한다. 예배 중에는 목사님의 `ㅂ, ㅍ, ㅁ` 같은 파열음 입술 움직임을 관찰한다.
+2. 영상 프레임 기준으로 지연 시간을 계산한다.
+   - `30fps` 방송에서 소리가 3프레임 먼저 들리면 `3 × 33.3ms ≈ 100ms` 딜레이가 필요하다.
+   - `60fps` 방송에서 소리가 5프레임 먼저 들리면 `5 × 16.7ms ≈ 85ms` 딜레이가 필요하다.
+3. 딜레이를 적용할 위치를 정한다.
+   - 방법 A (X32 출력 딜레이): `Routing → Out 1-16`(또는 `Aux Out`)에서 유튜브 방송으로 나가는 출력 포트에만 `Delay`를 켜고 `80~120ms`를 준다. <strong>본당 스피커 출력에 걸면 예배당 현장 소리가 울린다.</strong>
+   - 방법 B (OBS Sync Offset): OBS 오디오 믹서 → 톱니바퀴 → `오디오 고급 속성` → 방송 입력 채널의 <code>동기화 오프셋(ms)</code>에 `+80 ~ +120`을 입력한다.
+   - OBS에 딜레이를 걸면 X32의 본당 녹음이나 다른 출력에 영향 없이 방송 영상에만 맞출 수 있다.
+   - ATEM 스위처로 유튜브를 직접 송출하는 교회는 X32 출력 포트 딜레이를 사용해야 한다.
+
+<PrincipleCard title="모니터 헤드폰과 유튜브 출력의 딜레이 분리" tag="PRO TIP">
+  <p>X32 방송 출력 포트(<code>Out 13/14</code> 등)에 <code>100ms</code> 딜레이를 걸어 둔다. 이 경우 방송실 엔지니어가 헤드폰으로 <code>Broadcast Bus</code>를 Solo로 들을 때는 지연 없는 실시간 소리로 믹싱할 수 있다. 영상과의 립싱크는 실제 ATEM/유튜브로 나가는 최종 단자에서만 맞춰진다.</p>
 </PrincipleCard>
 
 ---
 
-<BehringerTip title="X32 Aux In 1-6으로 자막 PC 받고, Out 1-16 딜레이로 싱크 맞추기" console="X32 / M32">
+<BehringerTip title="X32 Aux In 1-6 자막 PC 입력과 Out 1-16 딜레이 싱크 보정" console="X32 / M32">
   <ul>
-    <li><strong>자막/영상 PC는 Aux In에 연결하세요:</strong> X32 뒷면 <code>Aux In 1-6</code>(6.3mm <Term client:visible id="balanced-cable">밸런스드</Term> TRS) 단자는 48V 팬텀파워가 나가지 않는 전용 라인 입력입니다. 1~32번 마이크 채널을 아낄 수 있고 48V 역류 사고도 방지됩니다.</li>
-    <li><strong>Aux 1-2 Stereo Link:</strong> <code>Aux 1-2</code> 레이어에서 `Aux 1` 선택 → `Home → Config → Link`를 켜면 페이더 하나로 자막 PC 좌우 볼륨을 동시에 제어할 수 있습니다. (단, <strong>Link 후 Aux 1-2는 꼭 본당 Main LR에도, Broadcast Bus에도 보내야</strong> 영상 소리가 유튜브에도 같이 나갑니다!)</li>
-    <li><strong>X32 출력 딜레이(ms) 걸기:</strong> <code>Routing → Out 1-16</code> 탭에서 유튜브 송출용 출력 번호(예: <code>Out 13/14</code>)를 선택 → 오른쪽 인코더로 <strong>Delay ON</strong> → <code>80ms ~ 120ms</code> 범위에서 영상과 손뼉 소리가 일치할 때까지 맞춥니다.</li>
+    <li>자막/영상 PC 연결: 자막/영상 PC는 Aux In에 연결한다. X32 뒷면 <code>Aux In 1-6</code>(6.3mm <Term client:visible id="balanced-cable">밸런스드</Term> TRS) 단자는 48V 팬텀파워가 나가지 않는 전용 라인 입력이다. 1~32번 마이크 채널을 아낄 수 있고 48V 역류 사고를 방지한다.</li>
+    <li>Aux 1-2 Stereo Link: <code>Aux 1-2</code> 레이어에서 `Aux 1` 선택 → `Home → Config → Link`를 켜면 페이더 하나로 자막 PC 좌우 볼륨을 동시에 제어한다. <strong>Link 후 Aux 1-2는 본당 Main LR과 Broadcast Bus 양쪽에 보내야 한다.</strong> 그래야 영상 소리가 유튜브에도 나간다.</li>
+    <li>X32 출력 딜레이(ms) 설정: <code>Routing → Out 1-16</code> 탭에서 유튜브 송출용 출력 번호(예: <code>Out 13/14</code>)를 선택한다. 오른쪽 인코더로 Delay ON을 설정한다. <code>80ms ~ 120ms</code> 범위에서 영상과 손뼉 소리가 일치할 때까지 조정한다.</li>
   </ul>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 해 보기: 지난 주일 유튜브 영상 립싱크 점검하기">
+<PracticeBox mode="solo" title="개인 실습: 지난 주일 유튜브 영상 립싱크 점검">
   <ol>
-    <li>우리 교회 유튜브 예배 영상에서 설교자나 찬양 인도자의 입술이 클로즈업된 장면을 0.5배속으로 재생해 보세요.</li>
-    <li>입술이 붙었다 떨어지는 순간(“바”, “파”, “마”)과 실제 소리가 들리는 순간이 일치하나요, 소리가 먼저 들리나요?</li>
-    <li>소리가 미세하게 앞서간다면 대략 몇 프레임(30fps 기준 1프레임 = 33ms) 차이인지 메모해 두고, 다음 주일 전 팀장과 함께 조정할 값을 계산해 보세요.</li>
+    <li>교회 유튜브 예배 영상에서 설교자나 찬양 인도자의 입술이 클로즈업된 장면을 0.5배속으로 재생한다.</li>
+    <li>입술이 붙었다 떨어지는 순간(“바”, “파”, “마”)과 소리가 들리는 순간이 일치하는지, 소리가 먼저 들리는지 확인한다.</li>
+    <li>소리가 앞서면 몇 프레임(30fps 기준 1프레임 = 33ms) 차이인지 기록한다. 다음 주일 전에 팀장과 함께 조정 값을 계산한다.</li>
   </ol>
 </PracticeBox>
 
-<PracticeBox mode="leader" title="팀장과 함께: 자막 PC 노이즈 테스트 & 3초 손뼉 싱크 맞추기">
+<PracticeBox mode="leader" title="팀 실습: 자막 PC 노이즈 테스트와 3초 손뼉 싱크 보정">
   <ol>
-    <li>자막/영상 노트북의 전원 어댑터를 꽂은 상태와 뺀 상태에서 본당 스피커에 60Hz ‘웅~’ 잡음이 올라오는지 귀를 대고 확인해 보세요. 잡음이 있다면 DI Ground Lift 또는 USB 오디오 인터페이스 연결 상태를 점검합니다.</li>
-    <li>예배 전 방송 PC 녹화(또는 비공개 테스트 스트림)를 켠 뒤, 카메라 앞에서 손뼉을 크게 3번 치고 녹화된 파일을 재생해 X32 출력 딜레이 또는 OBS Sync Offset(ms)을 정확히 교정해 보세요.</li>
+    <li>자막/영상 노트북의 전원 어댑터를 꽂은 상태와 뺀 상태에서 본당 스피커에 60Hz 잡음이 나는지 귀로 확인한다. 잡음이 있으면 DI Ground Lift 또는 USB 오디오 인터페이스 연결 상태를 점검한다.</li>
+    <li>예배 전 방송 PC 녹화(또는 비공개 테스트 스트림)를 켠다. 카메라 앞에서 손뼉을 크게 3번 친다. 녹화된 파일을 재생해 X32 출력 딜레이 또는 OBS Sync Offset(ms)을 교정한다.</li>
   </ol>
 </PracticeBox>
 
@@ -145,7 +165,7 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
   client:visible
   questions={[
     {
-      question: '자막 노트북을 3.5mm 케이블로 믹서에 연결했더니 ‘웅~’ 하는 60Hz 잡음이 나고, 전원 어댑터를 뽑으면 잡음이 사라집니다. 올바른 해결 방법은?',
+      question: '자막 노트북을 3.5mm 케이블로 믹서에 연결하자 60Hz 잡음이 나고, 전원 어댑터를 뽑으면 잡음이 사라진다. 올바른 해결 방법은?',
       options: [
         '노트북 전원 플러그의 접지 단자에 절연 테이프를 붙인다.',
         'USB 오디오 인터페이스, 스테레오 DI 박스(Ground Lift), 또는 1:1 오디오 절연 트랜스를 사용한다.',
@@ -153,10 +173,10 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
         '노트북 볼륨을 10%로 줄이고 믹서 게인을 최대로 올린다.',
       ],
       answerIndex: 1,
-      explanation: '전원 어댑터로 인한 그라운드 루프는 감전 예방을 위해 전원 접지를 끊지 말고, 오디오 경로에 USB 오디오 인터페이스(밸런스드 출력)나 DI 박스 Ground Lift / 절연 트랜스를 사용해 해결해야 합니다.',
+      explanation: '전원 어댑터로 인한 그라운드 루프는 오디오 경로에서 해결한다. USB 오디오 인터페이스(밸런스드 출력), DI 박스 Ground Lift, 절연 트랜스 중 하나를 사용한다. 감전 예방을 위해 전원 접지는 끊지 않는다.',
     },
     {
-      question: '유튜브 방송에서 소리는 깨끗한데, 설교자의 입 모양보다 목소리가 약 0.1초 먼저 들립니다. 가장 알맞은 조치는?',
+      question: '유튜브 방송에서 소리는 깨끗하지만 설교자의 목소리가 입 모양보다 약 0.1초 먼저 들린다. 알맞은 조치는?',
       options: [
         '본당 메인 스피커 출력(Main LR)에 100ms 딜레이를 건다.',
         '유튜브 송출용 오디오 출력(X32 Out 포트 Delay 또는 OBS 동기화 오프셋)에만 +100ms 안팎의 딜레이를 적용한다.',
@@ -164,10 +184,10 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
         'X32 샘플레이트를 48kHz에서 44.1kHz로 낮춘다.',
       ],
       answerIndex: 1,
-      explanation: '카메라·스위처 처리 시간 때문에 영상이 오디오보다 늦게 도착하므로, 본당 스피커가 아닌 방송용 오디오 출력(또는 OBS 오디오 오프셋)에만 지연(ms)을 주어야 입 모양과 소리가 맞습니다.',
+      explanation: '카메라·스위처 처리 시간 때문에 영상이 오디오보다 늦게 도착한다. 지연(ms)은 본당 스피커가 아닌 방송용 오디오 출력(또는 OBS 오디오 오프셋)에만 적용한다. 그래야 입 모양과 소리가 맞는다.',
     },
     {
-      question: 'OBS로 온라인 송출을 할 때 믹서 소리 외에 캡처보드(HDMI)나 웹캠 내장 마이크 오디오를 함께 켜 두면 어떤 현상이 발생하나요?',
+      question: 'OBS로 온라인 송출을 할 때 믹서 소리 외에 캡처보드(HDMI)나 웹캠 내장 마이크 오디오를 함께 켜 두면 발생하는 현상은?',
       options: [
         '스테레오 입체감이 두 배로 좋아진다.',
         '시간 차가 있는 두 소리가 겹쳐 동굴처럼 울리는 에코/콤 필터링 사고가 발생한다.',
@@ -175,7 +195,7 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
         '아무런 영향이 없다.',
       ],
       answerIndex: 1,
-      explanation: '송출 PC에서 믹서 라인 입력 외에 캡처보드 HDMI 오디오나 웹캠 마이크가 동시에 열려 있으면 겹침·울림 사고가 나므로, 메인 오디오 인터페이스 채널 1개만 남기고 나머지는 반드시 Mute 해야 합니다.',
+      explanation: '송출 PC에서 믹서 라인 입력 외에 캡처보드 HDMI 오디오나 웹캠 마이크가 동시에 열려 있으면 소리가 겹쳐 울린다. 메인 오디오 인터페이스 채널 1개만 남기고 나머지는 반드시 Mute 해야 한다.',
     },
   ]}
 />

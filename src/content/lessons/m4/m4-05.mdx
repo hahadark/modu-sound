@@ -3,15 +3,15 @@ id: 'm4-05'
 moduleId: 'm4'
 order: 23
 title: '내장 이펙터 랙과 GEQ·Automixer 활용'
-subtitle: 'X32가 숨겨둔 교회 실전 무기들'
+subtitle: 'X32 내장 FX 슬롯, GEQ, Automixer의 교회 운용'
 duration: '25분'
-summary: '강대상·사회자·기도자 마이크를 매끄럽게 관리하는 Dugan 스타일 Automixer, 모니터 피드백 제어용 31밴드 GEQ, Dual TruEQ 활용법을 다룹니다.'
+summary: '강대상·사회자·기도자 마이크를 관리하는 Dugan 방식 Automixer, 모니터 피드백 제어용 31밴드 GEQ, Dual TruEQ의 운용 방법을 다룬다.'
 behringerFocus: 'X32 Automix(X/Y 그룹)와 FX Slot 5~8 Insert GEQ 운용'
 simulatorIds: ['eq-lab']
 learningGoals:
   - 'X32 FX 슬롯 1~4와 5~8의 차이, 센드와 인서트의 차이를 설명할 수 있다.'
   - '말하는 마이크 여러 개에 Automixer를 설정하고 점검할 수 있다.'
-  - '모니터 버스에 Dual GEQ를 인서트해 문제 대역을 절제해서 정리할 수 있다.'
+  - '모니터 버스에 Dual GEQ를 인서트해 문제 대역만 정리할 수 있다.'
 ---
 
 import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
@@ -23,12 +23,12 @@ import EqLabSimulator from '../../../components/simulators/EqLabSimulator.tsx';
 
 ## 1. 콘솔 안의 장비 랙
 
-예전에는 리버브, 그래픽 EQ, 리미터를 따로 사서 랙에 꽂고 케이블로 연결했습니다. X32에는 이 랙이 안에 들어 있고, **8개의 스테레오 FX 슬롯**으로 제공됩니다.
+예전에는 리버브, 그래픽 EQ, 리미터를 따로 구입해 랙에 장착하고 케이블로 연결했다. X32는 이 랙을 콘솔 안에 내장하고 있다. 내장 랙은 8개의 <strong>스테레오 FX 슬롯</strong>으로 제공된다.
 
 ## 2. 슬롯 1~4(Send)와 5~8(Insert)
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 700 270" class="w-full h-auto" role="img" aria-label="FX 슬롯 1에서 4는 Mix Bus 13에서 16의 신호를 받아 FX 리턴으로 돌려주고, 슬롯 5에서 8은 버스나 메인 신호 길목에 인서트된다">
+  <svg viewBox="0 0 700 270" class="w-full h-auto" role="img" aria-label="FX 슬롯 1에서 4는 Mix Bus 13에서 16의 신호를 받아 FX 리턴으로 돌려주고, 슬롯 5에서 8은 버스나 메인 신호 경로에 인서트된다">
     <defs>
       <marker id="m405-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)" />
@@ -47,7 +47,7 @@ import EqLabSimulator from '../../../components/simulators/EqLabSimulator.tsx';
     <line x1="350" y1="64" x2="418" y2="64" stroke="var(--accent)" stroke-width="2" marker-end="url(#m405-arrow)" />
     <line x1="530" y1="64" x2="578" y2="64" stroke="var(--accent)" stroke-width="2" marker-end="url(#m405-arrow)" />
     <path d="M85 88 L85 112 L632 112 L632 90" stroke="var(--ink-muted)" stroke-dasharray="5 4" fill="none" />
-    <text x="360" y="130" text-anchor="middle" font-size="11" fill="var(--ink-muted)">원음은 그대로 Main으로, 잔향만 덧붙임</text>
+    <text x="360" y="130" text-anchor="middle" font-size="11" fill="var(--ink-muted)">원음은 그대로 Main으로, 잔향만 더함</text>
 
     <text x="20" y="174" font-size="13" font-weight="700" fill="var(--amber)">FX 5~8 · Insert 전용 (GEQ·TruEQ·De-Esser·Limiter)</text>
     <rect x="20" y="192" width="170" height="48" rx="8" fill="var(--surface-subtle)" stroke="var(--border)" />
@@ -60,7 +60,7 @@ import EqLabSimulator from '../../../components/simulators/EqLabSimulator.tsx';
     <line x1="440" y1="216" x2="518" y2="216" stroke="var(--amber)" stroke-width="2" marker-end="url(#m405-arrow)" />
     <text x="360" y="262" text-anchor="middle" font-size="11" fill="var(--ink-muted)">신호 전체가 장치를 통과해 바뀜</text>
   </svg>
-  <figcaption>그림 4-6. 1~4번은 버스에서 보내고 리턴으로 받으며, 5~8번은 신호 길목에 끼웁니다. 1~4번도 필요하면 인서트로 쓸 수 있습니다.</figcaption>
+  <figcaption>그림 4-6. 1~4번은 버스에서 보내고 리턴으로 받는다. 5~8번은 신호 경로에 삽입한다. 1~4번도 필요하면 인서트로 쓸 수 있다.</figcaption>
 </figure>
 
 | 구분 | 슬롯 | 연결 | 대표 이펙트 |
@@ -68,22 +68,22 @@ import EqLabSimulator from '../../../components/simulators/EqLabSimulator.tsx';
 | 센드(Send) | 1~4 | Mix Bus → FX → FX 리턴 | Hall, Plate, Room, Delay |
 | 인서트(Insert) | 5~8 (1~4도 가능) | 채널·버스·Main 신호 사이 | GEQ, TruEQ, De-Esser, Limiter, 컴프 |
 
-<Term client:visible id="reverb">리버브</Term>를 인서트로 걸면 원음 비율까지 이펙터 안에서 조절해야 해 실수하기 쉽습니다. 반대로 GEQ를 센드로 쓰면 원음이 그대로 새어 나가 깎은 효과가 없습니다.
+<Term client:visible id="reverb">리버브</Term>를 인서트로 걸면 원음 비율까지 이펙터 안에서 조절해야 하므로 실수가 생기기 쉽다. GEQ를 센드로 쓰면 원음이 그대로 출력되므로 깎은 효과가 나타나지 않는다.
 
 ---
 
-## 3. Automixer — 말하는 마이크만 살리기
+## 3. Automixer
 
-대표기도, 사회, 설교, 교독이 번갈아 이어지면 마이크가 여러 개 열려 있게 됩니다. 열린 마이크가 2배가 될 때마다 하울링 여유는 약 3dB 줄고, <Term client:visible id="comb-filtering">콤 필터링</Term>도 생깁니다.
+대표기도, 사회, 설교, 교독이 번갈아 이어지면 여러 마이크가 동시에 열려 있게 된다. 열린 마이크 수가 2배가 될 때마다 하울링 여유는 약 3dB 줄어든다. <Term client:visible id="comb-filtering">콤 필터링</Term>도 발생한다.
 
-<Term client:visible id="automixer">Automixer</Term>(Dugan 방식의 게인 공유)는 **그룹 전체의 합산 게인을 거의 일정하게 유지**하면서, 지금 말하는 마이크에 게인을 몰아 줍니다. 게이트처럼 뚝 끊기지 않고 자연스럽게 넘어갑니다.
+<Term client:visible id="automixer">Automixer</Term>(Dugan 방식의 게인 공유)는 그룹 전체의 합산 게인을 거의 일정하게 유지한다. 그 상태에서 현재 말하는 마이크에 게인을 배분한다. 게이트와 달리 신호를 끊지 않고 연속적으로 전환한다.
 
-### X32 설정 흐름
-1. 대상 마이크를 **채널 1~8**에 배치합니다. 내장 Automix는 이 8채널에서 동작합니다.
-2. 각 채널 Home/Config 화면에서 Automix 그룹 **X** 또는 **Y**를 지정합니다.
-3. X, Y 그룹을 활성화합니다. (메뉴 위치는 펌웨어에 따라 다를 수 있습니다.)
-4. 각 마이크 게인을 먼저 정상적으로 맞춘 뒤, 필요하면 **Weight**로 우선순위를 조금 올립니다(예: 설교 +3dB).
-5. 한 사람씩 말해 보며 다른 마이크가 부드럽게 내려가는지 확인합니다.
+### X32 설정 절차
+1. 대상 마이크를 채널 1~8에 배치한다. 내장 Automix는 이 8채널에서 동작한다.
+2. 각 채널 Home/Config 화면에서 Automix 그룹 X 또는 Y를 지정한다.
+3. X, Y 그룹을 활성화한다. 메뉴 위치는 펌웨어에 따라 다를 수 있다.
+4. 각 마이크 게인을 먼저 정상적으로 맞춘다. 필요하면 <strong>Weight</strong>로 우선순위를 조금 올린다(예: 설교 +3dB).
+5. 한 사람씩 말하면서 다른 마이크가 부드럽게 내려가는지 확인한다.
 
 | 그룹 | 예시 | 주의 |
 | --- | --- | --- |
@@ -91,30 +91,30 @@ import EqLabSimulator from '../../../components/simulators/EqLabSimulator.tsx';
 | Y | 대담·간증 패널 마이크 | 별개로 운용할 묶음 |
 | 제외 | 찬양 보컬, 악기, 성가대 | 동시에 계속 울리는 소리에는 부적합 |
 
-<PrincipleCard title="Automixer는 게인 실수를 고쳐 주지 않습니다" tag="LIMIT">
-  <p>게인이 너무 높은 마이크 하나가 있으면 주변 소음만으로 우선권을 빼앗을 수 있습니다. 게인·HPF·마이크 거리를 먼저 맞추고 자동화를 얹으세요.</p>
+<PrincipleCard title="Automixer는 게인 설정 오류를 보정하지 않는다" tag="LIMIT">
+  <p>게인이 과도한 마이크가 하나 있으면 주변 소음만으로 우선권을 가져갈 수 있다. 게인·HPF·마이크 거리를 먼저 맞춘 뒤 자동화를 적용한다.</p>
 </PrincipleCard>
 
 ---
 
 ## 4. 모니터용 31밴드 Dual GEQ 인서트
 
-<Term client:visible id="eq">GEQ</Term>는 1/3 <Term client:visible id="octave">옥타브</Term> 간격의 31개 고정 대역을 가집니다. **Dual**은 좌우를 따로 쓸 수 있어 모니터 버스 두 개를 슬롯 하나로 처리합니다.
+<Term client:visible id="eq">GEQ</Term>는 1/3 <Term client:visible id="octave">옥타브</Term> 간격의 31개 고정 대역을 가진다. <strong>Dual</strong>은 좌우를 따로 쓸 수 있는 형식이다. 따라서 슬롯 하나로 모니터 버스 두 개를 처리한다.
 
-1. FX 5 슬롯에 Dual Graphic EQ를 선택합니다.
-2. 버스 1(설교자 모니터) 설정에서 Insert를 FX5 L, 버스 2(인도자)를 FX5 R로 지정하고 Insert를 켭니다.
-3. <Term client:visible id="ringing-out">링잉아웃</Term>을 하며 문제 대역만 -3~-6dB 내립니다.
-4. GEQ 화면에서 Sends on Fader 버튼을 사용하면 지원 펌웨어에서는 물리 페이더로 대역을 조절할 수 있습니다.
-5. 반드시 Scene에 저장합니다.
+1. FX 5 슬롯에 Dual Graphic EQ를 선택한다.
+2. 버스 1(설교자 모니터) 설정에서 Insert를 FX5 L로, 버스 2(인도자)를 FX5 R로 지정하고 Insert를 켠다.
+3. <Term client:visible id="ringing-out">링잉아웃</Term>을 하면서 문제 대역만 -3~-6dB 내린다.
+4. GEQ 화면에서 Sends on Fader 버튼을 사용하면, 지원 펌웨어에서는 물리 페이더로 대역을 조절할 수 있다.
+5. 설정을 Scene에 반드시 저장한다.
 
-**Dual TruEQ**는 인접 밴드를 함께 움직일 때 생기는 겹침을 보정해, 화면에 보이는 모양에 가깝게 소리가 변하도록 돕는 방식입니다. 좁은 문제 한두 곳을 정밀하게 잡을 때는 버스의 파라메트릭 EQ(<Term client:visible id="q-factor">Q</Term> 조절)가 음색을 덜 해칠 수 있습니다.
+<strong>Dual TruEQ</strong>는 인접 밴드를 함께 움직일 때 생기는 겹침을 보정하는 방식이다. 보정 결과 소리가 화면에 표시된 모양에 가깝게 변한다. 좁은 문제 대역 한두 곳을 정밀하게 처리할 때는 버스의 파라메트릭 EQ(<Term client:visible id="q-factor">Q</Term> 조절)가 음색 손상이 더 적을 수 있다.
 
-### 직접 해 보기: 높은 Q 컷과 감산 EQ 감각 익히기
-아래 EQ 스튜디오에서 Q 값을 높여 좁게 깎을 때(피드백·공명 정리)와 넓게 깎을 때(톤 보정)의 소리 차이를 직접 비교해 보세요.
+### 실습: 높은 Q 컷과 감산 EQ
+아래 EQ 스튜디오에서 Q 값을 높여 좁게 깎을 때(피드백·공명 정리)와 넓게 깎을 때(톤 보정)의 소리 차이를 비교한다.
 
 <EqLabSimulator client:visible />
 
-<BehringerTip title="교회 추천 FX 슬롯 배치" console="X32 / M32">
+<BehringerTip title="교회용 FX 슬롯 배치 예" console="X32 / M32">
   <ul>
     <li>FX 1: 보컬 Plate/Hall · FX 2: 짧은 Room · FX 3: 딜레이 · FX 4: 예비</li>
     <li>FX 5·6: 모니터 버스용 Dual GEQ</li>
@@ -123,17 +123,17 @@ import EqLabSimulator from '../../../components/simulators/EqLabSimulator.tsx';
   </ul>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 해 보기: 슬롯 설계표 쓰기">
+<PracticeBox mode="solo" title="개인 실습: 슬롯 설계표 작성">
   <ol>
-    <li>우리 교회 콘솔의 8개 슬롯에 지금 무엇이 있는지 적고, 각각 센드인지 인서트인지 표시합니다.</li>
-    <li>사용하지 않는 FX 리턴은 뮤트해 잡음 경로를 줄입니다.</li>
+    <li>소속 교회 콘솔의 8개 슬롯에 현재 배치된 이펙트를 적고, 각각 센드인지 인서트인지 표시한다.</li>
+    <li>사용하지 않는 FX 리턴은 뮤트해 잡음 경로를 줄인다.</li>
   </ol>
 </PracticeBox>
 
-<PracticeBox mode="leader" title="팀장과 함께: 마이크 2개로 Automix 확인">
+<PracticeBox mode="leader" title="팀장 실습: 마이크 2개로 Automix 확인">
   <ol>
-    <li>예배 전 사회·기도 마이크를 X 그룹에 넣고 번갈아 말하며 미터와 소리를 확인합니다.</li>
-    <li>Automix를 끄고 켠 상태에서 두 마이크를 모두 열었을 때의 울림 차이를 비교합니다.</li>
+    <li>예배 전 사회·기도 마이크를 X 그룹에 넣고 번갈아 말하면서 미터와 소리를 확인한다.</li>
+    <li>두 마이크를 모두 연 상태에서 Automix를 껐을 때와 켰을 때의 울림 차이를 비교한다.</li>
   </ol>
 </PracticeBox>
 
@@ -141,22 +141,22 @@ import EqLabSimulator from '../../../components/simulators/EqLabSimulator.tsx';
   client:visible
   questions={[
     {
-      question: '모니터 버스의 피드백 대역을 정리할 GEQ는 어떻게 연결해야 할까요?',
+      question: '모니터 버스의 피드백 대역을 정리할 GEQ의 연결 방식은?',
       options: ['센드로 보내고 FX 리턴을 올린다.', '모니터 버스에 인서트한다.', 'DCA에 배정한다.', 'Talkback에 연결한다.'],
       answerIndex: 1,
-      explanation: '문제 대역을 실제로 깎으려면 신호 전체가 GEQ를 통과해야 하므로 인서트합니다.',
+      explanation: '문제 대역을 실제로 깎으려면 신호 전체가 GEQ를 통과해야 한다. 따라서 인서트한다.',
     },
     {
       question: 'X32 내장 Automixer에 가장 알맞은 구성은?',
       options: ['드럼 8채널', '번갈아 말하는 설교·사회·기도 마이크', '성가대 합창 마이크', '스테레오 건반'],
       answerIndex: 1,
-      explanation: '게인 공유 방식은 말하는 사람이 바뀌는 마이크들에 효과적입니다.',
+      explanation: '게인 공유 방식은 말하는 사람이 바뀌는 마이크들에 효과적이다.',
     },
     {
       question: 'X32 FX 슬롯 5~8의 특징으로 옳은 것은?',
       options: ['인서트 용도로 사용한다.', '리버브만 넣을 수 있다.', '마이크 프리앰프로 동작한다.', 'Scene을 저장하는 공간이다.'],
       answerIndex: 0,
-      explanation: '5~8번 슬롯은 인서트용입니다. 센드 방식 이펙트는 1~4번 슬롯을 사용합니다.',
+      explanation: '5~8번 슬롯은 인서트용이다. 센드 방식 이펙트는 1~4번 슬롯을 사용한다.',
     },
   ]}
 />

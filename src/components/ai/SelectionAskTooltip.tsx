@@ -63,7 +63,7 @@ export default function SelectionAskTooltip() {
       new CustomEvent('modu-sound:ask-ai', {
         detail: {
           mode: 'tutor',
-          prompt: `본문에서 선택한 “${text}” 부분을 예배 현장 사례와 함께 더 쉽게 풀어서 설명해 주세요.`,
+          prompt: `본문에서 선택한 “${text}” 부분을 예배 현장 사례와 함께 설명해 주세요.`,
           selectedText: text,
         },
       }),

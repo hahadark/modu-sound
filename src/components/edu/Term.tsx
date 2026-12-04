@@ -40,7 +40,7 @@ export default function Term({ id, children }: TermProps) {
       new CustomEvent('modu-sound:ask-ai', {
         detail: {
           mode: 'tutor',
-          prompt: `‘${entry.term}(${entry.en})’ 개념을 교회 음향 초보자도 단번에 이해할 수 있도록 쉬운 비유와 예배 현장 예시로 설명해 주세요.`,
+          prompt: `‘${entry.term}(${entry.en})’ 개념의 정의와 원리를 예배 현장 예시와 함께 설명해 주세요.`,
           selectedText: `${entry.term} (${entry.en})`,
         },
       }),

@@ -2,17 +2,17 @@
 id: 'm1-02'
 moduleId: 'm1'
 order: 4
-title: '데시벨(dB) 완전 정복'
+title: '데시벨(dB)의 개념과 단위'
 subtitle: '+3dB/+6dB/+10dB, dBSPL·dBu·dBFS, 역제곱 법칙'
 duration: '25분'
-summary: '음향이 덧셈 대신 로그(dB)를 쓰는 이유, 디지털 콘솔 0dBFS의 절대 천장과 -18dBFS 기준, 스피커 거리가 두 배 멀어질 때마다 6dB씩 줄어드는 역제곱 법칙을 시뮬레이터로 익힙니다.'
+summary: '음향에서 덧셈 대신 로그 단위(dB)를 쓰는 이유, 디지털 콘솔의 0dBFS 상한과 -18dBFS 기준, 스피커와의 거리가 두 배가 될 때마다 6dB씩 줄어드는 역제곱 법칙을 다루고 시뮬레이터로 확인한다.'
 behringerFocus: 'X32 채널 미터 -18dBFS(녹색~노란색 경계) 기준과 Headroom 확보'
 simulatorIds: ['db-distance']
 learningGoals:
-  - '사람 귀의 감각 특성 때문에 음향이 로그 스케일(dB)을 사용하는 이유를 이해한다.'
-  - '+3dB(전력 2배), +6dB(음압·전압 2배), +10dB(체감 2배)의 세 가지 핵심 숫자를 현장에 적용할 수 있다.'
+  - '사람 귀의 감각 특성 때문에 음향에서 로그 스케일(dB)을 사용하는 이유를 설명할 수 있다.'
+  - '+3dB(전력 2배), +6dB(음압·전압 2배), +10dB(체감 2배)의 세 가지 기준 수치를 현장에 적용할 수 있다.'
   - 'dBSPL, dBu, dBFS의 차이를 구분하고 X32 미터에서 -18dBFS를 기준으로 삼는 이유를 설명할 수 있다.'
-  - '역제곱 법칙(거리 2배마다 -6dB)을 바탕으로 예배당 앞·뒤 음량 편차의 원인을 이해한다.'
+  - '역제곱 법칙(거리 2배마다 -6dB)으로 예배당 앞·뒤 음량 편차의 원인을 설명할 수 있다.'
 ---
 
 import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
@@ -22,63 +22,65 @@ import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimulator.tsx';
 
-## 1. 왜 음향은 평범한 숫자 대신 ‘데시벨(dB)’을 쓸까요?
+## 1. 음향에서 데시벨(dB)을 쓰는 이유
 
-처음 믹서를 보는 봉사자가 가장 헷갈려 하는 표기가 바로 <strong><Term client:visible id="decibel">데시벨 (dB)</Term></strong>입니다. 페이더 눈금을 보면 맨 위가 `+10`, 중간이 `0`, 아래로 내려갈수록 `-10`, `-20`, `-40`, `-∞`처럼 온통 마이너스(-) 숫자투성이입니다. *“왜 0부터 100까지로 만들면 편할 텐데 굳이 어려운 데시벨을 쓸까?”*
+<strong><Term client:visible id="decibel">데시벨 (dB)</Term></strong>은 믹서의 페이더와 미터에 쓰는 단위다. 처음 믹서를 다루는 봉사자가 혼동하기 쉬운 표기다. 페이더 눈금은 맨 위가 `+10`, 중간이 `0`이다. 아래로 내려가면 `-10`, `-20`, `-40`, `-∞` 순서로 음수 값이 이어진다.
 
-여기에는 **인간 귀의 경이로운 능력**이라는 아주 과학적인 이유가 있습니다.
+0부터 100까지의 일반 숫자 대신 dB를 쓰는 이유는 사람 귀의 감각 특성에 있다.
 
-우리 귀가 들을 수 있는 가장 작은 소리(낙엽 스치는 소리)의 에너지를 `1`이라고 하면, 고통을 느끼는 제트기 소리의 에너지는 무려 <strong><code>1,000,000,000,000</code> (1조 배)</strong>에 달합니다. 만약 믹서 페이더에 1부터 1조까지의 숫자를 그대로 적는다면 눈금을 읽을 수조차 없을 것입니다.
+들을 수 있는 가장 작은 소리(낙엽 스치는 소리)의 에너지를 `1`로 두면, 고통을 느끼는 제트기 소리의 에너지는 <code>1,000,000,000,000</code>(1조 배)이다. 1부터 1조까지의 숫자를 페이더에 그대로 적으면 눈금을 읽을 수 없다.
 
-더 놀라운 점은 우리 귀가 소리의 크기를 <strong>덧셈이 아니라 배수(로그, Log)</strong>로 느낀다는 사실입니다.
-- 조용한 방에서 촛불 1개를 켰다가 2개로 늘리면 확 밝아진 느낌이 듭니다.
-- 하지만 형광등 100개가 켜진 예배당에 촛불 1개를 더 켠다고 밝아진 느낌이 들까요? 전혀 느껴지지 않습니다. 똑같이 “확 밝아졌다”고 느끼려면 100개에서 200개로 <strong>비율(배수)</strong>이 커져야 합니다.
+귀는 소리 크기의 변화를 배수(로그, Log)로 감지한다. 같은 양을 더해도 원래 크기에 따라 체감이 달라진다. 빛의 예는 다음과 같다.
+- 조용한 방에서 촛불을 1개에서 2개로 늘리면 밝아진 것이 느껴진다.
+- 형광등 100개가 켜진 예배당에 촛불 1개를 더하면 변화가 느껴지지 않는다. 같은 정도로 밝아졌다고 느끼려면 100개를 200개로 늘려야 한다. 즉 비율(배수)이 같아야 한다.
 
-소리도 정확히 똑같습니다. 그래서 방대한 1조 배의 범위를 `0 dB ~ 120 dB`라는 단정한 숫자로 압축해 사람의 귀 감각에 맞춘 자(Ruler)가 바로 <strong>데시벨(dB)</strong>입니다.
+소리도 같은 방식으로 감지된다. 데시벨(dB)은 1조 배의 범위를 `0 dB ~ 120 dB`로 압축해 귀의 감각에 맞춘 척도(Ruler)이다.
 
 ---
 
-## 2. 평생 써먹는 데시벨 마법의 숫자 3가지: +3, +6, +10
+## 2. 기준 수치 3가지: +3, +6, +10
 
-복잡한 로그 공식을 외울 필요는 전혀 없습니다. 방송실에서 평생 쓰게 될 숫자는 딱 세 개뿐입니다.
+로그 공식 대신 다음 세 가지 변화량을 기준으로 쓴다.
 
-| 변화량 | 물리적 의미 | 귀로 느끼는 체감 | 교회 방송실 실전 의미 |
+| 변화량 | 물리적 의미 | 귀로 느끼는 체감 | 교회 방송실 현장 의미 |
 | :--- | :--- | :--- | :--- |
-| **+3 dB** | **전력(에너지) 2배** | “조금 더 또렷해졌네” | 앰프 출력은 이미 **2배** 소모! 보컬·악기 미세 밸런스 조정 폭 |
-| **+6 dB** | **전압·음압(진폭) 2배** | “확실히 커졌네” | 거리가 절반으로 가까워진 효과 / 하울링 시 **-6dB** 내리면 음압 절반! |
-| **+10 dB** | **전력 10배!** | <strong>“소리가 약 2배 커졌네!”</strong> | 체감 2배를 만들려면 앰프 힘은 **10배** 필요 → 무리한 볼륨업 금물 |
+| +3 dB | 전력(에너지) 2배 | 조금 더 또렷해짐 | 앰프 출력은 이미 2배 소모. 보컬·악기 밸런스의 미세 조정 폭 |
+| +6 dB | 전압·음압(진폭) 2배 | 확실히 커짐 | 거리가 절반으로 가까워진 효과. 하울링 시 -6dB 내리면 음압 절반 |
+| +10 dB | 전력 10배 | 소리가 약 2배 커짐 | 체감 2배에 앰프 출력 10배 필요. 무리한 볼륨 업 금지 |
 
-> **현장 인사이트:** 찬양팀이 “메인 소리가 반밖에 안 들리는 것 같아요, 2배로 올려 주세요!”라고 해서 무심코 +10dB를 올리면 앰프와 스피커에는 **10배의 전력 부하**가 쏟아집니다. 스피커가 감당 못 해 찢어지거나 하울링이 터지는 지름길입니다.
+> **주의:** 찬양팀이 “메인 소리가 반밖에 안 들리는 것 같아요, 2배로 올려 주세요!”라고 요청할 때 +10dB를 올리면 앰프와 스피커에 10배의 전력 부하가 걸린다. 스피커가 감당하지 못해 찢어지거나 하울링이 발생하는 원인이 된다.
 
 ---
 
-## 3. 헷갈리는 dB 3형제: dBSPL vs dBu vs dBFS
+## 3. dB의 세 가지 기준: dBSPL, dBu, dBFS
 
-“dB”는 혼자서는 기준이 없는 ‘비율’일 뿐입니다. 그래서 뒤에 **기준점**을 붙여서 3가지 영역으로 구분해 부릅니다. 이 세 가지만 구분하면 음향 책의 절반이 술술 읽힙니다.
+dB 자체는 기준이 없는 비율이다. 뒤에 기준점을 붙여 다음 세 가지로 구분한다.
 
-1. <strong><Term client:visible id="dbspl">dBSPL</Term> (공기 중 소리의 크기 — 기준: 0dB가 바닥)</strong>
-   - 예배당 공기 속에서 귀로 듣는 실제 음압입니다.
-   - `0 dBSPL`이 들을 수 있는 가장 작은 소리이고, 숫자가 커질수록 시끄럽습니다(설교 75dB, 찬양 85dB, 제트기 120dB+).
-2. <strong>dBu / dBV (아날로그 케이블 속 전기 신호의 크기 — 기준: 0dBu가 적정 표준)</strong>
-   - 아날로그 믹서와 케이블 내부의 전압입니다. `0 dBu`가 표준 동작 레벨이며, 위로 `+18 ~ +22 dBu`까지 여유 공간이 있어 조금 넘어도 부드럽게 뭉개집니다.
-3. <strong><Term client:visible id="dbfs">dBFS</Term> (디지털 믹서 내부의 크기 — 기준: 0dBFS가 절대 천장!)</strong>
-   - **X32, M32, XR18, WING, OBS, DAW 모두 dBFS를 씁니다.**
-   - 디지털에서는 표현할 수 있는 최대 한계가 <strong><code>0 dBFS</code></strong>입니다. 그래서 정상적인 모든 신호는 `-40, -18, -6 dBFS`처럼 <strong>항상 음수(-)</strong>로 표시됩니다!
-   - `0 dBFS`를 단 0.1dB만 넘어도 파형이 칼로 자른 듯 잘려 찢어지는 **디지털 클리핑**이 발생합니다.
+1. <strong><Term client:visible id="dbspl">dBSPL</Term></strong>: 공기 중 소리의 크기. 기준은 0dB(하한)이다.
+   - 예배당 공기 속에서 귀로 듣는 실제 음압이다.
+   - `0 dBSPL`은 들을 수 있는 가장 작은 소리다. 값이 클수록 소리가 크다(설교 75dB, 찬양 85dB, 제트기 120dB+).
+2. <strong>dBu / dBV</strong>: 아날로그 케이블 속 전기 신호의 크기. 기준은 0dBu(적정 표준)이다.
+   - 아날로그 믹서와 케이블 내부의 전압이다.
+   - `0 dBu`가 표준 동작 레벨이다.
+   - 위로 `+18 ~ +22 dBu`까지 여유 공간이 있다. 이를 조금 넘으면 신호가 부드럽게 뭉개진다.
+3. <strong><Term client:visible id="dbfs">dBFS</Term></strong>: 디지털 믹서 내부의 크기. 기준은 0dBFS(상한)이다.
+   - X32, M32, XR18, WING, OBS, DAW는 모두 dBFS를 쓴다.
+   - 디지털에서 표현할 수 있는 최대값은 `0 dBFS`이다. 따라서 정상 신호는 `-40, -18, -6 dBFS`처럼 항상 음수(-)로 표시된다.
+   - `0 dBFS`를 0.1dB만 넘어도 파형이 잘려 찢어지는 <strong>디지털 클리핑</strong>이 발생한다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
   <svg viewBox="0 0 680 235" class="w-full h-auto" role="img" aria-label="아날로그 dBu와 디지털 dBFS 미터 기준 비교 도해">
     {/* 디지털 dBFS 미터 */}
     <text x="175" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">디지털 믹서 미터 (dBFS · X32 기준)</text>
     <rect x="65" y="40" width="220" height="28" rx="4" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1.5" />
-    <text x="175" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--danger)">0 dBFS — 절대 천장 (CLIP! 찢어짐)</text>
+    <text x="175" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--danger)">0 dBFS: 상한 (CLIP, 찢어짐)</text>
 
     <rect x="65" y="72" width="220" height="44" rx="4" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.2" />
-    <text x="175" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--amber)">-6 ~ -12 dBFS : 피크 안전 여유 (Headroom)</text>
-    <text x="175" y="108" text-anchor="middle" font-size="10" fill="var(--ink-muted)">갑자기 외칠 때 잠깐 닿는 노란색 구간</text>
+    <text x="175" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--amber)">-6 ~ -12 dBFS : 피크 여유 (Headroom)</text>
+    <text x="175" y="108" text-anchor="middle" font-size="10" fill="var(--ink-muted)">크게 외칠 때 잠깐 닿는 노란색 구간</text>
 
     <rect x="65" y="120" width="220" height="48" rx="4" fill="#d1fae5" fill-opacity="0.65" stroke="#059669" stroke-width="1.8" />
-    <text x="175" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">-18 dBFS — 최적 평균 목표 (Sweet Spot)</text>
+    <text x="175" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">-18 dBFS: 평균 목표 (Sweet Spot)</text>
     <text x="175" y="158" text-anchor="middle" font-size="10" fill="#065f46">평소 설교·연주 시 녹색 상단 유지</text>
 
     <rect x="65" y="172" width="220" height="40" rx="4" fill="var(--surface-subtle)" stroke="var(--border)" />
@@ -98,67 +100,69 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
     <text x="505" y="98" text-anchor="middle" font-size="11" fill="var(--ink)">+6 ~ +12 dBu : 피크 여유 공간</text>
 
     <rect x="395" y="120" width="220" height="48" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
-    <text x="505" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">0 dBu (0 VU) — 아날로그 표준</text>
-    <text x="505" y="158" text-anchor="middle" font-size="10" fill="var(--ink-muted)">디지털 -18 dBFS와 같은 전기적 크기!</text>
+    <text x="505" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">0 dBu (0 VU): 아날로그 표준</text>
+    <text x="505" y="158" text-anchor="middle" font-size="10" fill="var(--ink-muted)">디지털 -18 dBFS와 같은 전기적 크기</text>
 
     <rect x="395" y="172" width="220" height="40" rx="4" fill="var(--surface-subtle)" stroke="var(--border)" />
     <text x="505" y="196" text-anchor="middle" font-size="11" fill="var(--ink-muted)">-20 dBu 이하 : 바닥 잡음에 가까워짐</text>
   </svg>
-  <figcaption>그림 1-2. 디지털 콘솔에서 왜 ‘0dB’가 아니라 ‘-18dBFS’를 평균 목표로 잡아야 하는지 보여 주는 기준표. 위로 18dB의 <Term client:visible id="headroom">헤드룸</Term>이 확보됩니다.</figcaption>
+  <figcaption>그림 1-2. 디지털 콘솔의 평균 목표를 0dB가 아닌 -18dBFS로 잡는 기준표. 0dBFS까지 18dB의 <Term client:visible id="headroom">헤드룸</Term>이 확보된다.</figcaption>
 </figure>
 
 ---
 
-## 4. 예배당 앞줄은 시끄럽고 뒷줄은 안 들리는 이유: 역제곱 법칙
+## 4. 예배당 앞뒤 음량 편차와 역제곱 법칙
 
-주일 예배가 끝나면 방송실로 아주 모순된 두 가지 피드백이 동시에 들어올 때가 많습니다.
+예배 후 방송실에는 서로 반대되는 두 피드백이 함께 들어오는 경우가 많다.
 - **앞줄 권사님:** “오늘 스피커 소리가 너무 커서 귀가 아팠어요. 좀 줄여 주세요.”
 - **뒷줄 집사님:** “뒤에서는 설교가 너무 작아서 잘 안 들렸어요. 좀 키워 주세요.”
 
-엔지니어 입장에서는 *“도대체 줄이라는 거야, 키우라는 거야?”* 하고 난감해집니다. 하지만 이 현상은 성도님들이 예민해서가 아니라 <strong><Term client:visible id="inverse-square-law">역제곱 법칙 (Inverse Square Law)</Term></strong>이라는 피할 수 없는 물리 법칙 때문입니다.
+이 현상의 원인은 <strong><Term client:visible id="inverse-square-law">역제곱 법칙 (Inverse Square Law)</Term></strong>이라는 물리 법칙이다.
 
-스피커에서 나온 소리 에너지는 공중으로 퍼져 나가면서 거리가 **2배** 멀어질 때마다 넓이가 4배로 퍼지므로, 음압은 정확히 **6dB씩 떨어집니다.**
+스피커에서 나온 소리 에너지는 공간으로 퍼진다. 거리가 2배가 되면 에너지가 퍼지는 넓이는 4배가 된다. 따라서 음압은 거리가 2배가 될 때마다 6dB씩 떨어진다.
 
-- 스피커 앞 **2m** (앞줄): `94 dBSPL` (귀가 따가움!)
-- 스피커 앞 **4m**: `88 dBSPL` (-6dB)
-- 스피커 앞 **8m** (중간): `82 dBSPL` (-12dB)
-- 스피커 앞 **16m** (뒷줄): `76 dBSPL` (-18dB — 앞줄보다 체감 3~4배 작게 들림!)
+| 위치 | 스피커와의 거리 | 음압 | 2m 대비 |
+| :--- | :--- | :--- | :--- |
+| 앞줄 | 2m | `94 dBSPL` | 기준(귀가 따가운 수준) |
+| | 4m | `88 dBSPL` | -6dB |
+| 중간 | 8m | `82 dBSPL` | -12dB |
+| 뒷줄 | 16m | `76 dBSPL` | -18dB. 체감상 앞줄보다 3~4배 작게 들림 |
 
-이 법칙을 알면 해결의 실마리도 보입니다.
-1. **스피커를 낮게 두면 앞뒤 편차가 극심해집니다.** 스피커를 가능한 한 **높이(천장 쪽) 설치해 뒤쪽 중앙을 향해 비스듬히 내려다보게** 하면, 앞줄과 스피커 사이 거리가 멀어져 앞뒤 음압 차이가 크게 줄어듭니다.
-2. <strong>앞뒤로 길쭉한 예배당(15m 이상)</strong>이라면 앞쪽 메인 스피커를 무리하게 키우는 대신, 중간 천장에 **보조 딜레이 스피커**를 달아 앞과 뒤의 음량을 고르게 나눠 주는 것이 정석입니다.
+이 법칙에 따른 대책은 다음과 같다.
+1. 스피커를 낮게 두면 앞뒤 편차가 커진다. 스피커는 가능한 한 높은 곳(천장 쪽)에 설치하고, 뒤쪽 중앙을 향해 비스듬히 아래를 보게 한다. 앞줄과 스피커 사이 거리가 멀어져 앞뒤 음압 차이가 줄어든다.
+2. 앞뒤로 긴 예배당(15m 이상)에서는 앞쪽 메인 스피커의 음량을 무리하게 올리지 않는다. 중간 천장에 <strong>보조 딜레이 스피커</strong>를 설치해 앞뒤 음량을 고르게 나눈다.
 
 ---
 
-## 5. 직접 체험하기: dB 체감 & 예배당 거리 감쇠 모델러
+## 5. 시뮬레이터: dB 체감 비교와 예배당 거리 감쇠 모델러
 
-아래 시뮬레이터에는 두 개의 탭이 있습니다.
-- **탭 1 (dB 체감 비교):** `비교음 재생`을 켜고 `0 dB`에서 `+3 dB`, `+6 dB`, `+10 dB`, `-6 dB` 버튼을 눌러 보며 **전력 배수와 귀 체감의 차이**를 직접 확인하세요.
-- **탭 2 (예배당 거리 감쇠):** 스피커 출력(1m 기준)과 성도 좌석 거리(1m~32m) 슬라이더를 움직이며 **앞줄(3m)과 뒷줄(24m)의 음압 차이**가 얼마나 극적으로 벌어지는지 확인해 보세요!
+시뮬레이터는 두 개의 탭으로 구성된다.
+- **탭 1 (dB 체감 비교):** `비교음 재생`을 켜고 `0 dB`에서 `+3 dB`, `+6 dB`, `+10 dB`, `-6 dB` 버튼을 눌러 전력 배수와 귀 체감의 차이를 확인한다.
+- **탭 2 (예배당 거리 감쇠):** 스피커 출력(1m 기준)과 성도 좌석 거리(1m~32m) 슬라이더를 움직여 앞줄(3m)과 뒷줄(24m)의 음압 차이를 확인한다.
 
 <DbDistanceSimulator client:load />
 
 ---
 
-<BehringerTip title="X32 채널 미터 눈금 읽기와 -18dBFS 습관" console="X32 / M32 / XR18">
+<BehringerTip title="X32 채널 미터 눈금 읽기와 -18dBFS 기준" console="X32 / M32 / XR18">
   <ul>
-    <li><strong>X32 채널 LED 미터:</strong> 위에서부터 <code>CLIP(빨강)</code> → <code>-6 / -12(노랑)</code> → <code>-18 / -30 / -60(초록)</code>으로 구성되어 있습니다.</li>
-    <li>목회자가 평소 톤으로 말씀하시거나 악기를 연주할 때, 프리앰프 <strong>HA Gain</strong>을 조절해 <strong>초록색 꼭대기(-18dBFS)에 꾸준히 머물고, 크게 외칠 때 노란색(-12~-6dBFS)에 잠깐 닿는 상태</strong>가 완벽한 <Term client:visible id="gain-staging">게인 스테이징</Term>입니다.</li>
-    <li><strong>페이더의 0dB(U)는 다릅니다!</strong> 미터의 0dBFS는 ‘최대 한계(위험)’이지만, 페이더 눈금의 <code>0</code>은 ‘입력을 줄이지도 키우지도 않고 그대로 통과(<Term client:visible id="unity-gain">유니티 게인</Term>)’한다는 뜻이므로 완전히 구분해서 읽어야 합니다.</li>
+    <li>X32 채널 LED 미터는 위에서부터 <code>CLIP(빨강)</code> → <code>-6 / -12(노랑)</code> → <code>-18 / -30 / -60(초록)</code> 순서로 구성된다.</li>
+    <li>목회자가 평소 톤으로 말하거나 악기를 연주할 때 미터가 초록색 꼭대기(-18dBFS)에 머물고, 크게 외칠 때 노란색(-12~-6dBFS)에 잠깐 닿도록 프리앰프 HA Gain을 조절한다. 이 상태가 적정한 <Term client:visible id="gain-staging">게인 스테이징</Term>이다.</li>
+    <li><strong>페이더의 0dB(U)는 미터의 0dBFS와 다르다.</strong> 미터의 0dBFS는 최대 한계(위험)이다. 페이더 눈금의 <code>0</code>은 입력을 줄이거나 키우지 않고 그대로 통과시키는 상태(<Term client:visible id="unity-gain">유니티 게인</Term>)를 뜻한다. 두 값은 구분해서 읽어야 한다.</li>
   </ul>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 해 보기: 페이더 3dB / 6dB 감각 익히기">
+<PracticeBox mode="solo" title="개인 실습: 페이더 3dB / 6dB 감각 익히기">
   <ol>
-    <li>위 <strong>dB 체감 비교 시뮬레이터</strong>에서 눈을 감고 <code>0dB → +3dB → +6dB → +10dB</code>를 눌러 보며, 귀로 느끼는 변화 폭을 몸에 익혀 보세요.</li>
-    <li>우리 교회 예배당의 강대상 스피커부터 맨 앞줄, 중간, 맨 뒷줄까지의 대략적인 거리(m)를 발걸음(한 걸음 약 0.7m)으로 재 본 뒤, <strong>탭 2 거리 감쇠 모델러</strong>에 숫자를 넣어 앞뒤 편차가 몇 dB인지 계산해 보세요.</li>
+    <li>dB 체감 비교 시뮬레이터에서 눈을 감고 <code>0dB → +3dB → +6dB → +10dB</code>를 차례로 누르며 귀로 느끼는 변화 폭을 익힌다.</li>
+    <li>예배당의 강대상 스피커에서 맨 앞줄, 중간, 맨 뒷줄까지의 대략적인 거리(m)를 걸음 수(한 걸음 약 0.7m)로 잰다. 그 값을 탭 2 거리 감쇠 모델러에 넣어 앞뒤 편차를 dB로 계산한다.</li>
   </ol>
 </PracticeBox>
 
-<PracticeBox mode="leader" title="팀장과 함께: 설교 채널 미터 -18dBFS 점검">
+<PracticeBox mode="leader" title="팀장 실습: 설교 채널 미터 -18dBFS 점검">
   <ol>
-    <li>주일 사운드체크 때 설교 마이크 채널의 상단 미터 LED가 평소 어느 눈금에 머무는지 팀장과 함께 확인해 보세요.</li>
-    <li>만약 평소에도 `-40dBFS` 아래에서만 간신히 깜빡이고 페이더만 끝까지 올려 두고 있다면(노이즈 증가), 또는 자주 빨간색 `CLIP`이 깜빡인다면(왜곡 위험), 팀장과 상의해 프리앰프 HA Gain을 `-18dBFS` 기준으로 바로잡는 연습을 해 보세요.</li>
+    <li>주일 사운드체크 때 설교 마이크 채널의 상단 미터 LED가 평소 어느 눈금에 머무는지 팀장과 함께 확인한다.</li>
+    <li>평소에도 `-40dBFS` 아래에서만 깜빡이고 페이더를 끝까지 올려 둔 상태(노이즈 증가)이거나, 빨간색 `CLIP`이 자주 깜빡이는 상태(왜곡 위험)이면 팀장과 상의해 프리앰프 HA Gain을 `-18dBFS` 기준으로 다시 맞춘다.</li>
   </ol>
 </PracticeBox>
 
@@ -166,7 +170,7 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
   client:visible
   questions={[
     {
-      question: '사람의 귀에 소리가 “약 2배 커졌다”고 느껴지려면(+10dB), 앰프의 물리적 전력은 몇 배가 필요할까요?',
+      question: '귀로 느끼는 소리 크기가 약 2배(+10dB)가 되는 데 필요한 앰프의 물리적 전력은?',
       options: [
         '2배',
         '4배',
@@ -174,21 +178,21 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
         '10배',
       ],
       answerIndex: 3,
-      explanation: '+3dB가 전력 2배, +6dB가 음압/전압 2배(전력 4배), 그리고 체감 음량 2배에 해당하는 +10dB에는 무려 10배의 전력이 필요합니다.',
+      explanation: '+3dB는 전력 2배, +6dB는 음압/전압 2배(전력 4배)이다. 체감 음량 2배에 해당하는 +10dB에는 전력 10배가 필요하다.',
     },
     {
-      question: '디지털 믹서(X32/M32 등)의 채널 미터가 표시하는 dBFS 기준으로, 평소 입력 평균 레벨을 -18dBFS 부근에 맞추는 이유는?',
+      question: '디지털 믹서(X32/M32 등)의 채널 미터(dBFS)에서 평소 입력 평균 레벨을 -18dBFS 부근에 맞추는 이유는?',
       options: [
-        '-18dBFS 이하에서만 소리가 스피커로 출력되기 때문이다.',
-        '0dBFS 절대 천장까지 18dB의 헤드룸(여유 공간)을 남겨 돌발 피크 시 디지털 클리핑을 막기 위해서이다.',
-        '아날로그 믹서보다 전기를 절약하기 위해서이다.',
-        '-18dBFS가 사람이 들을 수 있는 가장 큰 음압이기 때문이다.',
+        '-18dBFS 이하에서만 소리가 스피커로 출력되기 때문',
+        '0dBFS 상한까지 18dB의 헤드룸(여유 공간)을 남겨 돌발 피크 시 디지털 클리핑을 막기 위해',
+        '아날로그 믹서보다 전기를 절약하기 위해',
+        '-18dBFS가 사람이 들을 수 있는 가장 큰 음압이기 때문',
       ],
       answerIndex: 1,
-      explanation: '디지털에서는 0dBFS를 넘으면 즉시 파형이 잘리는 클리핑이 발생합니다. 평소 -18dBFS를 유지하면 노이즈 플로어에서 충분히 떨어지면서도 위로 18dB의 안전한 헤드룸을 확보할 수 있습니다.',
+      explanation: '디지털에서는 0dBFS를 넘으면 즉시 파형이 잘리는 클리핑이 발생한다. 평소 -18dBFS를 유지하면 노이즈 플로어와 충분한 간격을 두면서 위로 18dB의 헤드룸을 확보할 수 있다.',
     },
     {
-      question: '역제곱 법칙에 따라 스피커에서 4m 떨어진 좌석의 음압이 88dBSPL이라면, 같은 스피커에서 16m 떨어진 뒷자리의 직접음 음압은 이론상 약 몇 dBSPL이 될까요?',
+      question: '역제곱 법칙에서 스피커로부터 4m 떨어진 좌석의 음압이 88dBSPL일 때, 같은 스피커로부터 16m 떨어진 뒷자리의 직접음 음압 이론값은?',
       options: [
         '82 dBSPL (-6dB)',
         '76 dBSPL (-12dB)',
@@ -196,7 +200,7 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
         '64 dBSPL (-24dB)',
       ],
       answerIndex: 1,
-      explanation: '거리가 2배 멀어질 때마다 6dB씩 줄어듭니다. 4m → 8m(-6dB, 82dB) → 16m(다시 -6dB, 총 -12dB)이므로 76dBSPL이 됩니다.',
+      explanation: '거리가 2배가 될 때마다 음압은 6dB씩 줄어든다. 4m → 8m(-6dB, 82dB) → 16m(다시 -6dB, 총 -12dB)이므로 76dBSPL이다.',
     },
   ]}
 />

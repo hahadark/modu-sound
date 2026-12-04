@@ -11,15 +11,15 @@ const GEQ_BANDS = [
 ];
 
 const TARGETS: Record<number, { name: string; character: string; cause: string }> = {
-  125: { name: '125Hz · 붕~', character: '바닥이 울리는 낮고 둔한 “붕—”. 귀보다 몸으로 먼저 느껴집니다.', cause: '방 공명, 구즈넥 근접 효과, 벽·모서리 옆 모니터. HPF를 먼저 확인하세요.' },
-  250: { name: '250Hz · 웅~', character: '통 속에서 울리는 듯한 “웅—”. 말소리가 먹먹해지는 대역입니다.', cause: '핀 마이크의 가슴 울림, 강대상 상판 반사에서 흔합니다.' },
+  125: { name: '125Hz · 붕~', character: '바닥이 울리는 낮고 둔한 “붕—” 소리다. 귀보다 몸으로 먼저 느껴진다.', cause: '방 공명, 구즈넥 근접 효과, 벽·모서리 옆 모니터. HPF를 먼저 확인한다.' },
+  250: { name: '250Hz · 웅~', character: '통 속에서 울리는 듯한 “웅—” 소리다. 말소리가 먹먹해지는 대역이다.', cause: '핀 마이크의 가슴 울림, 강대상 상판 반사에서 흔하다.' },
   400: { name: '400Hz · 워~', character: '상자 안에서 “워—” 하는 답답한 소리.', cause: '작은 예배당의 공명, 마이크를 감싸 쥐는 습관.' },
-  500: { name: '500Hz · 오~', character: '둥근 “오—” 모음 같은 소리.', cause: '웨지 모니터와 보컬 마이크 조합에서 자주 생깁니다.' },
+  500: { name: '500Hz · 오~', character: '둥근 “오—” 모음 같은 소리.', cause: '웨지 모니터와 보컬 마이크 조합에서 자주 생긴다.' },
   800: { name: '800Hz · 아~', character: '코맹맹이·확성기 느낌의 “아—”.', cause: '딱딱한 뒷벽 반사, 메인 스피커 앞 마이크.' },
-  1000: { name: '1kHz · 삐(낮은)', character: '시보 알림음과 비슷한 또렷한 “뚜—”. 기준 음으로 외워 두세요.', cause: '모니터·메인 레벨 과다 시 가장 알아차리기 쉬운 피드백.' },
-  1600: { name: '1.6kHz · 이~', character: '“에/이” 사이의 날 선 소리. 전화기 느낌입니다.', cause: '핸드 마이크를 내려 웨지를 향하게 할 때.' },
+  1000: { name: '1kHz · 삐(낮은)', character: '시보 알림음과 비슷한 또렷한 “뚜—” 소리다. 기준 음으로 외워 둔다.', cause: '모니터·메인 레벨 과다 시 가장 알아차리기 쉬운 피드백.' },
+  1600: { name: '1.6kHz · 이~', character: '“에/이” 사이의 날 선 소리다. 전화기 소리와 비슷하다.', cause: '핸드 마이크를 내려 웨지를 향하게 할 때.' },
   2000: { name: '2kHz · 히~', character: '찌르는 느낌이 시작되는 “히—”.', cause: '보컬 마이크 존재감 피크 + 웨지 고음.' },
-  2500: { name: '2.5kHz · 삐~', character: '귀가 아주 민감한 날카로운 “삐—”.', cause: '구즈넥·보컬 마이크에서 가장 흔한 대역 중 하나입니다.' },
+  2500: { name: '2.5kHz · 삐~', character: '귀가 아주 민감한 날카로운 “삐—”.', cause: '구즈넥·보컬 마이크에서 가장 흔한 대역 중 하나다.' },
   3150: { name: '3.15kHz · 삐이~', character: '휘파람보다 날카로운 “삐이—”.', cause: '콘덴서 마이크 감도 피크, 높은 게인.' },
   4000: { name: '4kHz · 찌~', character: '금속성의 가늘고 센 “찌—”.', cause: '모니터 혼 정면에 마이크가 놓였을 때.' },
   6300: { name: '6.3kHz · 씨~', character: '“ㅅ” 발음처럼 아주 가늘게 “씨—”.', cause: '핀·이어셋 콘덴서, 과한 고음 부스트.' },
@@ -43,7 +43,7 @@ export default function FeedbackTrainerSimulator() {
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
   const [rounds, setRounds] = useState(0);
-  const [message, setMessage] = useState('스피커 볼륨을 먼저 작게 줄인 뒤 “문제 시작”을 누르세요.');
+  const [message, setMessage] = useState('스피커 볼륨을 먼저 작게 줄인 뒤 “문제 시작”을 누른다.');
   const [tick, setTick] = useState(0);
   // 라운드 중에 RTA를 한 번이라도 보았으면 초급 점수 적용
   const peeked = useRef(false);
@@ -124,7 +124,7 @@ export default function FeedbackTrainerSimulator() {
       voiceRef.current = { osc, gain };
       timerRef.current = window.setTimeout(() => {
         pause();
-        setMessage('청력 보호를 위해 자동으로 멈췄습니다. “다시 듣기”를 눌러 이어가세요.');
+        setMessage('청력 보호를 위해 자동으로 멈췄다. “다시 듣기”를 누르면 이어서 재생한다.');
       }, AUTO_STOP_MS);
     },
     [gainFor, pause, stopTone, volume],
@@ -174,14 +174,14 @@ export default function FeedbackTrainerSimulator() {
     setStatus('ringing');
     setRounds((r) => r + 1);
     peeked.current = level === 'beginner';
-    setMessage('하울링 발생! 어느 대역일까요? GEQ에서 해당 밴드를 -6dB 깎으세요.');
+    setMessage('하울링이 발생했다. GEQ에서 해당 밴드를 -6dB 깎는다.');
     void playTone(next);
   };
 
   const replay = () => {
     if (target === null) return;
     setStatus('ringing');
-    setMessage('다시 재생 중입니다. 해당 밴드를 -6dB 깎으세요.');
+    setMessage('다시 재생 중이다. 해당 밴드를 -6dB 깎는다.');
     void playTone(target);
   };
 
@@ -196,7 +196,7 @@ export default function FeedbackTrainerSimulator() {
       setScore((s) => s + points);
       setStreak((s) => (wrong.length === 0 ? s + 1 : 0));
       setStatus('solved');
-      setMessage(`정답! 하울링이 멈췄습니다. +${points}점`);
+      setMessage(`정답. 하울링이 멈췄다. +${points}점`);
     } else if (!wrong.includes(freq)) {
       setWrong((w) => [...w, freq]);
       setStreak(0);
@@ -204,8 +204,8 @@ export default function FeedbackTrainerSimulator() {
       const direction = octaves > 0 ? '더 높은' : '더 낮은';
       setMessage(
         Math.abs(octaves) <= 0.4
-          ? `아깝습니다! ${label(freq)}Hz 바로 근처예요. ${direction} 쪽을 보세요.`
-          : `${label(freq)}Hz는 아닙니다. 아직 울립니다 — ${direction} 대역입니다.`,
+          ? `${label(freq)}Hz 바로 근처다. ${direction} 쪽을 확인한다.`
+          : `${label(freq)}Hz는 아니다. 아직 울린다. 정답은 ${direction} 대역이다.`,
       );
     }
   };
@@ -219,7 +219,7 @@ export default function FeedbackTrainerSimulator() {
     setScore(0);
     setStreak(0);
     setRounds(0);
-    setMessage('초기화했습니다. “문제 시작”을 누르세요.');
+    setMessage('초기화했다. “문제 시작”을 누른다.');
   };
 
   const rtaHeight = (freq: number, idx: number) => {
@@ -248,7 +248,7 @@ export default function FeedbackTrainerSimulator() {
             <h3 style={{ margin: 0 }} className="m-0 text-lg font-bold">하울링 청음 & 링잉아웃 트레이너</h3>
           </div>
           <div className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            12개 교회 피드백 대역 중 하나가 출제됩니다. 부드러운 사인파 · 낮은 볼륨 상한 · 8초 자동 정지.
+            12개 교회 피드백 대역 중 하나가 출제된다. 사인파 · 낮은 볼륨 상한 · 8초 자동 정지.
           </div>
         </div>
         <button
@@ -263,7 +263,7 @@ export default function FeedbackTrainerSimulator() {
       </div>
 
       <div className="mb-3 rounded-lg border border-[var(--danger)]/40 bg-[var(--danger-soft)] px-3 py-2 text-xs">
-        <strong>귀 보호:</strong> 기기 볼륨을 작게 시작하세요. 이어폰은 특히 주의하고, 불편하면 즉시 <strong>정지</strong>(또는 ESC) 하세요. 예배당 메인 스피커에 연결한 채 사용하지 마세요.
+        <strong>귀 보호:</strong> 기기 볼륨을 작게 한 상태에서 시작한다. 이어폰은 특히 주의하고, 불편하면 즉시 <strong>정지</strong>(또는 ESC)를 누른다. 예배당 메인 스피커에 연결한 채 사용하지 않는다.
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -277,7 +277,7 @@ export default function FeedbackTrainerSimulator() {
           type="button"
           onClick={() => {
             pause();
-            setMessage('소리를 정지했습니다.');
+            setMessage('소리를 정지했다.');
           }}
           className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--danger)] px-5 py-2 text-sm font-bold text-white hover:opacity-90"
         >
@@ -314,7 +314,7 @@ export default function FeedbackTrainerSimulator() {
 
       {/* RTA */}
       <div className="mb-3 rounded-xl bg-black p-2">
-        <div className="font-mono-num mb-1 text-[10px] text-emerald-400">RTA {level === 'beginner' ? 'ON' : 'OFF — 귀로 찾으세요'}</div>
+        <div className="font-mono-num mb-1 text-[10px] text-emerald-400">RTA {level === 'beginner' ? 'ON' : 'OFF — 귀로 찾는다'}</div>
         <div className="flex h-20 items-end gap-px" role="img" aria-label={level === 'beginner' && status === 'ringing' && target ? `RTA: ${label(target)}Hz 부근이 높게 솟아 있음` : 'RTA 화면'}>
           {GEQ_BANDS.map((f, i) => (
             <div
@@ -366,7 +366,7 @@ export default function FeedbackTrainerSimulator() {
           })}
         </div>
       </div>
-      <div className="m-0 mt-1 text-[11px] text-[var(--ink-muted)]">밴드 이름을 누르면 바로 -6dB, 페이더를 끌어내려도 됩니다. 좁은 화면에서는 좌우로 밀어 보세요.</div>
+      <div className="m-0 mt-1 text-[11px] text-[var(--ink-muted)]">밴드 이름을 누르면 바로 -6dB 컷된다. 페이더를 끌어내려도 된다. 좁은 화면에서는 좌우로 밀어서 본다.</div>
 
       <div className="mt-3 rounded-xl bg-[var(--surface-subtle)] px-4 py-3 text-xs leading-relaxed" role="status">
         <strong className={status === 'solved' ? 'text-emerald-700 dark:text-emerald-400' : 'text-[var(--accent)]'}>{message}</strong>

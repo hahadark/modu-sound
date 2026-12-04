@@ -38,38 +38,38 @@ const CHECKLIST_PHASES: ChecklistPhase[] = [
     id: 'pre-60',
     title: '1. 예배 60분 전 (전원·장비 점검)',
     timing: '예배 60분 전',
-    subtitle: '스피커를 보호하는 전원 투입 순서와 콘솔 기본 상태·송출 경로를 점검합니다.',
+    subtitle: '스피커를 보호하는 전원 투입 순서와 콘솔 기본 상태·송출 경로를 점검한다.',
     items: [
       {
         id: 'p60-power',
         text: '전원 ON 절대 순서 준수: ① 무선 수신기·PC·스테이지박스 → ② 믹싱 콘솔 → ③ DSP → ④ 파워앰프/액티브 스피커(가장 마지막)',
-        tip: '앰프를 켜기 전에 콘솔 Main LR 페이더가 -∞ 또는 0dB 이하인지 먼저 확인하세요.',
+        tip: '앰프를 켜기 전에 콘솔 Main LR 페이더가 -∞ 또는 0dB 이하인지 먼저 확인한다.',
         critical: true,
       },
       {
         id: 'p60-x32-scene',
         text: '[X32/M32·WING] 주일 표준 Scene 불러오기 및 AES50 스테이지박스 초록불 동기화 확인',
-        tip: '전날 외부 팀이나 토요 모임에서 바뀐 라우팅·EQ가 남지 않도록 기본 Scene을 로드합니다.',
+        tip: '전날 외부 팀이나 토요 모임에서 바뀐 라우팅·EQ가 남지 않도록 기본 Scene을 로드한다.',
         mixers: ['X32/M32', 'WING', '기타 디지털'],
       },
       {
         id: 'p60-xr18-wifi',
         text: '[XR18/X-Air] 외부 5GHz 공유기 유선 연결 확인, 태블릿 Mixing Station / X-Air Edit 접속 및 주일 Snapshot 불러오기',
-        tip: '내장 Access Point 대신 외부 5GHz 공유기를 써야 성도 스마트폰 간섭으로 연결이 끊기지 않습니다.',
+        tip: '내장 Access Point 대신 외부 5GHz 공유기를 써야 성도 스마트폰 간섭으로 연결이 끊기지 않는다.',
         mixers: ['XR18/X-Air'],
         critical: true,
       },
       {
         id: 'p60-analog-zero',
         text: '[아날로그 믹서] 모든 채널 Gain·EQ·Aux Send·팬텀파워(48V) 위치가 기본 마킹(테이프/사진)과 일치하는지 육안 점검',
-        tip: '아날로그 콘솔은 Scene 저장이 없으므로 전주에 누가 돌려 놓은 Aux나 Pan 노브를 꼭 짚고 넘어가야 합니다.',
+        tip: '아날로그 콘솔은 Scene 저장 기능이 없다. 전주에 다른 사람이 돌려 놓은 Aux·Pan 노브를 반드시 확인해야 한다.',
         mixers: ['아날로그 믹서'],
         critical: true,
       },
       {
         id: 'p60-battery',
         text: '무선 마이크(설교·사회·찬양) 배터리 전압 확인 및 새 배터리/완충 에네루프 교체',
-        tip: '잔량 2칸 이하면 미련 없이 교체하고, 송신기 자체 Mute 잠금 여부도 함께 확인하세요.',
+        tip: '잔량이 2칸 이하면 교체한다. 송신기 자체 Mute 잠금 여부도 함께 확인한다.',
         critical: true,
       },
       {
@@ -79,7 +79,7 @@ const CHECKLIST_PHASES: ChecklistPhase[] = [
       {
         id: 'p60-stream-level',
         text: '유튜브 송출 PC(OBS) 오디오 입력 연결 및 테스트 음원으로 -18 ~ -12dBFS 레벨 확인',
-        tip: 'Broadcast Bus 리미터 동작 여부와 캡처보드 중복 오디오 Mute 상태를 미리 확인합니다.',
+        tip: 'Broadcast Bus 리미터 동작 여부와 캡처보드 중복 오디오 Mute 상태를 미리 확인한다.',
         onlyWhenStreaming: true,
       },
     ],
@@ -88,7 +88,7 @@ const CHECKLIST_PHASES: ChecklistPhase[] = [
     id: 'rehearsal-45',
     title: '2. 리허설·사운드체크 (45~15분 전)',
     timing: '45 ~ 15분 전',
-    subtitle: '라인체크부터 게인 스테이징, 모니터, 하울링 예방, PC 영상 오디오까지 정리합니다.',
+    subtitle: '라인체크, 게인 스테이징, 모니터, 하울링 예방, PC 영상 오디오를 점검한다.',
     items: [
       {
         id: 'r45-linecheck',
@@ -109,7 +109,7 @@ const CHECKLIST_PHASES: ChecklistPhase[] = [
       {
         id: 'r45-monitor',
         text: '무대 모니터(웨지/인이어) 밸런스 세팅 후 Sends on Fader(SOF) 반드시 해제 확인',
-        tip: 'SOF가 켜진 채 예배가 시작되면 본당 볼륨을 조절하려다 모니터를 전부 틀어 놓는 사고가 납니다.',
+        tip: 'SOF가 켜진 채 예배가 시작되면 본당 볼륨을 조절하려다 모니터 믹스를 전부 틀어 놓는 사고가 난다.',
       },
       {
         id: 'r45-ringout',
@@ -126,7 +126,7 @@ const CHECKLIST_PHASES: ChecklistPhase[] = [
     id: 'during-worship',
     title: '3. 예배 진행 중 (운용)',
     timing: '예배 시작 ~ 축도',
-    subtitle: '순서 전환 실수를 줄이고 예배당과 온라인 회중 모두가 말씀에 집중하도록 돕습니다.',
+    subtitle: '순서 전환 실수를 줄여 예배당과 온라인 회중이 말씀에 집중할 수 있게 한다.',
     items: [
       {
         id: 'w-pulpit-ready',
@@ -160,12 +160,12 @@ const CHECKLIST_PHASES: ChecklistPhase[] = [
     id: 'wrap-up',
     title: '4. 예배 종료 및 정리',
     timing: '축도 후 15분',
-    subtitle: '전원 차단 역순과 배터리·케이블 정리가 다음 주일 방송실 사고의 80%를 예방합니다.',
+    subtitle: '전원 차단 역순과 배터리·케이블 정리로 다음 주일 방송실 사고의 80%를 예방한다.',
     items: [
       {
         id: 'e-power-off',
-        text: '전원 OFF 역순 준수: ① 메인/모니터 파워앰프·액티브 스피커(가장 먼저!) → ② DSP → ③ 믹서(X32 Shutdown) → ④ 무선·PC',
-        tip: 'X32/M32는 Setup → Global → Shutdown 실행 후 “Safe to power off” 문구를 보고 뒷면 스위치를 끄세요.',
+        text: '전원 OFF 역순 준수: ① 메인/모니터 파워앰프·액티브 스피커(가장 먼저) → ② DSP → ③ 믹서(X32 Shutdown) → ④ 무선·PC',
+        tip: 'X32/M32는 Setup → Global → Shutdown 실행 후 “Safe to power off” 문구를 확인하고 뒷면 스위치를 끈다.',
         critical: true,
       },
       {
@@ -333,7 +333,7 @@ export default function PrintableChecklist() {
 
         <p className="m-0 text-xs text-[var(--ink-muted)]">
           우리 교회 장비 프로필(<strong>{profile.mixer}</strong> / <strong>{profile.monitor}</strong> /{' '}
-          <strong>{profile.streaming}</strong>)에 맞춘 점검 항목이 자동 표시됩니다. 브라우저에 체크 상태가 저장되며, A4 인쇄 시 방송실 벽면 부착용 1~2장 양식으로 깔끔하게 출력됩니다.
+          <strong>{profile.streaming}</strong>)에 맞춘 점검 항목이 자동 표시된다. 체크 상태는 브라우저에 저장된다. A4 인쇄 시 방송실 벽면 부착용 1~2장 양식으로 출력된다.
         </p>
       </div>
 

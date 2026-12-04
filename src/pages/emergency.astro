@@ -6,7 +6,7 @@ import { EMERGENCY_CASES } from '../data/emergency';
 
 <BaseLayout
   title="방송실 응급실"
-  description="예배 중 하울링, 무음, 60Hz 잡음, 클리핑, 유튜브 송출 사고 시 증상별 인터랙티브 응급 진단 트리, 전원 ON/OFF 순서 시뮬레이터, 3초 응급처치 및 AI 응급실"
+  description="예배 중 하울링, 무음, 60Hz 잡음, 클리핑, 유튜브 송출 사고에 대한 증상별 인터랙티브 응급 진단 트리, 전원 ON/OFF 순서 시뮬레이터, 3초 응급처치, AI 응급실"
   pageSlug="/emergency"
   moduleTitle="사고 응급실"
 >
@@ -16,14 +16,14 @@ import { EMERGENCY_CASES } from '../data/emergency';
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--danger)] px-2.5 py-0.5 text-[11px] font-bold text-white">
-            🚨 EMERGENCY MODE · INTERACTIVE DIAGNOSIS
+            EMERGENCY MODE · INTERACTIVE DIAGNOSIS
           </span>
           <h1 class="m-0 mt-2 text-2xl font-extrabold tracking-tight text-[var(--ink)] sm:text-3xl">
-            방송실 응급실 — 당황하지 말고 3초 조치부터!
+            방송실 응급실: 3초 조치 우선
           </h1>
           <p class="m-0 mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--ink)]">
-            증상을 눌러 <strong>단계별 인터랙티브 진단 트리</strong>와 <strong>전원 ON/OFF 순서 안전 시뮬레이터</strong>를 바로 실행하세요.
-            현장 상황이 복잡하다면 <strong>AI 응급실 모드</strong>로 1:1 정밀 진단을 받을 수 있습니다.
+            증상을 선택하면 <strong>단계별 인터랙티브 진단 트리</strong>와 <strong>전원 ON/OFF 순서 시뮬레이터</strong>가 실행된다.
+            현장 상황이 복잡한 경우 <strong>AI 응급실 모드</strong>에서 1:1 진단을 받는다.
           </p>
         </div>
 
@@ -32,7 +32,7 @@ import { EMERGENCY_CASES } from '../data/emergency';
           onclick="window.dispatchEvent(new CustomEvent('modu-sound:toggle-ai', { detail: { open: true, mode: 'emergency' } }))"
           class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--danger)] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
         >
-          🚨 AI 응급실 바로 시작
+          AI 응급실 시작
         </button>
       </div>
     </section>
@@ -48,9 +48,9 @@ import { EMERGENCY_CASES } from '../data/emergency';
         <span class="font-mono-num text-xs font-bold tracking-wider text-[var(--danger)] uppercase">
           QUICK REFERENCE CARDS
         </span>
-        <h2 class="m-0 mt-0.5 text-xl font-extrabold text-[var(--ink)]">대표 6대 응급 상황 3초 요약 카드</h2>
+        <h2 class="m-0 mt-0.5 text-xl font-extrabold text-[var(--ink)]">대표 응급 상황 6종 3초 조치 요약</h2>
         <p class="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-          한눈에 전체 절차를 확인하거나 버튼 하나로 AI 응급실에 현재 증상을 바로 전달할 수 있습니다.
+          각 카드에 전체 절차가 정리되어 있다. 카드의 버튼을 누르면 해당 증상이 AI 응급실로 전달된다.
         </p>
       </div>
 
@@ -73,7 +73,7 @@ import { EMERGENCY_CASES } from '../data/emergency';
                 onclick={`window.dispatchEvent(new CustomEvent('modu-sound:ask-ai', { detail: { mode: 'emergency', prompt: ${JSON.stringify(item.aiPrompt)} } }))`}
                 class="rounded-lg bg-[var(--danger)] px-3 py-1.5 text-xs font-bold text-white transition hover:opacity-90"
               >
-                AI 응급실로 정밀 진단 →
+                AI 응급실 진단 →
               </button>
             </div>
 
@@ -82,7 +82,7 @@ import { EMERGENCY_CASES } from '../data/emergency';
             <!-- 3초 응급조치 박스 -->
             <div class="mb-4 rounded-xl border border-[var(--danger)]/40 bg-[var(--danger-soft)]/80 px-4 py-3">
               <span class="block font-mono-num text-[11px] font-extrabold text-[var(--danger)]">
-                ⚡ 3초 최우선 응급조치
+                3초 최우선 응급조치
               </span>
               <p class="m-0 mt-0.5 text-sm font-bold text-[var(--ink)]">{item.threeSecondAction}</p>
             </div>
@@ -96,7 +96,7 @@ import { EMERGENCY_CASES } from '../data/emergency';
 
             <!-- 베링거 점검 포인트 -->
             <div class="rounded-xl bg-[var(--amber-soft)]/75 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink)]">
-              <strong class="text-[var(--amber)]">베링거 X32/M32 빠른 점검:</strong> {item.behringerCheck}
+              <strong class="text-[var(--amber)]">베링거 X32/M32 점검:</strong> {item.behringerCheck}
             </div>
           </article>
         ))}

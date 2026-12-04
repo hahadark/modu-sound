@@ -18,23 +18,23 @@ export const SUNDAY_CHECKLIST: ChecklistSection[] = [
     id: 'power-on',
     phase: '1. 출근 및 전원 투입',
     timing: '예배 90분 전',
-    description: '스피커를 보호하는 전원 순서를 지키고, 기본 Scene과 신호 동기화를 점검합니다.',
+    description: '스피커를 보호하는 전원 순서를 지키고, 기본 Scene과 신호 동기화를 점검한다.',
     items: [
       {
         id: 'p1',
         text: '전원 순서 준수: ① 무선 수신기·PC·스테이지박스 → ② 디지털 믹서(X32) → ③ 메인/모니터 앰프·스피커(가장 마지막)',
-        tip: '켜기 전 앰프 볼륨이나 메인 페이더가 내려가 있는지 먼저 눈으로 확인하세요.',
+        tip: '켜기 전에 앰프 볼륨과 메인 페이더가 내려가 있는지 눈으로 확인한다.',
         critical: true,
       },
       {
         id: 'p2',
         text: '주일 기본 Scene 불러오기 및 스테이지박스 AES50 연결 상태(초록불) 확인',
-        tip: '어제 외부 팀이나 토요 모임이 믹서를 만졌을 수 있으므로 반드시 표준 Scene을 확인합니다.',
+        tip: '전날 외부 팀이나 토요 모임이 믹서를 조작했을 수 있으므로 표준 Scene을 반드시 확인한다.',
       },
       {
         id: 'p3',
         text: '무선 마이크(설교·사회·찬양) 배터리 잔량 확인 및 새 배터리/완충지 교체',
-        tip: '잔량이 절반 이하라면 아끼지 말고 교체하세요. 송신기 Mute 스위치 위치도 확인합니다.',
+        tip: '잔량이 절반 이하이면 교체한다. 송신기 Mute 스위치 위치도 확인한다.',
         critical: true,
       },
       {
@@ -51,7 +51,7 @@ export const SUNDAY_CHECKLIST: ChecklistSection[] = [
     id: 'soundcheck',
     phase: '2. 사운드체크 및 예배 직전 점검',
     timing: '예배 60분 ~ 15분 전',
-    description: '찬양팀 리허설을 평안하게 돕고, 설교·영상·유튜브 송출 라인을 최종 확인합니다.',
+    description: '찬양팀 리허설을 지원하고, 설교·영상·유튜브 송출 라인을 최종 확인한다.',
     items: [
       {
         id: 's1',
@@ -65,7 +65,7 @@ export const SUNDAY_CHECKLIST: ChecklistSection[] = [
       {
         id: 's3',
         text: '찬양팀 모니터(웨지/인이어) 밸런스 조정 후 Sends on Fader 버튼이 꺼져 있는지 확인',
-        tip: 'SOF가 켜진 채 예배에 들어가면 메인 조절하려다 모니터를 다 망가뜨리는 실수가 생깁니다.',
+        tip: 'SOF가 켜진 상태로 예배에 들어가면 메인을 조절하려다 모니터 믹스가 바뀌는 실수가 생긴다.',
         critical: true,
       },
       {
@@ -87,12 +87,12 @@ export const SUNDAY_CHECKLIST: ChecklistSection[] = [
     id: 'during-worship',
     phase: '3. 예배 진행 중 운용',
     timing: '예배 시작 ~ 축도',
-    description: '화려한 조작보다 안정감과 집중을 지키는 ‘보이지 않는 음향’을 유지합니다.',
+    description: '조작을 최소화하고, 예배의 안정감과 집중을 해치지 않는 음향을 유지한다.',
     items: [
       {
         id: 'w1',
         text: '순서 전환 시 쓰지 않는 마이크 즉시 Mute (강대상·사회·기도·찬양 마이크 중복 오픈 금지)',
-        tip: '불필요한 마이크 1개만 닫아도 콤 필터링과 하울링 위험이 절반 가까이 줄어듭니다.',
+        tip: '불필요한 마이크 1개만 닫아도 콤 필터링과 하울링 위험이 절반 가까이 줄어든다.',
       },
       {
         id: 'w2',
@@ -110,9 +110,9 @@ export const SUNDAY_CHECKLIST: ChecklistSection[] = [
   },
   {
     id: 'wrap-up',
-    phase: '4. 예배 종료 및 안전한 마감',
+    phase: '4. 예배 종료 및 마감',
     timing: '축도 후 15분',
-    description: '장비 수명을 지키는 역순 전원 차단과 다음 주일을 위한 기록을 남깁니다.',
+    description: '장비 수명을 위해 역순으로 전원을 차단하고, 다음 주일을 위한 기록을 남긴다.',
     items: [
       {
         id: 'e1',

@@ -9,39 +9,39 @@ export interface PortalLinkRef {
 }
 
 export const PORTAL_LESSONS_INDEX: PortalLinkRef[] = [
-  { slug: 'm0-01', title: '가장 좋은 음향은 ‘보이지 않는 음향’이다', module: 'Module 0', ready: true },
-  { slug: 'm0-02', title: '이 포털 활용법과 방송실 기본 안전 수칙', module: 'Module 0', ready: true },
+  { slug: 'm0-01', title: '예배 음향의 원칙: 드러나지 않는 음향', module: 'Module 0', ready: true },
+  { slug: 'm0-02', title: '포털 활용법과 방송실 기본 안전 수칙', module: 'Module 0', ready: true },
   { slug: 'm1-01', title: '소리의 3요소: 주파수·진폭·배음', module: 'Module 1', ready: true },
-  { slug: 'm1-02', title: '데시벨(dB) 완전 정복', module: 'Module 1', ready: true },
+  { slug: 'm1-02', title: '데시벨(dB)의 개념과 단위', module: 'Module 1', ready: true },
   { slug: 'm1-03', title: '인간의 귀와 청각 심리', module: 'Module 1', ready: true },
   { slug: 'm1-04', title: '예배당 공간 음향과 위상(Phase)', module: 'Module 1', ready: true },
   { slug: 'm1-05', title: '아날로그와 디지털 오디오', module: 'Module 1', ready: true },
   { slug: 'm2-01', title: '마이크의 원리와 종류: 다이내믹 vs 콘덴서', module: 'Module 2', ready: true },
   { slug: 'm2-02', title: '케이블·커넥터·밸런스드 전송과 DI 박스', module: 'Module 2', ready: true },
-  { slug: 'm2-03', title: '전체 신호 흐름(Signal Flow) 한눈에 보기', module: 'Module 2', ready: true },
-  { slug: 'm2-04', title: '게인 스테이징(Gain Staging)의 정석', module: 'Module 2', ready: true },
+  { slug: 'm2-03', title: '전체 신호 흐름(Signal Flow)', module: 'Module 2', ready: true },
+  { slug: 'm2-04', title: '게인 스테이징(Gain Staging)', module: 'Module 2', ready: true },
   { slug: 'm2-05', title: '앰프·스피커·크로스오버와 시스템 매칭', module: 'Module 2', ready: true },
-  { slug: 'm3-01', title: '하이패스 필터(HPF)와 감산 EQ의 철학', module: 'Module 3', ready: true },
-  { slug: 'm3-02', title: '파라메트릭 EQ 완전 정복: Freq·Gain·Q', module: 'Module 3', ready: true },
-  { slug: 'm3-03', title: '컴프레서(Compressor) 원리와 실전 세팅', module: 'Module 3', ready: true },
+  { slug: 'm3-01', title: '하이패스 필터(HPF)와 감산 EQ', module: 'Module 3', ready: true },
+  { slug: 'm3-02', title: '파라메트릭 EQ: Freq·Gain·Q', module: 'Module 3', ready: true },
+  { slug: 'm3-03', title: '컴프레서(Compressor) 원리와 설정', module: 'Module 3', ready: true },
   { slug: 'm3-04', title: '노이즈 게이트(Gate)와 익스팬더 활용', module: 'Module 3', ready: true },
-  { slug: 'm3-05', title: '리버브와 딜레이: 공간감을 입히는 법', module: 'Module 3', ready: true },
+  { slug: 'm3-05', title: '리버브와 딜레이: 공간감 설정', module: 'Module 3', ready: true },
   { slug: 'm3-06', title: '스테레오 이미지, 패닝과 전체 믹스 밸런스', module: 'Module 3', ready: true },
   { slug: 'm4-01', title: '베링거 X32/M32 전체 구조와 채널 스트립', module: 'Module 4', ready: true },
-  { slug: 'm4-02', title: 'Mix Bus·Subgroup·DCA·Matrix 완벽 구분', module: 'Module 4', ready: true },
-  { slug: 'm4-03', title: 'Scene·Snippet·Parameter Safe와 백업 습관', module: 'Module 4', ready: true },
-  { slug: 'm4-04', title: 'XR18·X-Air와 WING 핵심 차이 가이드', module: 'Module 4', ready: true },
+  { slug: 'm4-02', title: 'Mix Bus·Subgroup·DCA·Matrix 구분', module: 'Module 4', ready: true },
+  { slug: 'm4-03', title: 'Scene·Snippet·Parameter Safe와 백업', module: 'Module 4', ready: true },
+  { slug: 'm4-04', title: 'XR18·X-Air와 WING의 차이', module: 'Module 4', ready: true },
   { slug: 'm4-05', title: '내장 이펙터 랙과 GEQ·Automixer 활용', module: 'Module 4', ready: true },
-  { slug: 'm5-01', title: '설교·기도·사회 마이크 최적화 실전', module: 'Module 5', ready: true },
+  { slug: 'm5-01', title: '설교·기도·사회 마이크 설정', module: 'Module 5', ready: true },
   { slug: 'm5-02', title: '찬양팀 사운드체크 15분 프로토콜', module: 'Module 5', ready: true },
   { slug: 'm5-03', title: '모니터 믹싱: 웨지 스피커 vs 인이어(IEM)', module: 'Module 5', ready: true },
-  { slug: 'm5-04', title: '하울링(피드백)의 과학적 원인과 링잉아웃', module: 'Module 5', ready: true },
+  { slug: 'm5-04', title: '하울링(피드백)의 원인과 링잉아웃', module: 'Module 5', ready: true },
   { slug: 'm5-05', title: '주일 돌발 사고 대응 시뮬레이션', module: 'Module 5', ready: true },
   { slug: 'm6-01', title: '온라인 유튜브 송출 믹스 설계', module: 'Module 6', ready: true },
   { slug: 'm6-02', title: '멀티트랙 녹음과 버추얼 사운드체크', module: 'Module 6', ready: true },
   { slug: 'm6-03', title: '영상·자막(PC) 오디오 연동과 립싱크 맞추기', module: 'Module 6', ready: true },
   { slug: 'm6-04', title: '케이블 정리·배터리 관리·정기 점검 루틴', module: 'Module 6', ready: true },
-  { slug: 'm6-05', title: '혼자 떠안지 않는 건강한 음향팀 세우기', module: 'Module 6', ready: true },
+  { slug: 'm6-05', title: '음향팀 구성과 업무 분담', module: 'Module 6', ready: true },
 ];
 
 export const BEHRINGER_QUICK_REFERENCE = `
@@ -78,6 +78,16 @@ export const CORE_AUDIO_KNOWLEDGE = `
   * 8kHz~16kHz: 공기감·반짝임
 - 데시벨(dB): +3dB=전력 2배, +6dB=음압/전압 2배, +10dB=체감 음량 2배. 디지털 0dBFS 절대 한계, -18dBFS 평균 권장. 역제곱 법칙: 거리 2배마다 -6dB.
 - 청각·공간·디지털: 등청감 곡선(작게 틀면 저·고음 먼저 사라짐), 마스킹(겹치는 대역 양보), RT60(한국 교회 긴 잔향 대처), 위상 상쇄/콤 필터링(3:1 법칙, 미사용 마이크 뮤트), 48kHz/24bit 디지털 오디오.
+`;
+
+// 챗봇 답변 문체. functions/api/chat.ts 의 시스템 지시문에 넣는다.
+export const ANSWER_STYLE_RULES = `
+[답변 문체 규칙: reply, emergencyBanner, quickReplies, simulatorAction.label 에 모두 적용]
+- 기술 매뉴얼 문체로 쓴다. 문장 종결은 평서 '-다'체(해라체)다. 예: "게인은 프리앰프의 증폭량이다." 존댓말('-니다', '-요', '-세요')을 쓰지 않는다. 사용자가 존댓말로 물어도 같다.
+- 지시는 "~한다", "~하지 않는다", "~해야 한다"로 쓴다. 짧은 항목과 선택지는 명사형으로 끝내도 된다.
+- 쓰지 않는 것: 인사말, 공감·격려·안심 문구, 감탄문, 수사 의문문, 비유·은유, 과장 형용사(완벽한, 놀라운, 강력한, 핵심적인), "단순히 ~가 아니라 ~이다" 식 대비, 이모지, 맺음 요약.
+- 순서는 정의 → 원리 → 수치·조건 → 절차다. 한 문장에 한 가지 사실만 쓴다. 절차는 번호 목록, 조건과 값은 목록으로 쓴다.
+- 단위, 수치, X32 메뉴 경로, 버튼 이름은 정확히 쓴다. 지식 베이스에 없는 수치나 메뉴를 지어내지 않는다.
 `;
 
 export function buildKnowledgeSummaryForPrompt(): string {

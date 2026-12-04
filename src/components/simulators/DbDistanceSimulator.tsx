@@ -19,54 +19,54 @@ function getDeltaExplanation(delta: number) {
         power: '0.25배 (1/4)',
         pressure: '0.5배 (절반)',
         perceived: '확연히 작아짐 (거리 2배 멀어짐과 동일)',
-        tip: '하울링이 터졌을 때 채널 페이더를 6dB만 내려도 음압 에너지가 절반(전력 1/4)으로 뚝 떨어집니다.',
+        tip: '하울링이 발생했을 때 채널 페이더를 6dB 내리면 음압은 절반, 전력은 1/4로 줄어든다.',
       };
     case -3:
       return {
         power: '0.5배 (절반)',
         pressure: '0.71배',
-        perceived: '살짝 부드럽게 줄어듦',
-        tip: '보컬을 살리기 위해 피아노·기타를 살짝 양보시킬 때 가장 자주 쓰는 미세 조정 폭입니다.',
+        perceived: '약간 작아짐',
+        tip: '보컬을 살리기 위해 피아노·기타를 약간 낮출 때 가장 자주 쓰는 미세 조정 폭이다.',
       };
     case 0:
       return {
         power: '1.0배 (기준)',
         pressure: '1.0배 (기준)',
         perceived: '기준 음량 (0 dB)',
-        tip: '기준 음량입니다. 위 버튼으로 +3, +6, +10dB를 번갈아 눌러 실제 체감 차이를 비교해 보세요.',
+        tip: '기준 음량이다. 위 버튼으로 +3, +6, +10dB를 번갈아 눌러 체감 차이를 비교한다.',
       };
     case 3:
       return {
         power: '2.0배 (전력 2배)',
         pressure: '1.41배',
-        perceived: '눈에 띄게 조금 더 또렷해짐',
-        tip: '체감은 ‘살짝 커졌다’ 정도지만, 앰프 전력은 이미 2배를 쓰고 있습니다!',
+        perceived: '조금 더 또렷해짐',
+        tip: '체감은 약간 커진 정도지만 앰프 전력은 2배가 된다.',
       };
     case 6:
       return {
         power: '4.0배 (전력 4배)',
         pressure: '2.0배 (음압 2배)',
         perceived: '분명하게 커짐 (거리 절반 접근과 동일)',
-        tip: '전압과 음압 파형 높이가 2배가 됩니다. 피크 헤드룸이 급격히 줄어드는 구간입니다.',
+        tip: '전압과 음압 파형 높이가 2배가 된다. 피크 헤드룸이 크게 줄어드는 구간이다.',
       };
     case 10:
     default:
       return {
-        power: '10.0배 (전력 10배!)',
+        power: '10.0배 (전력 10배)',
         pressure: '3.16배',
         perceived: '사람 귀에 약 2배 크게 들림',
-        tip: '귀에 “2배 커졌다”고 느껴지려면 앰프 출력은 무려 10배가 필요합니다. 무리한 볼륨 경쟁을 피해야 하는 이유입니다.',
+        tip: '귀에 2배 커졌다고 느껴지려면 앰프 출력은 10배가 필요하다. 따라서 무리한 볼륨 경쟁은 피해야 한다.',
       };
   }
 }
 
 function getSplDescription(spl: number): { label: string; colorClass: string; note: string } {
-  if (spl < 55) return { label: '조용한 기도실', colorClass: 'text-sky-600 dark:text-sky-400', note: '속삭임·조용한 실내 수준. 설교 전달이 다소 작을 수 있습니다.' };
-  if (spl < 70) return { label: '일반 대화 수준', colorClass: 'text-emerald-600 dark:text-emerald-400', note: '소형 예배실이나 차분한 새벽예배 설교에 편안한 음압입니다.' };
-  if (spl < 80) return { label: '설교 최적 구간', colorClass: 'text-[var(--accent)]', note: '한국 교회 본당 설교 명료도가 가장 안정적인 권장 구간(72~78dB)입니다.' };
-  if (spl < 89) return { label: '찬양 활기 구간', colorClass: 'text-[var(--amber)]', note: '회중 찬양이 힘 있게 어우러지는 구간(82~88dB). 장시간 노출은 조절하세요.' };
-  if (spl < 96) return { label: '청력 피로 주의', colorClass: 'text-[var(--danger)]', note: '어르신·어린이에게 부담이 크고 2시간 이상 노출 시 청력 피로가 급증합니다.' };
-  return { label: '과음압 위험 (96dB+)', colorClass: 'text-[var(--danger)] font-bold', note: '앞줄 성도가 귀를 막게 되는 수준! 스피커 각도·높이 또는 딜레이 분산이 시급합니다.' };
+  if (spl < 55) return { label: '조용한 기도실', colorClass: 'text-sky-600 dark:text-sky-400', note: '속삭임·조용한 실내 수준이다. 설교 전달이 다소 작을 수 있다.' };
+  if (spl < 70) return { label: '일반 대화 수준', colorClass: 'text-emerald-600 dark:text-emerald-400', note: '소형 예배실이나 차분한 새벽예배 설교에 적합한 음압이다.' };
+  if (spl < 80) return { label: '설교 최적 구간', colorClass: 'text-[var(--accent)]', note: '한국 교회 본당 설교 명료도가 가장 안정적인 권장 구간(72~78dB)이다.' };
+  if (spl < 89) return { label: '찬양 활기 구간', colorClass: 'text-[var(--amber)]', note: '회중 찬양에 적합한 구간(82~88dB)이다. 장시간 노출 시 음량을 조절해야 한다.' };
+  if (spl < 96) return { label: '청력 피로 주의', colorClass: 'text-[var(--danger)]', note: '어르신·어린이에게 부담이 크다. 2시간 이상 노출 시 청력 피로가 급증한다.' };
+  return { label: '과음압 위험 (96dB+)', colorClass: 'text-[var(--danger)] font-bold', note: '앞줄 성도가 귀를 막게 되는 수준이다. 스피커 각도·높이 조정 또는 딜레이 분산이 즉시 필요하다.' };
 }
 
 export default function DbDistanceSimulator() {
@@ -237,7 +237,7 @@ export default function DbDistanceSimulator() {
       if (typeof p.deltaDb === 'number') setDeltaDb(p.deltaDb);
       if (typeof p.sourceSpl === 'number') setSourceSpl(Math.max(80, Math.min(115, Math.round(p.sourceSpl))));
       if (typeof p.distanceM === 'number') setDistanceM(Math.max(1, Math.min(32, Math.round(p.distanceM))));
-      setAiBanner(detail.label || p.label || 'AI 팀장 추천 세팅이 적용되었습니다.');
+      setAiBanner(detail.label || p.label || 'AI 팀장 추천 세팅을 적용했다.');
     };
 
     const pending = consumePendingSimulatorAction('db-distance');
@@ -280,7 +280,7 @@ export default function DbDistanceSimulator() {
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">dB 체감 &amp; 예배당 거리 감쇠 모델러</h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            +3/+6/+10dB 소리 크기 차이를 직접 듣고, 예배당 거리에 따른 음압 감소(역제곱 법칙)를 확인합니다.
+            +3/+6/+10dB 소리 크기 차이를 듣고, 예배당 거리에 따른 음압 감소(역제곱 법칙)를 확인한다.
           </p>
         </div>
 
@@ -567,7 +567,7 @@ export default function DbDistanceSimulator() {
               <span className="font-mono-num mt-1 block text-lg font-bold text-[var(--amber)]">
                 {splDiff} dB 차이
               </span>
-              <span className="text-[11px] text-[var(--ink-muted)]">앞줄이 체감 3~4배 더 큼!</span>
+              <span className="text-[11px] text-[var(--ink-muted)]">앞줄이 체감 3~4배 더 큼</span>
             </div>
           </div>
 

@@ -32,7 +32,7 @@ const PRESETS: CompPreset[] = [
     release: 120,
     makeup: 2.5,
     kneeDb: 8,
-    note: '평소 말씀은 그대로 통과시키고 강조 외침에서만 GR 3~5dB가 부드럽게 걸리는 Soft Knee 설교 표준값입니다.',
+    note: '평소 말씀은 압축 없이 통과시키고 강조 외침에서만 GR 3~5dB가 완만하게 걸리게 한 Soft Knee 설교 표준값이다.',
   },
   {
     id: 'lead-vocal',
@@ -43,7 +43,7 @@ const PRESETS: CompPreset[] = [
     release: 100,
     makeup: 3.5,
     kneeDb: 6,
-    note: '조용한 1절과 힘 있는 후렴의 음량 편차를 줄여 반주 위로 가사가 안정적으로 떠 있게 감싸 줍니다.',
+    note: '조용한 1절과 힘 있는 후렴의 음량 편차를 줄여 가사가 반주 위에서 일정한 음량으로 들리게 한다.',
   },
   {
     id: 'acoustic',
@@ -54,7 +54,7 @@ const PRESETS: CompPreset[] = [
     release: 90,
     makeup: 2.0,
     kneeDb: 3,
-    note: '아르페지오와 강한 스트로크 전환 시 피크 어택은 살짝 살리면서(8ms) 튀는 볼륨만 정돈합니다.',
+    note: '아르페지오와 강한 스트로크가 전환될 때 피크 어택은 일부 살리고(8ms) 튀는 볼륨만 정돈한다.',
   },
   {
     id: 'broadcast-limiter',
@@ -65,7 +65,7 @@ const PRESETS: CompPreset[] = [
     release: 60,
     makeup: 4.0,
     kneeDb: 0,
-    note: '유튜브 방송 Bus 끝단에서 돌발 박수·외침이 0dBFS를 절대 넘지 않도록 막는 Hard Knee 안전벽입니다.',
+    note: '유튜브 방송 Bus 끝단에서 돌발 박수·외침이 0dBFS를 넘지 않게 막는 Hard Knee 리미터다.',
   },
 ];
 
@@ -102,7 +102,7 @@ function sampleSimulatedInputDb(tSec: number): { db: number; sectionLabel: strin
     };
   }
   if (cycle < 2.2) {
-    return { db: -44 + Math.random() * 1.5, sectionLabel: '짧은 호흡 구간 (GR 0dB 복귀 확인!)' };
+    return { db: -44 + Math.random() * 1.5, sectionLabel: '짧은 호흡 구간 (GR 0dB 복귀 확인)' };
   }
   if (cycle < 4.3) {
     // 2. 평상시 설교·1절 보컬 (-21 ~ -15 dB)
@@ -114,7 +114,7 @@ function sampleSimulatedInputDb(tSec: number): { db: number; sectionLabel: strin
     };
   }
   if (cycle < 4.7) {
-    return { db: -44 + Math.random() * 1.5, sectionLabel: '문장 사이 쉼표 (Release 속도 체감)' };
+    return { db: -44 + Math.random() * 1.5, sectionLabel: '문장 사이 쉼표 (Release 속도 확인)' };
   }
   if (cycle < 6.9) {
     // 3. 갑작스러운 강조 외침 / 후렴 고음 피크! (-9 ~ -3 dB)
@@ -123,7 +123,7 @@ function sampleSimulatedInputDb(tSec: number): { db: number; sectionLabel: strin
     const wave = 0.78 + 0.22 * Math.sin(local * Math.PI * 4);
     return {
       db: -15 + punch * wave * 11.5 + microMod * 0.6,
-      sectionLabel: '🔥 강조 외침·후렴 클라이맥스 (-4dB 피크 → 컴프레서 보호 작동!)',
+      sectionLabel: '강조 외침·후렴 고음 (-4dB 피크 → 컴프레서 동작)',
     };
   }
   return {
@@ -357,7 +357,7 @@ export default function CompressorLabSimulator() {
       }
       setBypass(false);
       setActivePreset('ai');
-      setAiBanner(detail.label || p.label || 'AI 음향 팀장이 추천한 컴프레서 세팅이 적용되었습니다.');
+      setAiBanner(detail.label || p.label || 'AI 음향 팀장이 추천한 컴프레서 세팅을 적용했다.');
     };
 
     const pending = consumePendingSimulatorAction('compressor-lab');
@@ -611,7 +611,7 @@ export default function CompressorLabSimulator() {
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">컴프레서 다이내믹스 시각화 랩</h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            입출력 전달 곡선과 실시간 Gain Reduction(GR) 미터를 보며 작은 속삭임과 큰 외침을 고르게 다듬어 보세요.
+            입출력 전달 곡선과 실시간 Gain Reduction(GR) 미터로 작은 속삭임과 큰 외침의 음량 차이가 줄어드는 과정을 확인한다.
           </p>
         </div>
 
@@ -876,9 +876,9 @@ export default function CompressorLabSimulator() {
               }`}
             >
               {liveStats.grDb > 9
-                ? '⚠️ 과압축 주의 (하울링·답답함 위험!)'
+                ? '과압축 주의 (하울링·답답함 위험)'
                 : liveStats.grDb >= 2.5
-                  ? '✓ 이상적인 GR 구간 (3~6dB)'
+                  ? '권장 GR 구간 (3~6dB)'
                   : '대기 / 미세 동작'}
             </span>
           </div>
@@ -929,7 +929,7 @@ export default function CompressorLabSimulator() {
             aria-label="Ratio"
           />
           <span className="mt-1 block text-[10px] text-[var(--ink-muted)]">
-            {ratio >= 10 ? '리미터 영역 (강한 제한)' : ratio >= 2.5 ? '보컬·설교 권장 비율' : '아주 약한 다듬기'}
+            {ratio >= 10 ? '리미터 영역 (강한 제한)' : ratio >= 2.5 ? '보컬·설교 권장 비율' : '약한 압축'}
           </span>
         </div>
 
@@ -1003,7 +1003,7 @@ export default function CompressorLabSimulator() {
             aria-label="Make-up Gain"
           />
           <span className="mt-1 block text-[10px] text-[var(--ink-muted)]">
-            {makeup > 6 ? '⚠️ 과다 증폭 (하울링 주의!)' : '눌린 음량만큼 안전 보충'}
+            {makeup > 6 ? '과다 증폭 (하울링 주의)' : '눌린 음량만큼 보충'}
           </span>
         </div>
       </div>
@@ -1012,7 +1012,7 @@ export default function CompressorLabSimulator() {
       <div className="rounded-xl bg-[var(--surface-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--ink)]">
         <strong className="text-[var(--accent)]">세팅 해설:</strong>{' '}
         {currentPresetNote ??
-          '사용자 정의 세팅입니다. 강조 외침 때 빨간 GR 막대가 3~6dB 내려왔다가 짧은 호흡 구간에 0dB로 부드럽게 돌아오는지 확인해 보세요.'}
+          '사용자 정의 세팅이다. 강조 외침에서 빨간 GR 막대가 3~6dB 내려왔다가 짧은 호흡 구간에서 0dB로 완만하게 돌아오는지 확인한다.'}
       </div>
     </div>
   );

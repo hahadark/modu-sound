@@ -38,7 +38,7 @@ export default function ProgressBar({ compact = false }: ProgressBarProps) {
   return (
     <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-        <span className="text-sm font-bold text-[var(--ink)]">나의 학습 진도</span>
+        <span className="text-sm font-bold text-[var(--ink)]">학습 진도</span>
         <span className="font-mono-num text-xs text-[var(--ink-muted)]">
           <strong className="text-sm text-[var(--accent)]">{completedCount}</strong> / {TOTAL_LESSONS}강 완료
           <span className="ml-1.5 text-[11px]">({totalPct}%)</span>
@@ -52,10 +52,10 @@ export default function ProgressBar({ compact = false }: ProgressBarProps) {
       </div>
       <p className="mt-2 mb-0 text-xs text-[var(--ink-muted)]">
         {completedCount === 0
-          ? 'Module 0 첫 강의부터 차근차근 시작해 보세요. 브라우저에 자동으로 기록됩니다.'
+          ? 'Module 0 첫 강의부터 시작한다. 진도는 브라우저에 자동으로 기록된다.'
           : completedCount >= readyCount
-            ? '33강 전 과정을 완주하셨습니다! 12종 인터랙티브 랩과 AI 팀장으로 현장을 더 깊이 다듬어 보세요.'
-            : `전체 ${TOTAL_LESSONS}강 중 ${TOTAL_LESSONS - completedCount}강이 남았습니다.`}
+            ? '33강 전 과정을 완료했다. 12종 인터랙티브 랩과 AI 팀장으로 현장 운용을 계속 연습할 수 있다.'
+            : `전체 ${TOTAL_LESSONS}강 중 ${TOTAL_LESSONS - completedCount}강이 남았다.`}
       </p>
     </div>
   );

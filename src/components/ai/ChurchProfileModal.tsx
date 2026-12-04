@@ -71,7 +71,7 @@ export default function ChurchProfileModal() {
             <div>
               <h2 className="m-0 text-base font-bold text-[var(--ink)]">우리 교회 장비 프로필</h2>
               <p className="m-0 text-xs text-[var(--ink-muted)]">
-                저장해 두면 AI 음향 팀장이 우리 교회 믹서와 공간에 딱 맞춰 안내합니다.
+                프로필을 저장하면 AI 음향 팀장이 우리 교회 믹서와 공간에 맞춰 안내한다.
               </p>
             </div>
           </div>
@@ -172,7 +172,7 @@ export default function ChurchProfileModal() {
         </div>
 
         <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
-          <span className="text-[11px] text-[var(--ink-muted)]">브라우저에만 안전하게 저장됩니다.</span>
+          <span className="text-[11px] text-[var(--ink-muted)]">브라우저에만 저장된다.</span>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -189,7 +189,7 @@ export default function ChurchProfileModal() {
               {savedToast ? (
                 <>
                   <Check className="h-3.5 w-3.5" />
-                  저장됨!
+                  저장됨
                 </>
               ) : (
                 '프로필 저장하기'

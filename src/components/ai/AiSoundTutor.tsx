@@ -239,7 +239,7 @@ function SimulatorPreviewCard({ action }: { action: SimulatorActionEventDetail }
         onClick={handleApply}
         className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--accent-hover)]"
       >
-        {applied ? '시뮬레이터에 적용되었습니다!' : '시뮬레이터에 바로 적용하기'}
+        {applied ? '시뮬레이터에 적용됨' : '시뮬레이터에 적용'}
         <ArrowUpRight className="h-3.5 w-3.5" />
       </button>
     </div>
@@ -341,7 +341,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
             {
               id: `e-${Date.now()}`,
               role: 'assistant',
-              content: data?.error || '일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
+              content: data?.error || '일시적인 오류가 발생했다. 잠시 후 다시 시도해야 한다.',
               isError: true,
             },
           ]);
@@ -353,7 +353,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
           {
             id: `a-${Date.now()}`,
             role: 'assistant',
-            content: data.reply || '답변을 불러오지 못했습니다.',
+            content: data.reply || '답변을 불러오지 못했다.',
             emergencyBanner: data.emergencyBanner || null,
             quickReplies: Array.isArray(data.quickReplies) ? data.quickReplies : [],
             simulatorAction: data.simulatorAction || null,
@@ -366,7 +366,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
           {
             id: `e-${Date.now()}`,
             role: 'assistant',
-            content: '네트워크 연결을 확인해 주세요. 로컬 개발 환경이라면 `npm run cf:dev`로 Pages Functions를 실행해야 합니다.',
+            content: '네트워크 연결을 확인해야 한다. 로컬 개발 환경에서는 `npm run cf:dev`로 Pages Functions를 실행해야 한다.',
             isError: true,
           },
         ]);
@@ -548,10 +548,10 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
               {mode === 'emergency' ? (
                 <div className="rounded-xl border border-[var(--danger)]/35 bg-[var(--danger-soft)] p-4">
                   <p className="m-0 text-xs font-bold text-[var(--danger)]">
-                    예배 중 돌발 상황이신가요? 지금 증상을 바로 누르세요!
+                    예배 중 돌발 상황에서는 해당 증상 버튼을 누른다.
                   </p>
                   <p className="m-0 mt-1 text-xs leading-relaxed text-[var(--ink)]">
-                    <strong>3초 응급조치 한 줄</strong>과 우리 교회 장비({profile.mixer}) 기준 단계별 점검을 즉시 알려 드립니다.
+                    <strong>3초 응급조치 한 줄</strong>과 우리 교회 장비({profile.mixer}) 기준 단계별 점검 절차를 안내한다.
                   </p>
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     {EMERGENCY_QUICK_SYMPTOMS.map((item) => (
@@ -569,11 +569,11 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
               ) : (
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
                   <p className="m-0 text-sm font-bold text-[var(--ink)]">
-                    안녕하세요, AI 음향 팀장입니다.
+                    AI 음향 팀장
                   </p>
                   <p className="m-0 mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
-                    지금 읽고 있는 <strong>{pageContext.title}</strong> 내용부터 우리 교회({profile.mixer},{' '}
-                    {profile.roomSize}) 실전 세팅까지 무엇이든 편하게 물어보세요.
+                    현재 페이지 <strong>{pageContext.title}</strong> 내용과 교회({profile.mixer},{' '}
+                    {profile.roomSize}) 실전 세팅에 관한 질문에 답한다.
                   </p>
                   <div className="mt-3 space-y-1.5">
                     {TUTOR_STARTERS.map((q) => (
@@ -609,7 +609,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
                   {msg.emergencyBanner && (
                     <div className="mb-2.5 rounded-xl bg-[var(--danger)] px-3 py-2 text-xs font-bold text-white shadow-xs">
                       <span className="block text-[10px] uppercase tracking-wider opacity-85">
-                        ⚡ 3초 최우선 응급조치
+                        ⚡ 3초 응급조치
                       </span>
                       {msg.emergencyBanner}
                     </div>
@@ -660,7 +660,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
           {loading && (
             <div className="flex items-center gap-2 text-xs text-[var(--ink-muted)]">
               <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
-              <span>AI 음향 팀장이 답변을 정리하고 있습니다…</span>
+              <span>AI 음향 팀장이 답변을 작성하는 중…</span>
             </div>
           )}
         </div>
@@ -686,8 +686,8 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
               }}
               placeholder={
                 mode === 'emergency'
-                  ? '지금 방송실 상황을 짧게 입력하세요… (Enter 전송)'
-                  : '음향 원리나 베링거 X32 조작법을 물어보세요…'
+                  ? '현재 방송실 상황을 짧게 입력… (Enter 전송)'
+                  : '음향 원리나 베링거 X32 조작법 질문 입력…'
               }
               className="flex-1 resize-none rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
             />
@@ -705,7 +705,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
             </button>
           </div>
           <p className="m-0 mt-1.5 text-[10px] text-[var(--ink-muted)]">
-            음향·예배 방송 외 주제는 답변하지 않습니다 · Shift+Enter 줄바꿈
+            음향·예배 방송 외 주제는 답변하지 않는다 · Shift+Enter 줄바꿈
           </p>
         </form>
       </aside>

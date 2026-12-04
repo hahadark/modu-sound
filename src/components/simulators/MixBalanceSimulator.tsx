@@ -54,18 +54,18 @@ function diagnose(mix: Mix, quiet: boolean): string[] {
   if (quiet) {
     // 말씀·기도 반주 기준: 잔잔하고 좁게
     const loud = SOURCES.filter((src) => audible(mix[src.id]) && src.id !== 'lead' && mix[src.id].level > -12);
-    if (loud.length) issues.push(`말씀·기도에 비해 ${loud.map((l) => l.name).join(', ')} 소리가 큽니다. -12dB 아래로 낮춰 보세요.`);
-    if (audible(mix.drums) && mix.drums.level > -24) issues.push('기도 중 드럼은 거의 쉬거나 아주 작게 두는 것이 좋습니다.');
-    if (!SOURCES.some((src) => audible(mix[src.id]))) issues.push('모든 반주가 꺼져 있습니다. 건반 패드 정도는 잔잔히 남겨 보세요.');
+    if (loud.length) issues.push(`말씀·기도에 비해 ${loud.map((l) => l.name).join(', ')} 소리가 크다. -12dB 아래로 낮춘다.`);
+    if (audible(mix.drums) && mix.drums.level > -24) issues.push('기도 중 드럼은 쉬거나 아주 작게 둔다.');
+    if (!SOURCES.some((src) => audible(mix[src.id]))) issues.push('모든 반주가 꺼져 있다. 건반 패드 정도는 작게 남겨 둔다.');
   } else {
     if (!leadOn || lead.level < -24) {
-      issues.push('인도자 보컬이 들리지 않습니다. 회중이 따라 부를 기준이 사라졌습니다.');
+      issues.push('인도자 보컬이 들리지 않는다. 회중이 따라 부를 기준이 없다.');
     } else {
-      if (audible(mix.piano) && mix.piano.level > lead.level - 4) issues.push('보컬이 피아노에 묻혔습니다. 피아노를 인도자보다 6~8dB 낮춰 보세요.');
-      if (audible(mix.guitar) && mix.guitar.level > lead.level - 4) issues.push('어쿠스틱 기타 스트로크가 보컬 가사를 가립니다.');
-      if (audible(mix.sub) && mix.sub.level > lead.level - 3) issues.push('서브 보컬이 인도자와 같거나 더 큽니다. 서브는 한 발 뒤(-6dB 안팎)에 둡니다.');
-      if (audible(mix.bass) && mix.bass.level > lead.level - 3) issues.push('베이스 저음이 과해 예배당이 웅웅거리고 가사가 흐려집니다.');
-      if (audible(mix.drums) && mix.drums.level > lead.level - 3) issues.push('드럼이 보컬을 압도합니다. 무대 생소리까지 더해지면 훨씬 크게 들립니다.');
+      if (audible(mix.piano) && mix.piano.level > lead.level - 4) issues.push('보컬이 피아노에 묻혔다. 피아노를 인도자보다 6~8dB 낮춘다.');
+      if (audible(mix.guitar) && mix.guitar.level > lead.level - 4) issues.push('어쿠스틱 기타 스트로크가 보컬 가사를 가린다.');
+      if (audible(mix.sub) && mix.sub.level > lead.level - 3) issues.push('서브 보컬이 인도자와 같거나 더 크다. 서브는 인도자보다 -6dB 안팎으로 둔다.');
+      if (audible(mix.bass) && mix.bass.level > lead.level - 3) issues.push('베이스 저음이 과하다. 예배당이 웅웅거리고 가사가 흐려진다.');
+      if (audible(mix.drums) && mix.drums.level > lead.level - 3) issues.push('드럼이 보컬보다 크다. 무대 생소리가 더해지면 더 크게 들린다.');
     }
   }
 
@@ -74,10 +74,10 @@ function diagnose(mix: Mix, quiet: boolean): string[] {
     if (!audible(st)) return;
     if (Math.abs(st.pan) > 50) {
       issues.push(
-        `${src.name} 패닝이 너무 극단적입니다. 예배당 ${st.pan < 0 ? '오른쪽' : '왼쪽'} 끝자리에서는 ${src.name} 소리가 잘 안 들립니다.`,
+        `${src.name} 패닝이 너무 극단적이다. 예배당 ${st.pan < 0 ? '오른쪽' : '왼쪽'} 끝자리에서는 ${src.name} 소리가 잘 들리지 않는다.`,
       );
     } else if ((src.id === 'lead' || src.id === 'bass') && Math.abs(st.pan) > 10) {
-      issues.push(`${src.name}은(는) 중앙에 두세요. ${src.id === 'bass' ? '저음은 양쪽 스피커가 함께 내야 힘이 납니다.' : '예배의 중심 소리입니다.'}`);
+      issues.push(`${src.name}은(는) 중앙에 둔다. ${src.id === 'bass' ? '저음은 양쪽 스피커가 함께 내야 충분히 들린다.' : '예배의 중심이 되는 소리다.'}`);
     }
   });
 
@@ -119,7 +119,7 @@ export default function MixBalanceSimulator() {
           <h3 style={{ margin: 0 }} className="m-0 text-lg font-bold">찬양팀 믹스 밸런스 & 패닝 스튜디오</h3>
         </div>
         <div className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-          볼륨과 패닝을 움직이면 사운드 스테이지와 진단이 바로 바뀝니다. 소리 없이 눈으로 훈련하는 도구입니다.
+          볼륨과 패닝을 조정하면 사운드 스테이지와 진단이 즉시 바뀐다. 소리 없이 화면으로 훈련하는 도구다.
         </div>
       </div>
 
@@ -221,7 +221,7 @@ export default function MixBalanceSimulator() {
         {issues.length === 0 ? (
           <div className="flex items-center gap-2 font-bold text-[var(--accent)]">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
-            {quiet ? '말씀과 기도를 잔잔히 받쳐 주는 좋은 반주 밸런스입니다!' : '이상적인 보컬 중심 예배 밸런스입니다!'}
+            {quiet ? '말씀과 기도를 받쳐 주는 반주 밸런스다.' : '보컬 중심 예배 밸런스 기준을 충족한다.'}
           </div>
         ) : (
           <>
@@ -235,7 +235,7 @@ export default function MixBalanceSimulator() {
             </div>
           </>
         )}
-        {anySolo && <div className="m-0 mt-1 text-[var(--ink-muted)]">SOLO는 모니터링용입니다. 진단은 전체 믹스 기준입니다.</div>}
+        {anySolo && <div className="m-0 mt-1 text-[var(--ink-muted)]">SOLO는 모니터링용이다. 진단은 전체 믹스 기준이다.</div>}
       </div>
     </div>
   );

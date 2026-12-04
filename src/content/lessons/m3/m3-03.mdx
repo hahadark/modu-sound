@@ -2,16 +2,16 @@
 id: 'm3-03'
 moduleId: 'm3'
 order: 15
-title: '컴프레서(Compressor) 원리와 실전 세팅'
-subtitle: '갑자기 커지는 설교와 보컬을 부드럽게 감싸기'
+title: '컴프레서(Compressor) 원리와 설정'
+subtitle: '설교와 보컬의 급격한 음량 변화 제어'
 duration: '28분'
-summary: 'Threshold, Ratio, Attack, Release, Knee, Make-up Gain의 물리적 의미를 이해하고, 과도한 압축 없이 안정적인 설교·보컬 다이내믹을 만드는 법을 배웁니다.'
+summary: 'Threshold, Ratio, Attack, Release, Knee, Make-up Gain의 물리적 의미와, 과도한 압축 없이 설교·보컬 다이내믹을 안정시키는 세팅 방법을 다룬다.'
 behringerFocus: 'X32 Dynamics 컴프레서 그래프, Gain Reduction(GR) 3~6dB 기준'
 simulatorIds: ['compressor-lab']
 learningGoals:
-  - '컴프레서가 필요한 예배 현장의 다이내믹 문제를 이해하고 6대 파라미터(Threshold·Ratio·Attack·Release·Knee·Make-up Gain)의 동작을 설명할 수 있다.'
-  - '라이브 예배당에서 과도한 압축과 무리한 Make-up Gain이 왜 하울링(피드백)을 유발하는지 물리적으로 파악한다.'
-  - '숫자 암기 대신 실시간 Gain Reduction(GR) 미터 3~6dB 기준으로 설교·보컬·악기별 컴프레서를 세팅할 수 있다.'
+  - '예배 현장의 다이내믹 문제와 컴프레서 6개 파라미터(Threshold·Ratio·Attack·Release·Knee·Make-up Gain)의 동작을 설명할 수 있다.'
+  - '라이브 예배당에서 과도한 압축과 Make-up Gain이 하울링(피드백)을 유발하는 물리적 원리를 설명할 수 있다.'
+  - '수치 암기 대신 실시간 Gain Reduction(GR) 미터 3~6dB 기준으로 설교·보컬·악기별 컴프레서를 세팅할 수 있다.'
 ---
 
 import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
@@ -21,57 +21,58 @@ import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 import CompressorLabSimulator from '../../../components/simulators/CompressorLabSimulator.tsx';
 
-## 1. 초속 0.01초로 움직이는 ‘보이지 않는 자동 페이더 손’
+## 1. 컴프레서의 정의와 필요성
 
-주일 예배 설교 시간, 담임목사님께서 은혜로운 예화를 조용히 속삭이듯 말씀하십니다. 잘 안 들릴까 봐 방송실 봉사자가 설교 페이더를 슬쩍 올립니다. 바로 그 순간! 목사님께서 <strong>“할렐루야! 믿으십니까!”</strong> 하고 우렁차게 외치십니다. 예배당 스피커가 찢어질 듯 울리고 앞줄 성도님들이 깜짝 놀라 어깨를 움츠립니다.
+설교 중 설교자가 작은 목소리로 말하면 봉사자는 설교 페이더를 올린다. 이 상태에서 설교자가 “할렐루야! 믿으십니까!”처럼 크게 외치면 스피커 출력이 과도해지고 앞줄 회중이 불편을 겪는다.
 
-찬양 보컬도 마찬가지입니다. 1절 도입부는 숨소리 섞인 저음으로 작게 부르다가, 후렴 고음에서 성량이 10배(+10dB 이상) 폭발합니다. 사람 손으로 페이더를 아무리 빨리 움직여도 0.01초 만에 터지는 발성 변화를 따라잡을 수는 없습니다.
+찬양 보컬도 같은 문제가 있다. 1절 도입부는 숨소리 섞인 저음으로 작게 부르고, 후렴 고음에서는 성량이 10배(+10dB 이상) 커진다. 0.01초 만에 일어나는 발성 변화는 손으로 페이더를 움직여 따라갈 수 없다.
 
-이때 우리를 대신해 **0.001초(1ms) 단위로 페이더를 부드럽게 내렸다 다시 제자리로 올려 주는 초고속 자동 조수**가 바로 <strong><Term client:visible id="compressor">컴프레서 (Compressor)</Term></strong>입니다.
+<strong><Term client:visible id="compressor">컴프레서 (Compressor)</Term></strong>는 0.001초(1ms) 단위로 음량을 내렸다가 원래 위치로 되돌리는 자동 음량 제어 장치다.
 
-- 큰 소리와 작은 소리의 폭(**다이내믹 레인지, Dynamic Range**)이 너무 넓으면 → 작은 말끝은 반주에 묻히고, 큰 외침은 귀를 찌릅니다.
-- 컴프레서로 **튀어나온 큰 봉우리만 살짝 눌러 다듬어 주면** → 전체 소리가 단단하고 편안하게 정돈되어 회중이 말씀과 가사에 깊이 몰입할 수 있습니다.
-
----
-
-## 2. 컴프레서의 6대 파라미터 완벽 해부
-
-컴프레서 화면에 노브가 많아 보여도, 실제로는 아래 **6가지 질문**에 순서대로 답하는 아주 논리적인 구조입니다.
-
-### ① Threshold (스레숄드, 문턱값 · dB) — *“언제부터 누르기 시작할까?”*
-<strong><Term client:visible id="threshold">스레숄드</Term></strong>는 컴프레서가 작동을 시작하는 기준선입니다. 예를 들어 `-20dB`로 설정하면, `-25dB`로 조용히 말할 때는 컴프레서가 전혀 건드리지 않고 그대로 통과시킵니다. 목소리가 커져 `-20dB` 선을 넘는 순간부터 비로소 누르기 시작합니다.
-> **주의:** Threshold는 고정된 정답 숫자가 없습니다! 그날 입력 <strong><Term client:visible id="gain-staging">게인 스테이징</Term></strong>이 얼마나 크게 들어오느냐에 따라 평상시 목소리 피크 바로 살짝 아래 지점을 보고 직접 맞춰야 합니다.
-
-### ② Ratio (레이시오, 압축비) — *“선을 넘은 소리를 몇 대 1로 줄일까?”*
-<strong><Term client:visible id="ratio">레이시오</Term></strong>는 문턱을 넘어온 초과분(Over-threshold)을 얼마나 강하게 누를지 정하는 비율입니다.
-- <strong><code>1:1</code></strong> — 아무것도 압축하지 않음 (통과)
-- <strong><code>3:1</code> (설교·보컬 표준)</strong> — 기준선을 **6dB** 넘게 외쳤을 때, 그 초과분을 1/3로 줄여 **2dB**만 넘도록 부드럽게 감싸 줍니다. (결과: **4dB 눌림 = GR -4dB**)
-- <strong><code>10:1 ~ ∞:1</code> (<Term client:visible id="limiter">리미터</Term> 영역)</strong> — 기준선을 단 1dB도 거의 넘지 못하도록 철벽처럼 막아 스피커와 방송 클리핑을 지킵니다.
-
-### ③ Attack (어택 · ms) & ④ Release (릴리즈 · ms) — *“얼마나 빨리 누르고, 얼마나 빨리 놓아줄까?”*
-많은 초보자가 놓치지만 음색의 생동감을 좌우하는 핵심이 바로 <strong><Term client:visible id="attack-release">어택 & 릴리즈</Term></strong>입니다.
-- **Attack (0.5ms ~ 100ms):** 신호가 Threshold를 넘었을 때 목표 비율까지 완전히 누르는 데 걸리는 시간입니다.
-  - 너무 빠르면(`0.5~2ms`): 자음(‘ㄱ, ㄷ, ㅂ, ㅊ’)이나 드럼 스틱이 가죽을 때리는 첫 타격(Transient)까지 납작하게 짓눌려 소리가 답답하고 뒤로 밀려납니다.
-  - 적당하면(`10~25ms`): 첫 자음 발음은 또렷하게 살려 통과시킨 직후 몸통 음량만 매끄럽게 잡아 줍니다!
-- **Release (20ms ~ 1000ms):** 소리가 다시 Threshold 아래로 작아졌을 때 압축을 풀고 원래 볼륨(0dB GR)으로 복귀하는 시간입니다.
-  - 너무 빠르면(`20~40ms`): 음량이 울렁거리듯 펌핑(Pumping) 현상이 생깁니다.
-  - 너무 느리면(`500ms+`): 한 번 크게 외친 뒤 컴프레서가 미처 풀리지 않아 **그다음 조용한 문장 첫머리까지 같이 눌려 안 들리는 사고**가 납니다. 호흡 사이에 GR 미터가 `0dB`로 돌아오는 속도(`80~150ms`)가 정석입니다.
-
-### ⑤ Knee (니, 곡률) — *“모서리를 직각으로 꺾을까, 둥글게 감쌀까?”*
-- **Soft Knee:** Threshold 근처에서 서서히 압축이 시작되어 설교와 보컬에서 “컴프레서가 걸린 티”가 전혀 나지 않습니다.
-- **Hard Knee:** Threshold를 넘는 순간 칼같이 지정 비율로 꺾여 드럼 타격 제어와 리미터에 적합합니다.
-
-### ⑥ Make-up Gain (메이크업 게인 · +dB) — *“눌려서 줄어든 만큼 얼마나 보충할까?”*
-큰 피크를 4~5dB 눌렀다면 전체 최대 음량이 약간 작아졌을 것입니다. 이때 출력단에서 `+2 ~ +3dB` 정도 보충해 주면, 최대 피크는 안전하게 유지되면서 작은 속삭임과 말끝이 한결 잘 들리게 됩니다.
+- 큰 소리와 작은 소리의 폭(**다이내믹 레인지, Dynamic Range**)이 넓으면 작은 말끝은 반주에 묻히고 큰 외침은 귀에 거슬린다.
+- 컴프레서로 큰 피크만 눌러 주면 전체 음량이 고르게 정돈되고, 회중은 말씀과 가사를 듣기 쉬워진다.
 
 ---
 
-## 3. 라이브 예배의 치명적 함정: 왜 과압축이 하울링을 부를까?
+## 2. 컴프레서의 6개 파라미터
 
-유튜브 스튜디오 믹싱 강좌만 보고 교회 방송실에서 보컬 컴프레서를 GR `-12dB`씩 걸고 `Make-up Gain`을 `+10dB` 올리면 어떤 일이 벌어질까요? 찬양이 끝나고 인도자가 입을 다문 조용한 순간에 갑자기 <strong>예배당이 떠나가라 ‘삐——!’ 하는 대형 <Term client:visible id="feedback">하울링</Term></strong>이 터집니다!
+컴프레서의 파라미터는 다음 6가지이며, 각각 하나의 동작 조건을 정한다.
+
+### ① Threshold (스레숄드, 문턱값 · dB)
+<strong><Term client:visible id="threshold">스레숄드</Term></strong>는 컴프레서가 작동을 시작하는 기준 레벨이다. `-20dB`로 설정하면 `-25dB`의 작은 목소리는 압축 없이 통과한다. 목소리가 `-20dB`를 넘는 순간부터 압축이 시작된다.
+> **주의:** Threshold에는 고정된 정답 값이 없다. 그날 입력 <strong><Term client:visible id="gain-staging">게인 스테이징</Term></strong> 레벨에 따라 평상시 목소리 피크보다 조금 낮은 지점에 직접 맞춰야 한다.
+
+### ② Ratio (레이시오, 압축비)
+<strong><Term client:visible id="ratio">레이시오</Term></strong>는 Threshold를 넘은 초과분(Over-threshold)을 줄이는 비율이다.
+- <code>1:1</code>: 압축하지 않음(통과)
+- <code>3:1</code>(설교·보컬 표준): 기준선을 6dB 초과한 신호의 초과분을 1/3로 줄여 2dB만 초과하게 한다. 결과는 4dB 감쇠(GR -4dB)다.
+- <code>10:1 ~ ∞:1</code>(<Term client:visible id="limiter">리미터</Term> 영역): 기준선을 1dB도 거의 넘지 못하게 막아 스피커와 방송 신호의 클리핑을 방지한다.
+
+### ③ Attack (어택 · ms) & ④ Release (릴리즈 · ms)
+<strong><Term client:visible id="attack-release">어택 & 릴리즈</Term></strong>는 음색의 생동감을 결정한다.
+- **Attack (0.5ms ~ 100ms):** 신호가 Threshold를 넘은 뒤 설정 비율까지 압축하는 데 걸리는 시간이다.
+  - 너무 빠를 때(`0.5~2ms`): 자음(‘ㄱ, ㄷ, ㅂ, ㅊ’)과 드럼 스틱의 첫 타격(Transient)까지 눌려 소리가 답답해지고 뒤로 물러난다.
+  - 적정할 때(`10~25ms`): 첫 자음은 통과하고, 그 뒤의 몸통 음량만 압축된다.
+- **Release (20ms ~ 1000ms):** 신호가 Threshold 아래로 내려간 뒤 압축을 풀고 원래 볼륨(0dB GR)으로 복귀하는 시간이다.
+  - 너무 빠를 때(`20~40ms`): 음량이 출렁이는 펌핑(Pumping) 현상이 생긴다.
+  - 너무 느릴 때(`500ms+`): 큰 외침 뒤 압축이 풀리지 않아 다음 조용한 문장의 첫머리까지 눌려 들리지 않는다.
+  - 표준값은 호흡 사이에 GR 미터가 `0dB`로 돌아오는 `80~150ms`다.
+
+### ⑤ Knee (니, 곡률)
+- **Soft Knee:** Threshold 부근에서 압축이 점진적으로 시작된다. 설교와 보컬에서 압축이 걸린 것이 드러나지 않는다.
+- **Hard Knee:** Threshold를 넘는 즉시 설정 비율로 압축된다. 드럼 타격 제어와 리미터에 적합하다.
+
+### ⑥ Make-up Gain (메이크업 게인 · +dB)
+큰 피크를 4~5dB 누르면 전체 최대 음량이 줄어든다. 출력단에서 `+2 ~ +3dB` 정도 보충하면 최대 피크는 안전한 범위에 머물고, 작은 목소리와 말끝은 더 잘 들린다.
+
+---
+
+## 3. 과도한 압축과 하울링
+
+스튜디오 믹싱 강좌의 설정을 그대로 가져와 보컬 컴프레서에 GR `-12dB`를 걸고 `Make-up Gain`을 `+10dB` 올리면, 찬양이 끝나고 인도자가 말을 멈춘 순간 <strong>대형 <Term client:visible id="feedback">하울링</Term></strong>이 발생한다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 700 240" class="w-full h-auto" role="img" aria-label="과도한 컴프레서 메이크업 게인이 하울링을 유발하는 원리 도해">
+  <svg viewBox="0 0 700 240" class="w-full h-auto" role="img" aria-label="과도한 컴프레서 Make-up Gain이 하울링을 유발하는 원리 도해">
     {/* 좌측: 노래 부를 때 (압축 중) */}
     <rect x="20" y="20" width="315" height="198" rx="10" fill="var(--bg)" stroke="var(--border)" />
     <text x="177" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">1. 노래 부를 때 (큰 입력 → 압축 작동 중)</text>
@@ -84,12 +85,12 @@ import CompressorLabSimulator from '../../../components/simulators/CompressorLab
 
     <rect x="180" y="72" width="56" height="110" rx="5" fill="#10b981" fill-opacity="0.85" />
     <text x="208" y="198" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">최종 출력 (적정)</text>
-    <text x="275" y="124" text-anchor="middle" font-size="10" fill="var(--ink-muted)">눌린 만큼 키워서</text>
-    <text x="275" y="140" text-anchor="middle" font-size="10" fill="var(--ink-muted)">평범해 보임</text>
+    <text x="275" y="124" text-anchor="middle" font-size="10" fill="var(--ink-muted)">감쇠분만큼 보충</text>
+    <text x="275" y="140" text-anchor="middle" font-size="10" fill="var(--ink-muted)">출력 정상</text>
 
     {/* 우측: 노래 멈춘 순간 (압축 해제 -> 폭탄!) */}
     <rect x="365" y="20" width="315" height="198" rx="10" fill="var(--danger-soft)" fill-opacity="0.55" stroke="var(--danger)" stroke-opacity="0.6" />
-    <text x="522" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">2. 입을 뗀 침묵 순간 (압축 풀림 → 하울링 폭발!)</text>
+    <text x="522" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">2. 침묵 순간 (압축 해제 → 하울링 발생)</text>
 
     <line x1="385" y1="68" x2="660" y2="68" stroke="var(--danger)" stroke-width="1.5" stroke-dasharray="4 3" />
     <text x="656" y="62" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--danger)">피드백(하울링) 임계선</text>
@@ -98,43 +99,44 @@ import CompressorLabSimulator from '../../../components/simulators/CompressorLab
     <rect x="400" y="146" width="56" height="36" rx="4" fill="var(--amber)" />
     <text x="428" y="198" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink)">스피커 잔향 유입</text>
 
-    <text x="492" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">GR = 0 dB!</text>
-    <text x="492" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--danger)">Make-up +10dB만 남음!</text>
+    <text x="492" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">GR = 0 dB</text>
+    <text x="492" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--danger)">Make-up +10dB만 남음</text>
 
     {/* +10dB 증폭된 잔향 */}
     <rect x="558" y="64" width="62" height="118" rx="5" fill="var(--danger)" />
-    <text x="589" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">삐——!!</text>
-    <text x="589" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--danger)">+10dB 강제 증폭</text>
+    <text x="589" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">하울링</text>
+    <text x="589" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--danger)">+10dB 증폭</text>
   </svg>
-  <figcaption>그림 3-3. 노래가 멈춰 신호가 Threshold 아래로 내려가면 압축(GR)은 0dB로 풀리지만, 올려 둔 Make-up Gain(+10dB)은 그대로 남아 스피커 유입음과 숨소리를 10dB 증폭시킵니다!</figcaption>
+  <figcaption>그림 3-3. 노래가 멈춰 신호가 Threshold 아래로 내려가면 압축(GR)은 0dB로 풀린다. 올려 둔 Make-up Gain(+10dB)은 그대로 남아 스피커 유입음과 숨소리를 10dB 증폭한다.</figcaption>
 </figure>
 
-<PrincipleCard title="라이브 예배당 컴프레서의 절대 기준: 피크 시 GR 3 ~ 6dB, Make-up은 +1 ~ +3dB 이내!" tag="LIVE SAFETY RULE">
-  <p>방음된 녹음실과 달리 예배당에는 바로 앞에 대형 메인 스피커와 웨지 모니터가 열려 있습니다. <strong>Make-up Gain을 +1dB 올리는 것은 그 채널 페이더를 +1dB 밀어 올려 하울링 마진을 1dB 깎아 먹는 것과 물리적으로 100% 동일</strong>합니다.</p>
-  <p>따라서 교회 현장에서는 평상시 말씀·노래 때는 GR이 <code>0~2dB</code>만 살짝 스치고, 힘주어 외치거나 고음을 부를 때만 <strong>GR이 <code>3~6dB</code> 내려오는 투명한 압축</strong>을 목표로 삼으세요. 또한 모니터 스피커(Pre-Fader Bus)에는 컴프레서가 걸리기 전 신호(Pre-EQ/Pre-Comp 탭 포인트)를 보내면 싱어가 자기 목소리를 훨씬 편하게 컨트롤하고 모니터 하울링도 줄어듭니다!</p>
+<PrincipleCard title="라이브 예배당 컴프레서 기준: 피크 시 GR 3 ~ 6dB, Make-up +1 ~ +3dB 이내" tag="LIVE SAFETY RULE">
+  <p>예배당에는 방음된 녹음실과 달리 대형 메인 스피커와 웨지 모니터가 마이크 가까이에 있다. <strong>Make-up Gain을 +1dB 올리는 것은 그 채널 페이더를 +1dB 올려 하울링 마진을 1dB 줄이는 것과 물리적으로 100% 동일하다.</strong></p>
+  <p>교회 현장의 목표는 다음과 같다. 평상시 말씀·노래에서는 GR이 <code>0~2dB</code>만 움직이고, 강하게 외치거나 고음을 부를 때만 GR이 <code>3~6dB</code> 내려와야 한다. 모니터 스피커(Pre-Fader Bus)에는 컴프레서 이전 신호(Pre-EQ/Pre-Comp 탭 포인트)를 보낸다. 이렇게 하면 싱어가 자기 목소리를 조절하기 쉬워지고 모니터 하울링도 줄어든다.</p>
 </PrincipleCard>
 
 ---
 
-## 4. 예배 음원별 컴프레서 출발점 레시피
+## 4. 예배 음원별 컴프레서 시작값
 
-| 적용 채널 | Ratio | Attack | Release | Knee | 목표 GR (강조 시) | 실전 포인트 |
+| 적용 채널 | Ratio | Attack | Release | Knee | 목표 GR (강조 시) | 비고 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **설교 마이크** | `2.5:1 ~ 3:1` | `15 ~ 20ms` | `100 ~ 140ms` | Soft | **3 ~ 5 dB** | 평상시엔 거의 안 걸리고 강조 외침만 부드럽게 보호 (Make-up `0~+2dB`) |
-| **찬양 메인 보컬** | `3:1 ~ 4:1` | `10 ~ 15ms` | `80 ~ 120ms` | Soft | **4 ~ 6 dB** | 후렴 고음 안정화. 치찰음이 튀면 <strong><Term client:visible id="de-esser">디에서</Term></strong> 병행 |
-| **코러스(싱어) 그룹** | `3.5:1 ~ 4:1` | `8 ~ 12ms` | `90 ~ 120ms` | Soft | **4 ~ 6 dB** | 메인 보컬보다 살짝 빠르게 잡아 리드 보컬 뒤를 단정히 받쳐 줌 |
-| **어쿠스틱 기타** | `3:1 ~ 4:1` | `8 ~ 15ms` | `80 ~ 110ms` | Med | **3 ~ 5 dB** | 잔잔한 아르페지오와 후렴 스트로크 음량 격차 완화 |
-| **베이스 기타** | `4:1 ~ 6:1` | `15 ~ 25ms` | `100 ~ 150ms` | Hard/Med | **4 ~ 7 dB** | 저음 현마다 다른 볼륨을 탄탄하고 일정한 바닥으로 고정 |
-| **킥 / 스네어 드럼** | `4:1 ~ 5:1` | `20 ~ 35ms` | `60 ~ 100ms` | Hard | **3 ~ 6 dB** | 느린 Attack(25ms+)으로 초기 타격 펀치는 통과시키고 꼬리만 단단히 압축 |
-| **온라인 방송 Bus** | `10:1 ~ 20:1` | `0.5 ~ 2ms` | `50 ~ 80ms` | Hard | **1 ~ 3 dB** | 유튜브 송출(`-14` <strong><Term client:visible id="lufs">LUFS</Term></strong>) 시 디지털 클리핑 방지 안전 리미터 |
+| 설교 마이크 | `2.5:1 ~ 3:1` | `15 ~ 20ms` | `100 ~ 140ms` | Soft | 3 ~ 5 dB | 평상시에는 거의 압축되지 않고 강조 외침만 제어 (Make-up `0~+2dB`) |
+| 찬양 메인 보컬 | `3:1 ~ 4:1` | `10 ~ 15ms` | `80 ~ 120ms` | Soft | 4 ~ 6 dB | 후렴 고음 안정화. 치찰음이 튀면 <strong><Term client:visible id="de-esser">디에서</Term></strong> 병행 |
+| 코러스(싱어) 그룹 | `3.5:1 ~ 4:1` | `8 ~ 12ms` | `90 ~ 120ms` | Soft | 4 ~ 6 dB | 메인 보컬보다 조금 빠르게 압축해 리드 보컬 뒤에 고르게 배치 |
+| 어쿠스틱 기타 | `3:1 ~ 4:1` | `8 ~ 15ms` | `80 ~ 110ms` | Med | 3 ~ 5 dB | 아르페지오와 후렴 스트로크의 음량 차이 완화 |
+| 베이스 기타 | `4:1 ~ 6:1` | `15 ~ 25ms` | `100 ~ 150ms` | Hard/Med | 4 ~ 7 dB | 줄마다 다른 볼륨을 일정한 레벨로 고정 |
+| 킥 / 스네어 드럼 | `4:1 ~ 5:1` | `20 ~ 35ms` | `60 ~ 100ms` | Hard | 3 ~ 6 dB | 느린 Attack(25ms+)으로 초기 타격은 통과시키고 꼬리만 압축 |
+| 온라인 방송 Bus | `10:1 ~ 20:1` | `0.5 ~ 2ms` | `50 ~ 80ms` | Hard | 1 ~ 3 dB | 유튜브 송출(`-14` <strong><Term client:visible id="lufs">LUFS</Term></strong>) 시 디지털 클리핑 방지용 리미터 |
 
 ---
 
-## 5. 직접 만져 보기: 컴프레서 다이내믹스 시각화 랩
+## 5. 컴프레서 다이내믹스 시각화 랩
 
-아래 시뮬레이터는 **조용한 속삭임 → 평상시 말씀 → 갑작스러운 강조 외침**이 반복되는 실제 예배 엔벨로프를 실시간으로 보여 줍니다.
-1. <strong><code>설교 마이크(부드럽게)</code></strong> 프리셋에서 오른쪽 **빨간 GR 미터 바**를 관찰하세요. 조용한 구간에는 `0dB`로 가만히 있다가 외침 구간에서만 `-4dB` 부근으로 내려오고, 쉼표 구간에 즉시 `0dB`로 복귀합니다!
-2. 이제 `Threshold`를 `-38dB`, `Ratio`를 `12:1`, `Make-up Gain`을 `+12dB`로 올려 보세요. 외침과 속삭임 높이는 똑같아지지만 조용한 호흡 구간의 바닥 잡음까지 엄청나게 부풀어 오르는 ‘과압축의 부작용’을 눈과 귀로 바로 확인할 수 있습니다.
+아래 시뮬레이터는 조용한 속삭임 → 평상시 말씀 → 갑작스러운 강조 외침이 반복되는 예배 엔벨로프를 실시간으로 표시한다.
+
+1. <code>설교 마이크(부드럽게)</code> 프리셋에서 오른쪽 빨간 GR 미터 바를 관찰한다. 조용한 구간에서는 `0dB`에 머물고, 외침 구간에서만 `-4dB` 부근으로 내려가며, 쉼표 구간에서 즉시 `0dB`로 복귀한다.
+2. `Threshold`를 `-38dB`, `Ratio`를 `12:1`, `Make-up Gain`을 `+12dB`로 설정한다. 외침과 속삭임의 높이는 같아지지만, 조용한 호흡 구간의 바닥 잡음이 크게 증가한다. 이것이 과압축의 부작용이다.
 
 <CompressorLabSimulator client:load />
 
@@ -142,23 +144,23 @@ import CompressorLabSimulator from '../../../components/simulators/CompressorLab
 
 <BehringerTip title="X32 Dynamics 화면 200% 활용: DET 모드(Peak vs RMS)와 Gain Reduction 읽기" console="X32 / M32 / XR18">
   <ul>
-    <li><strong>주황색 COMP LED 확인:</strong> X32 각 채널 페이더 옆의 세로 미터 오른쪽에 주황색/빨간색으로 위에서 아래로 켜지는 작은 LED들이 바로 실시간 <strong>GR(Gain Reduction) 미터</strong>입니다. 설교·보컬 강조 시 주황색 1~2칸(-3~-6dB)이 깜빡이면 아주 이상적입니다.</li>
-    <li><strong>Peak vs RMS 감지 모드:</strong> Dynamics View 화면의 2번째 탭(Config)에서 <code>DET</code> 방식을 고를 수 있습니다. <code>Peak</code>는 순간적으로 튀는 타격음(드럼·리미터)에 즉각 반응하고, <code>RMS</code>는 사람 귀처럼 평균 에너지에 부드럽게 반응해 <strong>설교와 보컬, 패드 악기에 훨씬 자연스럽습니다!</strong></li>
-    <li><strong>Env: Lin vs Log:</strong> 같은 설정 탭에서 Envelope를 <code>Log</code>(로그)로 두면 클래식 명기 컴프레서처럼 훨씬 음악적이고 매끄럽게 압축이 풀립니다.</li>
+    <li><strong>COMP LED 확인:</strong> X32 각 채널 페이더 옆 세로 미터의 오른쪽에서 위에서 아래로 켜지는 주황색/빨간색 LED가 실시간 GR(Gain Reduction) 미터다. 설교·보컬 강조 시 주황색 1~2칸(-3~-6dB)이 깜빡이면 적정하다.</li>
+    <li><strong>Peak vs RMS 감지 모드:</strong> Dynamics View 화면의 2번째 탭(Config)에서 <code>DET</code> 방식을 선택한다. <code>Peak</code>는 순간적으로 튀는 타격음(드럼·리미터)에 즉시 반응한다. <code>RMS</code>는 평균 에너지에 반응하며 설교, 보컬, 패드 악기에 더 자연스럽다.</li>
+    <li><strong>Env: Lin vs Log:</strong> 같은 설정 탭에서 Envelope를 <code>Log</code>(로그)로 두면 클래식 명기 컴프레서와 유사하게 압축이 매끄럽게 풀린다.</li>
   </ul>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 해 보기: Attack과 Release가 파형을 바꾸는 순간 포착하기">
+<PracticeBox mode="solo" title="혼자 실습: Attack과 Release에 따른 파형 변화 관찰">
   <ol>
-    <li>위 <strong>컴프레서 시뮬레이터</strong>에서 <code>소리 들어보기</code>를 켜고 <code>Threshold -24dB, Ratio 6:1</code>로 맞춘 뒤, <code>Attack</code>을 <code>0.5ms</code>와 <code>60ms</code>로 번갈아 바꿔 보세요. <code>60ms</code>일 때 외침의 첫 머리가 뾰족하게 살아남는 파형 차이를 관찰하세요.</li>
-    <li>이번에는 <code>Release</code>를 <code>1000ms(1초)</code>로 끝까지 늘려 보세요. 큰 외침이 끝난 뒤에도 빨간 GR 막대가 미처 올라가지 못해 뒤따르는 조용한 구간까지 억울하게 눌리는 현상을 확인해 보세요.</li>
+    <li>컴프레서 시뮬레이터에서 <code>소리 들어보기</code>를 켜고 <code>Threshold -24dB, Ratio 6:1</code>로 설정한다. <code>Attack</code>을 <code>0.5ms</code>와 <code>60ms</code>로 번갈아 바꾼다. <code>60ms</code>에서 외침의 첫머리가 뾰족하게 남는 파형 차이를 관찰한다.</li>
+    <li><code>Release</code>를 <code>1000ms(1초)</code>로 늘린다. 큰 외침이 끝난 뒤에도 빨간 GR 막대가 복귀하지 못해 이어지는 조용한 구간까지 눌리는 현상을 확인한다.</li>
   </ol>
 </PracticeBox>
 
 <PracticeBox mode="leader" title="팀장과 함께: 설교 마이크 Bypass 전·후 음량 매칭 테스트">
   <ol>
-    <li>사운드체크 때 설교 채널에 <code>Ratio 3:1, Attack 15ms, Release 120ms, Soft Knee</code>를 세팅하고 평상시 목소리보다 크게 말씀하실 때 GR이 <code>3~5dB</code> 뜨도록 <code>Threshold</code>를 내려 보세요.</li>
-    <li><code>COMP ON/OFF</code> 버튼을 번갈아 눌렀을 때 평상시 평균 음량이 갑자기 확 커지지 않도록 <code>M.Gain</code>을 <code>+1~+2dB</code> 내외로 절제해 맞추고 하울링 여유를 함께 점검해 보세요.</li>
+    <li>사운드체크 때 설교 채널에 <code>Ratio 3:1, Attack 15ms, Release 120ms, Soft Knee</code>를 설정한다. 설교자가 평상시보다 크게 말할 때 GR이 <code>3~5dB</code> 나타나도록 <code>Threshold</code>를 낮춘다.</li>
+    <li><code>COMP ON/OFF</code> 버튼을 번갈아 눌러 평상시 평균 음량이 크게 달라지지 않도록 <code>M.Gain</code>을 <code>+1~+2dB</code> 내외로 맞춘다. 하울링 여유도 함께 점검한다.</li>
   </ol>
 </PracticeBox>
 
@@ -166,7 +168,7 @@ import CompressorLabSimulator from '../../../components/simulators/CompressorLab
   client:visible
   questions={[
     {
-      question: '컴프레서의 Threshold가 -20dB이고 Ratio가 4:1일 때, 순간적으로 -8dB(기준선보다 12dB 초과)의 큰 외침이 들어오면 이론상 몇 dB로 눌려 출력되나요? (Make-up Gain 0dB 가정)',
+      question: '컴프레서의 Threshold가 -20dB, Ratio가 4:1일 때 -8dB(기준선보다 12dB 초과)의 큰 외침이 들어오면 이론상 출력 레벨은? (Make-up Gain 0dB 가정)',
       options: [
         '-20 dB (기준선에서 완전 차단)',
         '-17 dB (초과분 12dB가 3dB로 줄어 총 9dB 감쇠)',
@@ -174,10 +176,10 @@ import CompressorLabSimulator from '../../../components/simulators/CompressorLab
         '-4 dB (오히려 증폭됨)',
       ],
       answerIndex: 1,
-      explanation: '-20dB 기준선을 12dB 넘었으므로 4:1 비율을 적용하면 초과분이 12 ÷ 4 = 3dB만 남습니다. 따라서 출력은 -20 + 3 = -17dB가 되며, Gain Reduction(GR)은 9dB입니다.',
+      explanation: '-20dB 기준선을 12dB 초과했으므로 4:1 비율을 적용하면 초과분은 12 ÷ 4 = 3dB가 된다. 출력은 -20 + 3 = -17dB이고, Gain Reduction(GR)은 9dB다.',
     },
     {
-      question: '설교나 보컬에 컴프레서를 걸었는데 자음(‘ㄱ, ㄷ, ㅂ’) 첫 발음이 먹먹하게 짓눌리고 목소리가 힘없이 뒤로 밀려난다면 어떤 파라미터를 어떻게 조절해야 할까요?',
+      question: '설교나 보컬에 컴프레서를 걸었을 때 자음(‘ㄱ, ㄷ, ㅂ’) 첫 발음이 먹먹하게 눌리고 목소리가 뒤로 물러나는 경우 조절할 파라미터와 방법은?',
       options: [
         'Attack 시간이 너무 빠르므로(예: 0.5ms) 12~20ms 정도로 늦춰 첫 자음 어택이 통과할 시간을 준다.',
         'Ratio를 20:1로 높인다.',
@@ -185,7 +187,7 @@ import CompressorLabSimulator from '../../../components/simulators/CompressorLab
         'Release를 1000ms로 최대한 늘린다.',
       ],
       answerIndex: 0,
-      explanation: 'Attack이 너무 빠르면 단어의 명료도를 결정하는 초기 자음 트랜지언트까지 즉시 깎아 버립니다. Attack을 10~20ms로 여유 있게 주면 또렷한 발음과 안정된 음량을 동시에 얻을 수 있습니다.',
+      explanation: 'Attack이 너무 빠르면 단어의 명료도를 결정하는 초기 자음 트랜지언트까지 즉시 압축된다. Attack을 10~20ms로 두면 또렷한 발음과 안정된 음량을 함께 얻는다.',
     },
     {
       question: '라이브 예배당에서 컴프레서의 Threshold를 너무 낮추고 Make-up Gain을 +10dB처럼 과하게 올렸을 때 발생하는 가장 위험한 부작용은?',
@@ -196,10 +198,10 @@ import CompressorLabSimulator from '../../../components/simulators/CompressorLab
         '믹서의 Scene 저장이 초기화된다.',
       ],
       answerIndex: 1,
-      explanation: '신호가 멈추면 GR은 0dB로 복귀하지만 Make-up Gain(+10dB)은 상시 켜져 있어 채널 페이더를 10dB 확 밀어 올린 것과 똑같은 하울링 폭탄이 됩니다.',
+      explanation: '신호가 멈추면 GR은 0dB로 복귀하지만 Make-up Gain(+10dB)은 계속 적용된다. 이는 채널 페이더를 10dB 올린 것과 같으며 하울링을 일으킨다.',
     },
     {
-      question: '일반적인 교회 예배 환경에서 설교 및 찬양 리드 보컬 채널의 가장 자연스럽고 안전한 목표 Gain Reduction(GR) 범위는?',
+      question: '일반적인 교회 예배 환경에서 설교 및 찬양 리드 보컬 채널의 목표 Gain Reduction(GR) 범위는?',
       options: [
         '항상 -15dB ~ -20dB 이상 고정',
         '평상시 0~2dB, 강조 외침이나 후렴 고음 피크 시 3~6dB 내외',
@@ -207,7 +209,7 @@ import CompressorLabSimulator from '../../../components/simulators/CompressorLab
         '문장 사이 쉼표에서도 항상 -10dB 유지',
       ],
       answerIndex: 1,
-      explanation: '평소에는 원음의 자연스러운 호흡을 살리고 큰 피크에서 3~6dB 정도 부드럽게 감싸 준 뒤 쉼표에 즉시 0dB로 복귀하는 세팅이 가장 투명하고 안전합니다.',
+      explanation: '평상시에는 원음의 자연스러운 호흡을 유지하고, 큰 피크에서 3~6dB 정도 압축한 뒤 쉼표에서 즉시 0dB로 복귀하는 설정이 가장 투명하고 안전하다.',
     },
   ]}
 />

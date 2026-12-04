@@ -26,7 +26,7 @@ export default function GlossaryExplorer() {
       new CustomEvent('modu-sound:ask-ai', {
         detail: {
           mode: 'tutor',
-          prompt: `‘${term} (${en})’ 용어를 초보 교회 음향 봉사자도 단번에 감이 오도록 쉬운 비유와 베링거 X32 적용 예시로 설명해 주세요.`,
+          prompt: `‘${term} (${en})’ 용어의 정의와 원리를 베링거 X32 적용 예시와 함께 설명해 주세요.`,
           selectedText: `${term} (${en})`,
         },
       }),
@@ -81,14 +81,14 @@ export default function GlossaryExplorer() {
       </div>
 
       <p className="mb-4 text-xs text-[var(--ink-muted)]">
-        총 <strong className="font-mono-num text-[var(--ink)]">{filtered.length}</strong>개의 용어가 표시됩니다.
+        총 <strong className="font-mono-num text-[var(--ink)]">{filtered.length}</strong>개의 용어가 표시된다.
       </p>
 
       {/* 용어 카드 그리드 */}
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-10 text-center">
-          <p className="m-0 text-sm font-semibold text-[var(--ink)]">검색어와 일치하는 용어가 없습니다.</p>
-          <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">다른 키워드로 찾거나 AI 음향 팀장에게 직접 물어보세요.</p>
+          <p className="m-0 text-sm font-semibold text-[var(--ink)]">검색어와 일치하는 용어가 없다.</p>
+          <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">다른 키워드로 검색하거나 AI 음향 팀장에게 질문한다.</p>
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">

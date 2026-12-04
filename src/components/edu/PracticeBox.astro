@@ -6,7 +6,7 @@ interface Props {
 
 const { mode, title } = Astro.props;
 const isSolo = mode === 'solo';
-const heading = title || (isSolo ? '혼자 해 보기 (예배 전·주중 연습)' : '팀장과 함께 (현장 실습)');
+const heading = title || (isSolo ? '혼자 연습 (예배 전·주중)' : '팀장과 함께 (현장 실습)');
 ---
 
 <aside

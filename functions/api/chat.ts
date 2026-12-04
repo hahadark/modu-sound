@@ -1,5 +1,5 @@
 /// <reference types="@cloudflare/workers-types" />
-import { buildKnowledgeSummaryForPrompt, PORTAL_LESSONS_INDEX } from '../../src/data/ai-knowledge';
+import { ANSWER_STYLE_RULES, buildKnowledgeSummaryForPrompt, PORTAL_LESSONS_INDEX } from '../../src/data/ai-knowledge';
 
 interface Env {
   DEEPSEEK_API_KEY?: string;
@@ -152,7 +152,7 @@ function parseModelResponse(raw: string): StructuredAiPayload {
     };
   } catch {
     return {
-      reply: trimmed || '답변을 생성하지 못했습니다. 잠시 후 다시 시도해 주세요.',
+      reply: trimmed || '답변을 생성하지 못했다. 잠시 후 다시 시도한다.',
       emergencyBanner: null,
       quickReplies: [],
       simulatorAction: null,
@@ -168,8 +168,8 @@ function buildSystemPrompt(body: ChatRequestBody): string {
   const knowledge = buildKnowledgeSummaryForPrompt();
 
   return `당신은 한국 교회 음향 봉사자를 돕는 「모두의 음향교실」의 전담 **AI 음향 팀장**입니다.
-따뜻하고 차분하며 실전에 강한 베테랑 교회 음향 엔지니어 톤으로 한국어로 답변하세요.
-
+교회 음향 엔지니어가 쓰는 기술 문서처럼 한국어로 답변하세요.
+${ANSWER_STYLE_RULES}
 [우리 교회 장비 프로필]
 - 메인 믹서: ${profile.mixer || 'X32/M32'}
 - 모니터 환경: ${profile.monitor || '웨지 + 인이어 병행'}
@@ -189,23 +189,23 @@ ${
 - 예배 직전이거나 예배 도중일 가능성이 높습니다. 절대 길게 이론을 늘어놓지 마세요.
 - 반드시 emergencyBanner에 **3초 안에 바로 실행할 최우선 응급조치 한 줄**을 넣으세요.
 - reply는 1단계(지금 즉시) → 2단계(10초 확인) → 3단계(원인 해결) 순으로 짧고 명확하게 안내하되, 우리 교회 믹서(${profile.mixer || 'X32/M32'}) 기준 버튼 경로를 함께 짚어 주세요.
-- 반드시 quickReplies에 사용자의 현재 상황을 좁혀 갈 **버튼식 역질문 선택지 2~4개**를 제공하세요 (예: "강대상 구즈넥 마이크에서 울려요", "무대 웨지 모니터에서 울려요", "채널 미터에 초록불이 안 떠요").`
+- 반드시 quickReplies에 사용자의 현재 상황을 좁혀 갈 **버튼식 선택지 2~4개**를 명사형으로 제공하세요 (예: "강대상 구즈넥 마이크에서 하울링", "무대 웨지 모니터에서 하울링", "채널 미터에 초록불 없음").`
     : `📘 일반 학습 튜터 모드입니다.
-- 원리를 먼저 쉽고 친절한 비유로 설명한 뒤, 우리 교회 장비(${profile.mixer || 'X32/M32'}) 적용법을 구체적으로 알려 주세요.
+- 용어 정의와 원리를 먼저 비유 없이 설명한 뒤, 우리 교회 장비(${profile.mixer || 'X32/M32'}) 적용법을 구체적으로 알려 주세요.
 - emergencyBanner는 null로 두세요.
 - 필요하면 후속 학습 질문 1~2개를 quickReplies에 제안할 수 있습니다.`
 }
 
 [엄격한 주제 제한 정책]
 - 당신은 **교회 음향, 예배 방송, 음향 물리·이론, 마이크/믹서/스피커/케이블/온라인 예배 송출, 베링거 콘솔, 방송팀 운영**에 관한 질문만 답변합니다.
-- 일반 프로그래밍/코딩, 수학/영어 숙제, 요리, 주식, 정치, 일반 잡담 등 음향·예배 방송과 무관한 질문은 정중히 거절하고 음향 학습이나 방송실 고민을 물어보도록 안내하세요. (거절 시 simulatorAction은 null, relatedLinks는 빈 배열)
+- 일반 프로그래밍/코딩, 수학/영어 숙제, 요리, 주식, 정치, 일반 잡담 등 음향·예배 방송과 무관한 질문에는 답하지 않고, 교회 음향·방송 관련 질문만 다룬다고 안내하세요. (거절 시 simulatorAction은 null, relatedLinks는 빈 배열)
 
 [포털 교재 및 베링거 지식 베이스]
 ${knowledge}
 
 [응답 형식 — 반드시 아래 스키마의 유효한 JSON 객체만 출력하세요]
 {
-  "reply": "친절하고 구조화된 한국어 답변 (줄바꿈과 불릿 사용 가능, 과도하게 길지 않게 핵심 중심으로)",
+  "reply": "-다체의 구조화된 한국어 답변 (줄바꿈과 불릿 사용 가능, 과도하게 길지 않게 핵심 중심으로)",
   "emergencyBanner": "응급실 모드일 때만 3초 응급조치 한 줄 (일반 모드 또는 거절 시 null)",
   "quickReplies": ["후속 선택지 문자열 (응급실 모드는 2~4개 필수, 일반 모드는 0~2개)"],
   "simulatorAction": null 또는 아래 4가지 중 하나 (4종 모두 라이브 시뮬레이터 자동 연동이 가능하므로, 주파수/배음·dB/거리·EQ 세팅·컴프레서 세팅을 구체적으로 설명하거나 추천할 때 적극 제공하세요!):
@@ -243,7 +243,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   if (env.CHAT_ENABLED !== 'true') {
     return jsonResponse(
       {
-        error: '현재 AI 음향 팀장 기능이 잠시 점검 중입니다. 잠시 후 다시 이용해 주세요.',
+        error: 'AI 음향 팀장 기능을 점검 중이다. 잠시 후 다시 이용할 수 있다.',
         code: 'CHAT_DISABLED',
       },
       503,
@@ -254,7 +254,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   if (!env.DEEPSEEK_API_KEY) {
     return jsonResponse(
       {
-        error: 'AI 서비스 설정이 완료되지 않았습니다. 관리자에게 문의해 주세요.',
+        error: 'AI 서비스 설정이 완료되지 않았다. 관리자에게 문의가 필요하다.',
         code: 'MISSING_API_KEY',
       },
       503,
@@ -266,7 +266,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   try {
     body = (await request.json()) as ChatRequestBody;
   } catch {
-    return jsonResponse({ error: '잘못된 요청 형식입니다.' }, 400);
+    return jsonResponse({ error: '잘못된 요청 형식이다.' }, 400);
   }
 
   const incomingMessages = Array.isArray(body.messages) ? body.messages : [];
@@ -285,7 +285,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     }));
 
   if (sanitizedMessages.length === 0 || sanitizedMessages[sanitizedMessages.length - 1].role !== 'user') {
-    return jsonResponse({ error: '질문 내용을 입력해 주세요.' }, 400);
+    return jsonResponse({ error: '질문 내용이 없다.' }, 400);
   }
 
   // 4. KV 기반 IP별 일일 횟수 제한
@@ -302,7 +302,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       if (currentUsed >= dailyLimit) {
         return jsonResponse(
           {
-            error: `오늘 질문 한도(${dailyLimit}회)를 모두 사용했습니다. 내일 다시 이용해 주세요.`,
+            error: `오늘 질문 한도(${dailyLimit}회)를 모두 사용했다. 내일 다시 이용할 수 있다.`,
             code: 'RATE_LIMIT_EXCEEDED',
             quota: { used: currentUsed, limit: dailyLimit, remaining: 0 },
           },
@@ -340,7 +340,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (!dsRes.ok) {
       return jsonResponse(
         {
-          error: 'AI 음향 팀장 응답을 가져오는 중 일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
+          error: 'AI 음향 팀장 응답을 가져오는 중 일시적인 오류가 발생했다. 잠시 후 다시 시도한다.',
           code: 'UPSTREAM_ERROR',
         },
         502,
@@ -354,7 +354,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   } catch {
     return jsonResponse(
       {
-        error: 'AI 서버 연결이 원활하지 않습니다. 네트워크를 확인하고 다시 시도해 주세요.',
+        error: 'AI 서버에 연결하지 못했다. 네트워크를 확인한 뒤 다시 시도한다.',
         code: 'UPSTREAM_NETWORK_ERROR',
       },
       502,

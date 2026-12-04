@@ -169,9 +169,9 @@ export default function SearchModal() {
         <div className="max-h-[60vh] overflow-y-auto p-2">
           {results.length === 0 ? (
             <div className="p-6 text-center">
-              <p className="m-0 text-sm font-semibold text-[var(--ink)]">일치하는 검색 결과가 없습니다.</p>
+              <p className="m-0 text-sm font-semibold text-[var(--ink)]">일치하는 검색 결과가 없다.</p>
               <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-                ‘{query}’에 대해 AI 음향 팀장에게 바로 물어보시겠어요?
+                ‘{query}’에 대해 AI 음향 팀장에게 질문할 수 있다.
               </p>
               <button
                 type="button"

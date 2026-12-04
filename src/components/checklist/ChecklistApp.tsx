@@ -49,7 +49,7 @@ export default function ChecklistApp() {
             {doneItems} / {totalItems} 점검 완료
           </div>
           <span className="text-xs text-[var(--ink-muted)] hidden sm:inline">
-            주일마다 체크하거나 A4로 인쇄해 방송실 콘솔 옆에 붙여 두세요.
+            주일마다 화면에서 체크하거나 A4로 인쇄해 방송실 콘솔 옆에 붙여 둔다.
           </span>
         </div>
 

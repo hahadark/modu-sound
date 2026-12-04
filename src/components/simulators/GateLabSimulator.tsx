@@ -30,7 +30,7 @@ const PRESETS: GatePreset[] = [
     rangeDb: 18,
     holdMs: 85,
     releaseMs: 220,
-    note: '타격 순간에는 즉시 열리고(OPEN), Hold 85ms 동안 울림을 지킨 뒤 배경 심벌 블리드만 -18dB 자연스럽게 낮춥니다.',
+    note: '타격 순간에 즉시 열린다(OPEN). Hold 85ms 동안 울림을 유지한 뒤 배경 심벌 블리드만 -18dB 낮춘다.',
   },
   {
     id: 'sermon-exp2',
@@ -41,7 +41,7 @@ const PRESETS: GatePreset[] = [
     rangeDb: 12,
     holdMs: 140,
     releaseMs: 320,
-    note: '문을 쾅 닫는 Gate 대신 완만한 Expander(1:2)와 Range 12dB를 써서 말머리·숨소리가 잘리지 않고 에어컨 잡음만 조용히 내려갑니다.',
+    note: 'Gate 대신 완만한 Expander(1:2)와 Range 12dB를 사용한다. 말머리·숨소리는 잘리지 않고 에어컨 잡음만 내려간다.',
   },
   {
     id: 'vocal-exp3',
@@ -52,7 +52,7 @@ const PRESETS: GatePreset[] = [
     rangeDb: 15,
     holdMs: 110,
     releaseMs: 250,
-    note: '노래하지 않는 간주 구간에 드럼·웨지 소리가 보컬 마이크로 새어 들어오는 양을 매끄럽게 줄여 줍니다.',
+    note: '노래하지 않는 간주 구간에 드럼·웨지 소리가 보컬 마이크로 새어 들어오는 양을 줄인다.',
   },
   {
     id: 'bad-chatter',
@@ -63,7 +63,7 @@ const PRESETS: GatePreset[] = [
     rangeDb: 60,
     holdMs: 15,
     releaseMs: 60,
-    note: 'Threshold가 너무 높고 Range가 60dB(완전 무음)라서 작은 말끝이 뚝뚝 잘리고 배경 공기가 확 켜졌다 꺼지는 최악의 세팅입니다!',
+    note: 'Threshold가 너무 높고 Range가 60dB(완전 무음)인 세팅이다. 작은 말끝이 잘린다. 배경 공기음이 켜졌다 꺼지기를 반복한다.',
   },
 ];
 
@@ -538,18 +538,18 @@ export default function GateLabSimulator() {
       ? {
           badge: '자연스러운 감쇠 (권장 Range 8~15dB)',
           tone: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-          desc: '배경 잡음을 충분히 낮추면서도 공간 공기감이 뚝 끊기지 않아 예배 중 게이트가 걸린 티가 전혀 나지 않습니다.',
+          desc: '배경 잡음을 충분히 낮추면서 공간의 공기감은 끊기지 않는다. 예배 중 게이트 동작이 드러나지 않는다.',
         }
       : rangeDb <= 30
         ? {
             badge: '드럼·타악기 정리 구간 (Range 16~30dB)',
             tone: 'border-[var(--accent)]/40 bg-[var(--accent-soft)] text-[var(--accent)]',
-            desc: '드럼 탐·킥 여운 정리에 적합합니다. 단, 설교나 보컬 마이크에는 말끝이 어색해질 수 있으니 주의하세요.',
+            desc: '드럼 탐·킥 여운 정리에 적합하다. 설교나 보컬 마이크에 쓰면 말끝이 어색해질 수 있다.',
           }
         : {
-            badge: `⚠️ 과도한 완전 차단 주의 (Range ${rangeDb}dB)`,
+            badge: `과도한 완전 차단 주의 (Range ${rangeDb}dB)`,
             tone: 'border-rose-500/50 bg-[var(--danger-soft)] text-[var(--danger)]',
-            desc: '게이트가 닫힐 때 완전 무음(-60dB)으로 떨어져, 문이 열릴 때마다 ‘쉭!’ 하는 배경 소음이 확 튀어나오는 부자연스러운 단절감이 발생합니다!',
+            desc: '게이트가 닫힐 때 완전 무음(-60dB)으로 떨어진다. 다시 열릴 때마다 배경 소음이 갑자기 나타나 소리가 부자연스럽게 끊겨 들린다.',
           };
 
   return (
@@ -568,7 +568,7 @@ export default function GateLabSimulator() {
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">노이즈 게이트 &amp; 익스팬더 체험기</h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            OPEN / CLOSED 상태 LED와 Range(감쇠 깊이) 설정에 따라 무대 잡음이 얼마나 자연스럽게 정리되는지 확인하세요.
+            OPEN / CLOSED 상태 LED와 Range(감쇠 깊이) 설정에 따라 무대 잡음이 정리되는 정도를 확인한다.
           </p>
         </div>
 
@@ -935,7 +935,7 @@ export default function GateLabSimulator() {
       <div className="rounded-xl bg-[var(--surface-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--ink)]">
         <strong className="text-[var(--accent)]">세팅 해설:</strong>{' '}
         {currentPresetNote ??
-          '사용자 정의 세팅입니다. 설교 마이크 입력 상황에서 나쁜 예(Range 60dB, 높은 Threshold)와 안전 세팅(EXP 1:2, Range 12dB)의 말끝 차이를 비교해 보세요.'}
+          '사용자 정의 세팅이다. 설교 마이크 입력 상황에서 나쁜 예(Range 60dB, 높은 Threshold)와 안전 세팅(EXP 1:2, Range 12dB)의 말끝 차이를 비교한다.'}
       </div>
     </div>
   );

@@ -208,7 +208,7 @@ interface MissionCtx {
 
 const MISSIONS: { title: string; hint: string; check: (c: MissionCtx) => boolean }[] = [
   {
-    title: 'Sends on Fader로 인도자 모니터(웨지1)에 피아노 올려주기',
+    title: 'Sends on Fader로 인도자 모니터(웨지1)에 피아노 올리기',
     hint: '웨지1 선택 → SENDS ON FADER 켜기 → 피아노 페이더를 -10dB 이상으로 → SOF 다시 끄기',
     check: (c) => c.flags.sofPiano && c.state.channels[4].sends[0] >= -10 && !c.sof,
   },
@@ -222,7 +222,7 @@ const MISSIONS: { title: string; hint: string; check: (c: MissionCtx) => boolean
       c.savedSunday.channels[0].hpfFreq <= 105,
   },
   {
-    title: '구즈넥 콘덴서에 48V를 “팝 노이즈 없이” 넣기',
+    title: '구즈넥 콘덴서에 팝 노이즈 없이 48V 넣기',
     hint: '“03 리허설 초기화” 상태에서: Ch1 MUTE → 48V 켜기 → MUTE 해제',
     check: (c) => c.flags.safePhantom && c.state.channels[0].phantom && !c.state.channels[0].mute,
   },
@@ -244,8 +244,8 @@ const MISSIONS: { title: string; hint: string; check: (c: MissionCtx) => boolean
     },
   },
   {
-    title: '설교 전환: DCA로 악기 전체 내리기 (설교는 살려 두기)',
-    hint: 'DCA 3(악기)을 -20dB 이하로 내리거나 DCA MUTE. 설교 채널과 DCA 1·4는 열려 있어야 합니다.',
+    title: '설교 전환: DCA로 악기 전체 내리기 (설교 채널은 유지)',
+    hint: 'DCA 3(악기)을 -20dB 이하로 내리거나 DCA MUTE. 설교 채널과 DCA 1·4는 열려 있어야 한다.',
     check: (c) =>
       (c.state.dca[2].mute || c.state.dca[2].fader <= -20) &&
       !c.state.channels[0].mute &&
@@ -400,7 +400,7 @@ export default function X32ConsoleSimulator() {
   const [safeSermon, setSafeSermon] = useState(false);
   const [flags, setFlags] = useState<MissionFlags>({ sofPiano: false, safePhantom: false, savedSunday: false });
   const [done, setDone] = useState<boolean[]>(() => MISSIONS.map(() => false));
-  const [message, setMessage] = useState('Ch1을 SELECT하고 노브를 움직여 보세요. 아래 미션 5개가 자동 채점됩니다.');
+  const [message, setMessage] = useState('Ch1을 SELECT한 뒤 노브를 조작한다. 아래 미션 5개는 자동 채점된다.');
   const [tick, setTick] = useState(0);
 
   // 저장된 Scene 복원
@@ -496,9 +496,9 @@ export default function X32ConsoleSimulator() {
     patchChannel(selected, { phantom: next });
     if (selected === 0 && next) setFlags((f) => ({ ...f, safePhantom: ch.mute }));
     if (!ch.mute) {
-      setMessage('⚠ 퍽! MUTE 없이 48V를 전환했습니다. 실제 현장에서는 스피커에 충격음이 납니다. MUTE → 48V → 해제 순서!');
+      setMessage('경고: MUTE 없이 48V를 전환했다. 실제 현장에서는 스피커에 충격음이 난다. 순서는 MUTE → 48V → 해제이다.');
     } else {
-      setMessage('좋습니다. MUTE 상태에서 48V를 전환했습니다. 몇 초 안정된 뒤 MUTE를 해제하세요.');
+      setMessage('MUTE 상태에서 48V를 전환했다. 몇 초 안정된 뒤 MUTE를 해제한다.');
     }
   };
 
@@ -525,7 +525,7 @@ export default function X32ConsoleSimulator() {
     if (!safeSermon) setFlags((f) => ({ ...f, safePhantom: false }));
     setMessage(
       `Scene 불러오기: ${SCENES.find((s) => s.id === id)?.label}${
-        safeSermon ? ' — Recall Safe: Ch1 설교 채널은 그대로 유지했습니다.' : ''
+        safeSermon ? ' — Recall Safe: Ch1 설교 채널은 그대로 유지했다.' : ''
       }`,
     );
   };
@@ -540,7 +540,7 @@ export default function X32ConsoleSimulator() {
     setSafeSermon(false);
     setFlags({ sofPiano: false, safePhantom: false, savedSunday: false });
     setDone(MISSIONS.map(() => false));
-    setMessage('트레이너를 처음 상태로 되돌렸습니다.');
+    setMessage('트레이너를 처음 상태로 되돌렸다.');
     try {
       window.localStorage.removeItem(STORAGE_KEY);
     } catch {
@@ -566,7 +566,7 @@ export default function X32ConsoleSimulator() {
             <h3 style={{ margin: 0 }} className="m-0 text-lg font-bold">베링거 X32 가상 콘솔</h3>
           </div>
           <div className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            학습용 모형입니다(8채널 · 4버스 · 4 DCA). 소리는 나지 않으며 미터는 신호를 흉내 냅니다.
+            학습용 모형이다(8채널 · 4버스 · 4 DCA). 소리는 나지 않으며 미터는 신호를 모사한다.
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -609,7 +609,7 @@ export default function X32ConsoleSimulator() {
             </div>
             <Param label="Low Cut" min={20} max={400} step={5} value={ch.hpfFreq} display={`${ch.hpfFreq} Hz`} onChange={(v) => patchChannel(selected, { hpfFreq: v })} />
             {info.condenser && !ch.phantom && (
-              <div className="m-0 text-[11px] font-semibold text-[var(--danger)]">콘덴서 마이크: 48V가 꺼져 있어 신호가 없습니다.</div>
+              <div className="m-0 text-[11px] font-semibold text-[var(--danger)]">콘덴서 마이크: 48V가 꺼져 있어 신호가 없다.</div>
             )}
           </Panel>
 
@@ -617,7 +617,7 @@ export default function X32ConsoleSimulator() {
             <Toggle on={ch.gateOn} onClick={() => patchChannel(selected, { gateOn: !ch.gateOn })}>GATE {ch.gateOn ? 'ON' : 'OFF'}</Toggle>
             <Param label="Threshold" min={-80} max={0} value={ch.gateThr} display={`${ch.gateThr} dB`} onChange={(v) => patchChannel(selected, { gateThr: v })} />
             <div className="m-0 text-[11px] text-[var(--ink-muted)]">
-              {ch.gateOn && signals[selected].input < ch.gateThr ? '● 게이트 닫힘 — 신호가 문턱 아래' : '문턱보다 작은 신호를 닫습니다.'}
+              {ch.gateOn && signals[selected].input < ch.gateThr ? '● 게이트 닫힘 — 신호가 문턱 아래' : '문턱보다 작은 신호를 닫는다.'}
             </div>
           </Panel>
 
@@ -842,7 +842,7 @@ export default function X32ConsoleSimulator() {
           </div>
           {doneCount === MISSIONS.length && (
             <div className="m-0 mt-2 rounded-lg bg-[var(--accent-soft)] px-3 py-2 text-xs font-bold text-[var(--accent)]">
-              🎉 모든 미션 완료! 이제 실제 콘솔 앞에서 같은 순서로 연습해 보세요.
+              모든 미션 완료. 실제 콘솔에서도 같은 순서로 연습한다.
             </div>
           )}
         </div>

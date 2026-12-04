@@ -3,16 +3,16 @@ id: 'm6-01'
 moduleId: 'm6'
 order: 29
 title: '온라인 유튜브 송출 믹스 설계'
-subtitle: '예배당 소리를 그대로 보내면 왜 답답할까?'
+subtitle: '예배당 믹스와 온라인 송출 믹스의 차이'
 duration: '28분'
-summary: '생소리(드럼·앰프)가 빠지는 온라인 방송의 특성, Post-Fader 전용 Broadcast Bus 구성, 목표 음량(-14 LUFS)과 리미터·엠비언스 마이크 활용을 배웁니다.'
+summary: '생소리(드럼·앰프)가 들어가지 않는 온라인 방송의 특성, Post-Fader 전용 Broadcast Bus 구성, 목표 음량(-14 LUFS), 리미터와 앰비언스 마이크 활용을 다룬다.'
 behringerFocus: 'X32 Post-Fader Stereo Broadcast Bus + Precision Limiter 인서트'
 simulatorIds: ['compressor-lab']
 learningGoals:
   - '예배당 현장 소리(FOH)와 유튜브 온라인 방송 소리의 물리적 구조 차이를 설명할 수 있다.'
-  - 'Matrix(Main LR 복사) 방식과 Post-Fader 전용 Broadcast Bus 방식의 결정적 차이를 구분하고 구성할 수 있다.'
-  - '유튜브 권장 음량 기준인 -14 LUFS와 트루 피크(-1.0 dBTP)의 의미를 이해하고 X32 Precision Limiter를 세팅할 수 있다.'
-  - '본당 하울링 없이 회중의 현장감을 살려 주는 앰비언스(회중) 마이크 배치·라우팅 원칙을 적용할 수 있다.'
+  - 'Matrix(Main LR 복사) 방식과 Post-Fader 전용 Broadcast Bus 방식의 차이를 구분하고 구성할 수 있다.'
+  - '유튜브 권장 음량 기준인 -14 LUFS와 트루 피크(-1.0 dBTP)의 의미를 설명하고 X32 Precision Limiter를 세팅할 수 있다.'
+  - '본당 하울링 없이 회중의 현장감을 전달하는 앰비언스(회중) 마이크의 배치·라우팅 원칙을 적용할 수 있다.'
 ---
 
 import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
@@ -22,17 +22,25 @@ import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 import CompressorLabSimulator from '../../../components/simulators/CompressorLabSimulator.tsx';
 
-## 1. “본당은 완벽한데, 유튜브는 왜 소리가 이상할까요?”
+## 1. 본당 소리와 유튜브 송출 소리의 차이
 
-주일 예배가 끝나고 방송실로 가장 자주 들어오는 질문 중 하나가 바로 이것입니다.
+주일 예배 후 방송실에 자주 들어오는 문의는 다음과 같다.
 
-> *“조정실에서는 드럼도 빵빵하고 피아노와 보컬 밸런스도 딱 좋았는데, 집에 가서 유튜브를 켜 보니 드럼은 아예 안 들리고, 설교는 스마트폰 볼륨을 끝까지 올려도 모기 소리처럼 작아요.”*
+> 조정실에서는 드럼 소리가 충분하고 피아노와 보컬 밸런스도 맞았다. 그러나 유튜브에서는 드럼이 들리지 않고, 설교는 스마트폰 볼륨을 끝까지 올려도 작게 들린다.
 
-왜 이런 일이 생길까요? **현장 예배당(FOH)에서 우리가 듣는 소리**와 **유튜브 방송으로 나가는 소리**는 출발점 자체가 완전히 다르기 때문입니다.
+원인은 현장 예배당(FOH)에서 듣는 소리와 유튜브 방송으로 나가는 소리의 출발점이 다르다는 데 있다.
 
-예배당 안에서는 스피커에서 나오는 소리뿐만 아니라 무대 위 드럼의 생소리(Stage Volume), 일렉·베이스 앰프에서 직접 뿜어져 나오는 소리, 그리고 성도들이 함께 부르는 회중 찬양과 예배당 천장의 자연 잔향이 한꺼번에 우리 귀로 들어옵니다. 그래서 중소형 교회일수록 엔지니어는 드럼이나 기타 앰프 채널 페이더를 아주 낮게 열거나 거의 내린 상태로 본당 밸런스를 맞춥니다.
+예배당 안에서는 다음 소리가 함께 귀에 들어온다.
 
-하지만 **유튜브 송출 케이블 속에는 무대의 생소리가 단 1%도 들어가지 않습니다.** 오직 마이크와 라인 케이블로 믹서에 들어온 전기 신호만 담겨 나갑니다. 그 결과 본당 Main LR 소리를 그대로 유튜브로 복사하면, <strong>‘생소리가 컸던 악기는 사라지고, 보컬과 설교만 덩그러니 남은 건조한 소리’</strong>가 송출되는 것입니다.
+- 스피커에서 나오는 소리
+- 무대 위 드럼의 생소리(Stage Volume)
+- 일렉·베이스 앰프에서 직접 나오는 소리
+- 회중 찬양 소리
+- 예배당 천장의 자연 잔향
+
+이 때문에 중소형 교회일수록 엔지니어는 드럼이나 기타 앰프 채널 페이더를 매우 낮게 열거나 거의 내린 상태로 본당 밸런스를 맞춘다.
+
+유튜브 송출 케이블에는 무대의 생소리가 1%도 들어가지 않는다. 마이크와 라인 케이블로 믹서에 들어온 전기 신호만 전송된다. 따라서 본당 Main LR 소리를 그대로 유튜브로 복사하면 생소리가 컸던 악기는 들리지 않고 보컬과 설교만 남은 건조한 소리가 송출된다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
   <svg viewBox="0 0 700 280" class="w-full h-auto" role="img" aria-label="예배당 현장 FOH 소리와 유튜브 온라인 방송 소리의 구성 차이 비교">
@@ -50,109 +58,114 @@ import CompressorLabSimulator from '../../../components/simulators/CompressorLab
     <rect x="40" y="172" width="275" height="36" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
     <text x="177" y="194" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-muted)">회중 찬양 소리 + 예배당 자연 잔향</text>
 
-    <text x="177" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">→ 믹서에서 드럼·기타를 적게 올려도 꽉 참</text>
+    <text x="177" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">→ 믹서에서 드럼·기타를 적게 올려도 충분함</text>
 
     {/* 오른쪽: 온라인 방송 */}
     <rect x="365" y="18" width="315" height="244" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8" />
     <text x="522" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--danger)">유튜브 온라인 방송</text>
-    <text x="522" y="62" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">오직 믹서 출력 케이블 속 전기 신호만 전송</text>
+    <text x="522" y="62" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">믹서 출력 케이블의 전기 신호만 전송</text>
 
     <rect x="385" y="80" width="275" height="36" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
-    <text x="522" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">전용 Broadcast Bus (악기 보강 필수!)</text>
+    <text x="522" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">전용 Broadcast Bus (악기 보강 필요)</text>
 
     <rect x="385" y="126" width="275" height="36" rx="7" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1.2" stroke-dasharray="4 3" />
-    <text x="522" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">무대 생소리 0% (드럼·베이스 따로 안 올리면 실종)</text>
+    <text x="522" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">무대 생소리 0% (드럼·베이스는 따로 올려야 들림)</text>
 
     <rect x="385" y="172" width="275" height="36" rx="7" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.2" />
     <text x="522" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">앰비언스 마이크 + 리미터 (-14 LUFS 압축)</text>
 
-    <text x="522" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">→ 스마트폰 스피커 기준으로 촘촘하게 믹스!</text>
+    <text x="522" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">→ 스마트폰 스피커 기준으로 밀도 있게 믹스</text>
   </svg>
-  <figcaption>그림 6-1. 현장은 스피커 소리와 <Term client:visible id="stage-volume">스테이지 볼륨</Term>이 합쳐지지만, 유튜브는 믹서에서 내보낸 신호가 전부입니다.</figcaption>
+  <figcaption>그림 6-1. 현장 소리는 스피커 소리와 <Term client:visible id="stage-volume">스테이지 볼륨</Term>의 합이다. 유튜브 송출 소리는 믹서에서 내보낸 신호뿐이다.</figcaption>
 </figure>
 
 ---
 
-## 2. Matrix 복사 vs 전용 Broadcast Bus (Post-Fader)
+## 2. Matrix 복사와 전용 Broadcast Bus (Post-Fader)
 
-온라인 방송 출력을 만드는 방식은 크게 두 가지입니다. 우리 교회 규모와 인력에 따라 무엇이 다른지 정확히 비교해 봅시다.
+온라인 방송 출력을 만드는 방식은 두 가지다. 교회 규모와 인력에 따라 선택한다.
 
 | 구분 | 방식 A: Main LR → Matrix 복사 | 방식 B: 전용 Broadcast Mix Bus (권장) |
 | :--- | :--- | :--- |
-| **작동 원리** | 본당 Main LR 믹스를 그대로 복제해 방송실·PC로 보냄 | 스테레오 <Term client:visible id="mix-bus">믹스 버스</Term>(예: Bus 11-12)를 따로 만들어 각 채널 비율을 별도 지정 |
-| **장점** | 설정이 매우 단순하고 별도 관리가 거의 필요 없음 | 드럼·베이스·기타·앰비언스 마이크를 본당과 **완전히 독립 비율**로 보낼 수 있음 |
-| **단점** | 무대 생소리가 큰 교회에서는 유튜브에서 악기가 작거나 소리가 건조함 | 초기 세팅 시 Bus Sends를 한 번 잡아 두어야 함 |
-| **추천 교회** | 악기 없이 피아노+설교 위주 소형 교회, 방송 인력 1인 겸직 | **드럼·밴드가 있는 모든 교회**, 예배당 생소리가 큰 중·소형 교회 |
+| 작동 원리 | 본당 Main LR 믹스를 그대로 복제해 방송실·PC로 보냄 | 스테레오 <Term client:visible id="mix-bus">믹스 버스</Term>(예: Bus 11-12)를 따로 만들고 각 채널 비율을 별도 지정 |
+| 장점 | 설정이 단순하고 별도 관리가 거의 필요 없음 | 드럼·베이스·기타·앰비언스 마이크를 본당과 독립된 비율로 보낼 수 있음 |
+| 단점 | 무대 생소리가 큰 교회에서는 유튜브에서 악기가 작거나 소리가 건조함 | 초기 세팅 시 Bus Sends를 한 번 잡아 두어야 함 |
+| 추천 교회 | 악기 없이 피아노+설교 위주인 소형 교회, 방송 인력 1인 겸직 | 드럼·밴드가 있는 모든 교회, 예배당 생소리가 큰 중·소형 교회 |
 
-### 왜 ‘Pre-Fader’가 아니라 ‘Post-Fader’여야 할까요?
-<Term client:visible id="pre-post-fader">프리/포스트 페이더</Term> 선택은 방송 사고를 좌우하는 핵심 스위치입니다.
-- **Pre-Fader(모니터용):** 채널 페이더를 내려도 계속 나갑니다. 만약 방송 버스를 Pre-Fader로 두면, **본당에서 설교자 페이더를 내리거나 예배 전 마이크를 내려 두어도 유튜브로는 설교 전 사담이 그대로 송출**되는 대형 사고가 납니다!
-- **Post-Fader(방송·이펙트용):** 본당 채널 페이더와 Mute 상태를 그대로 따라갑니다. 설교가 끝나고 본당 페이더를 내리면 유튜브에서도 자연스럽게 페이드아웃되고, 본당에서 보컬을 올리면 방송도 함께 따라옵니다. 여기에 <strong>드럼·베이스·앰비언스 마이크만 Broadcast Bus 안에서 +3~+6dB 더 많이 보내 놓는(Offset)</strong> 것이 가장 안전하고 프로페셔널한 교회 방송 믹스입니다.
+### Pre-Fader와 Post-Fader의 선택
+<Term client:visible id="pre-post-fader">프리/포스트 페이더</Term> 선택은 방송 사고 발생 여부를 좌우한다.
+- Pre-Fader(모니터용): 채널 페이더를 내려도 신호가 계속 나간다. <strong>방송 버스를 Pre-Fader로 두면 본당에서 설교자 페이더를 내리거나 예배 전 마이크를 내려 두어도 설교 전 사담이 유튜브로 그대로 송출된다.</strong>
+- Post-Fader(방송·이펙트용): 본당 채널 페이더와 Mute 상태를 그대로 따른다. 설교 후 본당 페이더를 내리면 유튜브에서도 페이드아웃된다. 본당에서 보컬을 올리면 방송 쪽도 함께 올라간다.
 
-<PrincipleCard title="원클릭 안전장치: 본당 Mute가 유튜브도 지켜줍니다" tag="CORE DESIGN">
-  <p>전용 Broadcast Bus를 <strong>Post-Fader</strong>로 설정해 두면, 주일 예배 중 엔지니어가 본당 채널 페이더와 <Term client:visible id="mute-group">뮤트 그룹</Term>만 조작해도 유튜브에 마이크가 실수로 켜져 나가는 사고를 원천 차단할 수 있습니다.</p>
-  <p>특히 설교 전 찬양팀 마이크를 Mute Group으로 닫을 때 방송 버스까지 자동으로 함께 닫히므로 1인 봉사 체제에서도 안전합니다.</p>
+권장 구성은 Post-Fader Broadcast Bus에서 드럼·베이스·앰비언스 마이크만 +3~+6dB 더 보내는(Offset) 방식이다.
+
+<PrincipleCard title="본당 Mute와 연동되는 방송 차단" tag="CORE DESIGN">
+  <p>전용 Broadcast Bus를 Post-Fader로 설정하면 엔지니어가 본당 채널 페이더와 <Term client:visible id="mute-group">뮤트 그룹</Term>만 조작해도 유튜브로 마이크가 잘못 송출되는 사고를 차단할 수 있다.</p>
+  <p>설교 전 찬양팀 마이크를 Mute Group으로 닫으면 방송 버스도 자동으로 함께 닫힌다. 따라서 1인 봉사 체제에서도 안전하게 운용할 수 있다.</p>
 </PrincipleCard>
 
 ---
 
 ## 3. 유튜브 목표 음량: -14 LUFS와 트루 피크(-1 dBTP)
 
-성도들이 집에서 스마트폰이나 TV로 예배를 볼 때, 다른 유튜브 영상은 쩌렁쩌렁 잘 들리는데 우리 교회 예배 영상만 유독 작게 들리는 이유는 <strong>평균 음량(<Term client:visible id="lufs">LUFS</Term>)의 차이</strong> 때문입니다.
+가정에서 스마트폰이나 TV로 시청할 때 다른 유튜브 영상보다 교회 예배 영상이 작게 들리는 원인은 평균 음량(<Term client:visible id="lufs">LUFS</Term>)의 차이다.
 
-- **일반 예배당 현장:** 조용한 기도와 큰 찬양의 다이내믹 차이(Dynamic Range)가 매우 넓어, 평균 음량이 `-26 ~ -30 LUFS` 수준으로 낮게 유지됩니다.
-- **유튜브 플랫폼 표준:** 유튜브는 모든 영상을 <strong><code>-14 LUFS</code></strong>(트루 피크 <strong><code>-1.0 dBTP</code></strong> 이하) 기준으로 맞춥니다. 만약 우리 교회 송출 음량이 `-14 LUFS`보다 훨씬 크면 유튜브가 강제로 볼륨을 깎아 버리고, 반대로 `-26 LUFS`처럼 너무 작으면 유튜브가 자동으로 키워 주지 못해 성도들이 볼륨을 끝까지 올려도 작게 들립니다.
+- 일반 예배당 현장: 조용한 기도와 큰 찬양 사이의 다이내믹 차이(Dynamic Range)가 넓다. 평균 음량은 `-26 ~ -30 LUFS` 수준으로 낮게 유지된다.
+- 유튜브 플랫폼 표준: 유튜브는 모든 영상을 <code>-14 LUFS</code>(트루 피크 <code>-1.0 dBTP</code> 이하) 기준으로 맞춘다.
+  - 송출 음량이 `-14 LUFS`보다 훨씬 크면 유튜브가 볼륨을 낮춘다.
+  - `-26 LUFS`처럼 너무 작으면 유튜브가 자동으로 키우지 않는다. 이 경우 시청자가 볼륨을 끝까지 올려도 작게 들린다.
 
-### 어떻게 본당과 다르게 -14 LUFS를 만들 수 있을까요?
-정답은 **Broadcast Bus에 컴프레서 + 리미터 2단계 다이내믹 제어**를 거는 것입니다.
-1. <strong>1단계 — Bus <Term client:visible id="compressor">컴프레서</Term> (음량 편차 다듬기):</strong>
+### Broadcast Bus의 2단계 다이내믹 제어
+본당과 별도로 -14 LUFS를 만들려면 Broadcast Bus에 컴프레서와 리미터의 2단계 다이내믹 제어를 건다.
+1. 1단계: Bus <Term client:visible id="compressor">컴프레서</Term>(음량 편차 조정)
    - <Term client:visible id="ratio">레이시오</Term> `2.5:1 ~ 3:1`, <Term client:visible id="attack-release">어택</Term> `15~25ms`, 릴리즈 `120ms(Auto)`
-   - 설교자의 조용한 멘트와 찬양 클라이맥스 사이의 간격을 부드럽게 좁혀 줍니다(GR 미터 `3~5dB` 작동).
-2. <strong>2단계 — <Term client:visible id="limiter">리미터</Term> (평균 음량 끌어올리기 & 클리핑 방지):</strong>
-   - 방송 출력 마지막 단에 리미터를 걸어 전체 게인을 `4~8dB` 끌어올리되, 출력 상한(Ceiling)은 <strong><code>-1.0 dBFS</code></strong>에 고정합니다.
-   - 이렇게 하면 설교 목소리는 큼직하고 선명하게 들리면서도, 박수나 심벌 같은 돌발 피크가 <Term client:visible id="clipping">클리핑</Term>으로 찢어지지 않습니다.
+   - 설교자의 조용한 멘트와 찬양 클라이맥스 사이의 음량 차이를 좁힌다(GR 미터 `3~5dB` 작동).
+2. 2단계: <Term client:visible id="limiter">리미터</Term>(평균 음량 상승 및 클리핑 방지)
+   - 방송 출력의 마지막 단에 리미터를 걸어 전체 게인을 `4~8dB` 올린다.
+   - 출력 상한(Ceiling)은 <code>-1.0 dBFS</code>에 고정한다.
+   - 이 설정에서는 설교 목소리가 크고 선명하게 들리고, 박수나 심벌 같은 돌발 피크가 <Term client:visible id="clipping">클리핑</Term>으로 찢어지지 않는다.
 
-### 실습: 방송 버스 컴프레서·리미터 동작 체험하기
-Ratio를 `3:1`(버스 컴프레서)과 `10:1` 이상(리미터)으로 바꿔 보며 큰 피크는 막고 작은 설교 음량은 단단히 살아나는 차이를 직접 확인해 보세요.
+### 실습: 방송 버스 컴프레서·리미터 동작
+Ratio를 `3:1`(버스 컴프레서)과 `10:1` 이상(리미터)으로 바꾸어 큰 피크가 억제되고 작은 설교 음량이 유지되는 차이를 확인한다.
 
 <CompressorLabSimulator client:visible />
 
 ---
 
-## 4. 차가운 직결 소리에 생명을 불어넣는 ‘앰비언스 마이크’
+## 4. 앰비언스 마이크
 
-모든 악기와 마이크를 믹서에 다이렉트로 연결해 송출하면 소리는 깔끔하지만, 마치 무균실 스튜디오처럼 <strong>‘성도들이 함께 호흡하며 예배하는 현장감’</strong>이 사라집니다. 아멘 소리도, 회중 찬양 소리도 안 들리면 온라인 예배자들이 소외감을 느끼기 쉽습니다.
+모든 악기와 마이크를 믹서에 직접 연결해 송출하면 소리는 깔끔하지만 회중이 함께 예배하는 현장감이 사라진다. 아멘 소리와 회중 찬양 소리가 들리지 않으면 온라인 예배자가 소외감을 느끼기 쉽다.
 
-이 문제를 해결하는 도구가 바로 **앰비언스(회중) 마이크**입니다.
-- **설치 위치:** 무대 좌우 끝이나 앞쪽 천장에서 **회중석을 향해** 설치한 소형 <Term client:visible id="condenser-mic">콘덴서 마이크</Term> 1~2개(스테레오 L/R 또는 모노 1개).
-- **절대 규칙:** 앰비언스 마이크 채널은 **절대로 본당 메인 스피커(Main LR)로 보내면 안 됩니다!** 본당 스피커로 나가는 순간 즉시 <Term client:visible id="feedback">하울링</Term>이 터집니다. 오직 **Broadcast Bus(유튜브)로만** 보냅니다.
-- **운용 팁:**
-  - <Term client:visible id="hpf">하이패스 필터</Term>를 `150 ~ 200Hz`까지 높게 걸어 예배당 냉난방기 소음과 웅웅거림을 걷어 냅니다.
-  - 설교 중에는 기침·종이 넘기는 소리가 방해될 수 있으므로 **찬양 시간에만 적당히(-15dB ~ -10dB 정도) 살짝 섞고**, 설교 시간에는 살짝 내리거나 닫아 두는 것이 훨씬 깔끔합니다.
+이를 보완하는 장비가 **앰비언스(회중) 마이크**다.
+- 설치 위치: 무대 좌우 끝이나 앞쪽 천장에 회중석을 향하도록 설치한다. 소형 <Term client:visible id="condenser-mic">콘덴서 마이크</Term> 1~2개(스테레오 L/R 또는 모노 1개)를 쓴다.
+- 라우팅 규칙: <strong>앰비언스 마이크 채널은 본당 메인 스피커(Main LR)로 보내지 않는다.</strong> 본당 스피커로 보내면 즉시 <Term client:visible id="feedback">하울링</Term>이 발생한다. Broadcast Bus(유튜브)로만 보낸다.
+- 운용:
+  - <Term client:visible id="hpf">하이패스 필터</Term>를 `150 ~ 200Hz`로 높게 걸어 예배당 냉난방기 소음과 저역의 웅웅거림을 제거한다.
+  - 설교 중에는 기침 소리와 종이 넘기는 소리가 방해가 될 수 있다. 찬양 시간에만 -15dB ~ -10dB 정도로 섞고, 설교 시간에는 내리거나 닫는다.
 
 ---
 
-<BehringerTip title="X32 Broadcast Bus + Precision Limiter 실전 세팅 가이드" console="X32 / M32">
+<BehringerTip title="X32 Broadcast Bus + Precision Limiter 세팅" console="X32 / M32">
   <ul>
-    <li><strong>1) 스테레오 방송 버스 만들기:</strong> <code>Mix Bus 11-12</code>를 선택한 뒤 <code>Home → Config</code>에서 <strong>Link(11-12)</strong>를 켜고, Bus Send 설정을 <strong>Post-Fader</strong>로 지정합니다. (스크리블 스트립 이름을 <code>STREAM</code>으로 지정!)</li>
-    <li><strong>2) 채널별 전송량(Sends on Fader):</strong> <code>Bus 11-12</code>를 누르고 중앙 <code>Sends on Fader</code>를 켠 뒤, 모든 채널을 기본 <code>0dB(Unity)</code>에 맞추고 본당 생소리가 큰 <strong>드럼·베이스·일렉</strong>만 <code>+3 ~ +6dB</code> 더 올려 줍니다. <em>(작업 후 SOF 끄기 필수!)</em></li>
-    <li><strong>3) 앰비언스 마이크 설정:</strong> 회중 마이크 채널 선택 후 우측 Main Bus의 <strong><code>ST</code> 버튼 불빛을 끄고</strong>, Broadcast Bus로만 보냅니다.</li>
-    <li><strong>4) Precision Limiter 인서트:</strong> <code>Effects</code> 버튼 → <code>FX 5~8</code> 중 빈 슬롯에 <strong>Precision Limiter</strong> 선택 → <code>Insert</code>를 <code>Bus 11-12</code>에 연결 → <code>Channel Select(Bus 11) → Config → Insert ON</code> 활성화! <strong>Output Gain(Ceiling)은 -1.0dB</strong>, <strong>Input Gain</strong>을 서서히 올려 OBS 오디오 미터가 노란색 상단(<code>-14 ~ -9dBFS</code>)을 유지하도록 맞춥니다.</li>
+    <li>1) 스테레오 방송 버스 생성: <code>Mix Bus 11-12</code>를 선택한 뒤 <code>Home → Config</code>에서 Link(11-12)를 켠다. Bus Send 설정을 Post-Fader로 지정한다. 스크리블 스트립 이름은 <code>STREAM</code>으로 지정한다.</li>
+    <li>2) 채널별 전송량(Sends on Fader): <code>Bus 11-12</code>를 누르고 중앙의 <code>Sends on Fader</code>를 켠다. 모든 채널을 기본 <code>0dB(Unity)</code>에 맞추고, 본당 생소리가 큰 드럼·베이스·일렉만 <code>+3 ~ +6dB</code> 더 올린다. <strong>작업 후에는 SOF를 반드시 끈다.</strong></li>
+    <li>3) 앰비언스 마이크 설정: 회중 마이크 채널을 선택한 뒤 <strong>우측 Main Bus의 <code>ST</code> 버튼 불빛을 끈다.</strong> 이 채널은 Broadcast Bus로만 보낸다.</li>
+    <li>4) Precision Limiter 인서트: <code>Effects</code> 버튼 → <code>FX 5~8</code> 중 빈 슬롯에 Precision Limiter 선택 → <code>Insert</code>를 <code>Bus 11-12</code>에 연결 → <code>Channel Select(Bus 11) → Config → Insert ON</code> 활성화 순서로 설정한다. Output Gain(Ceiling)은 -1.0dB로 설정한다. Input Gain을 서서히 올려 OBS 오디오 미터가 노란색 상단(<code>-14 ~ -9dBFS</code>)을 유지하도록 맞춘다.</li>
   </ul>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 해 보기: 우리 교회 유튜브 지난 주일 예배 음량 체크">
+<PracticeBox mode="solo" title="혼자 하기: 지난 주일 유튜브 예배 음량 점검">
   <ol>
-    <li>스마트폰이나 PC로 우리 교회 지난 주일 유튜브 예배 영상을 열어 <strong>설교 구간</strong>과 <strong>찬양 구간</strong>을 번갈아 들어 보세요.</li>
-    <li>다른 일반 유튜브 영상(뉴스나 강연)과 비교했을 때 우리 교회 설교 볼륨이 현저히 작다면, 현재 방송 출력에 리미터와 전용 버스 압축이 부족하다는 신호입니다.</li>
-    <li>유튜브 영상 플레이어 위에서 <strong>마우스 오른쪽 클릭 → 통계 정보(Stats for nerds)</strong>를 누르면 <code>Volume / Normalized</code> 항목에서 유튜브가 우리 영상을 얼마나 키우거나 줄였는지(예: <code>content loudness -11.4dB</code>) 실제 숫자로 바로 확인할 수 있습니다!</li>
+    <li>스마트폰이나 PC로 지난 주일 교회 유튜브 예배 영상을 열고 설교 구간과 찬양 구간을 번갈아 듣는다.</li>
+    <li>다른 일반 유튜브 영상(뉴스나 강연)과 비교한다. 설교 볼륨이 현저히 작으면 현재 방송 출력에 리미터와 전용 버스 압축이 부족한 상태다.</li>
+    <li>유튜브 영상 플레이어 위에서 마우스 오른쪽 클릭 → 통계 정보(Stats for nerds)를 선택한다. <code>Volume / Normalized</code> 항목에서 유튜브가 영상 음량을 얼마나 키우거나 줄였는지 숫자(예: <code>content loudness -11.4dB</code>)로 확인한다.</li>
   </ol>
 </PracticeBox>
 
 <PracticeBox mode="leader" title="팀장과 함께: Broadcast Bus 분리 및 헤드폰 모니터링">
   <ol>
-    <li>현재 우리 교회가 본당 <code>Main LR</code>을 그대로 유튜브로 보내고 있는지, 별도의 <code>Mix Bus</code>를 쓰고 있는지 팀장과 함께 X32 Routing 화면을 확인해 보세요.</li>
-    <li>찬양팀 리허설 중 방송실 헤드폰으로 <code>Bus 11-12(STREAM)</code>를 <strong>Solo</strong>로 들어 보며, 드럼·건반·보컬이 본당과 다르게 얼마나 균형 있게 들리는지 직접 귀로 비교해 보세요.</li>
+    <li>팀장과 함께 X32 Routing 화면에서 현재 본당 <code>Main LR</code>을 그대로 유튜브로 보내는지, 별도의 <code>Mix Bus</code>를 쓰는지 확인한다.</li>
+    <li>찬양팀 리허설 중 방송실 헤드폰으로 <code>Bus 11-12(STREAM)</code>를 Solo로 듣는다. 드럼·건반·보컬의 균형이 본당과 어떻게 다른지 비교한다.</li>
   </ol>
 </PracticeBox>
 
@@ -160,18 +173,18 @@ Ratio를 `3:1`(버스 컴프레서)과 `10:1` 이상(리미터)으로 바꿔 보
   client:visible
   questions={[
     {
-      question: '예배당 본당에서는 드럼과 악기가 잘 들렸는데, 유튜브 방송에서는 드럼 소리가 거의 안 들리고 보컬만 덩그러니 들리는 가장 큰 이유는?',
+      question: '본당에서는 드럼과 악기가 잘 들렸으나 유튜브 방송에서는 드럼이 거의 들리지 않고 보컬만 들리는 주된 원인은?',
       options: [
         '유튜브 서버가 드럼의 저음 주파수를 자동으로 삭제하기 때문이다.',
-        '본당에서는 무대 생소리(Stage Volume)가 직접 들려 믹서에서 드럼을 적게 열었지만, 유튜브에는 오직 믹서 신호만 들어가기 때문이다.',
+        '본당에서는 무대 생소리(Stage Volume)가 직접 들려 믹서에서 드럼을 적게 열었지만, 유튜브에는 믹서 신호만 들어가기 때문이다.',
         'X32 콘솔의 샘플링 레이트가 48kHz여서 타악기를 잡지 못하기 때문이다.',
         'OBS 프로그램이 모노(Mono) 소리만 녹음하기 때문이다.',
       ],
       answerIndex: 1,
-      explanation: '현장에서는 드럼과 기타 앰프의 물리적 생소리가 회중에게 직접 도달하지만, 온라인 송출에는 마이크를 거쳐 믹서로 들어온 신호만 전송됩니다. 따라서 방송 전용 버스에서 악기 비중을 더 보강해야 합니다.',
+      explanation: '현장에서는 드럼과 기타 앰프의 물리적 생소리가 회중에게 직접 도달한다. 온라인 송출에는 마이크를 거쳐 믹서로 들어온 신호만 전송된다. 따라서 방송 전용 버스에서 악기 비중을 보강해야 한다.',
     },
     {
-      question: '유튜브 송출용 전용 Broadcast Bus를 설정할 때, Pre-Fader 대신 반드시 Post-Fader를 선택해야 하는 가장 중요한 이유는?',
+      question: '유튜브 송출용 전용 Broadcast Bus를 Pre-Fader가 아닌 Post-Fader로 설정해야 하는 이유는?',
       options: [
         'Post-Fader가 소리의 음질과 해상도를 2배 높여 주기 때문이다.',
         'Pre-Fader로 두면 본당에서 설교·보컬 페이더를 내리거나 뮤트해도 유튜브로 잡담이 그대로 송출될 위험이 있기 때문이다.',
@@ -179,21 +192,21 @@ Ratio를 `3:1`(버스 컴프레서)과 `10:1` 이상(리미터)으로 바꿔 보
         'Pre-Fader는 스테레오 링크가 불가능하기 때문이다.',
       ],
       answerIndex: 1,
-      explanation: 'Post-Fader는 본당 채널 페이더와 Mute 움직임을 따라가므로, 예배 순서에 맞춰 본당에서 채널을 닫으면 유튜브에서도 안전하게 차단됩니다.',
+      explanation: 'Post-Fader는 본당 채널 페이더와 Mute 동작을 따른다. 예배 순서에 맞춰 본당에서 채널을 닫으면 유튜브 송출도 함께 차단된다.',
     },
     {
-      question: '회중 찬양의 따뜻한 현장감을 살리기 위해 설치하는 앰비언스(회중) 마이크 운용 시 절대 지켜야 할 수칙은?',
+      question: '회중 찬양의 현장감을 전달하기 위해 설치하는 앰비언스(회중) 마이크의 운용 규칙은?',
       options: [
         '본당 메인 스피커(Main LR)로 크게 내보내 성도들이 자기 목소리를 듣게 한다.',
-        '본당 Main LR(ST) 라우팅은 반드시 끄고, 오직 방송 전용 Bus로만 보낸다.',
+        '본당 Main LR(ST) 라우팅은 반드시 끄고, 방송 전용 Bus로만 보낸다.',
         '설교 시간 동안에도 최대 볼륨으로 열어 두어 기침 소리를 담는다.',
-        '저음이 풍성하도록 하이패스 필터(HPF)를 절대 켜지 않는다.',
+        '저음이 풍성하도록 하이패스 필터(HPF)를 켜지 않는다.',
       ],
       answerIndex: 1,
-      explanation: '앰비언스 마이크를 본당 메인 스피커로 보내면 즉시 하울링과 잔향 뭉개짐이 발생합니다. 반드시 ST 할당을 해제하고 방송 버스로만 보내야 합니다.',
+      explanation: '앰비언스 마이크를 본당 메인 스피커로 보내면 즉시 하울링과 잔향 뭉개짐이 발생한다. ST 할당을 해제하고 방송 버스로만 보내야 한다.',
     },
     {
-      question: '유튜브 플랫폼의 권장 평균 음량 기준과, X32 Precision Limiter 등에서 설정하는 안전한 트루 피크 상한선은?',
+      question: '유튜브 플랫폼의 권장 평균 음량 기준과 X32 Precision Limiter 등에 설정하는 트루 피크 상한선은?',
       options: [
         '-28 LUFS / 0.0 dBTP',
         '-14 LUFS / -1.0 dBTP 이하',
@@ -201,7 +214,7 @@ Ratio를 `3:1`(버스 컴프레서)과 `10:1` 이상(리미터)으로 바꿔 보
         '-40 LUFS / -18.0 dBTP',
       ],
       answerIndex: 1,
-      explanation: '유튜브는 약 -14 LUFS를 표준 라우드니스 기준으로 삼으며, 디지털 인코딩 과정의 왜곡을 막기 위해 트루 피크는 -1.0 dBTP 이하로 제한하는 것이 정석입니다.',
+      explanation: '유튜브는 약 -14 LUFS를 표준 라우드니스 기준으로 삼는다. 디지털 인코딩 과정의 왜곡을 막기 위해 트루 피크는 -1.0 dBTP 이하로 제한한다.',
     },
   ]}
 />

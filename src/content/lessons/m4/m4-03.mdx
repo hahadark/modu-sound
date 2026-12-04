@@ -2,10 +2,10 @@
 id: 'm4-03'
 moduleId: 'm4'
 order: 21
-title: 'Scene·Snippet·Parameter Safe와 백업 습관'
-subtitle: '누가 만져도 3초 만에 주일 세팅으로 복구하기'
+title: 'Scene·Snippet·Parameter Safe와 백업'
+subtitle: '다른 사람이 조작한 콘솔을 3초 만에 주일 세팅으로 복구하는 절차'
 duration: '24분'
-summary: '예배별 Scene 저장과 불러오기, 특정 채널만 바꾸는 Snippet, 게인이나 출력을 보호하는 Recall Safe 설정, USB 정기 백업 루틴을 익힙니다.'
+summary: '예배별 Scene 저장과 불러오기, 특정 채널만 바꾸는 Snippet, 게인이나 출력을 보호하는 Recall Safe 설정, USB 정기 백업 루틴을 다룬다.'
 behringerFocus: 'X32 Show Control(Cues/Scenes/Snippets) & USB Export'
 simulatorIds: ['x32-console']
 learningGoals:
@@ -21,9 +21,9 @@ import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 import X32ConsoleSimulator from '../../../components/simulators/X32ConsoleSimulator.tsx';
 
-## 1. “토요일에 누가 만졌어요”
+## 1. 토요일 사용 후의 콘솔 상태
 
-디지털 콘솔의 가장 큰 선물은 **기억**입니다. 주일 세팅을 저장해 두면 외부 행사나 연습 뒤에도 몇 초 만에 돌아올 수 있습니다. 하지만 저장해 두지 않았거나, 잘못 불러오면 같은 기능이 사고가 됩니다.
+디지털 콘솔은 설정을 기억한다. 주일 세팅을 저장해 두면 외부 행사나 연습 뒤에도 몇 초 만에 주일 세팅으로 돌아올 수 있다. 저장하지 않았거나 잘못 불러오면 같은 기능이 사고의 원인이 된다.
 
 ---
 
@@ -47,35 +47,35 @@ import X32ConsoleSimulator from '../../../components/simulators/X32ConsoleSimula
     <line x1="195" y1="112" x2="195" y2="148" stroke="var(--accent)" stroke-width="2" />
     <line x1="505" y1="112" x2="505" y2="148" stroke="var(--accent)" stroke-width="2" />
   </svg>
-  <figcaption>그림 4-4. Scene은 큰 장면 전환, Snippet은 부분 수정, Cue는 이 둘을 순서대로 부르는 목록입니다.</figcaption>
+  <figcaption>그림 4-4. Scene은 전체 장면 전환, Snippet은 부분 수정, Cue는 이 둘을 순서대로 호출하는 목록이다.</figcaption>
 </figure>
 
-<Term client:visible id="scene-snippet">Scene과 Snippet</Term>의 차이를 한 문장으로: **Scene은 방 전체를 다시 꾸미고, Snippet은 의자 몇 개만 옮깁니다.**
+<Term client:visible id="scene-snippet">Scene과 Snippet</Term>의 차이는 적용 범위다. Scene은 콘솔 설정 전체를 바꾼다. Snippet은 지정한 채널의 지정한 항목만 바꾼다.
 
 ---
 
-## 3. Recall Safe — 덮어쓰면 안 되는 것
+## 3. Recall Safe 보호 항목
 
-<Term client:visible id="recall-safe">Recall Safe</Term>는 Scene을 불러와도 바뀌지 않도록 지정하는 보호 장치입니다. X32에는 채널·버스 단위의 Safe와, 항목(예: 프리앰프, 라우팅, 설정) 단위의 필터가 있습니다.
+<Term client:visible id="recall-safe">Recall Safe</Term>는 Scene을 불러와도 지정한 항목이 바뀌지 않도록 하는 보호 설정이다. X32에는 채널·버스 단위의 Safe와 항목(예: 프리앰프, 라우팅, 설정) 단위의 필터가 있다.
 
-| 보호 후보 | 왜 보호하나 | 체크 |
+| 보호 후보 | 보호 이유 | 체크 |
 | --- | --- | --- |
-| 설교·사회 마이크 채널 | 전환 중에도 말씀은 끊기면 안 됨 | ☐ |
+| 설교·사회 마이크 채널 | 전환 중에도 말씀이 끊기지 않아야 함 | ☐ |
 | 프리앰프(HA Gain·48V) | 리허설에서 맞춘 게인 유지, 팝 노이즈 예방 | ☐ |
 | 입출력 Routing / 패치 | 잘못 바뀌면 전체 무음 | ☐ |
 | Main LR·Matrix 출력 EQ·딜레이 | 공간 튜닝 값 보존 | ☐ |
 | 방송 송출 버스 | 온라인 예배 끊김 방지 | ☐ |
 | 콘솔 Preferences(클럭·네트워크) | 장비 연동 유지 | ☐ |
 
-<PrincipleCard title="Safe는 편리함이자 함정입니다" tag="CAUTION">
-  <p>Safe가 걸린 항목은 <strong>Scene을 불러와도 원상 복구되지 않습니다.</strong> “Scene을 불러왔는데 왜 그대로지?” 싶으면 Safe 목록부터 확인하세요. 무엇을 왜 잠갔는지 팀 문서에 적어 두어야 합니다.</p>
+<PrincipleCard title="Safe 적용 항목은 복구되지 않음" tag="CAUTION">
+  <p><strong>Safe가 걸린 항목은 Scene을 불러와도 원상 복구되지 않는다.</strong> Scene을 불러온 뒤 일부 값이 그대로이면 Safe 목록부터 확인한다. 잠근 항목과 그 이유를 팀 문서에 기록해야 한다.</p>
 </PrincipleCard>
 
 ---
 
-## 4. 예배별 Scene 관리법
+## 4. 예배별 Scene 관리
 
-번호를 띄워 두면 나중에 끼워 넣기 좋습니다.
+Scene 번호는 간격을 두고 배정한다. 간격이 있으면 나중에 새 Scene을 사이에 추가할 수 있다.
 
 | 번호 | 이름 | 용도 |
 | --- | --- | --- |
@@ -86,11 +86,11 @@ import X32ConsoleSimulator from '../../../components/simulators/X32ConsoleSimula
 | 30 | 금요기도회 | 찬양 비중 높음, 기도 반주 |
 | 90 | 외부_행사 | 대관·특별 행사용 |
 
-- **저장 전에 확인**: 어느 번호에 덮어쓰는지 화면에서 읽고 저장합니다.
-- **불러오기 전에 확인**: 예배 중 전체 Scene 호출은 피합니다. 소리가 순간적으로 튈 수 있습니다.
-- **이름에 날짜**: 크게 바꾼 날은 `주일_261206`처럼 사본을 남깁니다.
+- 저장 전 확인: 덮어쓸 번호를 화면에서 읽은 뒤 저장한다.
+- 불러오기 전 확인: 예배 중에는 전체 Scene 호출을 피한다. 소리가 순간적으로 튈 수 있다.
+- 이름에 날짜 표기: 크게 변경한 날은 `주일_261206`처럼 날짜를 붙인 사본을 남긴다.
 
-아래 트레이너에서 `Recall Safe: Ch1 설교 채널 보호`를 켜고 끄면서 Scene을 불러와 설교 채널이 어떻게 달라지는지 비교해 보세요. HPF를 켜고 저장하는 것이 미션 2입니다.
+아래 트레이너에서 `Recall Safe: Ch1 설교 채널 보호`를 켠 상태와 끈 상태에서 각각 Scene을 불러와 설교 채널의 변화를 비교한다. 미션 2는 HPF를 켜고 저장하는 것이다.
 
 <X32ConsoleSimulator client:load />
 
@@ -99,31 +99,31 @@ import X32ConsoleSimulator from '../../../components/simulators/X32ConsoleSimula
 ## 5. USB 백업과 3초 복구 루틴
 
 ### 월 1회 백업
-1. FAT32로 포맷한 USB 메모리를 콘솔 USB 포트에 꽂습니다.
-2. Scenes 화면의 저장/내보내기 메뉴에서 **Show 전체**를 내보냅니다. (메뉴 명칭은 펌웨어에 따라 다를 수 있습니다.)
-3. 파일명에 날짜를 넣고, USB와 교회 PC(또는 클라우드) **두 곳**에 보관합니다.
-4. 분기마다 한 번은 X32-Edit에서 열어 보며 파일이 읽히는지 확인합니다.
+1. FAT32로 포맷한 USB 메모리를 콘솔 USB 포트에 꽂는다.
+2. Scenes 화면의 저장/내보내기 메뉴에서 Show 전체를 내보낸다. 메뉴 명칭은 펌웨어에 따라 다를 수 있다.
+3. 파일명에 날짜를 넣고, USB와 교회 PC(또는 클라우드) 두 곳에 보관한다.
+4. 분기마다 한 번 X32-Edit에서 파일을 열어 읽히는지 확인한다.
 
 ### 주일 아침 3초 복구
-1. Scenes 화면에서 `주일_성결예배` 선택 → 불러오기.
-2. 설교 마이크에 “하나, 둘” → 입력 미터 확인.
-3. Main과 모니터에서 소리 확인. 끝.
+1. Scenes 화면에서 `주일_성결예배`를 선택하고 불러온다.
+2. 설교 마이크에 “하나, 둘”이라고 말하고 입력 미터를 확인한다.
+3. Main과 모니터에서 소리를 확인하면 복구가 끝난다.
 
-<BehringerTip title="저장 안 된 변경은 Scene에 없습니다" console="X32 / M32 / XR18">
-  <p>콘솔은 전원을 껐다 켜면 마지막 상태를 기억하는 경우가 많지만, 그것은 <strong>Scene 저장이 아닙니다.</strong> 다른 Scene을 부르는 순간 사라집니다. 리허설 끝에 “저장”까지가 한 동작입니다. X AIR 계열은 Scene을 Snapshot이라고 부릅니다.</p>
+<BehringerTip title="저장하지 않은 변경은 Scene에 없음" console="X32 / M32 / XR18">
+  <p>콘솔은 전원을 껐다 켜도 마지막 상태를 기억하는 경우가 많다. 이 상태는 <strong>Scene 저장이 아니다.</strong> 다른 Scene을 불러오면 사라진다. 리허설은 저장까지 마쳐야 끝난다. X AIR 계열은 Scene을 Snapshot이라고 부른다.</p>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 해 보기: 저장·변경·복구">
+<PracticeBox mode="solo" title="개인 실습: 저장·변경·복구">
   <ol>
-    <li>트레이너에서 설교 채널을 원하는 상태로 만들고 <code>01 주일성결예배</code>에 저장합니다.</li>
-    <li>아무 노브나 마구 바꾼 뒤 불러와 원상 복구되는지 확인합니다.</li>
+    <li>트레이너에서 설교 채널을 원하는 상태로 만들고 <code>01 주일성결예배</code>에 저장한다.</li>
+    <li>임의의 노브를 여러 개 바꾼 뒤 Scene을 불러와 원상 복구되는지 확인한다.</li>
   </ol>
 </PracticeBox>
 
-<PracticeBox mode="leader" title="팀장과 함께: Safe 목록과 백업 담당 정하기">
+<PracticeBox mode="leader" title="팀장 실습: Safe 목록과 백업 담당 지정">
   <ol>
-    <li>위 표를 기준으로 우리 교회 콘솔의 Safe 설정을 함께 확인하고 사진으로 남깁니다.</li>
-    <li>백업 담당자, 주기, 보관 위치를 한 줄씩 적어 방송실에 붙입니다.</li>
+    <li>위 표를 기준으로 교회 콘솔의 Safe 설정을 확인하고 사진으로 남긴다.</li>
+    <li>백업 담당자, 주기, 보관 위치를 한 줄씩 적어 방송실에 붙인다.</li>
   </ol>
 </PracticeBox>
 
@@ -131,22 +131,22 @@ import X32ConsoleSimulator from '../../../components/simulators/X32ConsoleSimula
   client:visible
   questions={[
     {
-      question: '찬양이 끝나면 밴드 채널만 뮤트하고 나머지는 그대로 두고 싶습니다. 가장 알맞은 것은?',
+      question: '찬양이 끝난 뒤 밴드 채널만 뮤트하고 나머지는 그대로 둘 때 가장 알맞은 것은?',
       options: ['전체 Scene 불러오기', 'Snippet', '콘솔 초기화', 'Matrix'],
       answerIndex: 1,
-      explanation: 'Snippet은 고른 채널의 고른 항목만 바꿉니다. (단순 뮤트라면 Mute Group도 좋은 선택입니다.)',
+      explanation: 'Snippet은 지정한 채널의 지정한 항목만 바꾼다. 단순 뮤트만 필요하면 Mute Group도 사용할 수 있다.',
     },
     {
-      question: 'Scene을 불러왔는데 특정 채널만 예전 값이 그대로입니다. 먼저 확인할 것은?',
+      question: 'Scene을 불러온 뒤 특정 채널만 예전 값이 그대로일 때 먼저 확인할 것은?',
       options: ['Recall Safe 설정', 'Pan 노브', '샘플레이트', 'RTA 화면'],
       answerIndex: 0,
-      explanation: 'Safe가 걸린 채널·항목은 Scene 호출의 영향을 받지 않습니다.',
+      explanation: 'Safe가 걸린 채널·항목은 Scene 호출의 영향을 받지 않는다.',
     },
     {
-      question: '백업 습관으로 가장 바람직한 것은?',
+      question: '가장 바람직한 백업 습관은?',
       options: ['콘솔 내부에만 저장해 둔다.', '날짜를 붙여 USB로 내보내고 두 곳 이상에 보관한다.', '1년에 한 번 사진만 찍는다.', '매 예배 후 콘솔을 초기화한다.'],
       answerIndex: 1,
-      explanation: '콘솔 고장이나 초기화에 대비하려면 콘솔 밖에, 두 곳 이상 보관해야 합니다.',
+      explanation: '콘솔 고장이나 초기화에 대비하려면 백업 파일을 콘솔 밖 두 곳 이상에 보관해야 한다.',
     },
   ]}
 />

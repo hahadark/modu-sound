@@ -25,49 +25,49 @@ const PRESETS: WavePreset[] = [
     name: '순음 (Sine 440Hz)',
     freq: 440,
     harmonics: [0, 0, 0, 0],
-    note: '배음이 전혀 없는 순수한 라(A4)음. 테스트 톤에 쓰입니다.',
+    note: '배음이 없는 라(A4)음이다. 테스트 톤으로 쓴다.',
   },
   {
     id: 'flute',
     name: '플루트 (부드러운 배음)',
     freq: 523,
     harmonics: [0.32, 0.12, 0.04, 0.02],
-    note: '기본음 비중이 크고 2·3차 배음이 소량 섞여 맑고 부드럽습니다.',
+    note: '기본음 비중이 크고 2·3차 배음이 소량 섞인다. 음색이 맑고 부드럽다.',
   },
   {
     id: 'male-sermon',
     name: '남성 설교 (130Hz)',
     freq: 130,
     harmonics: [0.65, 0.45, 0.28, 0.18],
-    note: '남성 목회자 기본음 대역. 배음이 풍부해야 웅웅거리지 않고 또렷합니다.',
+    note: '남성 목회자의 기본음 대역이다. 배음이 충분해야 웅웅거리지 않고 또렷하게 들린다.',
   },
   {
     id: 'female-vocal',
     name: '여성 보컬 (260Hz)',
     freq: 260,
     harmonics: [0.55, 0.35, 0.24, 0.15],
-    note: '여성 싱어의 핵심 기본음. 2~4배음이 따뜻함과 윤기를 만듭니다.',
+    note: '여성 싱어의 주요 기본음이다. 2~4배음이 따뜻함과 윤기를 만든다.',
   },
   {
     id: 'clarity',
     name: '명료도 대역 (2.5kHz)',
     freq: 2500,
     harmonics: [0.15, 0.05, 0, 0],
-    note: '설교 자음 전달력이 결정되는 대역. 귀가 가장 민감하므로 작게 들어보세요.',
+    note: '설교 자음 전달력을 결정하는 대역이다. 귀가 가장 민감한 대역이므로 작은 음량으로 듣는다.',
   },
   {
     id: 'sibilance',
     name: '치찰음 (6kHz)',
     freq: 6000,
     harmonics: [0, 0, 0, 0],
-    note: '‘스, 쓰, 치’ 발음이 날카롭게 튀는 대역. 디에서(De-Esser) 관리 구간입니다.',
+    note: '‘스, 쓰, 치’ 발음이 날카롭게 튀는 대역이다. 디에서(De-Esser)로 관리하는 구간이다.',
   },
   {
     id: 'feedback',
     name: '하울링 주의 (2.8kHz)',
     freq: 2800,
     harmonics: [0.05, 0, 0, 0],
-    note: '예배당 강대상·웨지 모니터에서 자주 울리는 전형적인 고음 피드백 대역입니다.',
+    note: '예배당 강대상·웨지 모니터에서 자주 발생하는 고음 피드백 대역이다.',
   },
 ];
 
@@ -90,12 +90,12 @@ function formatFreq(hz: number): string {
 }
 
 function getBandGuide(hz: number): { label: string; desc: string } {
-  if (hz < 80) return { label: '초저역 (Sub)', desc: '에어컨·발걸음 진동 구간. 보컬·설교는 HPF로 정리합니다.' };
-  if (hz < 250) return { label: '저역 (Warmth)', desc: '목소리의 두께와 따뜻함. 과하면 예배당이 웅웅거립니다.' };
-  if (hz < 500) return { label: '중저역 (Body/Mud)', desc: '피아노·보컬이 겹쳐 먹먹해지기 쉬운 마스킹 핵심 구간입니다.' };
-  if (hz < 1500) return { label: '중역 (Mid)', desc: '목소리의 중심 몸통. 과하면 코맹맹이·확성기 느낌이 납니다.' };
-  if (hz < 4500) return { label: '중고역 (Presence)', desc: '설교 자음 명료도와 존재감 구간. 동시에 하울링 주의 대역입니다.' };
-  return { label: '고역 (Sibilance / Air)', desc: '치찰음(5~8kHz)과 상쾌한 공기감. 귀 피로가 빨라 조심스럽게 다룹니다.' };
+  if (hz < 80) return { label: '초저역 (Sub)', desc: '에어컨·발걸음 진동 구간이다. 보컬·설교는 HPF로 정리한다.' };
+  if (hz < 250) return { label: '저역 (Warmth)', desc: '목소리의 두께와 따뜻함을 담당한다. 과하면 예배당이 웅웅거린다.' };
+  if (hz < 500) return { label: '중저역 (Body/Mud)', desc: '피아노·보컬이 겹쳐 먹먹해지기 쉬운 마스킹 구간이다.' };
+  if (hz < 1500) return { label: '중역 (Mid)', desc: '목소리의 중심 몸통이다. 과하면 코맹맹이·확성기 같은 소리가 난다.' };
+  if (hz < 4500) return { label: '중고역 (Presence)', desc: '설교 자음 명료도와 존재감 구간이다. 하울링 주의 대역이기도 하다.' };
+  return { label: '고역 (Sibilance / Air)', desc: '치찰음(5~8kHz)과 공기감 구간이다. 귀가 빨리 피로해지므로 조심스럽게 다룬다.' };
 }
 
 export default function WaveSimulator() {
@@ -264,7 +264,7 @@ export default function WaveSimulator() {
         ]);
       }
       setActivePreset('ai');
-      setAiBanner(detail.label || p.label || 'AI 팀장 추천 세팅이 적용되었습니다.');
+      setAiBanner(detail.label || p.label || 'AI 팀장 추천 세팅이 적용되었다.');
     };
 
     const pending = consumePendingSimulatorAction('wave');
@@ -410,7 +410,7 @@ export default function WaveSimulator() {
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">음파·주파수·배음 시뮬레이터</h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            기본 주파수와 2~5차 배음을 조합해 파형과 음색 변화를 눈과 귀로 확인하세요. (청력 보호 리미터 적용)
+            기본 주파수와 2~5차 배음을 조합해 파형과 음색 변화를 화면과 소리로 확인한다. (청력 보호 리미터 적용)
           </p>
         </div>
 
@@ -598,7 +598,7 @@ export default function WaveSimulator() {
       <div className="mb-4 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-3.5">
         <div className="mb-2.5 flex items-center justify-between">
           <span className="text-xs font-semibold text-[var(--ink)]">배음(Harmonics) 믹스 조절</span>
-          <span className="text-[11px] text-[var(--ink-muted)]">0%로 모두 내리면 순수 사인파가 됩니다</span>
+          <span className="text-[11px] text-[var(--ink-muted)]">모두 0%로 내리면 순수 사인파가 된다</span>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {harmonics.map((val, idx) => (

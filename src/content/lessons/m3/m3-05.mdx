@@ -2,16 +2,16 @@
 id: 'm3-05'
 moduleId: 'm3'
 order: 17
-title: '리버브와 딜레이: 공간감을 입히는 법'
-subtitle: '잔향이 많은 예배당에서 이펙트를 쓰는 지혜'
+title: '리버브와 딜레이: 공간감 설정'
+subtitle: '잔향이 많은 예배당에서의 리버브·딜레이 운용'
 duration: '24분'
-summary: 'Pre-Delay와 Decay Time으로 가사 명료도를 해치지 않으면서 보컬에 따뜻한 공간감을 더하는 법, Send/Return 버스 구조와 리버브 EQ 정리를 익힙니다.'
+summary: 'Pre-Delay와 Decay Time으로 가사 명료도를 유지하면서 보컬에 공간감을 더하는 방법, Send/Return 버스 구조, 리버브 EQ 정리를 다룬다.'
 behringerFocus: 'X32 FX Rack(Vintage Room / Hall / Plate) & FX Return EQ(HPF/LPF)'
 simulatorIds: ['reverb-lab']
 learningGoals:
   - '예배당 자체의 물리 잔향(RT60)과 디지털 리버브의 관계를 이해하고 공간 특성에 맞게 잔향 양과 길이를 조절할 수 있다.'
-  - 'Pre-Delay(20~45ms)와 Abbey Road 리버브 EQ(HPF+LPF)로 가사 명료도를 해치지 않는 고급스러운 보컬 잔향을 만들 수 있다.'
-  - '왜 리버브는 채널 인서트가 아니라 Post-Fader Send/Return 버스로 운용하는지 신호 흐름을 완벽히 파악한다.'
+  - 'Pre-Delay(20~45ms)와 Abbey Road 리버브 EQ(HPF+LPF)로 가사 명료도를 유지하는 보컬 잔향을 만들 수 있다.'
+  - '리버브를 채널 인서트가 아니라 Post-Fader Send/Return 버스로 운용하는 이유를 신호 흐름으로 설명할 수 있다.'
 ---
 
 import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
@@ -21,41 +21,52 @@ import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 import ReverbLabSimulator from '../../../components/simulators/ReverbLabSimulator.tsx';
 
-## 1. 화장실에서 노래하면 왜 가수가 된 것처럼 들릴까요?
+## 1. 리버브의 정의와 역할
 
-메마른 방 안에서 반주 없이 생목소리로 노래하면 음정이 조금만 흔들려도 적나라하게 들려 민망해집니다. 반대로 타일이 깔린 욕실이나 높은 성당에서 노래하면 목소리가 따뜻하게 감싸 안기며 숨소리까지 은혜롭게 이어집니다. 그 비밀이 바로 공간 벽면을 수천 번 튕기며 만들어지는 잔향, <strong><Term client:visible id="reverb">리버브 (Reverb)</Term></strong>입니다.
+<strong><Term client:visible id="reverb">리버브 (Reverb)</Term></strong>는 소리가 공간의 벽면에 수천 번 반사되며 만들어지는 잔향이다.
 
-적절한 리버브는 찬양 보컬과 어쿠스틱 악기 사이의 거친 틈새를 부드러운 아교(Glue)처럼 메워 주어, 여러 싱어의 목소리가 **하나의 공간에서 어우러지는 따뜻한 일체감**을 선물합니다.
+흡음이 많은 방에서 반주 없이 노래하면 음정의 작은 흔들림도 그대로 드러난다. 타일이 깔린 욕실이나 천장이 높은 성당에서는 잔향이 목소리를 감싸고 숨소리까지 이어 준다.
 
-### 단, 우리 교회 예배당의 ‘원래 잔향(RT60)’을 먼저 들으세요!
-디지털 믹서의 리버브 페이더를 올리기 전에 반드시 확인해야 할 전제가 있습니다.
-- <strong>유리·대리석·노출 콘크리트 본당 (<Term client:visible id="rt60">잔향 시간 RT60</Term> 1.8초 이상):</strong> 이미 건물 자체가 거대한 리버브 통입니다! 여기에 믹서 Hall 리버브까지 길게 얹으면 자음이 뭉개져 동굴 속 예배가 됩니다. 본당 스피커에는 짧고 밀도 있는 `Plate/Room`을 소량만 보태고, 대신 메마르기 쉬운 **온라인 유튜브 방송 버스에 리버브를 더 넉넉히** 보내는 것이 지혜입니다.
-- **흡음 보드가 빽빽한 지하 교육관·소예배실 (RT60 0.6초 이하):** 소리가 벽에 다 흡수되어 찬양이 뻑뻑하고 메마릅니다. 이때는 `Hall` 또는 `Plate` 리버브(Decay `1.8~2.5s`)가 찬양의 감동을 살려 주는 구원투수가 됩니다.
-- **설교·광고·성경봉독 시간에는 리버브 절대 OFF!** 말씀 전달의 생명은 100% 자음 명료도입니다. 찬양이 끝나는 즉시 <strong><Term client:visible id="mute-group">뮤트 그룹</Term></strong>으로 FX 이펙터를 깔끔히 잠그는 습관을 들이세요.
+리버브는 찬양 보컬과 어쿠스틱 악기 사이의 빈틈을 메우는 접착제(Glue) 역할을 한다. 적절한 양을 쓰면 여러 싱어의 목소리가 하나의 공간에 있는 것처럼 어우러진다.
 
----
+### 예배당 고유 잔향(RT60) 확인
 
-## 2. 가사 명료도를 지키는 두 가지 황금 열쇠: Pre-Delay와 Abbey Road EQ
+디지털 믹서의 리버브를 올리기 전에 예배당 자체의 잔향을 먼저 확인해야 한다.
 
-*“찬양 인도자 목소리에 리버브를 조금만 올리면 은혜로운데, 가사가 안 들리고 목소리가 무대 저 뒤로 도망가 버려요!”*
-교회 방송실에서 가장 흔히 겪는 이 고민을 단숨에 해결하는 프로 엔지니어의 비기가 딱 두 가지 있습니다.
-
-### 열쇠 ① Pre-Delay (프리딜레이 · 20ms ~ 45ms) — 자음이 먼저 도착할 길 비켜 주기
-**Pre-Delay**는 가수의 원본 목소리(직접음)가 스피커로 나간 직후, <strong>첫 리버브 잔향이 따라 나오기까지 일부러 비워 두는 짧은 시간 간격(1/1000초 단위)</strong>입니다.
-- `Pre-Delay = 0ms`이면: 보컬이 *“주님”* 하고 발음하는 ‘ㅈ’ 자음과 동시에 짙은 잔향 구름이 덮쳐, 뇌가 보컬이 동굴 저 끝에 서 있다고 착각합니다.
-- `Pre-Delay = 25~40ms`를 주면: 깨끗한 원본 자음 *“주—”*가 성도들의 귀에 먼저 선명하게 꽂히고, 0.03초 뒤에 따뜻한 잔향 담요가 뒤따라 감싸 안습니다! **보컬은 바로 눈앞에 선명하게 서 있는데 공간은 넓고 촉촉하게 들리는 마법**이 바로 Pre-Delay에서 나옵니다.
-
-### 열쇠 ② Abbey Road 리버브 EQ 기법 — 잔향의 저역과 치찰음을 잘라라!
-원본 목소리 전체를 그대로 리버브에 넣으면, 목소리의 150Hz 저음이 2초 동안 ‘우웅—’ 하고 누적되고, ‘스, 츠’ 치찰음(6~10kHz)이 철판 긁듯 ‘촤아—’ 하고 번집니다.
-영국 애비 로드 스튜디오 엔지니어들이 확립한 정석대로, <strong>리버브가 돌아오는 채널(FX Return)의 <Term client:visible id="eq">EQ</Term>에서 두 가지를 과감히 깎아 보세요.</strong>
-1. <strong>리버브 <Term client:visible id="hpf">HPF</Term> (Low Cut): <code>250Hz ~ 500Hz</code> 이하 과감히 컷!</strong> (잔향의 웅웅거림 원천 차단)
-2. **리버브 LPF (High Cut): `6kHz ~ 8kHz` 이상 부드럽게 컷!** (치찰음 번짐을 막아 비단결처럼 포근한 중역 잔향만 남김)
+- <strong>유리·대리석·노출 콘크리트 본당 (<Term client:visible id="rt60">잔향 시간 RT60</Term> 1.8초 이상):</strong> 건물 자체가 큰 리버브로 작용한다. 여기에 믹서의 Hall 리버브를 길게 더하면 자음이 뭉개진다. 본당 스피커에는 짧고 밀도 있는 `Plate/Room`을 소량만 더한다. 잔향이 부족해지기 쉬운 온라인 유튜브 방송 버스에는 리버브를 더 많이 보낸다.
+- 흡음 보드가 많은 지하 교육관·소예배실 (RT60 0.6초 이하): 소리가 벽에 대부분 흡수되어 찬양이 건조하게 들린다. 이 경우 `Hall` 또는 `Plate` 리버브(Decay `1.8~2.5s`)를 사용한다.
+- **설교·광고·성경봉독 시간에는 리버브를 반드시 끈다.** 말씀 전달은 자음 명료도에 100% 좌우된다. 찬양이 끝나면 즉시 <Term client:visible id="mute-group">뮤트 그룹</Term>으로 FX 이펙터를 뮤트한다.
 
 ---
 
-## 3. 왜 리버브는 인서트(Insert)가 아니라 ‘Send / Return 버스’로 쓸까요?
+## 2. 가사 명료도 확보: Pre-Delay와 Abbey Road EQ
 
-EQ와 컴프레서는 각 채널 안에 직렬(Insert)로 하나씩 들어 있습니다. 하지만 리버브와 딜레이 같은 공간계 이펙트는 **여러 채널이 하나의 이펙터 방을 함께 공유하는 병렬 `Send / Return` 구조**로 사용합니다.
+보컬에 리버브를 올리면 가사가 들리지 않고 목소리가 무대 뒤쪽으로 물러난 것처럼 들리는 문제가 자주 생긴다. 이 문제는 다음 두 가지 설정으로 해결한다.
+
+### ① Pre-Delay (프리딜레이 · 20ms ~ 45ms)
+
+**Pre-Delay**는 직접음이 스피커로 나간 뒤 첫 리버브 잔향이 나오기까지 비워 두는 시간 간격이다. 단위는 1/1000초(ms)다.
+
+| 설정 | 결과 |
+| :--- | :--- |
+| `Pre-Delay = 0ms` | 보컬이 *“주님”*을 발음할 때 ‘ㅈ’ 자음과 잔향이 동시에 겹친다. 청자는 보컬이 먼 곳에 서 있다고 인지한다. |
+| `Pre-Delay = 25~40ms` | 직접음 자음 *“주—”*가 먼저 들리고, 0.03초 뒤에 잔향이 따라온다. 보컬은 가까이 선명하게 들리고 공간은 넓게 들린다. |
+
+### ② Abbey Road 리버브 EQ
+
+원본 목소리 전체를 리버브에 넣으면 다음 문제가 생긴다.
+- 목소리의 150Hz 저음이 2초 동안 누적되어 웅웅거린다.
+- ‘스, 츠’ 치찰음(6~10kHz)이 거칠게 번진다.
+
+영국 애비 로드 스튜디오 엔지니어들이 확립한 방법으로, 리버브가 돌아오는 채널(FX Return)의 <Term client:visible id="eq">EQ</Term>에서 다음 두 대역을 깎는다.
+1. 리버브 <Term client:visible id="hpf">HPF</Term> (Low Cut): <code>250Hz ~ 500Hz</code> 이하를 컷한다. 잔향의 웅웅거림을 제거한다.
+2. 리버브 LPF (High Cut): `6kHz ~ 8kHz` 이상을 완만하게 컷한다. 치찰음 번짐을 막고 중역 잔향만 남긴다.
+
+---
+
+## 3. Send / Return 버스 운용
+
+EQ와 컴프레서는 각 채널 안에 직렬(Insert)로 하나씩 들어 있다. 리버브와 딜레이 같은 공간계 이펙트는 여러 채널이 하나의 이펙터를 공유하는 병렬 **`Send / Return` 구조**로 사용한다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
   <svg viewBox="0 0 700 235" class="w-full h-auto" role="img" aria-label="X32 기준 Post-Fader FX Send 및 FX Return 병렬 신호 흐름도">
@@ -99,61 +110,61 @@ EQ와 컴프레서는 각 채널 안에 직렬(Insert)로 하나씩 들어 있�
     {/* 최종 Main LR 합류 */}
     <rect x="548" y="34" width="130" height="106" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="2" />
     <text x="613" y="78" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">MAIN LR</text>
-    <text x="613" y="98" text-anchor="middle" font-size="9.5" fill="var(--accent)">깨끗한 Dry 원본</text>
-    <text x="613" y="114" text-anchor="middle" font-size="9.5" fill="var(--amber)">+ 촉촉한 Wet 잔향</text>
+    <text x="613" y="98" text-anchor="middle" font-size="9.5" fill="var(--accent)">Dry 원본</text>
+    <text x="613" y="114" text-anchor="middle" font-size="9.5" fill="var(--amber)">+ Wet 잔향</text>
 
     <line x1="613" y1="166" x2="613" y2="142" stroke="var(--accent)" stroke-width="2.2" />
   </svg>
-  <figcaption>그림 3-5. Send/Return 구조. 모든 악기가 같은 가상 공간(FX1)을 공유해 일체감이 생기고, 채널 페이더를 내리면 Post-Fader로 연결된 잔향도 자동으로 함께 줄어듭니다.</figcaption>
+  <figcaption>그림 3-5. Send/Return 구조. 모든 악기가 같은 가상 공간(FX1)을 공유해 일체감이 생긴다. Post-Fader로 연결되어 있으므로 채널 페이더를 내리면 잔향도 함께 줄어든다.</figcaption>
 </figure>
 
-1. **공간 통일감 & CPU 절약:** 보컬 5명과 통기타, 스네어를 같은 리버브 방(`Bus 13 → FX1`)에 조금씩 보내면 마치 한 무대 같은 홀에 함께 서 있는 자연스러운 일체감이 생깁니다.
-2. <strong>반드시 <Term client:visible id="pre-post-fader">Post-Fader</Term>로!</strong> 만약 FX 버스가 Pre-Fader로 되어 있으면, 보컬 채널 메인 페이더를 맨 아래(`-∞`)로 다 내려도 스피커에서 유령 같은 리버브 소리만 계속 울려 나옵니다. 메인 페이더를 따라 잔향도 같이 줄어들도록 FX Send(X32 기본 Bus 13~16)는 반드시 **Post-Fader**를 씁니다.
-3. **절대 금기 — 자기 자신에게 다시 보내기 금지!** `FX1 Return` 채널을 선택한 상태에서 다시 `Bus 13(FX1)`으로 소리를 올리면 리버브가 리버브로 무한 루프를 돌며 귀를 찢는 전자 발진(<strong>내부 <Term client:visible id="feedback">피드백</Term></strong>)이 발생합니다!
+1. 공간 통일감과 CPU 절약: 보컬 5명과 통기타, 스네어를 같은 리버브(`Bus 13 → FX1`)에 조금씩 보내면 모든 소스가 같은 홀에 있는 것처럼 들린다. 이펙터 하나를 공유하므로 CPU도 절약된다.
+2. <strong>FX Send는 반드시 <Term client:visible id="pre-post-fader">Post-Fader</Term>로 설정한다.</strong> FX 버스가 Pre-Fader이면 보컬 채널 메인 페이더를 맨 아래(`-∞`)로 내려도 스피커에서 리버브 소리만 계속 나온다. 메인 페이더를 따라 잔향도 줄어들도록 FX Send(X32 기본 Bus 13~16)는 Post-Fader를 쓴다.
+3. **FX Return을 자기 자신에게 다시 보내지 않는다.** `FX1 Return` 채널을 선택한 상태에서 `Bus 13(FX1)`으로 신호를 보내면 리버브가 무한 루프를 돌며 큰 전자 발진(<strong>내부 <Term client:visible id="feedback">피드백</Term></strong>)이 발생한다.
 
 ---
 
-## 4. 리버브 알고리즘 3종 & 탭 딜레이(Tap Delay) 구분법
+## 4. 리버브 알고리즘 3종과 탭 딜레이(Tap Delay)
 
-| 공간 이펙트 종류 | 소리의 특징 | 교회 찬양 추천 용도 | 권장 세팅 출발점 |
+| 공간 이펙트 종류 | 소리의 특징 | 교회 찬양 용도 | 권장 세팅 출발점 |
 | :--- | :--- | :--- | :--- |
-| <strong>Plate (플레이트)</strong> | 철판 진동 원리. 초기 확산이 빠르고 밀도가 조밀해 보컬에 찰싹 달라붙는 화사한 윤기 | **찬양 리드 보컬 · 코러스 · 스네어 1순위!** | Pre-Delay `30ms` / Decay `1.6~2.2s` |
-| <strong>Hall (콘서트홀)</strong> | 크고 깊은 공간감, 풍성하고 우아하게 퍼지는 긴 꼬리 | 느린 발라드 찬양, 건조한 예배실 건반·스트링·성가대 | Pre-Delay `35ms` / Decay `2.0~2.8s` |
-| **Room / Chamber** | 작고 자연스러운 나무 방 울림, 티 나지 않는 현장감 | 어쿠스틱 기타, 드럼 일체감, 온라인 송출 룸 보강 | Pre-Delay `15ms` / Decay `0.8~1.3s` |
-| <strong>Delay (딜레이·메아리)</strong> | ‘아 — 아 — 아’처럼 박자에 맞춰 똑같은 소리를 반복 복사 | 빠른 곡이나 잔향 긴 본당에서 **리버브 대신 깔끔한 깊이감** 부여! | 곡 템포에 맞춰 **Tap 버튼** 4번 클릭, Feedback `15~25%` |
+| Plate (플레이트) | 철판 진동 원리. 초기 확산이 빠르고 밀도가 높아 보컬에 밀착되는 밝은 잔향 | 찬양 리드 보컬 · 코러스 · 스네어 1순위 | Pre-Delay `30ms` / Decay `1.6~2.2s` |
+| Hall (콘서트홀) | 크고 깊은 공간감, 넓게 퍼지는 긴 꼬리 | 느린 발라드 찬양, 건조한 예배실의 건반·스트링·성가대 | Pre-Delay `35ms` / Decay `2.0~2.8s` |
+| Room / Chamber | 작은 나무 방의 자연스러운 울림, 드러나지 않는 현장감 | 어쿠스틱 기타, 드럼 일체감, 온라인 송출 룸 보강 | Pre-Delay `15ms` / Decay `0.8~1.3s` |
+| Delay (딜레이·메아리) | ‘아 — 아 — 아’처럼 박자에 맞춰 같은 소리를 반복 | 빠른 곡, 잔향이 긴 본당에서 리버브 대신 깊이감 부여 | 곡 템포에 맞춰 Tap 버튼 4번 클릭, Feedback `15~25%` |
 
 ---
 
-## 5. 직접 체험하기: 예배당 리버브 & Pre-Delay 체험기
+## 5. 실습: 예배당 리버브와 Pre-Delay 비교
 
-아래 시뮬레이터에서 <strong><code>반복 청음 재생</code></strong> 또는 <strong><code>1회 울려보기</code></strong>를 누르고 직접 귀로 비교해 보세요!
-1. <strong><code>찬양 보컬 Plate (추천)</code></strong>과 <strong><code>비교: 동굴 현상 (나쁜 예)</code></strong>을 번갈아 눌러 보세요. Pre-Delay `32ms`와 `HPF 280Hz / LPF 7.2kHz`가 들어갔을 때 목소리가 얼마나 깨끗하고 앞으로 다가오는지 단번에 들립니다.
-2. 샘플을 <strong><code>박수·림샷</code></strong>으로 바꾼 뒤 `Pre-Delay` 슬라이더를 `0ms`에서 `110ms`로 올려 보세요. ‘짝!’ 하는 직접음 뒤에 짧은 침묵이 흐른 뒤 ‘쏴아—’ 하고 잔향이 분리되어 터지는 물리적 원리가 귀에 선명히 잡힙니다!
+아래 시뮬레이터에서 <code>반복 청음 재생</code> 또는 <code>1회 울려보기</code>를 누르고 소리를 비교한다.
+1. <code>찬양 보컬 Plate (추천)</code>과 <code>비교: 동굴 현상 (나쁜 예)</code>을 번갈아 누른다. Pre-Delay `32ms`와 `HPF 280Hz / LPF 7.2kHz`가 적용된 쪽이 목소리가 더 깨끗하고 앞에 있는 것으로 들린다.
+2. 샘플을 <code>박수·림샷</code>으로 바꾼 뒤 `Pre-Delay` 슬라이더를 `0ms`에서 `110ms`로 올린다. ‘짝’ 하는 직접음 뒤에 짧은 무음 구간이 생기고 그 뒤에 잔향이 분리되어 들린다.
 
 <ReverbLabSimulator client:load />
 
 ---
 
-<BehringerTip title="X32 FX Rack(Bus 13~16) 빠른 조작과 Tap Tempo 지정 꿀팁" console="X32 / M32 / XR18">
+<BehringerTip title="X32 FX Rack(Bus 13~16) 조작과 Tap Tempo 지정" console="X32 / M32 / XR18">
   <ul>
-    <li><strong>기본 연결 구조:</strong> X32 공장 초기화 기준 <code>Bus 13 → FX1 (Hall/Plate 리버브)</code>, <code>Bus 14 → FX2 (Ambience/Room)</code>, <code>Bus 15 → FX3 (Stereo Delay)</code>로 이미 패칭되어 있습니다.</li>
-    <li><strong>보컬에 리버브 보내는 3초 순서:</strong> 우측 버스 마스터에서 <code>Bus 13</code> 선택 → 중앙의 <strong><Term client:visible id="sends-on-fader">Sends on Fader</Term></strong> 버튼 켜기 → 좌측 인도자/싱어 채널 페이더를 <code>-5 ~ 0dB</code> 부근으로 올리기 → <strong>Sends on Fader 반드시 끄기!</strong> → 좌측 <code>AUX/USB/FX</code> 레이어를 눌러 <code>FX1L</code> 리턴 페이더를 천천히 올려 적정량을 맞춥니다.</li>
-    <li><strong>FX Return에 Abbey Road EQ 걸기:</strong> <code>FX1L</code> 채널을 <code>SELECT</code>(보통 FX1L/1R 스테레오 링크됨)한 뒤 일반 채널과 똑같이 EQ 탭에서 1번 밴드를 <code>LCut(HPF) 300Hz</code>, 4번 밴드를 <code>HCut(LPF) 7kHz</code>로 깎아 두세요!</li>
-    <li><strong>딜레이 박자 맞추기:</strong> X32 우측 하단 <code>Assign</code> 사용자 버튼 하나에 FX3 Delay의 <code>Tap Tempo</code>를 지정해 두면, 찬양 곡이 바뀔 때마다 박자에 맞춰 손가락으로 톡·톡·톡·톡 네 번만 두드려 정확한 박자 딜레이를 입힐 수 있습니다.</li>
+    <li>기본 연결 구조: X32 공장 초기화 기준 <code>Bus 13 → FX1 (Hall/Plate 리버브)</code>, <code>Bus 14 → FX2 (Ambience/Room)</code>, <code>Bus 15 → FX3 (Stereo Delay)</code>로 패칭되어 있다.</li>
+    <li>보컬에 리버브를 보내는 순서(약 3초): 우측 버스 마스터에서 <code>Bus 13</code> 선택 → 중앙의 <Term client:visible id="sends-on-fader">Sends on Fader</Term> 버튼 켜기 → 좌측 인도자/싱어 채널 페이더를 <code>-5 ~ 0dB</code> 부근으로 올리기 → <strong>Sends on Fader 반드시 끄기</strong> → 좌측 <code>AUX/USB/FX</code> 레이어에서 <code>FX1L</code> 리턴 페이더를 천천히 올려 양을 맞춘다.</li>
+    <li>FX Return에 Abbey Road EQ 적용: <code>FX1L</code> 채널을 <code>SELECT</code>한다(보통 FX1L/1R은 스테레오 링크되어 있다). 일반 채널과 같은 EQ 탭에서 1번 밴드를 <code>LCut(HPF) 300Hz</code>, 4번 밴드를 <code>HCut(LPF) 7kHz</code>로 설정한다.</li>
+    <li>딜레이 박자 맞추기: X32 우측 하단 <code>Assign</code> 사용자 버튼 하나에 FX3 Delay의 <code>Tap Tempo</code>를 지정한다. 곡이 바뀔 때마다 박자에 맞춰 버튼을 네 번 두드리면 템포에 맞는 딜레이가 적용된다.</li>
   </ul>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 해 보기: ‘살짝 뺐을 때 아쉬운 지점’ 찾기 훈련">
+<PracticeBox mode="solo" title="혼자 해 보기: 리버브 최소 적정량 찾기">
   <ol>
-    <li>시뮬레이터에서 <code>찬양 보컬 톤</code>으로 반복 재생을 켜고 <code>Wet/Dry Mix</code>를 <code>0%</code>에서 천천히 올려 <strong>“아, 이제 리버브가 확실히 걸렸네!” 하고 귀에 들리는 지점</strong>을 찾으세요.</li>
-    <li>그 지점에서 <strong>다시 5~8%를 살짝 도로 내리세요!</strong> 프로 엔지니어들은 “리버브가 들리는 양”이 아니라 <strong>“껐을 때 허전함이 느껴지는 최소한의 양(15~28%)”</strong>이 가장 세련된 예배 보컬 적정량이라고 말합니다.</li>
+    <li>시뮬레이터에서 <code>찬양 보컬 톤</code>으로 반복 재생을 켜고 <code>Wet/Dry Mix</code>를 <code>0%</code>에서 천천히 올린다. 리버브가 걸린 것이 확실히 들리는 지점을 찾는다.</li>
+    <li>그 지점에서 5~8%를 다시 내린다. 프로 엔지니어들은 리버브가 들리는 양이 아니라 껐을 때 허전함이 느껴지는 최소한의 양(15~28%)을 예배 보컬의 적정량으로 본다.</li>
   </ol>
 </PracticeBox>
 
-<PracticeBox mode="leader" title="팀장과 함께: 우리 교회 X32 FX1 Return EQ와 설교 뮤트 점검">
+<PracticeBox mode="leader" title="팀장과 함께: X32 FX1 Return EQ와 설교 뮤트 점검">
   <ol>
-    <li>방송실 콘솔의 <code>FX 1~4</code> 슬롯에 어떤 이펙터가 걸려 있는지 확인하고, 보컬용 리버브의 <code>PreDelay</code>가 `25~35ms` 확보되어 있는지 팀장과 함께 살펴보세요.</li>
-    <li>찬양이 끝나고 설교로 넘어갈 때 이펙트 리턴을 끄는 전용 <code>Mute Group</code> 버튼이 안전하게 지정되어 있는지 점검하고 직접 눌러 보는 연습을 해 보세요.</li>
+    <li>방송실 콘솔의 <code>FX 1~4</code> 슬롯에 어떤 이펙터가 걸려 있는지 확인한다. 보컬용 리버브의 <code>PreDelay</code>가 `25~35ms`로 설정되어 있는지 팀장과 함께 확인한다.</li>
+    <li>찬양에서 설교로 넘어갈 때 이펙트 리턴을 끄는 전용 <code>Mute Group</code> 버튼이 지정되어 있는지 점검한다. 버튼을 직접 눌러 동작을 확인한다.</li>
   </ol>
 </PracticeBox>
 
@@ -161,7 +172,7 @@ EQ와 컴프레서는 각 채널 안에 직렬(Insert)로 하나씩 들어 있�
   client:visible
   questions={[
     {
-      question: '보컬에 리버브를 걸었을 때 첫 자음이 잔향에 덮이지 않고 선명하게 앞으로 들리도록, 직접음과 첫 잔향 사이에 20~40ms 정도의 시간 간격을 비워 두는 파라미터는?',
+      question: '보컬 리버브에서 첫 자음이 잔향에 덮이지 않고 선명하게 들리도록, 직접음과 첫 잔향 사이에 20~40ms 정도의 시간 간격을 두는 파라미터는?',
       options: [
         'Decay Time',
         'Pre-Delay',
@@ -169,21 +180,21 @@ EQ와 컴프레서는 각 채널 안에 직렬(Insert)로 하나씩 들어 있�
         'Threshold',
       ],
       answerIndex: 1,
-      explanation: 'Pre-Delay를 20~45ms 설정하면 가사의 직접음 자음이 먼저 귀에 또렷이 도달한 뒤 따뜻한 잔향이 뒤따라와 명료도와 공간감을 동시에 얻을 수 있습니다.',
+      explanation: 'Pre-Delay를 20~45ms로 설정하면 가사 자음의 직접음이 먼저 도달하고 잔향이 뒤따른다. 명료도와 공간감을 함께 확보할 수 있다.',
     },
     {
-      question: '리버브 잔향이 예배당을 웅웅거리게 만들거나 ‘스, 츠’ 치찰음이 지저분하게 번지는 것을 막아 주는 ‘애비 로드 리버브 EQ(Abbey Road Reverb Trick)’의 핵심 설정은?',
+      question: '리버브 잔향의 웅웅거림과 ‘스, 츠’ 치찰음 번짐을 막는 ‘애비 로드 리버브 EQ(Abbey Road Reverb Trick)’의 설정은?',
       options: [
         '리버브 리턴 채널에서 60Hz와 12kHz를 모두 +12dB 부스트한다.',
-        '리버브 리턴(FX Return) 채널에 HPF(250~500Hz 이하 컷)와 LPF(6~8kHz 이상 컷)를 걸어 깔끔하고 따뜻한 중역 잔향만 남긴다.',
+        '리버브 리턴(FX Return) 채널에 HPF(250~500Hz 이하 컷)와 LPF(6~8kHz 이상 컷)를 걸어 중역 잔향만 남긴다.',
         '보컬 원본 채널의 중음역대를 전부 잘라낸다.',
         '리버브 채널을 Pre-Fader로 바꾼다.',
       ],
       answerIndex: 1,
-      explanation: '리버브 리턴 채널의 저역(웅웅거림)과 초고역(치찰음)을 필터로 정리하면 리버브를 충분히 섞어도 믹스가 전혀 탁해지지 않습니다.',
+      explanation: '리버브 리턴 채널의 저역(웅웅거림)과 초고역(치찰음)을 필터로 정리하면 리버브를 충분히 섞어도 믹스가 탁해지지 않는다.',
     },
     {
-      question: '디지털 믹서에서 리버브 이펙트용 Mix Bus(X32의 Bus 13~16)를 반드시 ‘Post-Fader’로 설정해야 하는 이유는?',
+      question: '디지털 믹서에서 리버브 이펙트용 Mix Bus(X32의 Bus 13~16)를 ‘Post-Fader’로 설정해야 하는 이유는?',
       options: [
         '무대 모니터 스피커에만 리버브를 보내기 위해서이다.',
         '보컬 채널의 메인 페이더를 내렸을 때 그 채널에서 나가던 리버브 양도 비례해서 함께 줄어들어야 자연스럽기 때문이다.',
@@ -191,18 +202,18 @@ EQ와 컴프레서는 각 채널 안에 직렬(Insert)로 하나씩 들어 있�
         'Post-Fader로 해야만 EQ를 쓸 수 있기 때문이다.',
       ],
       answerIndex: 1,
-      explanation: 'Pre-Fader로 설정하면 메인 페이더를 완전히 내려도 잔향 소리만 스피커로 계속 울려 나오는 사고가 생깁니다. 이펙트 센드는 항상 Post-Fader가 원칙입니다.',
+      explanation: 'Pre-Fader로 설정하면 메인 페이더를 완전히 내려도 잔향 소리만 스피커로 계속 나오는 사고가 생긴다. 이펙트 센드는 Post-Fader가 원칙이다.',
     },
     {
-      question: '유리와 석재 벽면이 많아 이미 물리적 잔향 시간(RT60)이 2.5초에 달하는 큰 본당에서 주일 설교 마이크와 찬양 보컬을 운용하는 가장 지혜로운 방법은?',
+      question: '유리와 석재 벽면이 많아 물리적 잔향 시간(RT60)이 2.5초인 큰 본당에서 주일 설교 마이크와 찬양 보컬을 운용하는 적절한 방법은?',
       options: [
-        '본당 설교 마이크에도 4초짜리 긴 Hall 리버브를 넉넉히 걸어 준다.',
-        '설교 시간에는 리버브를 완전히 뮤트(OFF)하고, 찬양 시에도 본당에는 짧은 Decay로 절제해 쓰되 메마르기 쉬운 온라인 송출 버스에 별도로 공간감을 보완한다.',
+        '본당 설교 마이크에도 4초짜리 긴 Hall 리버브를 많이 걸어 준다.',
+        '설교 시간에는 리버브를 완전히 뮤트(OFF)하고, 찬양 시에도 본당에는 짧은 Decay로 절제해 쓰되 건조해지기 쉬운 온라인 송출 버스에 별도로 공간감을 보완한다.',
         '리버브 리턴 채널을 다시 자기 자신의 FX Bus로 보내 잔향을 무한 증폭시킨다.',
         '모든 채널의 HPF를 끈다.',
       ],
       answerIndex: 1,
-      explanation: '설교에는 리버브를 반드시 꺼야 명료도가 유지되며, 울림이 큰 본당에서는 디지털 잔향을 절제하고 직접음 중심의 온라인 방송과 분리해 접근하는 것이 정석입니다.',
+      explanation: '설교 중에는 리버브를 꺼야 명료도가 유지된다. 울림이 큰 본당에서는 디지털 잔향을 절제하고, 직접음 중심인 온라인 방송은 본당과 분리해 공간감을 보완하는 것이 정석이다.',
     },
   ]}
 />

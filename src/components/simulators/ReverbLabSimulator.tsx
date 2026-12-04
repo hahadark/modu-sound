@@ -30,7 +30,7 @@ const PRESETS: ReverbPreset[] = [
     wetPct: 26,
     hpfHz: 280,
     lpfHz: 7200,
-    note: '32ms Pre-Delay로 가사 자음이 먼저 또렷이 꽂히고, 애비 로드 EQ(280Hz~7.2kHz)로 먹먹함과 치찰음 번짐을 제거한 보컬 정석입니다.',
+    note: '32ms Pre-Delay로 가사 자음이 잔향보다 먼저 들린다. 애비 로드 EQ(280Hz~7.2kHz)로 먹먹함과 치찰음 번짐을 제거한다. 보컬용 기본 세팅이다.',
   },
   {
     id: 'wet-sanctuary',
@@ -41,7 +41,7 @@ const PRESETS: ReverbPreset[] = [
     wetPct: 14,
     hpfHz: 360,
     lpfHz: 6000,
-    note: '이미 대리석·유리 물리 잔향이 긴 본당에서는 짧은 Decay(1.1s)와 높은 HPF(360Hz), 낮은 Wet 비율로 초기 일체감만 살짝 보탭니다.',
+    note: '대리석·유리로 물리 잔향이 이미 긴 본당용 세팅이다. 짧은 Decay(1.1s), 높은 HPF(360Hz), 낮은 Wet 비율로 초기 일체감만 약간 더한다.',
   },
   {
     id: 'dry-chapel',
@@ -52,7 +52,7 @@ const PRESETS: ReverbPreset[] = [
     wetPct: 34,
     hpfHz: 220,
     lpfHz: 8500,
-    note: '흡음재가 많아 뻑뻑하고 메마른 지하 교육관·소예배실에서는 따뜻한 Hall 리버브를 넉넉히 감싸 찬양의 풍성함을 살려 줍니다.',
+    note: '흡음재가 많아 잔향이 적은 지하 교육관·소예배실용 세팅이다. Hall 리버브를 많이 섞어 찬양 소리의 풍성함을 보완한다.',
   },
   {
     id: 'bad-cave',
@@ -63,7 +63,7 @@ const PRESETS: ReverbPreset[] = [
     wetPct: 58,
     hpfHz: 80,
     lpfHz: 15500,
-    note: 'Pre-Delay 0ms에 저음 HPF도 안 걸고 과하게 섞은 상태입니다. 자음이 잔향에 즉시 묻히고 저음이 웅웅거려 가사가 뭉개집니다.',
+    note: 'Pre-Delay 0ms, 저음 HPF 미적용, 과도한 Wet 비율 상태다. 자음이 잔향에 즉시 묻히고 저음이 웅웅거려 가사가 뭉개진다.',
   },
 ];
 
@@ -502,7 +502,7 @@ export default function ReverbLabSimulator() {
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">예배당 리버브 &amp; Pre-Delay 체험기</h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            직접음과 잔향 사이의 Pre-Delay 틈새와 리버브 EQ(HPF·LPF)가 어떻게 가사 명료도를 지켜 주는지 직접 들어 보세요.
+            직접음과 잔향 사이의 Pre-Delay 간격과 리버브 EQ(HPF·LPF)가 가사 명료도에 미치는 영향을 청음으로 확인한다.
           </p>
         </div>
 
@@ -561,7 +561,7 @@ export default function ReverbLabSimulator() {
             {(
               [
                 { id: 'Plate', desc: 'Plate (보컬 밀착 윤기)' },
-                { id: 'Hall', desc: 'Hall (넓고 웅장한 홀)' },
+                { id: 'Hall', desc: 'Hall (넓은 홀)' },
                 { id: 'Room', desc: 'Room (자연스러운 방)' },
               ] as const
             ).map((sp) => (
@@ -798,7 +798,7 @@ export default function ReverbLabSimulator() {
             {[
               { hz: 50, lbl: '50Hz (웅웅거림 컷)' },
               { hz: 300, lbl: '300Hz' },
-              { hz: 1500, lbl: '1.5kHz (따뜻한 중역 잔향)' },
+              { hz: 1500, lbl: '1.5kHz (중역 잔향)' },
               { hz: 8000, lbl: '8kHz (치찰음 컷)' },
             ].map((t) => (
               <text key={t.hz} x={eqLogX(t.hz)} y="31" textAnchor="middle" fontSize="8.5" fill="#94a3b8">
@@ -874,7 +874,7 @@ export default function ReverbLabSimulator() {
             className="studio-slider w-full"
             aria-label="Wet/Dry Mix"
           />
-          <span className="mt-1 block text-[10px] text-[var(--ink-muted)]"> 살짝 뺐을 때 아쉬운 정도(15~30%)</span>
+          <span className="mt-1 block text-[10px] text-[var(--ink-muted)]">  권장: 15~30% (뺐을 때 차이가 들리는 정도)</span>
         </div>
 
         {/* 리버브 HPF */}
@@ -927,7 +927,7 @@ export default function ReverbLabSimulator() {
       <div className="rounded-xl bg-[var(--surface-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--ink)]">
         <strong className="text-[var(--accent)]">세팅 해설:</strong>{' '}
         {currentPresetNote ??
-          '사용자 정의 세팅입니다. 박수·림샷 샘플로 바꾼 뒤 Pre-Delay를 0ms와 90ms로 번갈아 놓으면 첫 타격과 잔향 분리가 귀로 선명히 들립니다.'}
+          '사용자 정의 세팅이다. 박수·림샷 샘플로 바꾼 뒤 Pre-Delay를 0ms와 90ms로 번갈아 설정하면 첫 타격과 잔향의 분리를 청음으로 확인할 수 있다.'}
       </div>
     </div>
   );

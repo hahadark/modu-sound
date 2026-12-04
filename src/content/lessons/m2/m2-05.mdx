@@ -5,13 +5,13 @@ order: 12
 title: '앰프·스피커·크로스오버와 시스템 매칭'
 subtitle: '메인 스피커, 서브우퍼, 딜레이 스피커의 역할'
 duration: '20분'
-summary: '패시브/액티브 스피커 구조, 임피던스(Ω)와 출력 매칭, 서브우퍼 크로스오버와 중층 딜레이 스피커 시간 정렬의 기초를 이해합니다.'
+summary: '패시브/액티브 스피커 구조, 임피던스(Ω)와 출력 매칭, 서브우퍼 크로스오버, 중층 딜레이 스피커 시간 정렬의 기초.'
 behringerFocus: 'X32 Matrix 출력을 이용한 메인·서브·딜레이 스피커 분리 제어'
 simulatorIds: ['db-distance']
 learningGoals:
   - '패시브와 액티브 스피커의 연결 방식 차이를 설명할 수 있다.'
   - '임피던스와 앰프 출력의 관계를 알고 위험한 연결을 피할 수 있다.'
-  - '크로스오버와 딜레이 스피커 시간 정렬의 원리를 이해하고 지연 시간을 계산할 수 있다.'
+  - '크로스오버와 딜레이 스피커 시간 정렬의 원리를 알고 지연 시간을 계산할 수 있다.'
 ---
 
 import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
@@ -21,13 +21,13 @@ import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimulator.tsx';
 
-## 1. 마지막 구간: 전기가 다시 소리가 되는 곳
+## 1. 신호 경로의 마지막 구간: 앰프와 스피커
 
-마이크에서 시작한 여행의 끝은 <strong>앰프와 스피커</strong>입니다. 콘솔에서 아무리 좋은 믹스를 만들어도, 이 구간의 연결과 배치가 맞지 않으면 성도에게는 좋은 소리가 닿지 않습니다. 또한 가장 비싼 장비가 망가지기 쉬운 곳이기도 합니다.
+마이크에서 시작한 신호 경로의 마지막 구간은 <strong>앰프와 스피커</strong>다. 이 구간의 연결과 배치가 맞지 않으면 콘솔의 믹스 상태와 관계없이 성도에게 좋은 소리가 전달되지 않는다. 이 구간은 가장 비싼 장비가 손상되기 쉬운 곳이다.
 
-- <strong>파워앰프:</strong> 라인 레벨 신호를 스피커를 움직일 큰 전력으로 키웁니다.
-- <strong>스피커:</strong> 전기를 공기의 진동으로 바꿉니다.
-- <strong>우퍼 / 트위터:</strong> 저음은 큰 진동판이, 고음은 작은 진동판(혼 드라이버)이 맡습니다.
+- <strong>파워앰프:</strong> 라인 레벨 신호를 스피커를 구동하는 큰 전력으로 증폭한다.
+- <strong>스피커:</strong> 전기 신호를 공기의 진동으로 바꾼다.
+- <strong>우퍼 / 트위터:</strong> 저음은 큰 진동판이, 고음은 작은 진동판(혼 드라이버)이 재생한다.
 
 ---
 
@@ -41,22 +41,22 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
 | 장점 | 앰프를 한곳에서 관리, 천장 설치에 전원 불필요 | 앰프·크로스오버·보호회로가 맞춰져 있음 |
 | 주의 | 앰프와의 매칭 필요 | 스피커 위치마다 전원 필요 |
 
-액티브 스피커에 앰프 출력을 연결하면 <strong>파손</strong>됩니다. 단자 옆의 표기를 먼저 읽으세요.
+<strong>액티브 스피커에 앰프 출력을 연결하면 파손된다.</strong> 연결 전에 단자 옆의 표기를 확인한다.
 
-> 교회 천장 방송에서 볼 수 있는 <strong>70V/100V 라인(하이 임피던스)</strong> 방식은 변압기로 여러 스피커를 길게 연결하는 별도 체계입니다. 일반 4~8Ω 스피커와 섞어 연결하면 안 됩니다.
+> 교회 천장 방송에 쓰이는 <strong>70V/100V 라인(하이 임피던스)</strong> 방식은 변압기로 여러 스피커를 길게 연결하는 별도 체계다. 일반 4~8Ω 스피커와 섞어 연결하지 않는다.
 
 ---
 
 ## 3. 옴(Ω)과 출력 매칭
 
-<strong>임피던스(Ω)</strong>는 교류 신호의 흐름을 방해하는 정도입니다. 숫자가 <strong>작을수록</strong> 앰프는 더 많은 전류를 내야 합니다.
+<strong>임피던스(Ω)</strong>는 교류 신호의 흐름을 방해하는 정도다. 값이 작을수록 앰프는 더 많은 전류를 내야 한다.
 
 - 8Ω 스피커 1대 → 8Ω
-- 8Ω 스피커 2대 <strong>병렬</strong> → 4Ω
+- 8Ω 스피커 2대 병렬 → 4Ω
 - 8Ω 스피커 4대 병렬 → 2Ω (대부분의 앰프에 위험)
-- 8Ω 스피커 2대 <strong>직렬</strong> → 16Ω
+- 8Ω 스피커 2대 직렬 → 16Ω
 
-앰프 설명서의 <strong>최소 부하 임피던스</strong> 아래로 내려가면 과열, 보호 회로 작동, 고장으로 이어집니다.
+합성 임피던스가 앰프 설명서의 <strong>최소 부하 임피던스</strong>보다 낮으면 과열, 보호 회로 작동, 고장이 발생한다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
   <svg viewBox="0 0 700 220" class="w-full h-auto" role="img" aria-label="스피커 병렬 연결에 따른 임피던스 변화">
@@ -75,25 +75,25 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
     <text x="627" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">8Ω</text>
     <rect x="600" y="127" width="55" height="55" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" />
     <text x="627" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">8Ω</text>
-    <text x="350" y="214" text-anchor="middle" font-size="11" fill="var(--ink-muted)">병렬로 늘릴수록 합성 임피던스는 낮아집니다.</text>
+    <text x="350" y="214" text-anchor="middle" font-size="11" fill="var(--ink-muted)">병렬로 늘릴수록 합성 임피던스는 낮아진다.</text>
   </svg>
-  <figcaption>그림 2-7. 스피커를 추가하기 전에 합성 임피던스와 앰프의 최소 허용값을 확인합니다.</figcaption>
+  <figcaption>그림 2-7. 스피커를 추가하기 전에 합성 임피던스와 앰프의 최소 허용값을 확인한다.</figcaption>
 </figure>
 
 ### 출력(W)과 감도
-- 앰프 출력은 <strong>같은 Ω 조건에서</strong> 비교합니다. 일반적으로 스피커의 연속(RMS) 허용 입력의 1~2배 범위에서 제조사 권장값을 따릅니다.
-- 너무 작은 앰프를 한계까지 밀어 <strong>클리핑</strong>시키는 것도 트위터를 태우는 흔한 원인입니다.
-- <strong>감도(dB, 1W/1m)</strong>가 3dB 높은 스피커는 같은 음량에 전력이 절반만 필요합니다.
+- 앰프 출력은 같은 Ω 조건에서 비교한다. 일반적으로 스피커 연속(RMS) 허용 입력의 1~2배 범위에서 제조사 권장값을 따른다.
+- 출력이 너무 작은 앰프를 한계까지 사용해 발생하는 <strong>클리핑</strong>은 트위터 손상의 흔한 원인이다.
+- <strong>감도(dB, 1W/1m)</strong>가 3dB 높은 스피커는 같은 음량을 내는 데 전력이 절반만 필요하다.
 
 ---
 
 ## 4. 크로스오버와 서브우퍼
 
-하나의 스피커가 20Hz부터 20kHz까지 모두 잘 낼 수는 없습니다. <strong>크로스오버</strong>는 대역을 나눠 각 스피커에 잘하는 일만 맡기는 필터입니다.
+스피커 한 대로 20Hz부터 20kHz까지 전 대역을 고르게 재생하기는 어렵다. <strong>크로스오버</strong>는 주파수 대역을 나눠 각 스피커가 맡을 대역만 보내는 필터다.
 
-- <strong>서브우퍼:</strong> 저음만 (Low-Pass, 예: 80~120Hz 아래)
-- <strong>메인 스피커:</strong> 그 위 대역 (<Term client:visible id="hpf">High-Pass</Term>)
-- 크로스 주파수는 <strong>제조사 권장값</strong>에서 시작합니다. 흔히 Linkwitz-Riley 24dB/oct 형태를 씁니다.
+- <strong>서브우퍼:</strong> 저음만 재생 (Low-Pass, 예: 80~120Hz 아래)
+- <strong>메인 스피커:</strong> 그 위 대역 재생 (<Term client:visible id="hpf">High-Pass</Term>)
+- 크로스 주파수는 제조사 권장값에서 시작한다. Linkwitz-Riley 24dB/oct 형태가 흔히 쓰인다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
   <svg viewBox="0 0 700 220" class="w-full h-auto" role="img" aria-label="서브우퍼와 메인 스피커의 크로스오버 그래프">
@@ -108,18 +108,18 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
     {[{ x: 70, l: '30Hz' }, { x: 280, l: '100Hz' }, { x: 460, l: '1kHz' }, { x: 640, l: '10kHz' }].map((t) => (
       <text key={t.x} x={t.x} y="190" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">{t.l}</text>
     ))}
-    <text x="360" y="212" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">겹치는 구간에서 두 스피커의 레벨과 위상이 맞아야 저음이 푹 꺼지지 않습니다.</text>
+    <text x="360" y="212" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">겹치는 구간에서 두 스피커의 레벨과 위상이 맞지 않으면 저음이 꺼진다.</text>
   </svg>
-  <figcaption>그림 2-8. 크로스오버는 두 스피커가 부드럽게 바통을 주고받는 지점입니다.</figcaption>
+  <figcaption>그림 2-8. 크로스오버 지점에서 두 스피커의 담당 대역이 겹치며 넘어간다.</figcaption>
 </figure>
 
-서브우퍼를 달았는데 오히려 저음이 얇아졌다면, 볼륨을 올리기 전에 <Term client:visible id="phase">위상</Term>(극성) 스위치와 거리 지연을 확인하세요. 또 액티브 서브우퍼의 내장 크로스오버를 쓰면서 콘솔에서도 같은 필터를 <strong>이중으로</strong> 걸지 않았는지 살펴봅니다.
+서브우퍼를 추가한 뒤 저음이 얇아지면 볼륨을 올리기 전에 <Term client:visible id="phase">위상</Term>(극성) 스위치와 거리 지연을 확인한다. 액티브 서브우퍼의 내장 크로스오버를 쓰는 경우 콘솔에서 같은 필터를 이중으로 걸지 않았는지 확인한다.
 
 ---
 
 ## 5. 중층·후면 딜레이 스피커의 시간 정렬
 
-긴 예배당에서는 뒤쪽에 보조 스피커를 답니다. 그런데 전기 신호는 거의 즉시 도착하지만 소리는 공기 중에서 <strong>초속 약 343m</strong>로 느리게 갑니다. 그대로 두면 뒷자리 성도는 가까운 보조 스피커 소리를 먼저, 강단 쪽 메인 소리를 나중에 들어 <strong>두 번 울립니다.</strong>
+긴 예배당에서는 뒤쪽에 보조 스피커를 설치한다. 전기 신호는 거의 즉시 도착한다. 소리는 공기 중에서 <strong>초속 약 343m</strong>로 전달된다. 보정하지 않으면 뒷자리에서는 가까운 보조 스피커 소리가 먼저, 강단 쪽 메인 소리가 나중에 도착해 소리가 두 번 들린다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
   <svg viewBox="0 0 700 250" class="w-full h-auto" role="img" aria-label="메인 스피커와 딜레이 스피커의 시간 정렬">
@@ -139,23 +139,23 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
     <rect x="130" y="210" width="440" height="30" rx="8" fill="var(--accent-soft)" />
     <text x="350" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">설정 지연 ≈ (20 − 7) ÷ 343 × 1000 ≈ 38ms (+ 필요 시 5~15ms)</text>
   </svg>
-  <figcaption>그림 2-9. 보조 스피커를 늦춰 메인 소리와 비슷하게(또는 살짝 뒤에) 도착하게 합니다.</figcaption>
+  <figcaption>그림 2-9. 보조 스피커 신호를 지연시켜 메인 소리와 비슷하게(또는 조금 뒤에) 도착하게 한다.</figcaption>
 </figure>
 
-<strong>계산법:</strong> 지연(ms) ≈ 거리 차이(m) × 2.9
+계산식: 지연(ms) ≈ 거리 차이(m) × 2.9
 
-여기에 수 ms~10ms 남짓을 더하면 귀가 먼저 도착한 쪽을 소리의 방향으로 느끼는 <strong>선행음 효과</strong> 덕분에, 성도는 소리가 강단에서 온다고 느낍니다. 계산값은 출발점이며, 해당 좌석에 앉아 박수 소리나 짧은 음성으로 확인합니다.
+<strong>선행음 효과</strong>는 귀가 먼저 도착한 소리 쪽을 음원의 방향으로 인지하는 현상이다. 계산값에 수 ms~10ms 남짓을 더하면 이 효과에 의해 성도는 소리가 강단에서 온다고 인지한다. 계산값은 출발점이다. 최종값은 해당 좌석에서 박수 소리나 짧은 음성으로 확인해 정한다.
 
-<PrincipleCard title="멀리까지 크게 대신, 가까이에서 알맞게" tag="COVERAGE">
-  <p>앞 스피커 하나를 키우면 앞자리는 괴롭고 반사음은 늘어납니다. <Term client:visible id="inverse-square-law">역제곱 법칙</Term> 때문에 뒤쪽은 생각만큼 좋아지지 않습니다.</p>
-  <p>보조 스피커는 <strong>작은 음량으로 필요한 구역만</strong> 채우고, 시간까지 맞춰야 비로소 도움이 됩니다.</p>
+<PrincipleCard title="보조 스피커를 이용한 구역별 커버리지" tag="COVERAGE">
+  <p>앞 스피커 하나의 음량을 키우면 앞자리 음압이 과도해지고 반사음이 늘어난다. <Term client:visible id="inverse-square-law">역제곱 법칙</Term> 때문에 뒤쪽 음압은 기대만큼 올라가지 않는다.</p>
+  <p>보조 스피커는 작은 음량으로 필요한 구역만 채우고 시간 정렬까지 맞춰야 효과가 있다.</p>
 </PrincipleCard>
 
 ---
 
-## 6. 직접 해 보기: 거리와 음압 확인
+## 6. 실습: 거리와 음압 확인
 
-아래 모델러의 <strong>예배당 거리 감쇠</strong> 탭에서 앞줄·중간·뒷줄의 음압 차이를 확인하세요. 몇 m 지점부터 설교 권장 음압(72~78dBSPL)에서 벗어나는지 찾으면, 보조 스피커가 필요한 위치를 가늠할 수 있습니다. 이 모델은 잔향을 뺀 직접음 기준입니다.
+아래 모델러의 <strong>예배당 거리 감쇠</strong> 탭에서 앞줄·중간·뒷줄의 음압 차이를 확인한다. 설교 권장 음압(72~78dBSPL)에서 벗어나기 시작하는 거리(m)를 찾으면 보조 스피커가 필요한 위치를 가늠할 수 있다. 이 모델은 잔향을 제외한 직접음 기준이다.
 
 <DbDistanceSimulator client:load />
 
@@ -163,36 +163,36 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
 
 ## 7. 전원 순서와 시스템 점검
 
-- <strong>켤 때:</strong> 소스 → 콘솔 → <strong>앰프·액티브 스피커(마지막)</strong>
-- <strong>끌 때:</strong> <strong>앰프·액티브 스피커(먼저)</strong> → 콘솔 → 소스
+- 켤 때: 소스 → 콘솔 → 앰프·액티브 스피커(마지막)
+- 끌 때: 앰프·액티브 스피커(먼저) → 콘솔 → 소스
 
-이 <strong><Term client:visible id="power-sequence">전원 시퀀스</Term></strong>만 지켜도 ‘퍽!’ 소리로 인한 손상을 크게 줄일 수 있습니다.
+이 <strong><Term client:visible id="power-sequence">전원 시퀀스</Term></strong>를 지키면 ‘퍽’ 소리로 인한 손상을 크게 줄일 수 있다.
 
-- 앰프의 <strong>Clip / Protect LED</strong>를 예배 중 한 번씩 살핍니다.
-- 앰프 통풍구를 막지 않고 먼지를 정리합니다.
-- 천장·벽 스피커의 고정 장치는 전문가에게 정기 점검을 맡깁니다. 직접 매달거나 각도를 크게 바꾸지 마세요.
-- 앰프의 입력 감쇠 노브 위치를 사진으로 남겨 둡니다.
+- 예배 중 앰프의 Clip / Protect LED를 주기적으로 확인한다.
+- 앰프 통풍구를 막지 않고 먼지를 정리한다.
+- 천장·벽 스피커의 고정 장치는 전문가에게 정기 점검을 맡긴다. <strong>스피커를 직접 매달거나 각도를 크게 바꾸지 않는다.</strong>
+- 앰프의 입력 감쇠 노브 위치를 사진으로 기록한다.
 
 <BehringerTip title="X32 Matrix로 메인·서브·딜레이 분리 제어" console="X32 / M32">
   <ul>
-    <li>예: <code>MTX 1·2</code> = 메인 L/R, <code>MTX 3</code> = 서브우퍼, <code>MTX 4</code> = 중층 딜레이. 각 <strong><Term client:visible id="matrix">Matrix</Term></strong>에 Main LR(또는 필요한 Bus)을 보냅니다.</li>
-    <li>Matrix마다 EQ를 따로 두고, 서브용에는 High Cut, 메인용에는 Low Cut을 겁니다. 사용할 수 있는 필터 형태는 펌웨어에서 확인하세요.</li>
-    <li><code>Routing</code> → <code>Out 1-16</code>에서 각 Matrix를 실제 XLR 출력에 배정하고, 해당 출력의 <strong>Delay</strong>를 ms로 입력합니다.</li>
-    <li>외부 스피커 프로세서(DSP)나 액티브 스피커 내장 설정이 이미 있다면 <strong>같은 필터와 지연을 중복 적용하지 마세요.</strong></li>
+    <li>배정 예: <code>MTX 1·2</code> = 메인 L/R, <code>MTX 3</code> = 서브우퍼, <code>MTX 4</code> = 중층 딜레이. 각 <strong><Term client:visible id="matrix">Matrix</Term></strong>에 Main LR(또는 필요한 Bus)을 보낸다.</li>
+    <li>Matrix마다 EQ를 따로 설정한다. 서브용에는 High Cut, 메인용에는 Low Cut을 건다. 사용할 수 있는 필터 형태는 펌웨어에서 확인한다.</li>
+    <li><code>Routing</code> → <code>Out 1-16</code>에서 각 Matrix를 실제 XLR 출력에 배정하고, 해당 출력의 Delay를 ms로 입력한다.</li>
+    <li>외부 스피커 프로세서(DSP)나 액티브 스피커 내장 설정이 이미 있으면 <strong>같은 필터와 지연을 중복 적용하지 않는다.</strong></li>
   </ul>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 해 보기: 우리 교회 스피커 명세표">
+<PracticeBox mode="solo" title="개인 실습: 스피커 명세표 작성">
   <ol>
-    <li>스피커마다 <strong>패시브/액티브 · Ω · 허용 출력 · 연결된 앰프 채널</strong>을 설명서와 명판에서 확인해 적어 보세요. 높은 곳에는 올라가지 않습니다.</li>
-    <li>메인 스피커와 보조 스피커에서 대표 좌석까지의 거리를 재고, <code>거리 차이 × 2.9</code>로 지연 시간을 계산해 보세요.</li>
+    <li>스피커마다 패시브/액티브 · Ω · 허용 출력 · 연결된 앰프 채널을 설명서와 명판에서 확인해 기록한다. 높은 곳에는 올라가지 않는다.</li>
+    <li>메인 스피커와 보조 스피커에서 대표 좌석까지의 거리를 측정하고, <code>거리 차이 × 2.9</code>로 지연 시간을 계산한다.</li>
   </ol>
 </PracticeBox>
 
-<PracticeBox mode="leader" title="팀장과 함께: 딜레이 켜고 끄며 비교">
+<PracticeBox mode="leader" title="팀장 실습: 딜레이 적용 전후 비교">
   <ol>
-    <li>예배가 없는 시간에 현재 Scene을 저장한 뒤, 보조 스피커가 담당하는 좌석에 한 사람이 앉습니다.</li>
-    <li>딜레이를 0ms와 설정값으로 번갈아 바꾸며 말소리가 또렷한 쪽, 소리가 오는 방향이 자연스러운 쪽을 비교하고 원래 설정으로 복구합니다.</li>
+    <li>예배가 없는 시간에 현재 Scene을 저장한다. 보조 스피커가 담당하는 좌석에 한 사람이 앉는다.</li>
+    <li>딜레이를 0ms와 설정값으로 번갈아 바꾸며 말소리의 명료도와 소리가 오는 방향의 자연스러움을 비교한다. 비교 후 원래 설정으로 복구한다.</li>
   </ol>
 </PracticeBox>
 
@@ -200,22 +200,22 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
   client:visible
   questions={[
     {
-      question: '8Ω 스피커 2대를 앰프 한 채널에 병렬로 연결하면 합성 임피던스는?',
+      question: '8Ω 스피커 2대를 앰프 한 채널에 병렬로 연결할 때의 합성 임피던스는?',
       options: ['16Ω', '8Ω', '4Ω', '2Ω'],
       answerIndex: 2,
-      explanation: '같은 값 두 개를 병렬로 연결하면 절반인 4Ω이 됩니다. 앰프의 최소 허용값을 확인해야 합니다.',
+      explanation: '같은 값 두 개를 병렬로 연결하면 절반인 4Ω이 된다. 앰프의 최소 허용값을 확인해야 한다.',
     },
     {
       question: '액티브 스피커에 연결하는 오디오 신호는?',
       options: ['Speaker 레벨', 'Line 레벨', '앰프 출력', '48V만'],
       answerIndex: 1,
-      explanation: '액티브 스피커는 앰프를 내장하고 있어 라인 레벨 신호와 AC 전원을 받습니다.',
+      explanation: '액티브 스피커는 앰프를 내장하고 있어 라인 레벨 신호와 AC 전원을 받는다.',
     },
     {
-      question: '메인 스피커까지 24m, 보조 스피커까지 4m인 좌석에 맞출 기본 지연 시간은 약 얼마입니까?',
+      question: '메인 스피커까지 24m, 보조 스피커까지 4m인 좌석에 맞출 기본 지연 시간은?',
       options: ['약 12ms', '약 24ms', '약 58ms', '약 200ms'],
       answerIndex: 2,
-      explanation: '거리 차이 20m × 약 2.9ms = 약 58ms입니다. 여기에 필요에 따라 약간을 더합니다.',
+      explanation: '거리 차이 20m × 약 2.9ms = 약 58ms다. 필요에 따라 여기에 약간을 더한다.',
     },
     {
       question: '크로스오버의 역할로 알맞은 것은?',
@@ -226,7 +226,7 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
         '마이크에 전원을 공급한다',
       ],
       answerIndex: 1,
-      explanation: '서브우퍼에는 저역을, 메인에는 그 위를 보내 효율과 명료도를 높입니다.',
+      explanation: '서브우퍼에는 저역을, 메인에는 그 위 대역을 보내 효율과 명료도를 높인다.',
     },
   ]}
 />
