@@ -180,16 +180,11 @@ function MiniCompCurveSvg({ params }: { params: CompSimPayload }) {
 
 function SimulatorPreviewCard({ action }: { action: SimulatorActionEventDetail }) {
   const [applied, setApplied] = useState(false);
-  const isLiveSim = action.simId === 'wave' || action.simId === 'db-distance';
 
   const handleApply = () => {
-    if (isLiveSim) {
-      dispatchSimulatorAction(action);
-      setApplied(true);
-      window.setTimeout(() => setApplied(false), 2200);
-    } else {
-      window.location.href = '/lab';
-    }
+    dispatchSimulatorAction(action);
+    setApplied(true);
+    window.setTimeout(() => setApplied(false), 2200);
   };
 
   return (
@@ -205,8 +200,8 @@ function SimulatorPreviewCard({ action }: { action: SimulatorActionEventDetail }
             : action.simId === 'db-distance'
               ? 'dB·거리 랩'
               : action.simId === 'eq-lab'
-                ? 'EQ 미리보기'
-                : '컴프 미리보기'}
+                ? 'EQ 랩'
+                : '컴프레서 랩'}
         </span>
       </div>
 
@@ -244,7 +239,7 @@ function SimulatorPreviewCard({ action }: { action: SimulatorActionEventDetail }
         onClick={handleApply}
         className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--accent-hover)]"
       >
-        {isLiveSim ? (applied ? '시뮬레이터에 적용되었습니다!' : '시뮬레이터에 적용하기') : '인터랙티브 랩에서 로드맵 보기'}
+        {applied ? '시뮬레이터에 적용되었습니다!' : '시뮬레이터에 바로 적용하기'}
         <ArrowUpRight className="h-3.5 w-3.5" />
       </button>
     </div>

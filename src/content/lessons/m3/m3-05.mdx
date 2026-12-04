@@ -23,15 +23,15 @@ import ReverbLabSimulator from '../../../components/simulators/ReverbLabSimulato
 
 ## 1. 화장실에서 노래하면 왜 가수가 된 것처럼 들릴까요?
 
-메마른 방 안에서 반주 없이 생목소리로 노래하면 음정이 조금만 흔들려도 적나라하게 들려 민망해집니다. 반대로 타일이 깔린 욕실이나 높은 성당에서 노래하면 목소리가 따뜻하게 감싸 안기며 숨소리까지 은혜롭게 이어집니다. 그 비밀이 바로 공간 벽면을 수천 번 튕기며 만들어지는 잔향, **<Term client:visible id="reverb">리버브 (Reverb)</Term>**입니다.
+메마른 방 안에서 반주 없이 생목소리로 노래하면 음정이 조금만 흔들려도 적나라하게 들려 민망해집니다. 반대로 타일이 깔린 욕실이나 높은 성당에서 노래하면 목소리가 따뜻하게 감싸 안기며 숨소리까지 은혜롭게 이어집니다. 그 비밀이 바로 공간 벽면을 수천 번 튕기며 만들어지는 잔향, <strong><Term client:visible id="reverb">리버브 (Reverb)</Term></strong>입니다.
 
 적절한 리버브는 찬양 보컬과 어쿠스틱 악기 사이의 거친 틈새를 부드러운 아교(Glue)처럼 메워 주어, 여러 싱어의 목소리가 **하나의 공간에서 어우러지는 따뜻한 일체감**을 선물합니다.
 
 ### 단, 우리 교회 예배당의 ‘원래 잔향(RT60)’을 먼저 들으세요!
 디지털 믹서의 리버브 페이더를 올리기 전에 반드시 확인해야 할 전제가 있습니다.
-- **유리·대리석·노출 콘크리트 본당 (<Term client:visible id="rt60">잔향 시간 RT60</Term> 1.8초 이상):** 이미 건물 자체가 거대한 리버브 통입니다! 여기에 믹서 Hall 리버브까지 길게 얹으면 자음이 뭉개져 동굴 속 예배가 됩니다. 본당 스피커에는 짧고 밀도 있는 `Plate/Room`을 소량만 보태고, 대신 메마르기 쉬운 **온라인 유튜브 방송 버스에 리버브를 더 넉넉히** 보내는 것이 지혜입니다.
+- <strong>유리·대리석·노출 콘크리트 본당 (<Term client:visible id="rt60">잔향 시간 RT60</Term> 1.8초 이상):</strong> 이미 건물 자체가 거대한 리버브 통입니다! 여기에 믹서 Hall 리버브까지 길게 얹으면 자음이 뭉개져 동굴 속 예배가 됩니다. 본당 스피커에는 짧고 밀도 있는 `Plate/Room`을 소량만 보태고, 대신 메마르기 쉬운 **온라인 유튜브 방송 버스에 리버브를 더 넉넉히** 보내는 것이 지혜입니다.
 - **흡음 보드가 빽빽한 지하 교육관·소예배실 (RT60 0.6초 이하):** 소리가 벽에 다 흡수되어 찬양이 뻑뻑하고 메마릅니다. 이때는 `Hall` 또는 `Plate` 리버브(Decay `1.8~2.5s`)가 찬양의 감동을 살려 주는 구원투수가 됩니다.
-- **설교·광고·성경봉독 시간에는 리버브 절대 OFF!** 말씀 전달의 생명은 100% 자음 명료도입니다. 찬양이 끝나는 즉시 **<Term client:visible id="mute-group">뮤트 그룹</Term>**으로 FX 이펙터를 깔끔히 잠그는 습관을 들이세요.
+- **설교·광고·성경봉독 시간에는 리버브 절대 OFF!** 말씀 전달의 생명은 100% 자음 명료도입니다. 찬양이 끝나는 즉시 <strong><Term client:visible id="mute-group">뮤트 그룹</Term></strong>으로 FX 이펙터를 깔끔히 잠그는 습관을 들이세요.
 
 ---
 
@@ -41,14 +41,14 @@ import ReverbLabSimulator from '../../../components/simulators/ReverbLabSimulato
 교회 방송실에서 가장 흔히 겪는 이 고민을 단숨에 해결하는 프로 엔지니어의 비기가 딱 두 가지 있습니다.
 
 ### 열쇠 ① Pre-Delay (프리딜레이 · 20ms ~ 45ms) — 자음이 먼저 도착할 길 비켜 주기
-**Pre-Delay**는 가수의 원본 목소리(직접음)가 스피커로 나간 직후, **첫 리버브 잔향이 따라 나오기까지 일부러 비워 두는 짧은 시간 간격(1/1000초 단위)**입니다.
+**Pre-Delay**는 가수의 원본 목소리(직접음)가 스피커로 나간 직후, <strong>첫 리버브 잔향이 따라 나오기까지 일부러 비워 두는 짧은 시간 간격(1/1000초 단위)</strong>입니다.
 - `Pre-Delay = 0ms`이면: 보컬이 *“주님”* 하고 발음하는 ‘ㅈ’ 자음과 동시에 짙은 잔향 구름이 덮쳐, 뇌가 보컬이 동굴 저 끝에 서 있다고 착각합니다.
 - `Pre-Delay = 25~40ms`를 주면: 깨끗한 원본 자음 *“주—”*가 성도들의 귀에 먼저 선명하게 꽂히고, 0.03초 뒤에 따뜻한 잔향 담요가 뒤따라 감싸 안습니다! **보컬은 바로 눈앞에 선명하게 서 있는데 공간은 넓고 촉촉하게 들리는 마법**이 바로 Pre-Delay에서 나옵니다.
 
 ### 열쇠 ② Abbey Road 리버브 EQ 기법 — 잔향의 저역과 치찰음을 잘라라!
 원본 목소리 전체를 그대로 리버브에 넣으면, 목소리의 150Hz 저음이 2초 동안 ‘우웅—’ 하고 누적되고, ‘스, 츠’ 치찰음(6~10kHz)이 철판 긁듯 ‘촤아—’ 하고 번집니다.
-영국 애비 로드 스튜디오 엔지니어들이 확립한 정석대로, **리버브가 돌아오는 채널(FX Return)의 <Term client:visible id="eq">EQ</Term>에서 두 가지를 과감히 깎아 보세요.**
-1. **리버브 <Term client:visible id="hpf">HPF</Term> (Low Cut): `250Hz ~ 500Hz` 이하 과감히 컷!** (잔향의 웅웅거림 원천 차단)
+영국 애비 로드 스튜디오 엔지니어들이 확립한 정석대로, <strong>리버브가 돌아오는 채널(FX Return)의 <Term client:visible id="eq">EQ</Term>에서 두 가지를 과감히 깎아 보세요.</strong>
+1. <strong>리버브 <Term client:visible id="hpf">HPF</Term> (Low Cut): <code>250Hz ~ 500Hz</code> 이하 과감히 컷!</strong> (잔향의 웅웅거림 원천 차단)
 2. **리버브 LPF (High Cut): `6kHz ~ 8kHz` 이상 부드럽게 컷!** (치찰음 번짐을 막아 비단결처럼 포근한 중역 잔향만 남김)
 
 ---
@@ -58,7 +58,7 @@ import ReverbLabSimulator from '../../../components/simulators/ReverbLabSimulato
 EQ와 컴프레서는 각 채널 안에 직렬(Insert)로 하나씩 들어 있습니다. 하지만 리버브와 딜레이 같은 공간계 이펙트는 **여러 채널이 하나의 이펙터 방을 함께 공유하는 병렬 `Send / Return` 구조**로 사용합니다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 700 235" className="w-full h-auto" role="img" aria-label="X32 기준 Post-Fader FX Send 및 FX Return 병렬 신호 흐름도">
+  <svg viewBox="0 0 700 235" class="w-full h-auto" role="img" aria-label="X32 기준 Post-Fader FX Send 및 FX Return 병렬 신호 흐름도">
     {/* 좌측 입력 채널들 */}
     {[
       { y: 30, label: 'Ch 01 인도자 보컬', send: 'Send -5dB' },
@@ -67,49 +67,49 @@ EQ와 컴프레서는 각 채널 안에 직렬(Insert)로 하나씩 들어 있�
     ].map((ch, idx) => (
       <g key={idx}>
         <rect x="20" y={ch.y} width="155" height="38" rx="7" fill="var(--bg)" stroke="var(--border)" />
-        <text x="97" y={ch.y + 23} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--ink)">{ch.label}</text>
+        <text x="97" y={ch.y + 23} text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">{ch.label}</text>
         {/* 메인 직행 화살표 */}
-        <line x1="175" y1={ch.y + 13} x2="545" y2={ch.y + 13} stroke="var(--ink-muted)" strokeOpacity="0.45" strokeWidth="1.5" />
+        <line x1="175" y1={ch.y + 13} x2="545" y2={ch.y + 13} stroke="var(--ink-muted)" stroke-opacity="0.45" stroke-width="1.5" />
         {/* Post-Fader 분기선 */}
-        <line x1="210" y1={ch.y + 26} x2="255" y2="188" stroke="var(--amber)" strokeWidth="1.6" strokeDasharray="3 2" />
-        <text x="232" y={ch.y + 34} fontSize="8.5" fontWeight="600" fill="var(--amber)">{ch.send}</text>
+        <line x1="210" y1={ch.y + 26} x2="255" y2="188" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="3 2" />
+        <text x="232" y={ch.y + 34} font-size="8.5" font-weight="600" fill="var(--amber)">{ch.send}</text>
       </g>
     ))}
 
-    <text x="360" y="22" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--ink-muted)">원본 직접음 (Dry 100%) → Main LR 직행</text>
+    <text x="360" y="22" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink-muted)">원본 직접음 (Dry 100%) → Main LR 직행</text>
 
     {/* 하단 FX Bus -> FX Rack -> FX Return */}
-    <rect x="245" y="170" width="110" height="44" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" strokeWidth="1.5" />
-    <text x="300" y="190" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--amber)">Bus 13 (Post)</text>
-    <text x="300" y="205" textAnchor="middle" fontSize="9" fill="var(--ink-muted)">보낼 양 합산</text>
+    <rect x="245" y="170" width="110" height="44" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5" />
+    <text x="300" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--amber)">Bus 13 (Post)</text>
+    <text x="300" y="205" text-anchor="middle" font-size="9" fill="var(--ink-muted)">보낼 양 합산</text>
 
-    <line x1="355" y1="192" x2="380" y2="192" stroke="var(--accent)" strokeWidth="2" />
+    <line x1="355" y1="192" x2="380" y2="192" stroke="var(--accent)" stroke-width="2" />
 
     <rect x="380" y="166" width="122" height="52" rx="8" fill="var(--accent)" />
-    <text x="441" y="188" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#ffffff">FX1 Rack (Plate)</text>
-    <text x="441" y="204" textAnchor="middle" fontSize="9" fill="#e0f2fe">Wet 100% 잔향 생성</text>
+    <text x="441" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">FX1 Rack (Plate)</text>
+    <text x="441" y="204" text-anchor="middle" font-size="9" fill="#e0f2fe">Wet 100% 잔향 생성</text>
 
-    <line x1="502" y1="192" x2="526" y2="192" stroke="var(--accent)" strokeWidth="2" />
+    <line x1="502" y1="192" x2="526" y2="192" stroke="var(--accent)" stroke-width="2" />
 
     {/* FX Return */}
-    <rect x="526" y="166" width="152" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.6" />
-    <text x="602" y="187" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--accent)">FX1 Return (HPF/LPF)</text>
-    <text x="602" y="203" textAnchor="middle" fontSize="9" fill="var(--ink)">잔향 총량 페이더 조절</text>
+    <rect x="526" y="166" width="152" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
+    <text x="602" y="187" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">FX1 Return (HPF/LPF)</text>
+    <text x="602" y="203" text-anchor="middle" font-size="9" fill="var(--ink)">잔향 총량 페이더 조절</text>
 
     {/* 최종 Main LR 합류 */}
-    <rect x="548" y="34" width="130" height="106" rx="10" fill="var(--bg)" stroke="var(--accent)" strokeWidth="2" />
-    <text x="613" y="78" textAnchor="middle" fontSize="12.5" fontWeight="800" fill="var(--ink)">MAIN LR</text>
-    <text x="613" y="98" textAnchor="middle" fontSize="9.5" fill="var(--accent)">깨끗한 Dry 원본</text>
-    <text x="613" y="114" textAnchor="middle" fontSize="9.5" fill="var(--amber)">+ 촉촉한 Wet 잔향</text>
+    <rect x="548" y="34" width="130" height="106" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="2" />
+    <text x="613" y="78" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">MAIN LR</text>
+    <text x="613" y="98" text-anchor="middle" font-size="9.5" fill="var(--accent)">깨끗한 Dry 원본</text>
+    <text x="613" y="114" text-anchor="middle" font-size="9.5" fill="var(--amber)">+ 촉촉한 Wet 잔향</text>
 
-    <line x1="613" y1="166" x2="613" y2="142" stroke="var(--accent)" strokeWidth="2.2" />
+    <line x1="613" y1="166" x2="613" y2="142" stroke="var(--accent)" stroke-width="2.2" />
   </svg>
   <figcaption>그림 3-5. Send/Return 구조. 모든 악기가 같은 가상 공간(FX1)을 공유해 일체감이 생기고, 채널 페이더를 내리면 Post-Fader로 연결된 잔향도 자동으로 함께 줄어듭니다.</figcaption>
 </figure>
 
 1. **공간 통일감 & CPU 절약:** 보컬 5명과 통기타, 스네어를 같은 리버브 방(`Bus 13 → FX1`)에 조금씩 보내면 마치 한 무대 같은 홀에 함께 서 있는 자연스러운 일체감이 생깁니다.
-2. **반드시 <Term client:visible id="pre-post-fader">Post-Fader</Term>로!** 만약 FX 버스가 Pre-Fader로 되어 있으면, 보컬 채널 메인 페이더를 맨 아래(`-∞`)로 다 내려도 스피커에서 유령 같은 리버브 소리만 계속 울려 나옵니다. 메인 페이더를 따라 잔향도 같이 줄어들도록 FX Send(X32 기본 Bus 13~16)는 반드시 **Post-Fader**를 씁니다.
-3. **절대 금기 — 자기 자신에게 다시 보내기 금지!** `FX1 Return` 채널을 선택한 상태에서 다시 `Bus 13(FX1)`으로 소리를 올리면 리버브가 리버브로 무한 루프를 돌며 귀를 찢는 전자 발진(**내부 <Term client:visible id="feedback">피드백</Term>**)이 발생합니다!
+2. <strong>반드시 <Term client:visible id="pre-post-fader">Post-Fader</Term>로!</strong> 만약 FX 버스가 Pre-Fader로 되어 있으면, 보컬 채널 메인 페이더를 맨 아래(`-∞`)로 다 내려도 스피커에서 유령 같은 리버브 소리만 계속 울려 나옵니다. 메인 페이더를 따라 잔향도 같이 줄어들도록 FX Send(X32 기본 Bus 13~16)는 반드시 **Post-Fader**를 씁니다.
+3. **절대 금기 — 자기 자신에게 다시 보내기 금지!** `FX1 Return` 채널을 선택한 상태에서 다시 `Bus 13(FX1)`으로 소리를 올리면 리버브가 리버브로 무한 루프를 돌며 귀를 찢는 전자 발진(<strong>내부 <Term client:visible id="feedback">피드백</Term></strong>)이 발생합니다!
 
 ---
 
@@ -117,18 +117,18 @@ EQ와 컴프레서는 각 채널 안에 직렬(Insert)로 하나씩 들어 있�
 
 | 공간 이펙트 종류 | 소리의 특징 | 교회 찬양 추천 용도 | 권장 세팅 출발점 |
 | :--- | :--- | :--- | :--- |
-| **Plate (플레이트)** | 철판 진동 원리. 초기 확산이 빠르고 밀도가 조밀해 보컬에 찰싹 달라붙는 화사한 윤기 | **찬양 리드 보컬 · 코러스 · 스네어 1순위!** | Pre-Delay `30ms` / Decay `1.6~2.2s` |
-| **Hall (콘서트홀)** | 크고 깊은 공간감, 풍성하고 우아하게 퍼지는 긴 꼬리 | 느린 발라드 찬양, 건조한 예배실 건반·스트링·성가대 | Pre-Delay `35ms` / Decay `2.0~2.8s` |
+| <strong>Plate (플레이트)</strong> | 철판 진동 원리. 초기 확산이 빠르고 밀도가 조밀해 보컬에 찰싹 달라붙는 화사한 윤기 | **찬양 리드 보컬 · 코러스 · 스네어 1순위!** | Pre-Delay `30ms` / Decay `1.6~2.2s` |
+| <strong>Hall (콘서트홀)</strong> | 크고 깊은 공간감, 풍성하고 우아하게 퍼지는 긴 꼬리 | 느린 발라드 찬양, 건조한 예배실 건반·스트링·성가대 | Pre-Delay `35ms` / Decay `2.0~2.8s` |
 | **Room / Chamber** | 작고 자연스러운 나무 방 울림, 티 나지 않는 현장감 | 어쿠스틱 기타, 드럼 일체감, 온라인 송출 룸 보강 | Pre-Delay `15ms` / Decay `0.8~1.3s` |
-| **Delay (딜레이·메아리)** | ‘아 — 아 — 아’처럼 박자에 맞춰 똑같은 소리를 반복 복사 | 빠른 곡이나 잔향 긴 본당에서 **리버브 대신 깔끔한 깊이감** 부여! | 곡 템포에 맞춰 **Tap 버튼** 4번 클릭, Feedback `15~25%` |
+| <strong>Delay (딜레이·메아리)</strong> | ‘아 — 아 — 아’처럼 박자에 맞춰 똑같은 소리를 반복 복사 | 빠른 곡이나 잔향 긴 본당에서 **리버브 대신 깔끔한 깊이감** 부여! | 곡 템포에 맞춰 **Tap 버튼** 4번 클릭, Feedback `15~25%` |
 
 ---
 
 ## 5. 직접 체험하기: 예배당 리버브 & Pre-Delay 체험기
 
-아래 시뮬레이터에서 **`반복 청음 재생`** 또는 **`1회 울려보기`**를 누르고 직접 귀로 비교해 보세요!
-1. **`찬양 보컬 Plate (추천)`**과 **`비교: 동굴 현상 (나쁜 예)`**을 번갈아 눌러 보세요. Pre-Delay `32ms`와 `HPF 280Hz / LPF 7.2kHz`가 들어갔을 때 목소리가 얼마나 깨끗하고 앞으로 다가오는지 단번에 들립니다.
-2. 샘플을 **`박수·림샷`**으로 바꾼 뒤 `Pre-Delay` 슬라이더를 `0ms`에서 `110ms`로 올려 보세요. ‘짝!’ 하는 직접음 뒤에 짧은 침묵이 흐른 뒤 ‘쏴아—’ 하고 잔향이 분리되어 터지는 물리적 원리가 귀에 선명히 잡힙니다!
+아래 시뮬레이터에서 <strong><code>반복 청음 재생</code></strong> 또는 <strong><code>1회 울려보기</code></strong>를 누르고 직접 귀로 비교해 보세요!
+1. <strong><code>찬양 보컬 Plate (추천)</code></strong>과 <strong><code>비교: 동굴 현상 (나쁜 예)</code></strong>을 번갈아 눌러 보세요. Pre-Delay `32ms`와 `HPF 280Hz / LPF 7.2kHz`가 들어갔을 때 목소리가 얼마나 깨끗하고 앞으로 다가오는지 단번에 들립니다.
+2. 샘플을 <strong><code>박수·림샷</code></strong>으로 바꾼 뒤 `Pre-Delay` 슬라이더를 `0ms`에서 `110ms`로 올려 보세요. ‘짝!’ 하는 직접음 뒤에 짧은 침묵이 흐른 뒤 ‘쏴아—’ 하고 잔향이 분리되어 터지는 물리적 원리가 귀에 선명히 잡힙니다!
 
 <ReverbLabSimulator client:load />
 

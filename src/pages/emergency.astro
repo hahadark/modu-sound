@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EmergencyDiagnoser from '../components/ops/EmergencyDiagnoser';
 import { EMERGENCY_CASES } from '../data/emergency';
 ---
 
 <BaseLayout
   title="방송실 응급실"
-  description="예배 중 하울링, 무음, 60Hz 잡음, 클리핑, 유튜브 송출 사고 시 3초 응급처치 카드와 AI 응급실 진단"
+  description="예배 중 하울링, 무음, 60Hz 잡음, 클리핑, 유튜브 송출 사고 시 증상별 인터랙티브 응급 진단 트리, 전원 ON/OFF 순서 시뮬레이터, 3초 응급처치 및 AI 응급실"
   pageSlug="/emergency"
   moduleTitle="사고 응급실"
 >
@@ -15,15 +16,14 @@ import { EMERGENCY_CASES } from '../data/emergency';
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--danger)] px-2.5 py-0.5 text-[11px] font-bold text-white">
-            🚨 EMERGENCY MODE
+            🚨 EMERGENCY MODE · INTERACTIVE DIAGNOSIS
           </span>
           <h1 class="m-0 mt-2 text-2xl font-extrabold tracking-tight text-[var(--ink)] sm:text-3xl">
             방송실 응급실 — 당황하지 말고 3초 조치부터!
           </h1>
           <p class="m-0 mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--ink)]">
-            예배 직전이나 진행 중 사고가 터지면 긴 이론은 눈에 들어오지 않습니다.
-            아래에서 현재 증상의 <strong>빨간색 3초 응급처치</strong>를 먼저 실행하고, 해결이 안 되면 바로
-            <strong>AI 응급실 모드</strong>로 1:1 단계별 진단을 받으세요.
+            증상을 눌러 <strong>단계별 인터랙티브 진단 트리</strong>와 <strong>전원 ON/OFF 순서 안전 시뮬레이터</strong>를 바로 실행하세요.
+            현장 상황이 복잡하다면 <strong>AI 응급실 모드</strong>로 1:1 정밀 진단을 받을 수 있습니다.
           </p>
         </div>
 
@@ -37,53 +37,70 @@ import { EMERGENCY_CASES } from '../data/emergency';
       </div>
     </section>
 
-    <!-- 대표 6대 응급 증상 카드 -->
-    <div class="space-y-5">
-      {EMERGENCY_CASES.map((item) => (
-        <article
-          id={item.id}
-          class="scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-2xs"
-        >
-          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="rounded-md bg-[var(--danger-soft)] px-2 py-0.5 text-xs font-bold text-[var(--danger)]">
-                {item.badge}
-              </span>
-              <h2 class="m-0 text-lg font-extrabold text-[var(--ink)]">{item.title}</h2>
+    <!-- 핵심 인터랙티브 도구: 증상별 응급 진단기 + 전원 순서 시뮬레이터 -->
+    <section class="mb-12">
+      <EmergencyDiagnoser client:load />
+    </section>
+
+    <!-- 대표 6대 응급 증상 빠른 요약 카드 -->
+    <section>
+      <div class="mb-4">
+        <span class="font-mono-num text-xs font-bold tracking-wider text-[var(--danger)] uppercase">
+          QUICK REFERENCE CARDS
+        </span>
+        <h2 class="m-0 mt-0.5 text-xl font-extrabold text-[var(--ink)]">대표 6대 응급 상황 3초 요약 카드</h2>
+        <p class="m-0 mt-1 text-xs text-[var(--ink-muted)]">
+          한눈에 전체 절차를 확인하거나 버튼 하나로 AI 응급실에 현재 증상을 바로 전달할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="space-y-5">
+        {EMERGENCY_CASES.map((item) => (
+          <article
+            id={item.id}
+            class="scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xs sm:p-6"
+          >
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded-md bg-[var(--danger-soft)] px-2 py-0.5 text-xs font-bold text-[var(--danger)]">
+                  {item.badge}
+                </span>
+                <h3 class="m-0 text-lg font-extrabold text-[var(--ink)]">{item.title}</h3>
+              </div>
+
+              <button
+                type="button"
+                onclick={`window.dispatchEvent(new CustomEvent('modu-sound:ask-ai', { detail: { mode: 'emergency', prompt: ${JSON.stringify(item.aiPrompt)} } }))`}
+                class="rounded-lg bg-[var(--danger)] px-3 py-1.5 text-xs font-bold text-white transition hover:opacity-90"
+              >
+                AI 응급실로 정밀 진단 →
+              </button>
             </div>
 
-            <button
-              type="button"
-              onclick={`window.dispatchEvent(new CustomEvent('modu-sound:ask-ai', { detail: { mode: 'emergency', prompt: ${JSON.stringify(item.aiPrompt)} } }))`}
-              class="rounded-lg bg-[var(--danger)] px-3 py-1.5 text-xs font-bold text-white transition hover:opacity-90"
-            >
-              AI 응급실로 정밀 진단 →
-            </button>
-          </div>
+            <p class="m-0 mb-3 text-xs text-[var(--ink-muted)]">{item.symptom}</p>
 
-          <p class="m-0 mb-3 text-xs text-[var(--ink-muted)]">{item.symptom}</p>
+            <!-- 3초 응급조치 박스 -->
+            <div class="mb-4 rounded-xl border border-[var(--danger)]/40 bg-[var(--danger-soft)]/80 px-4 py-3">
+              <span class="block font-mono-num text-[11px] font-extrabold text-[var(--danger)]">
+                ⚡ 3초 최우선 응급조치
+              </span>
+              <p class="m-0 mt-0.5 text-sm font-bold text-[var(--ink)]">{item.threeSecondAction}</p>
+            </div>
 
-          <!-- 3초 응급조치 박스 -->
-          <div class="mb-4 rounded-xl border border-[var(--danger)]/40 bg-[var(--danger-soft)]/80 px-4 py-3">
-            <span class="block font-mono-num text-[11px] font-extrabold text-[var(--danger)]">
-              ⚡ 3초 최우선 응급조치
-            </span>
-            <p class="m-0 mt-0.5 text-sm font-bold text-[var(--ink)]">{item.threeSecondAction}</p>
-          </div>
+            <!-- 단계별 절차 -->
+            <ol class="m-0 mb-4 space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink)]">
+              {item.steps.map((step) => (
+                <li>{step}</li>
+              ))}
+            </ol>
 
-          <!-- 단계별 절차 -->
-          <ol class="m-0 mb-4 space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink)]">
-            {item.steps.map((step) => (
-              <li>{step}</li>
-            ))}
-          </ol>
-
-          <!-- 베링거 점검 포인트 -->
-          <div class="rounded-xl bg-[var(--amber-soft)]/75 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink)]">
-            <strong class="text-[var(--amber)]">베링거 X32/M32 빠른 점검:</strong> {item.behringerCheck}
-          </div>
-        </article>
-      ))}
-    </div>
+            <!-- 베링거 점검 포인트 -->
+            <div class="rounded-xl bg-[var(--amber-soft)]/75 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink)]">
+              <strong class="text-[var(--amber)]">베링거 X32/M32 빠른 점검:</strong> {item.behringerCheck}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   </div>
 </BaseLayout>

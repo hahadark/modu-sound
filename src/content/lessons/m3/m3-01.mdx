@@ -23,30 +23,30 @@ import EqLabSimulator from '../../../components/simulators/EqLabSimulator.tsx';
 
 ## 1. 믹싱의 첫 단추는 ‘더하기’가 아니라 ‘청소하기’입니다
 
-처음 디지털 믹서의 화려한 **<Term client:visible id="eq">이퀄라이저 (EQ)</Term>** 화면을 마주하면 누구나 본능적으로 손을 뻗어 그래프를 **위로 들어 올리고(Boost)** 싶어집니다.
+처음 디지털 믹서의 화려한 <strong><Term client:visible id="eq">이퀄라이저 (EQ)</Term></strong> 화면을 마주하면 누구나 본능적으로 손을 뻗어 그래프를 <strong>위로 들어 올리고(Boost)</strong> 싶어집니다.
 - *“목사님 목소리가 좀 답답하네? 고음을 확 올려 볼까!”*
 - *“찬양에 힘이 없네? 저음도 올리고 고음도 올려서 V자 모양을 만들자!”*
 
-그렇게 채널마다 +6dB, +9dB씩 올리다 보면 잠시 후 이상한 일이 벌어집니다. 소리는 점점 날카롭고 피곤해지는데 정작 설교 단어는 더 안 들리고, 강대상 근처에서 ‘삐—’ 혹은 ‘웅—’ 하는 **<Term client:visible id="feedback">하울링</Term>**이 터지기 시작합니다.
+그렇게 채널마다 +6dB, +9dB씩 올리다 보면 잠시 후 이상한 일이 벌어집니다. 소리는 점점 날카롭고 피곤해지는데 정작 설교 단어는 더 안 들리고, 강대상 근처에서 ‘삐—’ 혹은 ‘웅—’ 하는 <strong><Term client:visible id="feedback">하울링</Term></strong>이 터지기 시작합니다.
 
-숙련된 예배 음향 엔지니어의 손길은 정반대입니다. 좋은 조각가가 대리석 덩어리에 진흙을 덧붙이지 않고 **불필요한 돌조각을 정으로 깎아 내어 본래의 아름다운 형상을 드러내듯**, 믹싱의 가장 강력한 비결은 **지저분하고 겹치는 소리를 먼저 덜어내는 것**입니다. 그 출발점에 서 있는 단 하나의 버튼이 바로 **하이패스 필터(HPF)**입니다.
+숙련된 예배 음향 엔지니어의 손길은 정반대입니다. 좋은 조각가가 대리석 덩어리에 진흙을 덧붙이지 않고 **불필요한 돌조각을 정으로 깎아 내어 본래의 아름다운 형상을 드러내듯**, 믹싱의 가장 강력한 비결은 **지저분하고 겹치는 소리를 먼저 덜어내는 것**입니다. 그 출발점에 서 있는 단 하나의 버튼이 바로 <strong>하이패스 필터(HPF)</strong>입니다.
 
 ---
 
 ## 2. 하이패스 필터(HPF / Low Cut): 보이지 않는 저역 쓰레기 거름망
 
-**<Term client:visible id="hpf">하이패스 필터 (HPF)</Term>**는 이름 그대로 **“지정한 기준 주파수보다 높은 소리(High)만 통과(Pass)시키고, 그 아래의 낮은 저음은 미끄럼틀처럼 깎아 버리는(Low Cut) 필터”**입니다. 베링거 X32/M32 콘솔에는 `Low Cut`이라는 이름으로 모든 입력 채널 맨 앞단에 달려 있습니다.
+<strong><Term client:visible id="hpf">하이패스 필터 (HPF)</Term></strong>는 이름 그대로 <strong>“지정한 기준 주파수보다 높은 소리(High)만 통과(Pass)시키고, 그 아래의 낮은 저음은 미끄럼틀처럼 깎아 버리는(Low Cut) 필터”</strong>입니다. 베링거 X32/M32 콘솔에는 `Low Cut`이라는 이름으로 모든 입력 채널 맨 앞단에 달려 있습니다.
 
 *“목소리에는 어차피 50Hz 초저음이 없는데 굳이 HPF를 켜야 하나요?”*
 바로 여기에 함정이 있습니다! 사람의 성대는 50Hz를 내지 않지만, **예배당 무대 위의 마이크는 50Hz 이하의 거대한 잡음 에너지를 끊임없이 빨아들이고 있습니다.**
 
-- 강대상 바닥을 밟을 때 올라오는 **발걸음 진동(20~60Hz)**
-- 본당 천장 냉난방기와 환풍기가 내뿜는 **공조기 바람 울림(30~70Hz)**
-- 목회자의 ‘ㅂ, ㅍ’ 파열음 바람과 핸드 마이크를 쥐고 움직일 때 나는 **팝·핸들링 노이즈(30~90Hz)**
-- 마이크를 입에 바짝 댈 때 과도하게 부풀어 오르는 **<Term client:visible id="proximity-effect">근접 효과</Term>(80~150Hz)**
+- 강대상 바닥을 밟을 때 올라오는 <strong>발걸음 진동(20~60Hz)</strong>
+- 본당 천장 냉난방기와 환풍기가 내뿜는 <strong>공조기 바람 울림(30~70Hz)</strong>
+- 목회자의 ‘ㅂ, ㅍ’ 파열음 바람과 핸드 마이크를 쥐고 움직일 때 나는 <strong>팝·핸들링 노이즈(30~90Hz)</strong>
+- 마이크를 입에 바짝 댈 때 과도하게 부풀어 오르는 <strong><Term client:visible id="proximity-effect">근접 효과</Term>(80~150Hz)</strong>
 - 드럼 킥과 베이스 앰프에서 보컬 마이크로 새어 들어오는 **무대 저음 블리드**
 
-이 초저역 에너지들은 파장이 길고 진폭이 매우 커서, 귀에는 음악적으로 들리지도 않으면서 믹서의 **<Term client:visible id="headroom">헤드룸</Term>**과 파워앰프 출력의 절반 가까이를 쓸데없이 잡아먹습니다. 열린 마이크 10개에서 이 탁한 저음이 합쳐지면 예배당 전체가 목욕탕처럼 ‘우웅—’ 하고 잠겨 버립니다.
+이 초저역 에너지들은 파장이 길고 진폭이 매우 커서, 귀에는 음악적으로 들리지도 않으면서 믹서의 <strong><Term client:visible id="headroom">헤드룸</Term></strong>과 파워앰프 출력의 절반 가까이를 쓸데없이 잡아먹습니다. 열린 마이크 10개에서 이 탁한 저음이 합쳐지면 예배당 전체가 목욕탕처럼 ‘우웅—’ 하고 잠겨 버립니다.
 
 **킥 드럼과 베이스 기타를 제외한 거의 모든 채널에 HPF를 켜는 순간**, 안개가 걷히듯 예배당 공기가 단숨에 맑고 단단해집니다.
 
@@ -54,18 +54,18 @@ import EqLabSimulator from '../../../components/simulators/EqLabSimulator.tsx';
 
 ## 3. 예배당 소스별 HPF(Low Cut) 실전 출발점 가이드
 
-HPF 주파수를 올릴 때의 황금 기준은 간단합니다. **“해당 악기나 목소리가 내는 가장 낮은 기본음(Fundamental) 바로 아래까지만 자른다”**는 것입니다. 아래 표를 출발점으로 삼되, 반드시 귀로 들으며 소리가 얇아지기 직전 지점을 찾으세요.
+HPF 주파수를 올릴 때의 황금 기준은 간단합니다. <strong>“해당 악기나 목소리가 내는 가장 낮은 기본음(Fundamental) 바로 아래까지만 자른다”</strong>는 것입니다. 아래 표를 출발점으로 삼되, 반드시 귀로 들으며 소리가 얇아지기 직전 지점을 찾으세요.
 
 | 입력 소스 | 권장 HPF 출발점 | 물리적 근거 및 현장 조절 팁 |
 | :--- | :--- | :--- |
 | **킥 드럼 · 베이스 기타** | **Off 또는 30~40Hz** | 예배 저역의 진짜 주인입니다. 단, 30Hz 아래 초저주파 진동만 살짝 잘라 서브우퍼를 보호합니다. |
-| **피아노 · 메인 건반(신디)** | **60 ~ 80Hz** | 찬양팀 풀밴드 합주 시에는 **80~100Hz**까지 올려 베이스 기타에게 저역 자리를 양보합니다. |
+| <strong>피아노 · 메인 건반(신디)</strong> | **60 ~ 80Hz** | 찬양팀 풀밴드 합주 시에는 **80~100Hz**까지 올려 베이스 기타에게 저역 자리를 양보합니다. |
 | **남성 설교 · 남성 보컬** | **85 ~ 110Hz** | 남성 기본음(95~140Hz)을 해치지 않으면서 강대상 진동과 ‘ㅂ/ㅍ’ 팝 노이즈를 깔끔히 제거합니다. |
 | **여성 설교 · 여성 보컬** | **110 ~ 140Hz** | 여성 성대는 180Hz 이상에서 울리므로 120Hz 아래는 100% 무대 잡음입니다. 과감히 올려도 안전합니다. |
 | **어쿠스틱 · 일렉 기타** | **90 ~ 120Hz** | 통기타 울림통의 벙벙거림(Boominess)을 막고 스트로크의 산뜻한 리듬감만 남깁니다. |
 | **스네어 · 하이햇 · 오버헤드** | **100 ~ 250Hz** | 스네어는 100Hz, 심벌 위주 오버헤드·하이햇은 **200~300Hz**까지 올려 킥 드럼 간섭을 걷어냅니다. |
-| **성가대 콘덴서 마이크** | **120 ~ 160Hz** | 원거리 고감도 **<Term client:visible id="condenser-mic">콘덴서 마이크</Term>**는 공조기 소음과 저역 하울링에 취약하므로 충분히 높게 잡습니다. |
-| **리버브 이펙트 리턴(FX)** | **250 ~ 400Hz** | 잔향에 저음이 섞이면 대참사가 납니다. 리버브 저역은 과감히 잘라야 보컬이 맑습니다. |
+| **성가대 콘덴서 마이크** | **120 ~ 160Hz** | 원거리 고감도 <strong><Term client:visible id="condenser-mic">콘덴서 마이크</Term></strong>는 공조기 소음과 저역 하울링에 취약하므로 충분히 높게 잡습니다. |
+| <strong>리버브 이펙트 리턴(FX)</strong> | **250 ~ 400Hz** | 잔향에 저음이 섞이면 대참사가 납니다. 리버브 저역은 과감히 잘라야 보컬이 맑습니다. |
 
 > **상황별 유연함:** 피아노 반주 하나만 놓고 인도자 혼자 부르는 조용한 새벽기도회라면 건반 HPF를 `50~60Hz`로 낮춰 풍성한 저음을 살려 주고, 드럼과 베이스가 힘차게 연주하는 주일 2부 찬양이라면 건반과 기타의 HPF를 `100~120Hz`로 높여 교통정리를 해 주는 것이 ‘원리로 믹싱하는 사람’의 판단입니다.
 
@@ -81,58 +81,58 @@ HPF로 초저역을 청소했다면 이제 남은 대역을 다듬을 차례입�
 놀랍게도 두 방법 모두 귀에는 상대적으로 중고음이 잘 들리게 만들지만, 시스템 내부에서 일어나는 물리적 결과는 하늘과 땅 차이입니다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 700 265" className="w-full h-auto" role="img" aria-label="가산 EQ와 감산 EQ의 헤드룸·하울링 위험 비교 도해">
+  <svg viewBox="0 0 700 265" class="w-full h-auto" role="img" aria-label="가산 EQ와 감산 EQ의 헤드룸·하울링 위험 비교 도해">
     {/* 좌측: 무분별한 가산 EQ */}
-    <rect x="18" y="18" width="320" height="226" rx="10" fill="var(--danger-soft)" fillOpacity="0.45" stroke="var(--danger)" strokeOpacity="0.5" />
-    <text x="178" y="42" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--danger)">❌ 무분별한 가산 EQ (Boost 위주)</text>
+    <rect x="18" y="18" width="320" height="226" rx="10" fill="var(--danger-soft)" fill-opacity="0.45" stroke="var(--danger)" stroke-opacity="0.5" />
+    <text x="178" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--danger)">❌ 무분별한 가산 EQ (Boost 위주)</text>
 
     {/* 0dBFS 천장 및 하울링 임계선 */}
-    <line x1="38" y1="68" x2="318" y2="68" stroke="var(--danger)" strokeWidth="1.5" strokeDasharray="4 3" />
-    <text x="314" y="62" textAnchor="end" fontSize="9.5" fontWeight="700" fill="var(--danger)">하울링 임계선 / 헤드룸 한계</text>
+    <line x1="38" y1="68" x2="318" y2="68" stroke="var(--danger)" stroke-width="1.5" stroke-dasharray="4 3" />
+    <text x="314" y="62" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--danger)">하울링 임계선 / 헤드룸 한계</text>
 
     {/* 0dB 기준선 */}
-    <line x1="38" y1="145" x2="318" y2="145" stroke="var(--ink-muted)" strokeOpacity="0.4" />
-    <text x="42" y="140" fontSize="9" fill="var(--ink-muted)">0dB</text>
+    <line x1="38" y1="145" x2="318" y2="145" stroke="var(--ink-muted)" stroke-opacity="0.4" />
+    <text x="42" y="140" font-size="9" fill="var(--ink-muted)">0dB</text>
 
     {/* 부스트 곡선 (임계선 침범) */}
     <path
       d="M 40 145 Q 85 95 120 135 Q 160 150 205 72 Q 245 55 275 88 L 316 82"
       fill="none"
       stroke="var(--danger)"
-      strokeWidth="3"
+      stroke-width="3"
     />
     <circle cx="232" cy="64" r="6" fill="var(--danger)" />
-    <text x="232" y="86" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--danger)">피드백 폭발!</text>
+    <text x="232" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--danger)">피드백 폭발!</text>
 
-    <text x="38" y="182" fontSize="10.5" fill="var(--ink)">• 특정 대역 에너지를 증폭해 <tspan fontWeight="700">헤드룸 급감·클리핑 위험</tspan></text>
-    <text x="38" y="202" fontSize="10.5" fill="var(--ink)">• 부스트한 대역이 하울링 임계선에 먼저 닿아 ‘삐—’ 발생</text>
-    <text x="38" y="222" fontSize="10.5" fill="var(--ink)">• 급격한 부스트 주변에서 <tspan fontWeight="700">위상 변이(먹먹한 링잉)</tspan> 증가</text>
+    <text x="38" y="182" font-size="10.5" fill="var(--ink)">• 특정 대역 에너지를 증폭해 <tspan font-weight="700">헤드룸 급감·클리핑 위험</tspan></text>
+    <text x="38" y="202" font-size="10.5" fill="var(--ink)">• 부스트한 대역이 하울링 임계선에 먼저 닿아 ‘삐—’ 발생</text>
+    <text x="38" y="222" font-size="10.5" fill="var(--ink)">• 급격한 부스트 주변에서 <tspan font-weight="700">위상 변이(먹먹한 링잉)</tspan> 증가</text>
 
     {/* 우측: 정석 감산 EQ */}
-    <rect x="362" y="18" width="320" height="226" rx="10" fill="var(--accent-soft)" fillOpacity="0.55" stroke="var(--accent)" strokeOpacity="0.5" />
-    <text x="522" y="42" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--accent)">✓ 정석 감산 EQ (HPF + 문제 대역 Cut)</text>
+    <rect x="362" y="18" width="320" height="226" rx="10" fill="var(--accent-soft)" fill-opacity="0.55" stroke="var(--accent)" stroke-opacity="0.5" />
+    <text x="522" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">✓ 정석 감산 EQ (HPF + 문제 대역 Cut)</text>
 
     {/* 안전 여유선 */}
-    <line x1="382" y1="68" x2="662" y2="68" stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="4 3" />
-    <text x="658" y="62" textAnchor="end" fontSize="9.5" fontWeight="700" fill="var(--accent)">넉넉한 안전 마진 (GBF 확보)</text>
+    <line x1="382" y1="68" x2="662" y2="68" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" />
+    <text x="658" y="62" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--accent)">넉넉한 안전 마진 (GBF 확보)</text>
 
     {/* 0dB 기준선 */}
-    <line x1="382" y1="122" x2="662" y2="122" stroke="var(--ink-muted)" strokeOpacity="0.4" />
-    <text x="386" y="117" fontSize="9" fill="var(--ink-muted)">0dB</text>
+    <line x1="382" y1="122" x2="662" y2="122" stroke="var(--ink-muted)" stroke-opacity="0.4" />
+    <text x="386" y="117" font-size="9" fill="var(--ink-muted)">0dB</text>
 
     {/* HPF + 중저역 컷 곡선 */}
     <path
       d="M 384 172 Q 410 124 445 122 L 470 122 Q 500 162 530 122 L 565 122 Q 595 112 625 122 L 660 122"
       fill="none"
       stroke="var(--accent)"
-      strokeWidth="3"
+      stroke-width="3"
     />
-    <text x="415" y="164" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--accent)">HPF 정리</text>
-    <text x="502" y="158" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--amber)">먹먹함 -4dB Cut</text>
+    <text x="415" y="164" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent)">HPF 정리</text>
+    <text x="502" y="158" text-anchor="middle" font-size="9" font-weight="700" fill="var(--amber)">먹먹함 -4dB Cut</text>
 
-    <text x="382" y="182" fontSize="10.5" fill="var(--ink)">• 지저분한 에너지를 덜어내 <tspan fontWeight="700">헤드룸 여유가 오히려 증가</tspan></text>
-    <text x="382" y="202" fontSize="10.5" fill="var(--ink)">• 하울링 없이 전체 채널 페이더를 더 여유 있게 올릴 수 있음</text>
-    <text x="382" y="222" fontSize="10.5" fill="var(--ink)">• 원음 고유의 자연스러운 **위상**과 따뜻한 질감 보존</text>
+    <text x="382" y="182" font-size="10.5" fill="var(--ink)">• 지저분한 에너지를 덜어내 <tspan font-weight="700">헤드룸 여유가 오히려 증가</tspan></text>
+    <text x="382" y="202" font-size="10.5" fill="var(--ink)">• 하울링 없이 전체 채널 페이더를 더 여유 있게 올릴 수 있음</text>
+    <text x="382" y="222" font-size="10.5" fill="var(--ink)">• 원음 고유의 자연스러운 **위상**과 따뜻한 질감 보존</text>
   </svg>
   <figcaption>그림 3-1. 고음을 억지로 +6dB 올리는 대신 초저역(HPF)과 먹먹한 중저역(250~400Hz)을 덜어 내면 하울링 마진과 자연스러움을 모두 지킬 수 있습니다.</figcaption>
 </figure>
@@ -146,9 +146,9 @@ HPF로 초저역을 청소했다면 이제 남은 대역을 다듬을 차례입�
 
 ## 5. 직접 체험하기: HPF와 감산 EQ의 마법 청음
 
-아래 **4밴드 파라메트릭 EQ & RTA 스튜디오**에서 **`소리 들어보기`**를 누르고 직접 귀로 확인해 보세요.
-1. **`플랫(초기화)`** 프리셋 상태에서 `합성 목소리 포먼트`를 재생한 뒤, **`LOW CUT (HPF)`** 버튼을 켰다 껐다 하며 `100Hz`까지 올려 보세요. 묵직하게 깔려 있던 바닥 진동(55Hz)이 스르륵 사라지는 것이 RTA 막대와 귀로 즉시 확인됩니다.
-2. 이어서 **`남성 설교(먹먹함 제거·명료도)`**와 **`피아노(250Hz 정리)`** 프리셋을 선택한 뒤 상단의 **`EQ ON / BYPASS`** 버튼을 번갈아 눌러 보세요. 볼륨을 키우지 않았는데도 먹먹함이 걷히며 소리가 한결 또렷해집니다!
+아래 **4밴드 파라메트릭 EQ & RTA 스튜디오**에서 <strong><code>소리 들어보기</code></strong>를 누르고 직접 귀로 확인해 보세요.
+1. <strong><code>플랫(초기화)</code></strong> 프리셋 상태에서 `합성 목소리 포먼트`를 재생한 뒤, <strong><code>LOW CUT (HPF)</code></strong> 버튼을 켰다 껐다 하며 `100Hz`까지 올려 보세요. 묵직하게 깔려 있던 바닥 진동(55Hz)이 스르륵 사라지는 것이 RTA 막대와 귀로 즉시 확인됩니다.
+2. 이어서 <strong><code>남성 설교(먹먹함 제거·명료도)</code></strong>와 <strong><code>피아노(250Hz 정리)</code></strong> 프리셋을 선택한 뒤 상단의 <strong><code>EQ ON / BYPASS</code></strong> 버튼을 번갈아 눌러 보세요. 볼륨을 키우지 않았는데도 먹먹함이 걷히며 소리가 한결 또렷해집니다!
 
 <EqLabSimulator client:load />
 

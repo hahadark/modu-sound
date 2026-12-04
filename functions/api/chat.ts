@@ -67,9 +67,7 @@ function jsonResponse(data: unknown, status = 200): Response {
   });
 }
 
-const READY_LESSON_SLUGS = new Set(
-  PORTAL_LESSONS_INDEX.filter((l) => l.ready).map((l) => l.slug),
-);
+const VALID_LESSON_SLUGS = new Set(PORTAL_LESSONS_INDEX.map((l) => l.slug));
 
 function sanitizeLinks(links: unknown): Array<{ title: string; href: string }> {
   if (!Array.isArray(links)) return [];
@@ -78,22 +76,15 @@ function sanitizeLinks(links: unknown): Array<{ title: string; href: string }> {
   const seen = new Set<string>();
   for (const item of links) {
     if (!item || typeof item !== 'object') continue;
-    let title = String((item as Record<string, unknown>).title || '').trim();
-    let href = String((item as Record<string, unknown>).href || '').trim();
+    const title = String((item as Record<string, unknown>).title || '').trim();
+    const href = String((item as Record<string, unknown>).href || '').trim();
     if (!title || !href.startsWith('/')) continue;
     if (!validPrefixes.some((p) => href === p || href.startsWith(p))) continue;
 
-    // 아직 공개 전(2~4단계) 강의 링크는 해당 모듈 커리큘럼 예고 섹션으로 안전 연결
-    const lessonMatch = href.match(/^\/lessons\/(m([0-6])-[0-9]{2})\/?$/);
-    if (lessonMatch) {
-      const slug = lessonMatch[1];
-      const modNum = lessonMatch[2];
-      if (!READY_LESSON_SLUGS.has(slug)) {
-        href = `/curriculum#m${modNum}`;
-        if (!title.includes('예정')) {
-          title = `${title} (예정)`;
-        }
-      }
+    // /lessons/<slug> 형태라면 실제 존재하는 33강 중 하나인지 검증
+    const lessonMatch = href.match(/^\/lessons\/([^/?#]+)\/?$/);
+    if (lessonMatch && !VALID_LESSON_SLUGS.has(lessonMatch[1])) {
+      continue;
     }
 
     if (seen.has(href)) continue;
@@ -217,21 +208,21 @@ ${knowledge}
   "reply": "친절하고 구조화된 한국어 답변 (줄바꿈과 불릿 사용 가능, 과도하게 길지 않게 핵심 중심으로)",
   "emergencyBanner": "응급실 모드일 때만 3초 응급조치 한 줄 (일반 모드 또는 거절 시 null)",
   "quickReplies": ["후속 선택지 문자열 (응급실 모드는 2~4개 필수, 일반 모드는 0~2개)"],
-  "simulatorAction": null 또는 아래 4가지 중 하나 (주파수/배음, dB/거리, EQ 세팅, 컴프레서 세팅을 구체적으로 설명·추천할 때 적극 활용!):
+  "simulatorAction": null 또는 아래 4가지 중 하나 (4종 모두 라이브 시뮬레이터 자동 연동이 가능하므로, 주파수/배음·dB/거리·EQ 세팅·컴프레서 세팅을 구체적으로 설명하거나 추천할 때 적극 제공하세요!):
     1) 음파·주파수·배음 시뮬레이터:
        { "simId": "wave", "label": "짧은 제목", "params": { "freq": 2500, "harmonics": [0.4, 0.2, 0.1, 0.05], "volumeDb": -14 } }
     2) dB & 거리 감쇠 시뮬레이터:
        { "simId": "db-distance", "label": "짧은 제목", "params": { "tab": "distance", "sourceSpl": 100, "distanceM": 16 } }
        또는 { "simId": "db-distance", "label": "짧은 제목", "params": { "tab": "compare", "deltaDb": 6 } }
-    3) EQ 추천 미리보기 (4밴드 EQ 커브 카드 표시):
+    3) 4밴드 파라메트릭 EQ 스튜디오 (원클릭 자동 연동):
        { "simId": "eq-lab", "label": "예: 남성 설교 기본 감산 EQ", "params": { "hpf": 100, "bands": [{ "freq": 250, "gain": -3, "q": 1.4 }, { "freq": 3000, "gain": 2, "q": 1.2 }] } }
-    4) 컴프레서 추천 미리보기 (컴프레서 커브 카드 표시):
+    4) 컴프레서 다이내믹스 랩 (원클릭 자동 연동):
        { "simId": "compressor-lab", "label": "예: 설교 안정화 컴프레서", "params": { "threshold": -18, "ratio": 3, "attack": 15, "release": 120 } },
   "relatedLinks": [
-    { "title": "포털 내 관련 강의나 페이지 제목", "href": "/lessons/m1-01" }
+    { "title": "포털 내 관련 강의나 페이지 제목", "href": "/lessons/m3-02" }
   ]
 }
-참고: relatedLinks의 href는 반드시 위 지식 베이스에 있는 실제 경로(/lessons/m0-01 ~ m1-05, /lab, /glossary, /emergency, /behringer, /checklist, /curriculum)만 사용하세요.`;
+참고: 33강 전체(/lessons/m0-01 ~ /lessons/m6-05)가 공개되어 있습니다. relatedLinks의 href는 반드시 위 지식 베이스에 있는 실제 경로(/lessons/m0-01 ~ /lessons/m6-05, /lab, /lab#sim-eq-lab 등, /glossary, /emergency, /behringer, /checklist, /curriculum)만 사용하세요.`;
 }
 
 export const onRequestOptions: PagesFunction<Env> = async () => {

@@ -25,30 +25,30 @@ import WaveSimulator from '../../../components/simulators/WaveSimulator.tsx';
 
 기타 줄을 튕기거나 설교자가 입을 열어 말씀하실 때, 예배당 공기 속에서는 어떤 일이 벌어질까요?
 
-목소리나 스피커 진동판이 앞으로 밀려 나오면 바로 앞의 공기 분자들이 빽빽하게 눌립니다(**압축, Compression**). 반대로 진동판이 뒤로 당겨지면 공기 분자들이 성글게 퍼집니다(**팽창, Rarefaction**). 이 압력의 밀고 당김이 도미노처럼 옆 공기 분자에 전달되어 초속 약 **343m**(20℃ 기준)의 속도로 성도들의 고막에 도달합니다. 이것이 바로 **소리(음파, Sound Wave)**입니다.
+목소리나 스피커 진동판이 앞으로 밀려 나오면 바로 앞의 공기 분자들이 빽빽하게 눌립니다(**압축, Compression**). 반대로 진동판이 뒤로 당겨지면 공기 분자들이 성글게 퍼집니다(**팽창, Rarefaction**). 이 압력의 밀고 당김이 도미노처럼 옆 공기 분자에 전달되어 초속 약 **343m**(20℃ 기준)의 속도로 성도들의 고막에 도달합니다. 이것이 바로 <strong>소리(음파, Sound Wave)</strong>입니다.
 
-연못에 돌을 던졌을 때 물결이 퍼져 나가듯, 공기의 압력 변화를 시간의 흐름에 따라 그래프로 그리면 우리가 익히 보는 부드러운 물결 모양(**파형, Waveform**)이 됩니다. 이 보이지 않는 물결을 이해하는 열쇠가 바로 **소리의 3요소: ① 주파수, ② 진폭, ③ 배음(음색)**입니다.
+연못에 돌을 던졌을 때 물결이 퍼져 나가듯, 공기의 압력 변화를 시간의 흐름에 따라 그래프로 그리면 우리가 익히 보는 부드러운 물결 모양(**파형, Waveform**)이 됩니다. 이 보이지 않는 물결을 이해하는 열쇠가 바로 <strong>소리의 3요소: ① 주파수, ② 진폭, ③ 배음(음색)</strong>입니다.
 
 ---
 
 ## 2. 주파수(Hz)와 옥타브 — 소리의 높낮이
 
-**<Term client:visible id="frequency">주파수</Term>(Frequency)**는 공기가 **1초 동안 몇 번 왕복 진동하는지**를 나타내는 숫자이며, 단위는 **헤르츠(Hz)**입니다.
+<strong><Term client:visible id="frequency">주파수</Term>(Frequency)</strong>는 공기가 **1초 동안 몇 번 왕복 진동하는지**를 나타내는 숫자이며, 단위는 <strong>헤르츠(Hz)</strong>입니다.
 
 - 1초에 100번 흔들리면 **100Hz** — 느리고 묵직한 저음
-- 1초에 1,000번 흔들리면 **1,000Hz (1kHz)** — 중간 높이의 소리
-- 1초에 4,000번 흔들리면 **4,000Hz (4kHz)** — 촘촘하고 날카로운 고음
+- 1초에 1,000번 흔들리면 <strong>1,000Hz (1kHz)</strong> — 중간 높이의 소리
+- 1초에 4,000번 흔들리면 <strong>4,000Hz (4kHz)</strong> — 촘촘하고 날카로운 고음
 
-사람의 건강한 귀가 들을 수 있는 범위(**가청 주파수**)는 대략 **20Hz ~ 20,000Hz(20kHz)**입니다. 나이가 들면서 14kHz~20kHz의 아주 높은 초고음부터 서서히 들리지 않게 되지만, 실제 설교와 찬양의 핵심 정보는 대부분 **80Hz ~ 8kHz** 사이에 들어 있습니다.
+사람의 건강한 귀가 들을 수 있는 범위(**가청 주파수**)는 대략 <strong>20Hz ~ 20,000Hz(20kHz)</strong>입니다. 나이가 들면서 14kHz~20kHz의 아주 높은 초고음부터 서서히 들리지 않게 되지만, 실제 설교와 찬양의 핵심 정보는 대부분 **80Hz ~ 8kHz** 사이에 들어 있습니다.
 
 ### 왜 EQ 화면의 눈금은 일정하지 않을까요? — 옥타브(Octave)의 비밀
 베링거 X32의 EQ 화면 가로축을 보면 왼쪽부터 `20Hz — 50Hz — 100Hz — 200Hz — 500Hz — 1kHz — 2kHz — 5kHz — 10kHz — 20kHz`처럼 숫자가 점점 커지며 배치되어 있습니다. `100Hz`에서 `200Hz`까지의 칸 너비와 `1,000Hz`에서 `2,000Hz`까지의 칸 너비가 똑같습니다!
 
-그 이유는 **사람의 귀가 주파수 차이를 덧셈이 아니라 ‘배수(<Term client:visible id="octave">옥타브</Term>)’로 느끼기 때문**입니다.
+그 이유는 <strong>사람의 귀가 주파수 차이를 덧셈이 아니라 ‘배수(<Term client:visible id="octave">옥타브</Term>)’로 느끼기 때문</strong>입니다.
 
-- `100Hz → 200Hz` (차이 100Hz) = **정확히 1옥타브(2배)**
-- `1,000Hz → 2,000Hz` (차이 1,000Hz) = **똑같이 1옥타브(2배)**
-- `4,000Hz → 8,000Hz` (차이 4,000Hz) = **역시 1옥타브(2배)**
+- `100Hz → 200Hz` (차이 100Hz) = <strong>정확히 1옥타브(2배)</strong>
+- `1,000Hz → 2,000Hz` (차이 1,000Hz) = <strong>똑같이 1옥타브(2배)</strong>
+- `4,000Hz → 8,000Hz` (차이 4,000Hz) = <strong>역시 1옥타브(2배)</strong>
 
 우리가 피아노에서 ‘낮은 도’와 ‘높은 도’가 같은 간격으로 들리는 것처럼, 음향에서는 **주파수가 2배가 될 때마다 한 옥타브 올라간다**고 이해하면 됩니다. 그래서 100Hz에서 20Hz만 움직여도 음색이 크게 달라지지만, 8,000Hz에서 20Hz 움직이는 것은 사람 귀로 거의 구별하지 못합니다.
 
@@ -56,12 +56,12 @@ import WaveSimulator from '../../../components/simulators/WaveSimulator.tsx';
 
 ## 3. 진폭(Amplitude) — 소리의 크기
 
-파형이 위아래로 흔들리는 높이를 **<Term client:visible id="amplitude">진폭</Term>(Amplitude)**이라고 합니다.
+파형이 위아래로 흔들리는 높이를 <strong><Term client:visible id="amplitude">진폭</Term>(Amplitude)</strong>이라고 합니다.
 
 - 진폭이 작으면 → 공기 압력 변화가 약함 → **작은 소리**
 - 진폭이 크면 → 공기 압력 변화가 강함 → **큰 소리**
 
-우리가 믹서에서 프리앰프 게인을 올리거나 페이더를 위로 밀어 올리는 일은, 마이크가 바꾼 전기 신호의 **진폭(전압의 높이)**을 키우는 작업입니다. 다만 진폭을 무작정 키우다 보면 장비가 담을 수 있는 천장에 부딪혀 파형 꼭대기가 잘려 나가는 **<Term client:visible id="clipping">클리핑</Term>**이 발생합니다. (다음 강의 ‘데시벨’에서 이 크기를 숫자로 재는 법을 완전히 배웁니다.)
+우리가 믹서에서 프리앰프 게인을 올리거나 페이더를 위로 밀어 올리는 일은, 마이크가 바꾼 전기 신호의 <strong>진폭(전압의 높이)</strong>을 키우는 작업입니다. 다만 진폭을 무작정 키우다 보면 장비가 담을 수 있는 천장에 부딪혀 파형 꼭대기가 잘려 나가는 <strong><Term client:visible id="clipping">클리핑</Term></strong>이 발생합니다. (다음 강의 ‘데시벨’에서 이 크기를 숫자로 재는 법을 완전히 배웁니다.)
 
 ---
 
@@ -70,7 +70,7 @@ import WaveSimulator from '../../../components/simulators/WaveSimulator.tsx';
 여기서 아주 흥미로운 질문을 하나 던져 보겠습니다.
 찬양팀의 **피아노**, **어쿠스틱 기타**, **플루트**, 그리고 **여성 싱어**가 모두 정확히 똑같은 음높이(‘가운데 라’, **440Hz**)를 똑같은 크기(진폭)로 연주하고 노래한다고 상상해 봅시다. 주파수도 같고 진폭도 같은데, 우리는 눈을 감고도 무엇이 피아노이고 무엇이 목소리인지 0.1초 만에 구별합니다. **왜일까요?**
 
-정답은 **<Term client:visible id="harmonics">배음</Term>(Harmonics / Overtones)**입니다.
+정답은 <strong><Term client:visible id="harmonics">배음</Term>(Harmonics / Overtones)</strong>입니다.
 
 자연계의 모든 악기와 사람 목소리는 순수하게 하나의 주파수(기본음, `f1`)만 내지 않습니다. 기본음이 울릴 때 그 정수배가 되는 높은 주파수들이 동시에 섞여 울립니다.
 
@@ -91,10 +91,10 @@ import WaveSimulator from '../../../components/simulators/WaveSimulator.tsx';
 
 ## 5. 직접 만져 보기: 음파·주파수·배음 시뮬레이터
 
-이제 눈으로 읽은 개념을 직접 소리로 체험해 봅시다. 아래 시뮬레이터에서 **‘소리 들어보기’**를 누른 뒤:
-1. 먼저 **`순음 (Sine 440Hz)`**과 **`플루트`**, **`여성 보컬 (260Hz)`** 프리셋을 번갈아 눌러 파형 모양과 음색이 어떻게 변하는지 비교해 보세요.
+이제 눈으로 읽은 개념을 직접 소리로 체험해 봅시다. 아래 시뮬레이터에서 <strong>‘소리 들어보기’</strong>를 누른 뒤:
+1. 먼저 <strong><code>순음 (Sine 440Hz)</code></strong>과 <strong><code>플루트</code></strong>, <strong><code>여성 보컬 (260Hz)</code></strong> 프리셋을 번갈아 눌러 파형 모양과 음색이 어떻게 변하는지 비교해 보세요.
 2. **2~5차 배음 슬라이더**를 모두 `0%`로 내렸다가 하나씩 올려 보세요. 기본 주파수(음정)는 그대로인데 소리가 점점 풍성하고 밝아지는 것을 바로 들을 수 있습니다!
-3. **`명료도 대역 (2.5kHz)`**과 **`치찰음 (6kHz)`**, **`하울링 주의 (2.8kHz)`**를 짧게 들어 보며 각 주파수의 느낌을 귀에 익혀 보세요. *(안전 리미터가 걸려 있으며 언제든 `🔇 소리 끄기`로 즉시 멈출 수 있습니다.)*
+3. <strong><code>명료도 대역 (2.5kHz)</code></strong>과 <strong><code>치찰음 (6kHz)</code></strong>, <strong><code>하울링 주의 (2.8kHz)</code></strong>를 짧게 들어 보며 각 주파수의 느낌을 귀에 익혀 보세요. *(안전 리미터가 걸려 있으며 언제든 `🔇 소리 끄기`로 즉시 멈출 수 있습니다.)*
 
 <WaveSimulator client:load />
 
@@ -105,20 +105,20 @@ import WaveSimulator from '../../../components/simulators/WaveSimulator.tsx';
 주일 예배에서 자주 만나는 소리들이 20Hz~20kHz 스펙트럼의 어느 구역에 살고 있는지 한눈에 정리한 지도입니다. 이 지도를 머릿속에 대략 그려 두면, 나중에 Module 3에서 EQ를 배울 때 어떤 악기가 어느 대역에서 충돌하는지 바로 보이게 됩니다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 700 320" className="w-full h-auto" role="img" aria-label="사람 목소리와 예배 악기별 주파수 지도">
+  <svg viewBox="0 0 700 320" class="w-full h-auto" role="img" aria-label="사람 목소리와 예배 악기별 주파수 지도">
     {/* 배경 구역 구분 */}
-    <rect x="120" y="26" width="80" height="248" fill="var(--surface-subtle)" fillOpacity="0.8" />
-    <rect x="200" y="26" width="110" height="248" fill="var(--accent-soft)" fillOpacity="0.45" />
-    <rect x="310" y="26" width="100" height="248" fill="var(--amber-soft)" fillOpacity="0.55" />
-    <rect x="410" y="26" width="145" height="248" fill="var(--accent-soft)" fillOpacity="0.45" />
-    <rect x="555" y="26" width="125" height="248" fill="var(--surface-subtle)" fillOpacity="0.8" />
+    <rect x="120" y="26" width="80" height="248" fill="var(--surface-subtle)" fill-opacity="0.8" />
+    <rect x="200" y="26" width="110" height="248" fill="var(--accent-soft)" fill-opacity="0.45" />
+    <rect x="310" y="26" width="100" height="248" fill="var(--amber-soft)" fill-opacity="0.55" />
+    <rect x="410" y="26" width="145" height="248" fill="var(--accent-soft)" fill-opacity="0.45" />
+    <rect x="555" y="26" width="125" height="248" fill="var(--surface-subtle)" fill-opacity="0.8" />
 
     {/* 상단 대역 라벨 */}
-    <text x="160" y="18" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--ink-muted)">초저역 (HPF)</text>
-    <text x="255" y="18" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--accent)">저역 · 따뜻함</text>
-    <text x="360" y="18" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--amber)">중저역 · 먹먹함</text>
-    <text x="482" y="18" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--accent)">중고역 · 명료도</text>
-    <text x="617" y="18" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--ink-muted)">치찰음 · 공기감</text>
+    <text x="160" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-muted)">초저역 (HPF)</text>
+    <text x="255" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">저역 · 따뜻함</text>
+    <text x="360" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="var(--amber)">중저역 · 먹먹함</text>
+    <text x="482" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">중고역 · 명료도</text>
+    <text x="617" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-muted)">치찰음 · 공기감</text>
 
     {/* 세로 격자선 및 하단 주파수 눈금 */}
     {[
@@ -130,8 +130,8 @@ import WaveSimulator from '../../../components/simulators/WaveSimulator.tsx';
       { x: 680, label: '20kHz' },
     ].map((tick, idx) => (
       <g key={idx}>
-        <line x1={tick.x} y1="26" x2={tick.x} y2="274" stroke="var(--border)" strokeWidth="1" strokeDasharray={idx === 0 || idx === 5 ? '' : '3 3'} />
-        <text x={tick.x} y="294" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--ink-muted)">{tick.label}</text>
+        <line x1={tick.x} y1="26" x2={tick.x} y2="274" stroke="var(--border)" stroke-width="1" stroke-dasharray={idx === 0 || idx === 5 ? '' : '3 3'} />
+        <text x={tick.x} y="294" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink-muted)">{tick.label}</text>
       </g>
     ))}
 
@@ -145,15 +145,15 @@ import WaveSimulator from '../../../components/simulators/WaveSimulator.tsx';
       { name: '드럼 (킥·스네어)', y: 224, fStart: 145, fEnd: 340, hEnd: 655, color: '#64748b', note: '킥 펀치 60Hz / 스네어·심벌 2~12kHz' },
     ].map((row, i) => (
       <g key={i}>
-        <text x="110" y={row.y + 15} textAnchor="end" fontSize="11.5" fontWeight="600" fill="var(--ink)">{row.name}</text>
-        <rect x={row.fStart} y={row.y} width={row.hEnd - row.fStart} height="22" rx="5" fill={row.color} fillOpacity="0.24" />
-        <rect x={row.fStart} y={row.y} width={row.fEnd - row.fStart} height="22" rx="5" fill={row.color} fillOpacity="0.88" />
-        <text x={row.fStart + 8} y={row.y + 14.5} fontSize="9.5" fill="#ffffff" fontWeight="600">기본음</text>
-        <text x={row.fEnd + 6} y={row.y + 14.5} fontSize="9.5" fill="var(--ink)" fontWeight="500">배음 · 존재감</text>
+        <text x="110" y={row.y + 15} text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink)">{row.name}</text>
+        <rect x={row.fStart} y={row.y} width={row.hEnd - row.fStart} height="22" rx="5" fill={row.color} fill-opacity="0.24" />
+        <rect x={row.fStart} y={row.y} width={row.fEnd - row.fStart} height="22" rx="5" fill={row.color} fill-opacity="0.88" />
+        <text x={row.fStart + 8} y={row.y + 14.5} font-size="9.5" fill="#ffffff" font-weight="600">기본음</text>
+        <text x={row.fEnd + 6} y={row.y + 14.5} font-size="9.5" fill="var(--ink)" font-weight="500">배음 · 존재감</text>
       </g>
     ))}
 
-    <text x="400" y="313" textAnchor="middle" fontSize="10.5" fill="var(--ink-muted)">
+    <text x="400" y="313" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">
       진한 막대 = 기본음(음정) 영역 · 연한 막대 = 배음 및 자음·타격감(음색) 영역
     </text>
   </svg>

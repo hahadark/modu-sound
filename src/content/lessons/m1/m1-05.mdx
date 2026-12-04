@@ -31,53 +31,53 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 - **DSP (Digital Signal Processor):** 믹서 내부 두뇌. EQ, 컴프레서, 리버브, 버스 라우팅을 모두 수학 계산으로 처리합니다.
 - **DAC (Digital-to-Analog Converter):** 계산이 끝난 숫자를 다시 아날로그 전압으로 복원해 앰프와 스피커로 보내는 출구.
 
-디지털 사진의 화질이 ‘가로 픽셀 수’와 ‘색상 단계’로 결정되듯, 디지털 오디오의 정밀도도 딱 두 가지 숫자로 결정됩니다. 바로 **샘플레이트(가로 해상도)**와 **비트 뎁스(세로 해상도)**입니다.
+디지털 사진의 화질이 ‘가로 픽셀 수’와 ‘색상 단계’로 결정되듯, 디지털 오디오의 정밀도도 딱 두 가지 숫자로 결정됩니다. 바로 <strong>샘플레이트(가로 해상도)</strong>와 <strong>비트 뎁스(세로 해상도)</strong>입니다.
 
 ---
 
 ## 2. 샘플레이트(48kHz)와 나이퀴스트 이론 — 가로로 얼마나 촘촘히 찍을까?
 
-**<Term client:visible id="sample-rate">샘플레이트 (Sample Rate)</Term>**는 아날로그 파형을 **1초에 몇 번 측정(샘플링)할지** 나타내는 숫자입니다.
+<strong><Term client:visible id="sample-rate">샘플레이트 (Sample Rate)</Term></strong>는 아날로그 파형을 **1초에 몇 번 측정(샘플링)할지** 나타내는 숫자입니다.
 
 - **CD 표준:** `44.1 kHz` (1초에 44,100번 측정)
-- **방송 · 영상 · 라이브 콘솔 표준 (X32/M32):** **`48 kHz`** (1초에 48,000번 측정)
+- **방송 · 영상 · 라이브 콘솔 표준 (X32/M32):** <strong><code>48 kHz</code></strong> (1초에 48,000번 측정)
 - **고해상도 녹음 / 고급 라이브 (WING 일부·스튜디오):** `96 kHz` (1초에 96,000번 측정)
 
 ### 왜 하필 44.1kHz, 48kHz일까요? — 나이퀴스트 이론
-사람의 귀는 최대 `20,000Hz (20kHz)`까지 들을 수 있습니다. 수학자 나이퀴스트(Nyquist)는 **“어떤 파형을 왜곡 없이 완벽하게 기록하고 복원하려면, 그 최고 주파수의 최소 2배 이상 속도로 샘플링해야 한다”**는 정리를 증명했습니다.
+사람의 귀는 최대 `20,000Hz (20kHz)`까지 들을 수 있습니다. 수학자 나이퀴스트(Nyquist)는 <strong>“어떤 파형을 왜곡 없이 완벽하게 기록하고 복원하려면, 그 최고 주파수의 최소 2배 이상 속도로 샘플링해야 한다”</strong>는 정리를 증명했습니다.
 
 - 인간 가청 한계 `20kHz × 2 = 40kHz`
-- 여기에 필터 여유분을 더해 탄생한 표준이 바로 **`44.1kHz`**와 영상 프레임(24/30/60fps)과 깔끔하게 떨어지는 **`48kHz`**입니다.
+- 여기에 필터 여유분을 더해 탄생한 표준이 바로 <strong><code>44.1kHz</code></strong>와 영상 프레임(24/30/60fps)과 깔끔하게 떨어지는 <strong><code>48kHz</code></strong>입니다.
 
-> **교회를 위한 실전 기준:** 유튜브 송출(OBS), 카메라 영상, 베링거 X32/M32, 디지털 스테이지박스 모두 **`48kHz`**로 통일하는 것이 가장 안정적이고 호환성이 뛰어납니다. (장비끼리 44.1kHz와 48kHz가 어긋나면 ‘탁탁!’ 잡음이 나거나 소리가 안 납니다.)
+> **교회를 위한 실전 기준:** 유튜브 송출(OBS), 카메라 영상, 베링거 X32/M32, 디지털 스테이지박스 모두 <strong><code>48kHz</code></strong>로 통일하는 것이 가장 안정적이고 호환성이 뛰어납니다. (장비끼리 44.1kHz와 48kHz가 어긋나면 ‘탁탁!’ 잡음이 나거나 소리가 안 납니다.)
 
 ---
 
 ## 3. 비트 뎁스(24bit) — 세로(크기)를 얼마나 세밀하게 기록할까?
 
-**<Term client:visible id="bit-depth">비트 뎁스 (Bit Depth)</Term>**는 한 번 사진을 찍을 때 **파형의 높이(음량)를 몇 단계의 숫자로 기록할지** 정하는 정밀도입니다.
+<strong><Term client:visible id="bit-depth">비트 뎁스 (Bit Depth)</Term></strong>는 한 번 사진을 찍을 때 **파형의 높이(음량)를 몇 단계의 숫자로 기록할지** 정하는 정밀도입니다.
 
 - **16bit (CD):** 높이를 65,536단계로 구분 → 다이내믹 레인지 약 **96 dB**
 - **24bit (X32/M32·프로 오디오 표준):** 높이를 **1,677만 7,216단계**로 구분 → 다이내믹 레인지 약 **144 dB**
 
 (간단한 공식: `1 bit ≈ 6 dB`의 다이내믹 레인지!)
 
-24bit가 교회 라이브 현장에서 축복인 이유는 명확합니다. 16bit 시절에는 아주 작게 녹음하면 바닥 잡음에 묻힐까 봐 아슬아슬하게 `0dBFS` 근처까지 게인을 바짝 올려야 했습니다. 하지만 **24bit는 표현 폭이 무려 144dB로 어마어마하게 넓기 때문에**, 평소 **`-18 dBFS`**처럼 넉넉한 헤드룸을 남겨 두고 안전하게 운영해도 작은 숨소리까지 잡음 없이 깨끗하게 담아낼 수 있습니다.
+24bit가 교회 라이브 현장에서 축복인 이유는 명확합니다. 16bit 시절에는 아주 작게 녹음하면 바닥 잡음에 묻힐까 봐 아슬아슬하게 `0dBFS` 근처까지 게인을 바짝 올려야 했습니다. 하지만 **24bit는 표현 폭이 무려 144dB로 어마어마하게 넓기 때문에**, 평소 <strong><code>-18 dBFS</code></strong>처럼 넉넉한 헤드룸을 남겨 두고 안전하게 운영해도 작은 숨소리까지 잡음 없이 깨끗하게 담아낼 수 있습니다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 680 220" className="w-full h-auto" role="img" aria-label="아날로그 파형의 디지털 샘플링과 비트 뎁스 격자 도해">
+  <svg viewBox="0 0 680 220" class="w-full h-auto" role="img" aria-label="아날로그 파형의 디지털 샘플링과 비트 뎁스 격자 도해">
     <rect x="44" y="24" width="380" height="156" rx="8" fill="var(--bg)" stroke="var(--border)" />
     {/* 비트 뎁스 가로선 (세로 해상도) */}
     {[48, 74, 102, 130, 156].map((y, idx) => (
-      <line key={idx} x1="44" y1={y} x2="424" y2={y} stroke="var(--border)" strokeDasharray="3 3" />
+      <line key={idx} x1="44" y1={y} x2="424" y2={y} stroke="var(--border)" stroke-dasharray="3 3" />
     ))}
     {/* 아날로그 원 파형 */}
     <path
       d="M 52 102 C 95 28, 155 28, 198 102 C 241 176, 301 176, 344 102 C 368 62, 396 48, 416 64"
       fill="none"
       stroke="var(--ink-muted)"
-      strokeWidth="2"
-      strokeDasharray="5 3"
+      stroke-width="2"
+      stroke-dasharray="5 3"
     />
     {/* 디지털 샘플 기둥 + 점 */}
     {[
@@ -98,23 +98,23 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
       { x: 400, y: 56 },
     ].map((pt, i) => (
       <g key={i}>
-        <line x1={pt.x} y1="102" x2={pt.x} y2={pt.y} stroke="var(--accent)" strokeWidth="2" strokeOpacity="0.65" />
+        <line x1={pt.x} y1="102" x2={pt.x} y2={pt.y} stroke="var(--accent)" stroke-width="2" stroke-opacity="0.65" />
         <circle cx={pt.x} cy={pt.y} r="3.8" fill="var(--accent)" />
       </g>
     ))}
-    <line x1="44" y1="102" x2="424" y2="102" stroke="var(--ink-muted)" strokeOpacity="0.4" />
-    <text x="234" y="200" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--accent)">가로 간격 = 샘플레이트 (48,000회/초)</text>
-    <text x="24" y="104" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--amber)" transform="rotate(-90 24 104)">세로 단계 = 비트 뎁스 (24bit)</text>
+    <line x1="44" y1="102" x2="424" y2="102" stroke="var(--ink-muted)" stroke-opacity="0.4" />
+    <text x="234" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">가로 간격 = 샘플레이트 (48,000회/초)</text>
+    <text x="24" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--amber)" transform="rotate(-90 24 104)">세로 단계 = 비트 뎁스 (24bit)</text>
 
     {/* 우측 설명 카드 */}
     <rect x="444" y="24" width="218" height="156" rx="10" fill="var(--surface-subtle)" stroke="var(--border)" />
-    <text x="462" y="50" fontSize="12" fontWeight="700" fill="var(--ink)">교회 표준 규격 요약</text>
-    <text x="462" y="78" fontSize="11" fontWeight="700" fill="var(--accent)">• 48 kHz (샘플레이트)</text>
-    <text x="472" y="96" fontSize="10.5" fill="var(--ink-muted)">최대 24kHz까지 기록 가능</text>
-    <text x="472" y="112" fontSize="10.5" fill="var(--ink-muted)">유튜브·영상 장비와 완벽 호환</text>
-    <text x="462" y="140" fontSize="11" fontWeight="700" fill="var(--amber)">• 24 bit (비트 뎁스)</text>
-    <text x="472" y="158" fontSize="10.5" fill="var(--ink-muted)">144dB의 광활한 다이내믹</text>
-    <text x="472" y="172" fontSize="10.5" fill="var(--ink-muted)">-18dBFS 여유 운영 가능</text>
+    <text x="462" y="50" font-size="12" font-weight="700" fill="var(--ink)">교회 표준 규격 요약</text>
+    <text x="462" y="78" font-size="11" font-weight="700" fill="var(--accent)">• 48 kHz (샘플레이트)</text>
+    <text x="472" y="96" font-size="10.5" fill="var(--ink-muted)">최대 24kHz까지 기록 가능</text>
+    <text x="472" y="112" font-size="10.5" fill="var(--ink-muted)">유튜브·영상 장비와 완벽 호환</text>
+    <text x="462" y="140" font-size="11" font-weight="700" fill="var(--amber)">• 24 bit (비트 뎁스)</text>
+    <text x="472" y="158" font-size="10.5" fill="var(--ink-muted)">144dB의 광활한 다이내믹</text>
+    <text x="472" y="172" font-size="10.5" fill="var(--ink-muted)">-18dBFS 여유 운영 가능</text>
   </svg>
   <figcaption>그림 1-7. 점선(아날로그 파형)을 가로(샘플레이트)와 세로(비트 뎁스)로 정밀하게 측정해 숫자로 담습니다.</figcaption>
 </figure>
@@ -123,15 +123,15 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 
 ## 4. 레이턴시(Latency): 인이어 모니터에서 느껴지는 묘한 이질감의 정체
 
-아날로그 믹서는 전기가 빛의 속도에 가깝게 통과하므로 지연이 사실상 `0ms`입니다. 반면 디지털 장비는 **ADC 변환 → DSP 계산 → DAC 복원** 과정을 거치기 때문에 아주 미세한 시간 지연인 **<Term client:visible id="latency">레이턴시 (Latency)</Term>**가 필연적으로 생깁니다.
+아날로그 믹서는 전기가 빛의 속도에 가깝게 통과하므로 지연이 사실상 `0ms`입니다. 반면 디지털 장비는 **ADC 변환 → DSP 계산 → DAC 복원** 과정을 거치기 때문에 아주 미세한 시간 지연인 <strong><Term client:visible id="latency">레이턴시 (Latency)</Term></strong>가 필연적으로 생깁니다.
 
 - **X32 로컬 입력 → 메인 출력:** 약 **0.8 ms** (공기 중에서 27cm 떨어진 거리와 같음 — 인간이 전혀 못 느낌!)
 - **스테이지박스(S16/DL32) + X32:** 약 **1.1 ms** (여전히 완벽히 자연스러움)
 - **여기에 디지털 무선 마이크(~3ms) + 디지털 무선 인이어(~3ms) + PC 플러그인(Waves 등 ~6ms)이 겹치면?** → 합계 **12~15 ms**!
 
-노래하는 싱어는 자기 입에서 나온 소리가 **두개골 뼈를 통해 0ms로 귀에 울리는 동시에**, 12ms 늦게 인이어 이어폰으로 들어오는 자기 목소리를 같이 듣게 됩니다. 두 소리가 머리 안에서 만나면 바로 앞 강의에서 배운 **콤 필터링(위상 간섭)**이 생겨 “내 목소리가 멍하고 이상하게 들린다”는 답답함을 느끼게 됩니다.
+노래하는 싱어는 자기 입에서 나온 소리가 **두개골 뼈를 통해 0ms로 귀에 울리는 동시에**, 12ms 늦게 인이어 이어폰으로 들어오는 자기 목소리를 같이 듣게 됩니다. 두 소리가 머리 안에서 만나면 바로 앞 강의에서 배운 <strong>콤 필터링(위상 간섭)</strong>이 생겨 “내 목소리가 멍하고 이상하게 들린다”는 답답함을 느끼게 됩니다.
 
-> **기억할 기준:** 인이어(IEM) 모니터 체인 전체의 총 레이턴시는 **10ms 이하(이상적으로는 5ms 이하)**로 유지하는 것이 좋습니다. 특히 PC 오디오 인터페이스나 OBS 모니터링 출력을 찬양팀 모니터로 돌려주는 것은 지연이 30~100ms 이상 생겨 연주 자체가 불가능하므로 절대 피해야 합니다.
+> **기억할 기준:** 인이어(IEM) 모니터 체인 전체의 총 레이턴시는 <strong>10ms 이하(이상적으로는 5ms 이하)</strong>로 유지하는 것이 좋습니다. 특히 PC 오디오 인터페이스나 OBS 모니터링 출력을 찬양팀 모니터로 돌려주는 것은 지연이 30~100ms 이상 생겨 연주 자체가 불가능하므로 절대 피해야 합니다.
 
 ---
 
@@ -140,22 +140,22 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 아날로그 장비에서 오래 봉사하다 디지털 믹서로 넘어온 분들이 가장 많이 놀라는 지점이 바로 **피크(Peak)를 대하는 태도**입니다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 680 180" className="w-full h-auto" role="img" aria-label="아날로그 소프트 클리핑과 디지털 하드 클리핑 파형 비교">
+  <svg viewBox="0 0 680 180" class="w-full h-auto" role="img" aria-label="아날로그 소프트 클리핑과 디지털 하드 클리핑 파형 비교">
     {/* 아날로그 */}
-    <rect x="16" y="16" width="308" height="148" rx="10" fill="var(--bg)" stroke="var(--amber)" strokeOpacity="0.6" strokeWidth="1.5" />
-    <text x="170" y="38" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--amber)">아날로그 과입력 (Soft Saturation)</text>
-    <line x1="36" y1="62" x2="304" y2="62" stroke="var(--amber)" strokeDasharray="3 3" strokeOpacity="0.6" />
-    <line x1="36" y1="130" x2="304" y2="130" stroke="var(--amber)" strokeDasharray="3 3" strokeOpacity="0.6" />
-    <path d="M 36 96 C 54 56, 98 56, 116 96 C 134 136, 178 136, 196 96 C 214 56, 258 56, 276 96 L 304 96" fill="none" stroke="var(--amber)" strokeWidth="2.6" />
-    <text x="170" y="152" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">봉우리가 둥글게 눌림 (살짝 넘어도 귀에 덜 거슬림)</text>
+    <rect x="16" y="16" width="308" height="148" rx="10" fill="var(--bg)" stroke="var(--amber)" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="170" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">아날로그 과입력 (Soft Saturation)</text>
+    <line x1="36" y1="62" x2="304" y2="62" stroke="var(--amber)" stroke-dasharray="3 3" stroke-opacity="0.6" />
+    <line x1="36" y1="130" x2="304" y2="130" stroke="var(--amber)" stroke-dasharray="3 3" stroke-opacity="0.6" />
+    <path d="M 36 96 C 54 56, 98 56, 116 96 C 134 136, 178 136, 196 96 C 214 56, 258 56, 276 96 L 304 96" fill="none" stroke="var(--amber)" stroke-width="2.6" />
+    <text x="170" y="152" text-anchor="middle" font-size="10" fill="var(--ink-muted)">봉우리가 둥글게 눌림 (살짝 넘어도 귀에 덜 거슬림)</text>
 
     {/* 디지털 */}
-    <rect x="356" y="16" width="308" height="148" rx="10" fill="var(--bg)" stroke="var(--danger)" strokeWidth="1.8" />
-    <text x="510" y="38" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--danger)">디지털 0dBFS 초과 (Hard Clipping!)</text>
-    <line x1="376" y1="62" x2="644" y2="62" stroke="var(--danger)" strokeDasharray="4 3" />
-    <line x1="376" y1="130" x2="644" y2="130" stroke="var(--danger)" strokeDasharray="4 3" />
-    <path d="M 376 96 L 392 62 L 444 62 L 460 96 L 476 130 L 528 130 L 544 96 L 560 62 L 612 62 L 628 96" fill="none" stroke="var(--danger)" strokeWidth="2.8" />
-    <text x="510" y="152" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--danger)">0dBFS 위가 칼처럼 잘려 날카로운 ‘찌지직’ 잡음 폭발!</text>
+    <rect x="356" y="16" width="308" height="148" rx="10" fill="var(--bg)" stroke="var(--danger)" stroke-width="1.8" />
+    <text x="510" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">디지털 0dBFS 초과 (Hard Clipping!)</text>
+    <line x1="376" y1="62" x2="644" y2="62" stroke="var(--danger)" stroke-dasharray="4 3" />
+    <line x1="376" y1="130" x2="644" y2="130" stroke="var(--danger)" stroke-dasharray="4 3" />
+    <path d="M 376 96 L 392 62 L 444 62 L 460 96 L 476 130 L 528 130 L 544 96 L 560 62 L 612 62 L 628 96" fill="none" stroke="var(--danger)" stroke-width="2.8" />
+    <text x="510" y="152" text-anchor="middle" font-size="10" font-weight="600" fill="var(--danger)">0dBFS 위가 칼처럼 잘려 날카로운 ‘찌지직’ 잡음 폭발!</text>
   </svg>
   <figcaption>그림 1-8. 아날로그 테이프·진공관은 피크가 둥글게 압축되지만, 디지털은 0dBFS를 넘는 순간 사각파처럼 잘려 귀를 찢는 왜곡이 발생합니다.</figcaption>
 </figure>

@@ -41,7 +41,7 @@ export default function ProgressBar({ compact = false }: ProgressBarProps) {
         <span className="text-sm font-bold text-[var(--ink)]">나의 학습 진도</span>
         <span className="font-mono-num text-xs text-[var(--ink-muted)]">
           <strong className="text-sm text-[var(--accent)]">{completedCount}</strong> / {TOTAL_LESSONS}강 완료
-          <span className="ml-1.5 text-[11px]">(1단계 공개 {readyCount}강)</span>
+          <span className="ml-1.5 text-[11px]">({totalPct}%)</span>
         </span>
       </div>
       <div className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
@@ -54,8 +54,8 @@ export default function ProgressBar({ compact = false }: ProgressBarProps) {
         {completedCount === 0
           ? 'Module 0 첫 강의부터 차근차근 시작해 보세요. 브라우저에 자동으로 기록됩니다.'
           : completedCount >= readyCount
-            ? '1단계 공개 강의를 모두 완주하셨습니다! 인터랙티브 랩과 AI 팀장으로 복습해 보세요.'
-            : `1단계 공개 강의 중 ${readyCount - completedCount}강이 남았습니다.`}
+            ? '33강 전 과정을 완주하셨습니다! 12종 인터랙티브 랩과 AI 팀장으로 현장을 더 깊이 다듬어 보세요.'
+            : `전체 ${TOTAL_LESSONS}강 중 ${TOTAL_LESSONS - completedCount}강이 남았습니다.`}
       </p>
     </div>
   );

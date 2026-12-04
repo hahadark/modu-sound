@@ -16,32 +16,32 @@ export const PORTAL_LESSONS_INDEX: PortalLinkRef[] = [
   { slug: 'm1-03', title: '인간의 귀와 청각 심리', module: 'Module 1', ready: true },
   { slug: 'm1-04', title: '예배당 공간 음향과 위상(Phase)', module: 'Module 1', ready: true },
   { slug: 'm1-05', title: '아날로그와 디지털 오디오', module: 'Module 1', ready: true },
-  { slug: 'm2-01', title: '마이크의 원리와 종류: 다이내믹 vs 콘덴서', module: 'Module 2', ready: false },
-  { slug: 'm2-02', title: '케이블·커넥터·밸런스드 전송과 DI 박스', module: 'Module 2', ready: false },
-  { slug: 'm2-03', title: '전체 신호 흐름(Signal Flow) 한눈에 보기', module: 'Module 2', ready: false },
-  { slug: 'm2-04', title: '게인 스테이징(Gain Staging)의 정석', module: 'Module 2', ready: false },
-  { slug: 'm2-05', title: '앰프·스피커·크로스오버와 시스템 매칭', module: 'Module 2', ready: false },
-  { slug: 'm3-01', title: '하이패스 필터(HPF)와 감산 EQ의 철학', module: 'Module 3', ready: false },
-  { slug: 'm3-02', title: '파라메트릭 EQ 완전 정복: Freq·Gain·Q', module: 'Module 3', ready: false },
-  { slug: 'm3-03', title: '컴프레서(Compressor) 원리와 실전 세팅', module: 'Module 3', ready: false },
-  { slug: 'm3-04', title: '노이즈 게이트(Gate)와 익스팬더 활용', module: 'Module 3', ready: false },
-  { slug: 'm3-05', title: '리버브와 딜레이: 공간감을 입히는 법', module: 'Module 3', ready: false },
-  { slug: 'm3-06', title: '스테레오 이미지, 패닝과 전체 믹스 밸런스', module: 'Module 3', ready: false },
-  { slug: 'm4-01', title: '베링거 X32/M32 전체 구조와 채널 스트립', module: 'Module 4', ready: false },
-  { slug: 'm4-02', title: 'Mix Bus·Subgroup·DCA·Matrix 완벽 구분', module: 'Module 4', ready: false },
-  { slug: 'm4-03', title: 'Scene·Snippet·Parameter Safe와 백업 습관', module: 'Module 4', ready: false },
-  { slug: 'm4-04', title: 'XR18·X-Air와 WING 핵심 차이 가이드', module: 'Module 4', ready: false },
-  { slug: 'm4-05', title: '내장 이펙터 랙과 GEQ·Automixer 활용', module: 'Module 4', ready: false },
-  { slug: 'm5-01', title: '설교·기도·사회 마이크 최적화 실전', module: 'Module 5', ready: false },
-  { slug: 'm5-02', title: '찬양팀 사운드체크 15분 프로토콜', module: 'Module 5', ready: false },
-  { slug: 'm5-03', title: '모니터 믹싱: 웨지 스피커 vs 인이어(IEM)', module: 'Module 5', ready: false },
-  { slug: 'm5-04', title: '하울링(피드백)의 과학적 원인과 링잉아웃', module: 'Module 5', ready: false },
-  { slug: 'm5-05', title: '주일 돌발 사고 대응 시뮬레이션', module: 'Module 5', ready: false },
-  { slug: 'm6-01', title: '온라인 유튜브 송출 믹스 설계', module: 'Module 6', ready: false },
-  { slug: 'm6-02', title: '멀티트랙 녹음과 버추얼 사운드체크', module: 'Module 6', ready: false },
-  { slug: 'm6-03', title: '영상·자막(PC) 오디오 연동과 립싱크 맞추기', module: 'Module 6', ready: false },
-  { slug: 'm6-04', title: '케이블 정리·배터리 관리·정기 점검 루틴', module: 'Module 6', ready: false },
-  { slug: 'm6-05', title: '혼자 떠안지 않는 건강한 음향팀 세우기', module: 'Module 6', ready: false },
+  { slug: 'm2-01', title: '마이크의 원리와 종류: 다이내믹 vs 콘덴서', module: 'Module 2', ready: true },
+  { slug: 'm2-02', title: '케이블·커넥터·밸런스드 전송과 DI 박스', module: 'Module 2', ready: true },
+  { slug: 'm2-03', title: '전체 신호 흐름(Signal Flow) 한눈에 보기', module: 'Module 2', ready: true },
+  { slug: 'm2-04', title: '게인 스테이징(Gain Staging)의 정석', module: 'Module 2', ready: true },
+  { slug: 'm2-05', title: '앰프·스피커·크로스오버와 시스템 매칭', module: 'Module 2', ready: true },
+  { slug: 'm3-01', title: '하이패스 필터(HPF)와 감산 EQ의 철학', module: 'Module 3', ready: true },
+  { slug: 'm3-02', title: '파라메트릭 EQ 완전 정복: Freq·Gain·Q', module: 'Module 3', ready: true },
+  { slug: 'm3-03', title: '컴프레서(Compressor) 원리와 실전 세팅', module: 'Module 3', ready: true },
+  { slug: 'm3-04', title: '노이즈 게이트(Gate)와 익스팬더 활용', module: 'Module 3', ready: true },
+  { slug: 'm3-05', title: '리버브와 딜레이: 공간감을 입히는 법', module: 'Module 3', ready: true },
+  { slug: 'm3-06', title: '스테레오 이미지, 패닝과 전체 믹스 밸런스', module: 'Module 3', ready: true },
+  { slug: 'm4-01', title: '베링거 X32/M32 전체 구조와 채널 스트립', module: 'Module 4', ready: true },
+  { slug: 'm4-02', title: 'Mix Bus·Subgroup·DCA·Matrix 완벽 구분', module: 'Module 4', ready: true },
+  { slug: 'm4-03', title: 'Scene·Snippet·Parameter Safe와 백업 습관', module: 'Module 4', ready: true },
+  { slug: 'm4-04', title: 'XR18·X-Air와 WING 핵심 차이 가이드', module: 'Module 4', ready: true },
+  { slug: 'm4-05', title: '내장 이펙터 랙과 GEQ·Automixer 활용', module: 'Module 4', ready: true },
+  { slug: 'm5-01', title: '설교·기도·사회 마이크 최적화 실전', module: 'Module 5', ready: true },
+  { slug: 'm5-02', title: '찬양팀 사운드체크 15분 프로토콜', module: 'Module 5', ready: true },
+  { slug: 'm5-03', title: '모니터 믹싱: 웨지 스피커 vs 인이어(IEM)', module: 'Module 5', ready: true },
+  { slug: 'm5-04', title: '하울링(피드백)의 과학적 원인과 링잉아웃', module: 'Module 5', ready: true },
+  { slug: 'm5-05', title: '주일 돌발 사고 대응 시뮬레이션', module: 'Module 5', ready: true },
+  { slug: 'm6-01', title: '온라인 유튜브 송출 믹스 설계', module: 'Module 6', ready: true },
+  { slug: 'm6-02', title: '멀티트랙 녹음과 버추얼 사운드체크', module: 'Module 6', ready: true },
+  { slug: 'm6-03', title: '영상·자막(PC) 오디오 연동과 립싱크 맞추기', module: 'Module 6', ready: true },
+  { slug: 'm6-04', title: '케이블 정리·배터리 관리·정기 점검 루틴', module: 'Module 6', ready: true },
+  { slug: 'm6-05', title: '혼자 떠안지 않는 건강한 음향팀 세우기', module: 'Module 6', ready: true },
 ];
 
 export const BEHRINGER_QUICK_REFERENCE = `
@@ -81,13 +81,9 @@ export const CORE_AUDIO_KNOWLEDGE = `
 `;
 
 export function buildKnowledgeSummaryForPrompt(): string {
-  const readyList = PORTAL_LESSONS_INDEX.filter((l) => l.ready)
-    .map((l) => `- /lessons/${l.slug}: ${l.title} (${l.module}, 현재 열람 가능)`)
-    .join('\n');
+  const allLessonsList = PORTAL_LESSONS_INDEX.map(
+    (l) => `- /lessons/${l.slug}: ${l.title} (${l.module})`,
+  ).join('\n');
 
-  const plannedList = PORTAL_LESSONS_INDEX.filter((l) => !l.ready)
-    .map((l) => `- /lessons/${l.slug}: ${l.title} (${l.module}, 예정)`)
-    .join('\n');
-
-  return `${CORE_AUDIO_KNOWLEDGE}\n${BEHRINGER_QUICK_REFERENCE}\n[현재 열람 가능한 1단계 강의]\n${readyList}\n\n[전체 커리큘럼 예정 강의 (참고용)]\n${plannedList}\n\n[포털 주요 페이지]\n- /lab: 인터랙티브 랩 (음파·주파수·배음 시뮬레이터 wave, dB & 거리 감쇠 시뮬레이터 db-distance)\n- /glossary: 음향·베링거 용어 사전\n- /emergency: 방송실 응급실\n- /behringer: 베링거 실전 허브\n- /checklist: 주일 예배 체크리스트`;
+  return `${CORE_AUDIO_KNOWLEDGE}\n${BEHRINGER_QUICK_REFERENCE}\n[전체 33강 커리큘럼 (전 강의 공개·열람 가능)]\n${allLessonsList}\n\n[포털 주요 페이지 및 12종 인터랙티브 랩]\n- /lab: 인터랙티브 음향 랩 12종 전체 공개 (AI 자동 연동 지원: wave, db-distance, eq-lab, compressor-lab / 추가 실습: polar-pattern, signal-flow, gain-staging, gate-lab, reverb-lab, mix-balance, x32-console, feedback-trainer)\n- /glossary: 음향·베링거 통합 용어 사전 (120+ 용어)\n- /emergency: 방송실 응급실 (증상별 인터랙티브 진단 트리 + 전원 ON/OFF 순서 시뮬레이터 + 3초 응급처치)\n- /behringer: 베링거 실전 허브 (X32 가상 콘솔 트레이너 내장, X32/M32·XR18·WING 비교)\n- /checklist: 주일 예배 방송실 체크리스트 (A4 인쇄·브라우저 저장)\n- /curriculum: 7개 모듈 33강 전체 커리큘럼`;
 }

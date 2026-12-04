@@ -29,26 +29,26 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 2. **초기 반사음 (Early Reflections):** 천장, 바닥, 옆 벽에 1~2번 부딪혀 직접음보다 아주 살짝 늦게(5~50ms) 도착하는 소리. 공간의 크기와 방향감을 느끼게 합니다.
 3. **잔향 (Reverberation):** 사방의 벽과 유리창, 대리석 바닥에 수십 번 반사되며 뒤섞여 꼬리처럼 길게 남는 울림.
 
-소리가 멈춘 뒤 이 잔향이 60dB 줄어들어 거의 사라질 때까지 걸리는 시간을 **<Term client:visible id="rt60">잔향 시간 (RT60)</Term>**이라고 합니다.
+소리가 멈춘 뒤 이 잔향이 60dB 줄어들어 거의 사라질 때까지 걸리는 시간을 <strong><Term client:visible id="rt60">잔향 시간 (RT60)</Term></strong>이라고 합니다.
 
 ### 한국 교회 예배당이 유독 어려운 이유
 한국 교회는 인테리어상 **대리석 벽면, 넓은 유리창, 단단한 마루 바닥, 높은 천장, 빈 의자**가 많습니다. 이런 딱딱하고 매끈한 표면은 소리를 흡수하지 않고 거울처럼 그대로 튕겨 냅니다. 그 결과 RT60이 **2.0초~3.5초**까지 길어지곤 합니다(말씀 중심 예배당의 이상적인 RT60은 0.8~1.2초 수준).
 
-잔향이 2.5초인 예배당에서 목사님이 “하나님은 사랑이십니다”라고 말씀하시면, **‘하’ 자의 울림이 2초 넘게 공중에 떠 있는 상태에서 ‘나·님·은·사·랑’이 겹쳐 버립니다.**
+잔향이 2.5초인 예배당에서 목사님이 “하나님은 사랑이십니다”라고 말씀하시면, <strong>‘하’ 자의 울림이 2초 넘게 공중에 떠 있는 상태에서 ‘나·님·은·사·랑’이 겹쳐 버립니다.</strong>
 
 > **치명적 함정:** 잔향이 긴 예배당에서 “말씀이 잘 안 들린다”고 메인 볼륨을 키우면 어떻게 될까요? 직접음도 커지지만 **벽에 부딪혀 돌아오는 잔향도 똑같이 커져서** 예배당은 더 시끄럽고 말은 여전히 뭉개집니다!
 
 ### 긴 잔향 예배당에서의 실전 대처 4가지
 - **불필요한 저음부터 정리하세요:** 저음은 파장이 길어 벽에 잘 흡수되지 않고 오래 맴돕니다. 설교·보컬 채널의 하이패스 필터(HPF 90~120Hz)를 꼭 켜세요.
 - **스피커가 벽이 아니라 ‘사람(청중)’을 향하게 하세요:** 스피커가 뒤쪽 유리벽이나 천장을 때리면 잔향만 폭증합니다. 회중 좌석(사람 몸과 옷이 훌륭한 흡음재입니다!)을 향해 각도를 맞추는 것이 훨씬 중요합니다.
-- **무대 생소리(<Term client:visible id="stage-volume">스테이지 볼륨</Term>)를 줄이세요:** 드럼과 기타 앰프가 무대에서 크게 울리면 사방 벽을 때려 예배당 전체가 흐려집니다.
+- <strong>무대 생소리(<Term client:visible id="stage-volume">스테이지 볼륨</Term>)를 줄이세요:</strong> 드럼과 기타 앰프가 무대에서 크게 울리면 사방 벽을 때려 예배당 전체가 흐려집니다.
 - **내장 리버브는 아주 아껴 쓰세요:** 이미 공간에 자연 잔향이 넘치므로, 설교에는 리버브를 0으로 두고 찬양 보컬도 최소한만 섞습니다.
 
 ---
 
 ## 2. 위상(Phase): 두 소리가 만나면 커지기도 하고, 사라지기도 합니다
 
-이제 보이지 않는 소리의 물리학 중 가장 신기하면서도 현장에서 엄청나게 자주 마주치는 **<Term client:visible id="phase">위상 (Phase)</Term>**을 살펴봅시다.
+이제 보이지 않는 소리의 물리학 중 가장 신기하면서도 현장에서 엄청나게 자주 마주치는 <strong><Term client:visible id="phase">위상 (Phase)</Term></strong>을 살펴봅시다.
 
 음파는 위(+)로 올라갔다 아래(-)로 내려가는 물결입니다. 두 개의 똑같은 파형이 공기 중이나 믹서 안에서 만날 때 두 가지 극단적인 일이 벌어집니다.
 
@@ -56,36 +56,36 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 - **역위상 (Out-of-Phase, 180°):** 한 파형이 위로 올라갈 때 다른 파형이 정확히 아래로 내려가면 `+1 + (-1) = 0`이 되어 **소리가 서로 지워져 사라지거나 저음이 텅 비어 버립니다** (상쇄 간섭).
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 680 245" className="w-full h-auto" role="img" aria-label="동위상 보강 간섭과 역위상 상쇄 간섭 비교 도해">
+  <svg viewBox="0 0 680 245" class="w-full h-auto" role="img" aria-label="동위상 보강 간섭과 역위상 상쇄 간섭 비교 도해">
     {/* 왼쪽: 동위상 */}
-    <rect x="16" y="16" width="308" height="212" rx="10" fill="var(--bg)" stroke="var(--accent)" strokeWidth="1.5" />
-    <text x="170" y="38" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--accent)">동위상 (0°) : 보강 간섭 (+6dB)</text>
+    <rect x="16" y="16" width="308" height="212" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5" />
+    <text x="170" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">동위상 (0°) : 보강 간섭 (+6dB)</text>
     {/* 파형 A + B */}
     <line x1="36" y1="90" x2="304" y2="90" stroke="var(--border)" />
-    <path d="M 36 90 Q 70 55, 103 90 T 170 90 T 237 90 T 304 90" fill="none" stroke="var(--ink-muted)" strokeWidth="1.8" />
-    <path d="M 36 90 Q 70 58, 103 90 T 170 90 T 237 90 T 304 90" fill="none" stroke="var(--amber)" strokeWidth="1.8" strokeDasharray="4 3" />
-    <text x="170" y="128" textAnchor="middle" fontSize="11" fill="var(--ink-muted)">↓ 합쳐지면 파형이 2배로 단단해짐</text>
+    <path d="M 36 90 Q 70 55, 103 90 T 170 90 T 237 90 T 304 90" fill="none" stroke="var(--ink-muted)" stroke-width="1.8" />
+    <path d="M 36 90 Q 70 58, 103 90 T 170 90 T 237 90 T 304 90" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 3" />
+    <text x="170" y="128" text-anchor="middle" font-size="11" fill="var(--ink-muted)">↓ 합쳐지면 파형이 2배로 단단해짐</text>
     {/* 결과 파형 */}
     <line x1="36" y1="176" x2="304" y2="176" stroke="var(--border)" />
-    <path d="M 36 176 Q 70 124, 103 176 T 170 176 T 237 176 T 304 176" fill="none" stroke="var(--accent)" strokeWidth="2.8" />
+    <path d="M 36 176 Q 70 124, 103 176 T 170 176 T 237 176 T 304 176" fill="none" stroke="var(--accent)" stroke-width="2.8" />
 
     {/* 오른쪽: 역위상 */}
-    <rect x="356" y="16" width="308" height="212" rx="10" fill="var(--bg)" stroke="var(--danger)" strokeWidth="1.5" />
-    <text x="510" y="38" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--danger)">역위상 (180°) : 상쇄 간섭 (소리 소멸!)</text>
+    <rect x="356" y="16" width="308" height="212" rx="10" fill="var(--bg)" stroke="var(--danger)" stroke-width="1.5" />
+    <text x="510" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--danger)">역위상 (180°) : 상쇄 간섭 (소리 소멸!)</text>
     {/* 파형 A (정) + B (역) */}
     <line x1="376" y1="90" x2="644" y2="90" stroke="var(--border)" />
-    <path d="M 376 90 Q 410 55, 443 90 T 510 90 T 577 90 T 644 90" fill="none" stroke="var(--ink-muted)" strokeWidth="1.8" />
-    <path d="M 376 90 Q 410 125, 443 90 T 510 90 T 577 90 T 644 90" fill="none" stroke="var(--danger)" strokeWidth="1.8" strokeDasharray="4 3" />
-    <text x="510" y="128" textAnchor="middle" fontSize="11" fill="var(--danger)">↓ 위(+)와 아래(-)가 만나 서로 지워짐</text>
+    <path d="M 376 90 Q 410 55, 443 90 T 510 90 T 577 90 T 644 90" fill="none" stroke="var(--ink-muted)" stroke-width="1.8" />
+    <path d="M 376 90 Q 410 125, 443 90 T 510 90 T 577 90 T 644 90" fill="none" stroke="var(--danger)" stroke-width="1.8" stroke-dasharray="4 3" />
+    <text x="510" y="128" text-anchor="middle" font-size="11" fill="var(--danger)">↓ 위(+)와 아래(-)가 만나 서로 지워짐</text>
     {/* 결과 파형: 평평한 0선 */}
-    <line x1="376" y1="176" x2="644" y2="176" stroke="var(--danger)" strokeWidth="3" />
-    <text x="510" y="198" textAnchor="middle" fontSize="10.5" fill="var(--ink-muted)">소리가 얇아지거나 저음이 텅 비어 버림</text>
+    <line x1="376" y1="176" x2="644" y2="176" stroke="var(--danger)" stroke-width="3" />
+    <text x="510" y="198" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">소리가 얇아지거나 저음이 텅 비어 버림</text>
   </svg>
   <figcaption>그림 1-5. 같은 소리라도 위상이 정반대(180°)로 겹치면 소리가 커지기는커녕 서로 상쇄되어 얇고 힘없는 소리가 됩니다.</figcaption>
 </figure>
 
 실제 예배 현장에서는 언제 역위상이 생길까요?
-- **드럼 스네어 상단·하단 마이크:** 스네어 북을 치면 윗면과 아랫면이 동시에 아래로 움직이는데, 위·아래 마이크는 서로 마주 보고 있으므로 한쪽 신호가 정확히 180° 뒤집힙니다. 이때 하단 마이크의 **Ø (Phase Invert)** 버튼을 눌러 주면 저음과 타격감이 즉각 살아납니다.
+- **드럼 스네어 상단·하단 마이크:** 스네어 북을 치면 윗면과 아랫면이 동시에 아래로 움직이는데, 위·아래 마이크는 서로 마주 보고 있으므로 한쪽 신호가 정확히 180° 뒤집힙니다. 이때 하단 마이크의 <strong>Ø (Phase Invert)</strong> 버튼을 눌러 주면 저음과 타격감이 즉각 살아납니다.
 - **어쿠스틱 기타 픽업 + 마이크 동시 수음, 또는 좌·우 메인 스피커 케이블 극성 오결선:** 왼쪽 스피커와 오른쪽 스피커 중 한쪽 선의 `(+)`와 `(-)`가 거꾸로 꽂혀 있으면, 예배당 정중앙에 앉았을 때 저음이 이상하게 텅 비고 소리가 귀 바깥에서 붕 떠서 들립니다.
 
 ---
@@ -94,7 +94,7 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 
 이제 한국 교회에서 **가장 자주 보면서도 원인을 몰라 방치하는 현상**을 하나 소개합니다.
 
-강대상에 가 보면 안전을 위해 **구즈넥 마이크 두 개를 나란히 꽂아 두고 둘 다 페이더를 올려 놓은 교회**가 정말 많습니다. 또는 목사님이 강대상 구즈넥 마이크 앞에서 설교하시면서 동시에 옷깃에 **핀 마이크(무선)**도 함께 켜 두는 경우도 흔합니다.
+강대상에 가 보면 안전을 위해 **구즈넥 마이크 두 개를 나란히 꽂아 두고 둘 다 페이더를 올려 놓은 교회**가 정말 많습니다. 또는 목사님이 강대상 구즈넥 마이크 앞에서 설교하시면서 동시에 옷깃에 <strong>핀 마이크(무선)</strong>도 함께 켜 두는 경우도 흔합니다.
 
 이때 소리가 어떻게 변할까요?
 목사님이 입을 열어 말씀하시면, 소리가 마이크 A에는 `1.0ms` 만에 도착하고, 20cm 옆에 있는 마이크 B에는 `1.6ms` 만에 도착합니다. 이 **불과 0.6ms의 미세한 시간 차이**를 가진 두 신호가 믹서 안에서 하나로 합쳐지면 어떤 일이 벌어질까요?
@@ -102,45 +102,45 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 - 어떤 주파수는 두 파형이 딱 맞아 커지고(+6dB),
 - 그 바로 옆 주파수는 정확히 180° 어긋나서 푹 꺼져 버립니다(-∞dB)!
 
-주파수 그래프를 그려 보면 마치 **머리 빗(Comb)의 빗살처럼 뾰족하게 솟았다가 깊게 파이는 무늬**가 반복됩니다. 이것이 바로 **<Term client:visible id="comb-filtering">콤 필터링 (Comb Filtering)</Term>**입니다. 귀로 들으면 **속이 빈 플라스틱 파이프나 깡통 속에서 말하는 듯한 공허하고 어색한 소리**가 나며, 고개를 살짝만 돌려도 음색이 이상하게 일렁입니다.
+주파수 그래프를 그려 보면 마치 **머리 빗(Comb)의 빗살처럼 뾰족하게 솟았다가 깊게 파이는 무늬**가 반복됩니다. 이것이 바로 <strong><Term client:visible id="comb-filtering">콤 필터링 (Comb Filtering)</Term></strong>입니다. 귀로 들으면 **속이 빈 플라스틱 파이프나 깡통 속에서 말하는 듯한 공허하고 어색한 소리**가 나며, 고개를 살짝만 돌려도 음색이 이상하게 일렁입니다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 680 185" className="w-full h-auto" role="img" aria-label="콤 필터링 주파수 응답과 3대 1 법칙 도해">
+  <svg viewBox="0 0 680 185" class="w-full h-auto" role="img" aria-label="콤 필터링 주파수 응답과 3대 1 법칙 도해">
     {/* 왼쪽: 콤 필터링 빗살 그래프 */}
     <rect x="16" y="16" width="320" height="152" rx="10" fill="var(--bg)" stroke="var(--border)" />
-    <text x="176" y="36" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--danger)">콤 필터링 (미세 시간차로 빗살처럼 파임)</text>
-    <line x1="36" y1="88" x2="316" y2="88" stroke="var(--border)" strokeDasharray="3 3" />
+    <text x="176" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--danger)">콤 필터링 (미세 시간차로 빗살처럼 파임)</text>
+    <line x1="36" y1="88" x2="316" y2="88" stroke="var(--border)" stroke-dasharray="3 3" />
     <path
       d="M 36 82 Q 52 68, 66 142 Q 80 68, 98 70 Q 112 68, 126 144 Q 140 68, 158 70 Q 172 68, 186 145 Q 200 68, 218 70 Q 232 68, 246 145 Q 260 68, 278 70 Q 292 68, 306 145"
       fill="none"
       stroke="var(--danger)"
-      strokeWidth="2.2"
+      stroke-width="2.2"
     />
-    <text x="176" y="160" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">특정 주파수들이 푹푹 빠져 깡통·파이프 소리 발생</text>
+    <text x="176" y="160" text-anchor="middle" font-size="10" fill="var(--ink-muted)">특정 주파수들이 푹푹 빠져 깡통·파이프 소리 발생</text>
 
     {/* 오른쪽: 3:1 법칙 도해 */}
-    <rect x="352" y="16" width="312" height="152" rx="10" fill="var(--accent-soft)" fillOpacity="0.65" stroke="var(--accent)" strokeWidth="1.5" />
-    <text x="508" y="36" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--accent)">예방법: 3 : 1 마이크 법칙</text>
+    <rect x="352" y="16" width="312" height="152" rx="10" fill="var(--accent-soft)" fill-opacity="0.65" stroke="var(--accent)" stroke-width="1.5" />
+    <text x="508" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">예방법: 3 : 1 마이크 법칙</text>
 
     {/* 싱어 A */}
     <circle cx="412" cy="70" r="11" fill="var(--accent)" />
-    <text x="412" y="74" textAnchor="middle" fontSize="9.5" fill="#fff" fontWeight="700">A</text>
-    <line x1="412" y1="84" x2="412" y2="112" stroke="var(--ink)" strokeWidth="1.5" />
+    <text x="412" y="74" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="700">A</text>
+    <line x1="412" y1="84" x2="412" y2="112" stroke="var(--ink)" stroke-width="1.5" />
     <circle cx="412" cy="116" r="5" fill="var(--amber)" />
-    <text x="394" y="102" fontSize="10" fontWeight="700" fill="var(--ink)">D</text>
+    <text x="394" y="102" font-size="10" font-weight="700" fill="var(--ink)">D</text>
 
     {/* 싱어 B */}
     <circle cx="604" cy="70" r="11" fill="var(--accent)" />
-    <text x="604" y="74" textAnchor="middle" fontSize="9.5" fill="#fff" fontWeight="700">B</text>
-    <line x1="604" y1="84" x2="604" y2="112" stroke="var(--ink)" strokeWidth="1.5" />
+    <text x="604" y="74" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="700">B</text>
+    <line x1="604" y1="84" x2="604" y2="112" stroke="var(--ink)" stroke-width="1.5" />
     <circle cx="604" cy="116" r="5" fill="var(--amber)" />
-    <text x="620" y="102" fontSize="10" fontWeight="700" fill="var(--ink)">D</text>
+    <text x="620" y="102" font-size="10" font-weight="700" fill="var(--ink)">D</text>
 
     {/* 마이크 간 거리 3D 이상 */}
-    <line x1="422" y1="116" x2="594" y2="116" stroke="var(--accent)" strokeWidth="2" strokeDasharray="4 3" />
+    <line x1="422" y1="116" x2="594" y2="116" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3" />
     <rect x="466" y="104" width="84" height="22" rx="11" fill="var(--accent)" />
-    <text x="508" y="119" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#ffffff">최소 3 × D 이상</text>
-    <text x="508" y="154" textAnchor="middle" fontSize="10" fill="var(--ink)">입-마이크 거리가 30cm면, 마이크끼리는 90cm 이상!</text>
+    <text x="508" y="119" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">최소 3 × D 이상</text>
+    <text x="508" y="154" text-anchor="middle" font-size="10" fill="var(--ink)">입-마이크 거리가 30cm면, 마이크끼리는 90cm 이상!</text>
   </svg>
   <figcaption>그림 1-6. 콤 필터링의 주파수 빗살 패턴과 이를 예방하는 3:1 법칙. 강대상 예비 마이크는 반드시 꺼 두어야 합니다.</figcaption>
 </figure>

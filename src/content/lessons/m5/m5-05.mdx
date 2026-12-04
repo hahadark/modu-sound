@@ -19,10 +19,11 @@ import PracticeBox from '../../../components/edu/PracticeBox.astro';
 import BehringerTip from '../../../components/edu/BehringerTip.astro';
 import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
+import SignalFlowSimulator from '../../../components/simulators/SignalFlowSimulator.tsx';
 
 ## 1. 사고는 납니다. 순서가 있으면 짧게 끝납니다
 
-원인을 추측하며 아무 버튼이나 누르면 문제가 두 개가 됩니다. <Term client:visible id="signal-flow">신호 흐름</Term>을 따라 **“신호가 어디까지 왔는가”** 를 먼저 확인하세요.
+원인을 추측하며 아무 버튼이나 누르면 문제가 두 개가 됩니다. <Term client:visible id="signal-flow">신호 흐름</Term>을 따라 <strong>“신호가 어디까지 왔는가”</strong> 를 먼저 확인하세요.
 
 ## 2. 첫 갈림길: 입력 미터
 
@@ -110,13 +111,19 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 - **예방**: 예배 전 **실제 재생할 파일**로 리허설, 절전·알림·자동 업데이트 끄기.
 
 ### 사고 6. 갑작스러운 팝·험
-- **팝(퍽!)**: 48V 상태에서 탈착, 전원 순서 오류가 흔한 원인입니다. <Term client:visible id="power-sequence">전원 순서</Term>를 지키세요.
-- **험(웅—)**: <Term client:visible id="ground-loop">그라운드 루프</Term>. 의심 채널을 하나씩 Mute해 찾고, DI의 Ground Lift를 사용합니다. 노트북 어댑터를 뽑아 보는 것도 단서가 됩니다.
+- <strong>팝(퍽!)</strong>: 48V 상태에서 탈착, 전원 순서 오류가 흔한 원인입니다. <Term client:visible id="power-sequence">전원 순서</Term>를 지키세요.
+- <strong>험(웅—)</strong>: <Term client:visible id="ground-loop">그라운드 루프</Term>. 의심 채널을 하나씩 Mute해 찾고, DI의 Ground Lift를 사용합니다. 노트북 어댑터를 뽑아 보는 것도 단서가 됩니다.
 - **금지**: 전원 접지 단자를 제거하거나 테이프로 막지 않습니다. 감전 위험이 있습니다.
 
 ---
 
-## 4. 예배 중 티 안 나게 복구하기
+## 4. 신호 흐름 고장 추적 실전 훈련
+
+실제 사고가 났을 때 입력 미터와 각 단의 상태를 보고 10초 안에 원인을 짚어내는 연습을 아래 보드에서 바로 해 보세요.
+
+<SignalFlowSimulator client:visible />
+
+## 5. 예배 중 티 안 나게 복구하기
 
 <PrincipleCard title="복구 행동 수칙 6가지" tag="PLAYBOOK">
   <ol>

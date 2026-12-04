@@ -32,7 +32,7 @@ export const MODULES: ModuleMeta[] = [
     subtitle: '기술보다 먼저 세우는 태도와 안전 원칙',
     description:
       '음향 봉사가 예배 안에서 맡은 영적·실무적 역할을 정립하고, 방송실에서 절대 지켜야 할 전기·청력·장비 안전 수칙을 익힙니다.',
-    phaseLabel: '1단계 공개',
+    phaseLabel: '필수 입문',
     accentColor: 'teal',
   },
   {
@@ -43,7 +43,7 @@ export const MODULES: ModuleMeta[] = [
     subtitle: '주파수·dB·청각·공간·디지털의 핵심 원리',
     description:
       'EQ와 게인, 페이더를 암기하지 않고 스스로 판단할 수 있도록 음파, 데시벨, 인간의 귀, 예배당 잔향, 디지털 샘플링의 원리를 시뮬레이터와 함께 배웁니다.',
-    phaseLabel: '1단계 공개',
+    phaseLabel: '소리 물리',
     accentColor: 'teal',
   },
   {
@@ -54,7 +54,7 @@ export const MODULES: ModuleMeta[] = [
     subtitle: '마이크·DI·밸런스드 케이블·게인 스테이징',
     description:
       '소리가 마이크에서 전기로 바뀌어 스테이지박스와 콘솔을 거쳐 메인 스피커에 도달하기까지의 전체 신호 경로와 올바른 게인 설정을 다룹니다.',
-    phaseLabel: '2단계 예정',
+    phaseLabel: '장비·신호',
     accentColor: 'amber',
   },
   {
@@ -65,7 +65,7 @@ export const MODULES: ModuleMeta[] = [
     subtitle: '설교는 또렷하게, 찬양은 따뜻하고 풍성하게',
     description:
       '하이패스 필터와 파라메트릭 EQ, 컴프레서와 노이즈 게이트, 리버브/딜레이, 스테레오 밸런스를 예배 소스에 맞춰 적용하는 법을 배웁니다.',
-    phaseLabel: '2단계 예정',
+    phaseLabel: '믹싱 4대 도구',
     accentColor: 'amber',
   },
   {
@@ -76,7 +76,7 @@ export const MODULES: ModuleMeta[] = [
     subtitle: '한국 교회에서 가장 많이 쓰는 디지털 믹서 완전 정복',
     description:
       'X32/M32 채널 스트립, 버스·DCA·매트릭스 라우팅, Scene/Snippet/Safe 관리, X32-Edit·Mixing Station 원격 제어까지 실전 중심으로 익힙니다.',
-    phaseLabel: '3단계 예정',
+    phaseLabel: '베링거 실전',
     accentColor: 'slate',
   },
   {
@@ -87,7 +87,7 @@ export const MODULES: ModuleMeta[] = [
     subtitle: '긴장되는 주일 예배를 평안하게 이끄는 실전 운영법',
     description:
       '설교 마이크 최적화, 찬양팀 사운드체크 순서, 웨지·인이어 모니터 믹싱, 하울링(피드백) 예방과 즉각 대응, 주일 돌발 사고 대처법을 훈련합니다.',
-    phaseLabel: '3단계 예정',
+    phaseLabel: '예배 현장',
     accentColor: 'slate',
   },
   {
@@ -98,7 +98,7 @@ export const MODULES: ModuleMeta[] = [
     subtitle: '유튜브 방송 믹스부터 장비 유지보수와 후임 양성까지',
     description:
       '예배당 소리와 다른 온라인 방송 믹스(LUFS·Matrix/Bus 분리), 멀티트랙 녹음과 버추얼 사운드체크, 케이블·배터리 관리, 지속 가능한 봉사팀 문화를 정리합니다.',
-    phaseLabel: '4단계 예정',
+    phaseLabel: '송출·운영',
     accentColor: 'slate',
   },
 ];
@@ -217,7 +217,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '24분',
     summary:
       '다이내믹·콘덴서·구즈넥·무선 핀/헤드셋 마이크의 구조 차이, 단일지향성(Cardioid)과 초지향성(Supercardioid)의 사각지대 활용법을 다룹니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['polar-pattern'],
     behringerFocus: 'X32 프리앰프 48V 개별 인가 및 무선 수신기 출력 레벨 매칭',
   },
@@ -231,7 +231,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '22분',
     summary:
       '왜 마이크 케이블은 3심 밸런스드(XLR)를 쓰는지, 건반과 어쿠스틱 기타에 왜 DI 박스가 필수인지, Ground Lift로 60Hz 험 노이즈를 잡는 원리를 배웁니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['signal-flow'],
     behringerFocus: 'S16/DL32 스테이지박스 입력 구성과 AES50 CAT5e 차폐 케이블 규격',
   },
@@ -245,7 +245,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '25분',
     summary:
       '소리가 나지 않을 때 당황하지 않고 원인을 10초 안에 추적할 수 있도록 입력에서 스피커까지의 신호 지도와 Pre/Post Fader 분기점을 완전히 익힙니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['signal-flow'],
     behringerFocus: 'X32 블록 다이어그램과 Routing 탭(Input / Out 1-16 / AES50) 이해',
   },
@@ -259,7 +259,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '24분',
     summary:
       '게인(Gain)과 페이더(Fader)의 역할 차이, 노이즈 플로어와 헤드룸 사이의 스위트 스팟(-18dBFS), PFL 솔로 미터로 정확한 게인을 맞추는 실전 루틴을 배웁니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['gain-staging'],
     behringerFocus: 'X32 HA Gain 노브, Trim, Clip LED 확인 및 PFL 미터링',
   },
@@ -273,7 +273,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '20분',
     summary:
       '패시브/액티브 스피커 구조, 임피던스(Ω)와 출력 매칭, 서브우퍼 크로스오버와 중층 딜레이 스피커 시간 정렬의 기초를 이해합니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['db-distance'],
     behringerFocus: 'X32 Matrix 출력을 이용한 메인·서브·딜레이 스피커 분리 제어',
   },
@@ -289,7 +289,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '24분',
     summary:
       '불필요한 초저역 웅웅거림을 정리하는 HPF(Low Cut) 설정 기준과, 올리기 전에 먼저 깎는 감산 EQ가 왜 예배 음향을 훨씬 자연스럽게 만드는지 배웁니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['eq-lab'],
     behringerFocus: 'X32 Preamp 섹션 Low Cut(80~120Hz) 및 4밴드 PEQ 운용',
   },
@@ -303,7 +303,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '28분',
     summary:
       '주파수(Freq), 증감폭(Gain), 대역폭(Q)의 3요소와 벨·쉘빙 필터의 차이, 설교 명료도와 찬양팀 악기 분리를 위한 실전 EQ 접근법을 익힙니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['eq-lab'],
     behringerFocus: 'X32 View EQ 화면, RTA 오버레이(Pre/Post), PEQ/VEQ/LShv/HShv 모드',
   },
@@ -317,7 +317,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '28분',
     summary:
       'Threshold, Ratio, Attack, Release, Knee, Make-up Gain의 물리적 의미를 이해하고, 과도한 압축 없이 안정적인 설교·보컬 다이내믹을 만드는 법을 배웁니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['compressor-lab'],
     behringerFocus: 'X32 Dynamics 컴프레서 그래프, Gain Reduction(GR) 3~6dB 기준',
   },
@@ -331,7 +331,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '22분',
     summary:
       '게이트가 소리를 자를 때 부자연스러워지는 이유와 Range(깊이)를 조절하는 익스팬더 활용법, 설교 마이크에 게이트를 조심해서 써야 하는 이유를 다룹니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['gate-lab'],
     behringerFocus: 'X32 Gate 섹션의 EXP2/EXP3 모드와 Range 10~15dB 자연스러운 설정',
   },
@@ -345,7 +345,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '24분',
     summary:
       'Pre-Delay와 Decay Time으로 가사 명료도를 해치지 않으면서 보컬에 따뜻한 공간감을 더하는 법, Send/Return 버스 구조와 리버브 EQ 정리를 익힙니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['reverb-lab'],
     behringerFocus: 'X32 FX Rack(Vintage Room / Hall / Plate) & FX Return EQ(HPF/LPF)',
   },
@@ -359,7 +359,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '20분',
     summary:
       '좌우 끝자리에 앉은 성도도 모든 악기를 들을 수 있는 교회용 절제된 패닝 원칙, 보컬 중심 믹스 계층 구조(Depth & Hierarchy)를 정리합니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['mix-balance'],
     behringerFocus: 'X32 Stereo Link 채널 운영 및 LCR/LR+M 버스 전략',
   },
@@ -375,7 +375,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '26분',
     summary:
       'X32 Full / Compact / Producer / Rack 및 M32의 하드웨어 레이아웃, Select 중심 조작 철학, Scribble Strip 색상·아이콘 정리 원칙을 익힙니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['x32-console'],
     behringerFocus: 'X32 채널 스트립 7개 섹션(Config/Gate/Dyn/EQ/Bus/Main) 완독',
   },
@@ -389,7 +389,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '30분',
     summary:
       '모니터용 Pre-Fader Mix Bus, 묶음 프로세싱용 Subgroup, 볼륨 원격 제어용 DCA, 로비·유아실·방송실 출력용 Matrix의 차이를 실전 구성도로 정리합니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['x32-console'],
     behringerFocus: 'X32 Sends on Fader 버튼과 16 Mix Bus / 8 DCA / 6 Matrix 설계',
   },
@@ -403,7 +403,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '24분',
     summary:
       '예배별 Scene 저장과 불러오기, 특정 채널만 바꾸는 Snippet, 게인이나 출력을 보호하는 Recall Safe 설정, USB 정기 백업 루틴을 익힙니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['x32-console'],
     behringerFocus: 'X32 Show Control(Cues/Scenes/Snippets) & USB Export',
   },
@@ -417,7 +417,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '22분',
     summary:
       '소형 교회에서 널리 쓰는 XR18/MR18의 Wi-Fi 공유기 안정화 및 Mixing Station 활용, WING의 Source-Channel 분리 개념을 X32와 비교해 설명합니다.',
-    ready: false,
+    ready: true,
     simulatorIds: [],
     behringerFocus: 'XR18 외부 5GHz 공유기 연결, X32-Edit / Mixing Station 단축 레이어',
   },
@@ -431,7 +431,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '25분',
     summary:
       '강대상·사회자·기도자 마이크를 매끄럽게 관리하는 Dugan 스타일 Automixer, 모니터 피드백 제어용 31밴드 GEQ, Dual TruEQ 활용법을 다룹니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['eq-lab'],
     behringerFocus: 'X32 Automix(X/Y 그룹)와 FX Slot 5~8 Insert GEQ 운용',
   },
@@ -447,7 +447,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '24분',
     summary:
       '구즈넥·핀·이어셋·핸드 마이크별 위치와 HPF/EQ/컴프레서 출발점, 목회자 발성 변화에 흔들리지 않는 페이더 라이딩 요령을 배웁니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['eq-lab', 'compressor-lab'],
     behringerFocus: '설교 채널 전용 DCA 배치와 Mute Group 분리',
   },
@@ -461,7 +461,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '26분',
     summary:
       '드럼→베이스→건반→기타→보컬 순서로 라인체크·게인·모니터·전체 합주 밸런스를 15분 안에 정리하는 표준 진행 순서와 멘트 가이드를 제공합니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['mix-balance'],
     behringerFocus: 'X32 Talkback 마이크 설정과 Sends on Fader 빠른 모니터 응대',
   },
@@ -475,7 +475,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '25분',
     summary:
       '무대 웨지 스피커의 음량 경쟁(Stage Volume War)을 막는 배치법, P16-M 퍼스널 믹서와 스마트폰 인이어 연동, 모노/스테레오 IEM 운용 팁을 배웁니다.',
-    ready: false,
+    ready: true,
     simulatorIds: [],
     behringerFocus: 'X32 Ultranet(P16-M) 16채널 출력 할당과 Pre-Fader 버스 규칙',
   },
@@ -489,7 +489,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '26분',
     summary:
       '마이크→앰프→스피커→마이크로 이어지는 피드백 루프의 물리학, 예배 전 안전한 링잉아웃 절차, RTA로 피드백 주파수를 찾는 훈련을 진행합니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['feedback-trainer'],
     behringerFocus: 'X32 RTA + 31밴드 GEQ(Dual GEQ) 및 PEQ 좁은 Q(-3~-6dB) 컷',
   },
@@ -503,7 +503,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '22분',
     summary:
       '예배 중 가장 흔한 6가지 돌발 상황(무선 마이크 배터리·주파수 혼선·케이블 단선·Mute Group 오작동·PC 영상 무음)의 단계별 점검 절차를 훈련합니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['signal-flow'],
     behringerFocus: 'X32 Mute Groups, Channel Mute, Signal LED 빠른 육안 진단',
   },
@@ -519,7 +519,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '28분',
     summary:
       '생소리(드럼·앰프)가 빠지는 온라인 방송의 특성, Post-Fader 전용 Broadcast Bus 구성, 목표 음량(-14 LUFS)과 리미터·엠비언스 마이크 활용을 배웁니다.',
-    ready: false,
+    ready: true,
     simulatorIds: ['compressor-lab'],
     behringerFocus: 'X32 Post-Fader Stereo Broadcast Bus + Precision Limiter 인서트',
   },
@@ -533,7 +533,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '24분',
     summary:
       'X-USB / X-LIVE SD카드로 주일 예배를 멀티트랙 녹음하고, 주중에 재생(Card Input)하며 EQ·컴프레서를 마음껏 연습하는 버추얼 사운드체크 워크플로를 익힙니다.',
-    ready: false,
+    ready: true,
     simulatorIds: [],
     behringerFocus: 'X32 Routing Record/Play 토글과 X-USB 드라이버 32채널 연결',
   },
@@ -547,7 +547,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '20분',
     summary:
       '노트북 전원 어댑터 험 노이즈를 없애는 USB 오디오 인터페이스·스테레오 DI 활용, 카메라 지연과 오디오 싱크(Delay ms) 맞추는 법을 다룹니다.',
-    ready: false,
+    ready: true,
     simulatorIds: [],
     behringerFocus: 'X32 Aux In 1-6 활용 및 출력 딜레이(ms) 립싱크 보정',
   },
@@ -561,7 +561,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '18분',
     summary:
       '오버-언더(8자) 케이블 감기, 무선 마이크 충전지 교체 주기, 콘솔 먼지 덮개와 분기별 단자 점검표로 장비 수명을 늘리는 방법을 배웁니다.',
-    ready: false,
+    ready: true,
     simulatorIds: [],
     behringerFocus: 'X32 펌웨어 관리, 모터 페이더 캘리브레이션, Scene 월간 백업',
   },
@@ -575,7 +575,7 @@ export const LESSONS: LessonMeta[] = [
     duration: '20분',
     summary:
       '한 사람에게 의존하지 않는 로테이션 편성, 사진으로 남기는 1장짜리 방송실 매뉴얼, 신입 봉사자가 4주 안에 예배를 돕도록 이끄는 훈련 로드맵을 완성합니다.',
-    ready: false,
+    ready: true,
     simulatorIds: [],
     behringerFocus: '우리 교회 전용 X32 기본 템플릿(Default Scene) 문서화',
   },

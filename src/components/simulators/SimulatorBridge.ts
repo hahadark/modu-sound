@@ -67,7 +67,12 @@ export function dispatchSimulatorAction(detail: SimulatorActionEventDetail): boo
   }
 
   // 현재 페이지에 해당 시뮬레이터가 없으면 sessionStorage에 저장하고 /lab으로 이동
-  if (detail.simId === 'wave' || detail.simId === 'db-distance') {
+  if (
+    detail.simId === 'wave' ||
+    detail.simId === 'db-distance' ||
+    detail.simId === 'eq-lab' ||
+    detail.simId === 'compressor-lab'
+  ) {
     window.sessionStorage.setItem(PENDING_SIM_KEY, JSON.stringify(detail));
     window.location.href = `/lab#sim-${detail.simId}`;
     return true;

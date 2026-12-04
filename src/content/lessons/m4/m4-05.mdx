@@ -19,6 +19,7 @@ import PracticeBox from '../../../components/edu/PracticeBox.astro';
 import BehringerTip from '../../../components/edu/BehringerTip.astro';
 import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
+import EqLabSimulator from '../../../components/simulators/EqLabSimulator.tsx';
 
 ## 1. 콘솔 안의 장비 랙
 
@@ -107,6 +108,11 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 5. 반드시 Scene에 저장합니다.
 
 **Dual TruEQ**는 인접 밴드를 함께 움직일 때 생기는 겹침을 보정해, 화면에 보이는 모양에 가깝게 소리가 변하도록 돕는 방식입니다. 좁은 문제 한두 곳을 정밀하게 잡을 때는 버스의 파라메트릭 EQ(<Term client:visible id="q-factor">Q</Term> 조절)가 음색을 덜 해칠 수 있습니다.
+
+### 직접 해 보기: 높은 Q 컷과 감산 EQ 감각 익히기
+아래 EQ 스튜디오에서 Q 값을 높여 좁게 깎을 때(피드백·공명 정리)와 넓게 깎을 때(톤 보정)의 소리 차이를 직접 비교해 보세요.
+
+<EqLabSimulator client:visible />
 
 <BehringerTip title="교회 추천 FX 슬롯 배치" console="X32 / M32">
   <ul>

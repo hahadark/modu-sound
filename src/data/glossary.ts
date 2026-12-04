@@ -1,3 +1,8 @@
+import { GLOSSARY_M2 } from './glossary-m2';
+import { GLOSSARY_M3 } from './glossary-m3';
+import { GLOSSARY_M4_M5 } from './glossary-m4-m5';
+import { GLOSSARY_M6 } from './glossary-m6';
+
 export type GlossaryCategory =
   | '소리·물리'
   | '마이크·장비'
@@ -26,7 +31,7 @@ export const GLOSSARY_CATEGORIES: GlossaryCategory[] = [
   '예배·현장',
 ];
 
-export const GLOSSARY_TERMS: GlossaryTerm[] = [
+const BASE_GLOSSARY_TERMS: GlossaryTerm[] = [
   // 1. 소리·물리 (14개)
   {
     id: 'frequency',
@@ -765,6 +770,26 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     relatedLessonSlug: 'm5-03',
   },
 ];
+
+function mergeGlossaryTerms(...lists: GlossaryTerm[][]): GlossaryTerm[] {
+  const deduped = new Map<string, GlossaryTerm>();
+  for (const list of lists) {
+    for (const item of list) {
+      if (!deduped.has(item.id)) {
+        deduped.set(item.id, item);
+      }
+    }
+  }
+  return Array.from(deduped.values());
+}
+
+export const GLOSSARY_TERMS: GlossaryTerm[] = mergeGlossaryTerms(
+  BASE_GLOSSARY_TERMS,
+  GLOSSARY_M2,
+  GLOSSARY_M3,
+  GLOSSARY_M4_M5,
+  GLOSSARY_M6,
+);
 
 export function getGlossaryTermById(id: string): GlossaryTerm | undefined {
   return GLOSSARY_TERMS.find((t) => t.id === id);

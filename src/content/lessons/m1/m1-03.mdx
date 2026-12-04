@@ -26,7 +26,7 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 
 **우리의 귀는 평평한(Flat) 측정 마이크가 아닙니다.**
 
-똑같은 60dB 에너지로 `60Hz 저음`, `3,000Hz 중음`, `12,000Hz 고음`을 틀어 놓아도 사람의 귀는 이 셋을 똑같은 크기로 듣지 않습니다. 인간의 귀와 뇌는 생존과 의사소통(아기 울음소리, 사람 말소리)에 유리하도록 진화했기 때문에 **특정 주파수에 유독 예민하고, 볼륨에 따라 음색을 다르게 인식하는 심리음향(Psychoacoustics)** 특성을 가지고 있습니다.
+똑같은 60dB 에너지로 `60Hz 저음`, `3,000Hz 중음`, `12,000Hz 고음`을 틀어 놓아도 사람의 귀는 이 셋을 똑같은 크기로 듣지 않습니다. 인간의 귀와 뇌는 생존과 의사소통(아기 울음소리, 사람 말소리)에 유리하도록 진화했기 때문에 <strong>특정 주파수에 유독 예민하고, 볼륨에 따라 음색을 다르게 인식하는 심리음향(Psychoacoustics)</strong> 특성을 가지고 있습니다.
 
 이 원리를 알면 그동안 풀리지 않던 교회 방송실의 미스터리 세 가지가 단번에 풀립니다.
 1. 새벽예배 때 볼륨을 살짝 줄였을 뿐인데 왜 갑자기 소리가 얇고 힘없어질까?
@@ -37,26 +37,26 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 
 ## 2. 등청감 곡선(Fletcher-Munson): 작게 틀면 저음과 고음이 사라진다
 
-1933년 과학자 플레처(Fletcher)와 먼슨(Munson)은 사람들에게 여러 주파수의 소리를 들려주고 “똑같은 크기로 들릴 때까지 볼륨을 조절해 보라”는 실험을 했습니다. 그 결과를 그래프로 그린 것이 유명한 **<Term client:visible id="equal-loudness">등청감 곡선 (Equal-Loudness Contour)</Term>**입니다.
+1933년 과학자 플레처(Fletcher)와 먼슨(Munson)은 사람들에게 여러 주파수의 소리를 들려주고 “똑같은 크기로 들릴 때까지 볼륨을 조절해 보라”는 실험을 했습니다. 그 결과를 그래프로 그린 것이 유명한 <strong><Term client:visible id="equal-loudness">등청감 곡선 (Equal-Loudness Contour)</Term></strong>입니다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 680 265" className="w-full h-auto" role="img" aria-label="등청감 곡선(플레처-먼슨 곡선) 도해">
+  <svg viewBox="0 0 680 265" class="w-full h-auto" role="img" aria-label="등청감 곡선(플레처-먼슨 곡선) 도해">
     {/* 배경 격자 */}
     <rect x="64" y="24" width="580" height="196" rx="6" fill="var(--bg)" stroke="var(--border)" />
     {[64, 114, 164, 214].map((y, idx) => (
-      <line key={idx} x1="64" y1={y} x2="644" y2={y} stroke="var(--border)" strokeDasharray="3 3" />
+      <line key={idx} x1="64" y1={y} x2="644" y2={y} stroke="var(--border)" stroke-dasharray="3 3" />
     ))}
 
     {/* 2kHz~5kHz 민감 구간 하이라이트 */}
-    <rect x="422" y="24" width="96" height="196" fill="var(--accent-soft)" fillOpacity="0.7" />
-    <text x="470" y="42" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--accent)">귀가 가장 민감한 구간</text>
-    <text x="470" y="56" textAnchor="middle" fontSize="10" fill="var(--accent)">(2kHz ~ 5kHz)</text>
+    <rect x="422" y="24" width="96" height="196" fill="var(--accent-soft)" fill-opacity="0.7" />
+    <text x="470" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">귀가 가장 민감한 구간</text>
+    <text x="470" y="56" text-anchor="middle" font-size="10" fill="var(--accent)">(2kHz ~ 5kHz)</text>
 
     {/* Y축 눈금 */}
-    <text x="56" y="46" textAnchor="end" fontSize="10" fill="var(--ink-muted)">100 dB</text>
-    <text x="56" y="106" textAnchor="end" fontSize="10" fill="var(--ink-muted)">70 dB</text>
-    <text x="56" y="166" textAnchor="end" fontSize="10" fill="var(--ink-muted)">40 dB</text>
-    <text x="56" y="216" textAnchor="end" fontSize="10" fill="var(--ink-muted)">10 dB</text>
+    <text x="56" y="46" text-anchor="end" font-size="10" fill="var(--ink-muted)">100 dB</text>
+    <text x="56" y="106" text-anchor="end" font-size="10" fill="var(--ink-muted)">70 dB</text>
+    <text x="56" y="166" text-anchor="end" font-size="10" fill="var(--ink-muted)">40 dB</text>
+    <text x="56" y="216" text-anchor="end" font-size="10" fill="var(--ink-muted)">10 dB</text>
 
     {/* X축 눈금 */}
     {[
@@ -68,7 +68,7 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
       { x: 560, t: '10kHz' },
       { x: 632, t: '16kHz' },
     ].map((x, idx) => (
-      <text key={idx} x={x.x} y="238" textAnchor="middle" fontSize="10.5" fill="var(--ink-muted)">{x.t}</text>
+      <text key={idx} x={x.x} y="238" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">{x.t}</text>
     ))}
 
     {/* 큰 음량 곡선 (85dB: 상대적으로 완만함) */}
@@ -76,20 +76,20 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
       d="M 74 66 Q 160 88, 280 90 T 395 92 Q 465 106, 520 84 Q 580 68, 636 74"
       fill="none"
       stroke="var(--amber)"
-      strokeWidth="2.8"
+      stroke-width="2.8"
     />
-    <text x="115" y="64" fontSize="11" fontWeight="700" fill="var(--amber)">큰 음량 (85dB): 저·중·고음 고르게 들림</text>
+    <text x="115" y="64" font-size="11" font-weight="700" fill="var(--amber)">큰 음량 (85dB): 저·중·고음 고르게 들림</text>
 
     {/* 작은 음량 곡선 (50dB: 저음·고음이 크게 솟아오름 = 훨씬 크게 틀어야 겨우 들림) */}
     <path
       d="M 74 96 Q 155 152, 280 162 T 395 166 Q 465 186, 520 156 Q 580 128, 636 112"
       fill="none"
       stroke="var(--accent)"
-      strokeWidth="2.8"
+      stroke-width="2.8"
     />
-    <text x="130" y="196" fontSize="11" fontWeight="700" fill="var(--accent)">작은 음량 (50dB): 2~5kHz 중음만 잘 들리고 저음·고음이 쑥 빠짐</text>
+    <text x="130" y="196" font-size="11" font-weight="700" fill="var(--accent)">작은 음량 (50dB): 2~5kHz 중음만 잘 들리고 저음·고음이 쑥 빠짐</text>
 
-    <text x="354" y="258" textAnchor="middle" fontSize="10.5" fill="var(--ink-muted)">
+    <text x="354" y="258" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">
       곡선이 아래로 푹 꺼진 곳(2~5kHz)일수록 적은 에너지로도 귀에 크게 들린다는 뜻입니다.
     </text>
   </svg>
@@ -108,35 +108,35 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 예배 찬양 시간에 가장 흔히 겪는 고민 중 하나입니다.
 > “분명히 인도자 혼자 리허설할 때는 목소리가 엄청 선명했는데, 피아노랑 어쿠스틱 기타가 같이 치기 시작하자마자 인도자 목소리가 안 들려요!”
 
-이것이 바로 **<Term client:visible id="masking">주파수 마스킹 (Frequency Masking)</Term>** 현상입니다.
+이것이 바로 <strong><Term client:visible id="masking">주파수 마스킹 (Frequency Masking)</Term></strong> 현상입니다.
 
-우리 귀의 달팽이관 안에서 비슷한 주파수 영역에 두 개의 소리가 동시에 들어오면, **더 크거나 넓은 소리가 작은 소리를 완전히 덮어 버려 뇌가 작은 소리를 인식하지 못하게 됩니다.** 특히 **낮은 주파수가 자기보다 약간 높은 주파수를 덮어 버리는 힘(상향 마스킹)**이 매우 강합니다.
+우리 귀의 달팽이관 안에서 비슷한 주파수 영역에 두 개의 소리가 동시에 들어오면, **더 크거나 넓은 소리가 작은 소리를 완전히 덮어 버려 뇌가 작은 소리를 인식하지 못하게 됩니다.** 특히 <strong>낮은 주파수가 자기보다 약간 높은 주파수를 덮어 버리는 힘(상향 마스킹)</strong>이 매우 강합니다.
 
-- **예배당 대표 충돌 구간: `200Hz ~ 500Hz`**
+- <strong>예배당 대표 충돌 구간: <code>200Hz ~ 500Hz</code></strong>
   - 피아노 왼손 코드 울림, 어쿠스틱 기타 통 울림, 일렉기타 저역, 베이스 배음, 그리고 보컬의 목소리 두께가 전부 이 좁은 도로에 한꺼번에 몰립니다.
   - 좁은 2차선 도로에 차 5대가 나란히 달리려 하니 교통체증이 생겨 목소리가 갇혀 버리는 것입니다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 680 195" className="w-full h-auto" role="img" aria-label="주파수 마스킹 발생과 EQ 양보 해결 비교">
+  <svg viewBox="0 0 680 195" class="w-full h-auto" role="img" aria-label="주파수 마스킹 발생과 EQ 양보 해결 비교">
     {/* 왼쪽: 마스킹 상태 */}
-    <rect x="16" y="16" width="308" height="164" rx="10" fill="var(--bg)" stroke="var(--danger)" strokeOpacity="0.45" strokeWidth="1.5" />
-    <text x="170" y="38" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--danger)">마스킹 발생: 같은 대역에서 충돌</text>
-    <path d="M 40 150 Q 115 62, 195 95 T 295 150 Z" fill="var(--amber)" fillOpacity="0.35" stroke="var(--amber)" strokeWidth="2" />
-    <path d="M 95 150 Q 165 88, 225 102 T 290 150 Z" fill="var(--accent)" fillOpacity="0.35" stroke="var(--accent)" strokeWidth="2" strokeDasharray="4 3" />
-    <text x="120" y="88" fontSize="10.5" fontWeight="700" fill="var(--amber)">피아노 (250~500Hz)</text>
-    <text x="205" y="132" fontSize="10.5" fontWeight="700" fill="var(--accent)">묻혀버린 보컬</text>
-    <text x="170" y="168" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">보컬 페이더만 계속 올리면 전체가 시끄러워짐</text>
+    <rect x="16" y="16" width="308" height="164" rx="10" fill="var(--bg)" stroke="var(--danger)" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="170" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">마스킹 발생: 같은 대역에서 충돌</text>
+    <path d="M 40 150 Q 115 62, 195 95 T 295 150 Z" fill="var(--amber)" fill-opacity="0.35" stroke="var(--amber)" stroke-width="2" />
+    <path d="M 95 150 Q 165 88, 225 102 T 290 150 Z" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3" />
+    <text x="120" y="88" font-size="10.5" font-weight="700" fill="var(--amber)">피아노 (250~500Hz)</text>
+    <text x="205" y="132" font-size="10.5" font-weight="700" fill="var(--accent)">묻혀버린 보컬</text>
+    <text x="170" y="168" text-anchor="middle" font-size="10" fill="var(--ink-muted)">보컬 페이더만 계속 올리면 전체가 시끄러워짐</text>
 
     {/* 오른쪽: 해결 상태 */}
-    <rect x="356" y="16" width="308" height="164" rx="10" fill="var(--bg)" stroke="var(--accent)" strokeWidth="1.5" />
-    <text x="510" y="38" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--accent)">마스킹 해소: 반주 악기가 자리 양보</text>
+    <rect x="356" y="16" width="308" height="164" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5" />
+    <text x="510" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">마스킹 해소: 반주 악기가 자리 양보</text>
     {/* 피아노 중저역 살짝 컷 */}
-    <path d="M 380 150 Q 430 78, 480 116 Q 525 134, 575 94 T 635 150 Z" fill="var(--amber)" fillOpacity="0.28" stroke="var(--amber)" strokeWidth="2" />
+    <path d="M 380 150 Q 430 78, 480 116 Q 525 134, 575 94 T 635 150 Z" fill="var(--amber)" fill-opacity="0.28" stroke="var(--amber)" stroke-width="2" />
     {/* 보컬이 빈 자리로 선명하게 */}
-    <path d="M 455 150 Q 510 66, 565 92 T 625 150 Z" fill="var(--accent)" fillOpacity="0.35" stroke="var(--accent)" strokeWidth="2.2" />
-    <text x="512" y="80" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--accent)">또렷하게 살아난 보컬</text>
-    <text x="435" y="128" fontSize="10" fontWeight="600" fill="var(--amber)">피아노 300Hz -3dB</text>
-    <text x="510" y="168" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">볼륨을 키우지 않고도 가사가 선명해짐!</text>
+    <path d="M 455 150 Q 510 66, 565 92 T 625 150 Z" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)" stroke-width="2.2" />
+    <text x="512" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">또렷하게 살아난 보컬</text>
+    <text x="435" y="128" font-size="10" font-weight="600" fill="var(--amber)">피아노 300Hz -3dB</text>
+    <text x="510" y="168" text-anchor="middle" font-size="10" fill="var(--ink-muted)">볼륨을 키우지 않고도 가사가 선명해짐!</text>
   </svg>
   <figcaption>그림 1-4. 보컬이 묻힐 때 보컬 볼륨을 올리는 것보다, 겹치는 반주 악기의 250~500Hz를 살짝 비워 주는 것이 훨씬 깨끗합니다.</figcaption>
 </figure>
@@ -152,7 +152,7 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 
 주일 아침 일찍부터 찬양팀 리허설을 하고 1부, 2부, 3부 예배를 연달아 섬기다 보면 오후쯤 이상한 현상이 생깁니다. 분명 아침에는 적당했던 고음이 오후에는 답답하게 느껴져서 자꾸 고음 EQ를 더 올리고 전체 볼륨을 키우게 됩니다. 그러다 집에 갈 때쯤 머리가 띵하고 귀가 먹먹해집니다.
 
-이것이 **청각 피로(Ear Fatigue)**와 **일시적 청력 역치 상승(TTS)**입니다.
+이것이 <strong>청각 피로(Ear Fatigue)</strong>와 <strong>일시적 청력 역치 상승(TTS)</strong>입니다.
 큰 소리, 특히 2kHz~6kHz 대역에 오래 노출되면 달팽이관의 미세한 유모세포들이 지쳐서 일시적으로 감도가 둔해집니다. 귀가 둔해진 상태에서 믹싱을 계속하면 **소리는 점점 더 시끄럽고 날카로워지는 악순환**에 빠집니다.
 
 ### 주일 예배 봉사자를 위한 귀 보호 4원칙

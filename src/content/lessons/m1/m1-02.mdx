@@ -24,17 +24,17 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
 
 ## 1. 왜 음향은 평범한 숫자 대신 ‘데시벨(dB)’을 쓸까요?
 
-처음 믹서를 보는 봉사자가 가장 헷갈려 하는 표기가 바로 **<Term client:visible id="decibel">데시벨 (dB)</Term>**입니다. 페이더 눈금을 보면 맨 위가 `+10`, 중간이 `0`, 아래로 내려갈수록 `-10`, `-20`, `-40`, `-∞`처럼 온통 마이너스(-) 숫자투성이입니다. *“왜 0부터 100까지로 만들면 편할 텐데 굳이 어려운 데시벨을 쓸까?”*
+처음 믹서를 보는 봉사자가 가장 헷갈려 하는 표기가 바로 <strong><Term client:visible id="decibel">데시벨 (dB)</Term></strong>입니다. 페이더 눈금을 보면 맨 위가 `+10`, 중간이 `0`, 아래로 내려갈수록 `-10`, `-20`, `-40`, `-∞`처럼 온통 마이너스(-) 숫자투성이입니다. *“왜 0부터 100까지로 만들면 편할 텐데 굳이 어려운 데시벨을 쓸까?”*
 
 여기에는 **인간 귀의 경이로운 능력**이라는 아주 과학적인 이유가 있습니다.
 
-우리 귀가 들을 수 있는 가장 작은 소리(낙엽 스치는 소리)의 에너지를 `1`이라고 하면, 고통을 느끼는 제트기 소리의 에너지는 무려 **`1,000,000,000,000` (1조 배)**에 달합니다. 만약 믹서 페이더에 1부터 1조까지의 숫자를 그대로 적는다면 눈금을 읽을 수조차 없을 것입니다.
+우리 귀가 들을 수 있는 가장 작은 소리(낙엽 스치는 소리)의 에너지를 `1`이라고 하면, 고통을 느끼는 제트기 소리의 에너지는 무려 <strong><code>1,000,000,000,000</code> (1조 배)</strong>에 달합니다. 만약 믹서 페이더에 1부터 1조까지의 숫자를 그대로 적는다면 눈금을 읽을 수조차 없을 것입니다.
 
-더 놀라운 점은 우리 귀가 소리의 크기를 **덧셈이 아니라 배수(로그, Log)**로 느낀다는 사실입니다.
+더 놀라운 점은 우리 귀가 소리의 크기를 <strong>덧셈이 아니라 배수(로그, Log)</strong>로 느낀다는 사실입니다.
 - 조용한 방에서 촛불 1개를 켰다가 2개로 늘리면 확 밝아진 느낌이 듭니다.
-- 하지만 형광등 100개가 켜진 예배당에 촛불 1개를 더 켠다고 밝아진 느낌이 들까요? 전혀 느껴지지 않습니다. 똑같이 “확 밝아졌다”고 느끼려면 100개에서 200개로 **비율(배수)**이 커져야 합니다.
+- 하지만 형광등 100개가 켜진 예배당에 촛불 1개를 더 켠다고 밝아진 느낌이 들까요? 전혀 느껴지지 않습니다. 똑같이 “확 밝아졌다”고 느끼려면 100개에서 200개로 <strong>비율(배수)</strong>이 커져야 합니다.
 
-소리도 정확히 똑같습니다. 그래서 방대한 1조 배의 범위를 `0 dB ~ 120 dB`라는 단정한 숫자로 압축해 사람의 귀 감각에 맞춘 자(Ruler)가 바로 **데시벨(dB)**입니다.
+소리도 정확히 똑같습니다. 그래서 방대한 1조 배의 범위를 `0 dB ~ 120 dB`라는 단정한 숫자로 압축해 사람의 귀 감각에 맞춘 자(Ruler)가 바로 <strong>데시벨(dB)</strong>입니다.
 
 ---
 
@@ -46,7 +46,7 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
 | :--- | :--- | :--- | :--- |
 | **+3 dB** | **전력(에너지) 2배** | “조금 더 또렷해졌네” | 앰프 출력은 이미 **2배** 소모! 보컬·악기 미세 밸런스 조정 폭 |
 | **+6 dB** | **전압·음압(진폭) 2배** | “확실히 커졌네” | 거리가 절반으로 가까워진 효과 / 하울링 시 **-6dB** 내리면 음압 절반! |
-| **+10 dB** | **전력 10배!** | **“소리가 약 2배 커졌네!”** | 체감 2배를 만들려면 앰프 힘은 **10배** 필요 → 무리한 볼륨업 금물 |
+| **+10 dB** | **전력 10배!** | <strong>“소리가 약 2배 커졌네!”</strong> | 체감 2배를 만들려면 앰프 힘은 **10배** 필요 → 무리한 볼륨업 금물 |
 
 > **현장 인사이트:** 찬양팀이 “메인 소리가 반밖에 안 들리는 것 같아요, 2배로 올려 주세요!”라고 해서 무심코 +10dB를 올리면 앰프와 스피커에는 **10배의 전력 부하**가 쏟아집니다. 스피커가 감당 못 해 찢어지거나 하울링이 터지는 지름길입니다.
 
@@ -56,53 +56,53 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
 
 “dB”는 혼자서는 기준이 없는 ‘비율’일 뿐입니다. 그래서 뒤에 **기준점**을 붙여서 3가지 영역으로 구분해 부릅니다. 이 세 가지만 구분하면 음향 책의 절반이 술술 읽힙니다.
 
-1. **<Term client:visible id="dbspl">dBSPL</Term> (공기 중 소리의 크기 — 기준: 0dB가 바닥)**
+1. <strong><Term client:visible id="dbspl">dBSPL</Term> (공기 중 소리의 크기 — 기준: 0dB가 바닥)</strong>
    - 예배당 공기 속에서 귀로 듣는 실제 음압입니다.
    - `0 dBSPL`이 들을 수 있는 가장 작은 소리이고, 숫자가 커질수록 시끄럽습니다(설교 75dB, 찬양 85dB, 제트기 120dB+).
-2. **dBu / dBV (아날로그 케이블 속 전기 신호의 크기 — 기준: 0dBu가 적정 표준)**
+2. <strong>dBu / dBV (아날로그 케이블 속 전기 신호의 크기 — 기준: 0dBu가 적정 표준)</strong>
    - 아날로그 믹서와 케이블 내부의 전압입니다. `0 dBu`가 표준 동작 레벨이며, 위로 `+18 ~ +22 dBu`까지 여유 공간이 있어 조금 넘어도 부드럽게 뭉개집니다.
-3. **<Term client:visible id="dbfs">dBFS</Term> (디지털 믹서 내부의 크기 — 기준: 0dBFS가 절대 천장!)**
+3. <strong><Term client:visible id="dbfs">dBFS</Term> (디지털 믹서 내부의 크기 — 기준: 0dBFS가 절대 천장!)</strong>
    - **X32, M32, XR18, WING, OBS, DAW 모두 dBFS를 씁니다.**
-   - 디지털에서는 표현할 수 있는 최대 한계가 **`0 dBFS`**입니다. 그래서 정상적인 모든 신호는 `-40, -18, -6 dBFS`처럼 **항상 음수(-)**로 표시됩니다!
+   - 디지털에서는 표현할 수 있는 최대 한계가 <strong><code>0 dBFS</code></strong>입니다. 그래서 정상적인 모든 신호는 `-40, -18, -6 dBFS`처럼 <strong>항상 음수(-)</strong>로 표시됩니다!
    - `0 dBFS`를 단 0.1dB만 넘어도 파형이 칼로 자른 듯 잘려 찢어지는 **디지털 클리핑**이 발생합니다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 680 235" className="w-full h-auto" role="img" aria-label="아날로그 dBu와 디지털 dBFS 미터 기준 비교 도해">
+  <svg viewBox="0 0 680 235" class="w-full h-auto" role="img" aria-label="아날로그 dBu와 디지털 dBFS 미터 기준 비교 도해">
     {/* 디지털 dBFS 미터 */}
-    <text x="175" y="24" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--accent)">디지털 믹서 미터 (dBFS · X32 기준)</text>
-    <rect x="65" y="40" width="220" height="28" rx="4" fill="var(--danger-soft)" stroke="var(--danger)" strokeWidth="1.5" />
-    <text x="175" y="59" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--danger)">0 dBFS — 절대 천장 (CLIP! 찢어짐)</text>
+    <text x="175" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">디지털 믹서 미터 (dBFS · X32 기준)</text>
+    <rect x="65" y="40" width="220" height="28" rx="4" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1.5" />
+    <text x="175" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--danger)">0 dBFS — 절대 천장 (CLIP! 찢어짐)</text>
 
-    <rect x="65" y="72" width="220" height="44" rx="4" fill="var(--amber-soft)" stroke="var(--amber)" strokeWidth="1.2" />
-    <text x="175" y="92" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--amber)">-6 ~ -12 dBFS : 피크 안전 여유 (Headroom)</text>
-    <text x="175" y="108" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">갑자기 외칠 때 잠깐 닿는 노란색 구간</text>
+    <rect x="65" y="72" width="220" height="44" rx="4" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.2" />
+    <text x="175" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--amber)">-6 ~ -12 dBFS : 피크 안전 여유 (Headroom)</text>
+    <text x="175" y="108" text-anchor="middle" font-size="10" fill="var(--ink-muted)">갑자기 외칠 때 잠깐 닿는 노란색 구간</text>
 
-    <rect x="65" y="120" width="220" height="48" rx="4" fill="#d1fae5" fillOpacity="0.65" stroke="#059669" strokeWidth="1.8" />
-    <text x="175" y="141" textAnchor="middle" fontSize="12" fontWeight="700" fill="#065f46">-18 dBFS — 최적 평균 목표 (Sweet Spot)</text>
-    <text x="175" y="158" textAnchor="middle" fontSize="10" fill="#065f46">평소 설교·연주 시 녹색 상단 유지</text>
+    <rect x="65" y="120" width="220" height="48" rx="4" fill="#d1fae5" fill-opacity="0.65" stroke="#059669" stroke-width="1.8" />
+    <text x="175" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">-18 dBFS — 최적 평균 목표 (Sweet Spot)</text>
+    <text x="175" y="158" text-anchor="middle" font-size="10" fill="#065f46">평소 설교·연주 시 녹색 상단 유지</text>
 
     <rect x="65" y="172" width="220" height="40" rx="4" fill="var(--surface-subtle)" stroke="var(--border)" />
-    <text x="175" y="196" textAnchor="middle" fontSize="11" fill="var(--ink-muted)">-40 ~ -60 dBFS : 신호 너무 작음 (노이즈 증가)</text>
+    <text x="175" y="196" text-anchor="middle" font-size="11" fill="var(--ink-muted)">-40 ~ -60 dBFS : 신호 너무 작음 (노이즈 증가)</text>
 
     {/* 연결 화살표 */}
-    <line x1="292" y1="144" x2="388" y2="144" stroke="var(--accent)" strokeWidth="2" strokeDasharray="4 3" />
+    <line x1="292" y1="144" x2="388" y2="144" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3" />
     <rect x="307" y="130" width="66" height="24" rx="12" fill="var(--accent)" />
-    <text x="340" y="146" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#ffffff">동일 기준</text>
+    <text x="340" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">동일 기준</text>
 
     {/* 아날로그 dBu 비교 */}
-    <text x="505" y="24" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--ink)">아날로그 미터 (VU / dBu)</text>
-    <rect x="395" y="40" width="220" height="28" rx="4" fill="var(--danger-soft)" stroke="var(--danger)" strokeOpacity="0.5" />
-    <text x="505" y="59" textAnchor="middle" fontSize="11" fill="var(--danger)">+18 ~ +22 dBu : 아날로그 포화·왜곡</text>
+    <text x="505" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">아날로그 미터 (VU / dBu)</text>
+    <rect x="395" y="40" width="220" height="28" rx="4" fill="var(--danger-soft)" stroke="var(--danger)" stroke-opacity="0.5" />
+    <text x="505" y="59" text-anchor="middle" font-size="11" fill="var(--danger)">+18 ~ +22 dBu : 아날로그 포화·왜곡</text>
 
-    <rect x="395" y="72" width="220" height="44" rx="4" fill="var(--amber-soft)" stroke="var(--amber)" strokeOpacity="0.4" />
-    <text x="505" y="98" textAnchor="middle" fontSize="11" fill="var(--ink)">+6 ~ +12 dBu : 피크 여유 공간</text>
+    <rect x="395" y="72" width="220" height="44" rx="4" fill="var(--amber-soft)" stroke="var(--amber)" stroke-opacity="0.4" />
+    <text x="505" y="98" text-anchor="middle" font-size="11" fill="var(--ink)">+6 ~ +12 dBu : 피크 여유 공간</text>
 
-    <rect x="395" y="120" width="220" height="48" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.5" />
-    <text x="505" y="141" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--accent)">0 dBu (0 VU) — 아날로그 표준</text>
-    <text x="505" y="158" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">디지털 -18 dBFS와 같은 전기적 크기!</text>
+    <rect x="395" y="120" width="220" height="48" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+    <text x="505" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">0 dBu (0 VU) — 아날로그 표준</text>
+    <text x="505" y="158" text-anchor="middle" font-size="10" fill="var(--ink-muted)">디지털 -18 dBFS와 같은 전기적 크기!</text>
 
     <rect x="395" y="172" width="220" height="40" rx="4" fill="var(--surface-subtle)" stroke="var(--border)" />
-    <text x="505" y="196" textAnchor="middle" fontSize="11" fill="var(--ink-muted)">-20 dBu 이하 : 바닥 잡음에 가까워짐</text>
+    <text x="505" y="196" text-anchor="middle" font-size="11" fill="var(--ink-muted)">-20 dBu 이하 : 바닥 잡음에 가까워짐</text>
   </svg>
   <figcaption>그림 1-2. 디지털 콘솔에서 왜 ‘0dB’가 아니라 ‘-18dBFS’를 평균 목표로 잡아야 하는지 보여 주는 기준표. 위로 18dB의 <Term client:visible id="headroom">헤드룸</Term>이 확보됩니다.</figcaption>
 </figure>
@@ -115,7 +115,7 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
 - **앞줄 권사님:** “오늘 스피커 소리가 너무 커서 귀가 아팠어요. 좀 줄여 주세요.”
 - **뒷줄 집사님:** “뒤에서는 설교가 너무 작아서 잘 안 들렸어요. 좀 키워 주세요.”
 
-엔지니어 입장에서는 *“도대체 줄이라는 거야, 키우라는 거야?”* 하고 난감해집니다. 하지만 이 현상은 성도님들이 예민해서가 아니라 **<Term client:visible id="inverse-square-law">역제곱 법칙 (Inverse Square Law)</Term>**이라는 피할 수 없는 물리 법칙 때문입니다.
+엔지니어 입장에서는 *“도대체 줄이라는 거야, 키우라는 거야?”* 하고 난감해집니다. 하지만 이 현상은 성도님들이 예민해서가 아니라 <strong><Term client:visible id="inverse-square-law">역제곱 법칙 (Inverse Square Law)</Term></strong>이라는 피할 수 없는 물리 법칙 때문입니다.
 
 스피커에서 나온 소리 에너지는 공중으로 퍼져 나가면서 거리가 **2배** 멀어질 때마다 넓이가 4배로 퍼지므로, 음압은 정확히 **6dB씩 떨어집니다.**
 
@@ -126,7 +126,7 @@ import DbDistanceSimulator from '../../../components/simulators/DbDistanceSimula
 
 이 법칙을 알면 해결의 실마리도 보입니다.
 1. **스피커를 낮게 두면 앞뒤 편차가 극심해집니다.** 스피커를 가능한 한 **높이(천장 쪽) 설치해 뒤쪽 중앙을 향해 비스듬히 내려다보게** 하면, 앞줄과 스피커 사이 거리가 멀어져 앞뒤 음압 차이가 크게 줄어듭니다.
-2. **앞뒤로 길쭉한 예배당(15m 이상)**이라면 앞쪽 메인 스피커를 무리하게 키우는 대신, 중간 천장에 **보조 딜레이 스피커**를 달아 앞과 뒤의 음량을 고르게 나눠 주는 것이 정석입니다.
+2. <strong>앞뒤로 길쭉한 예배당(15m 이상)</strong>이라면 앞쪽 메인 스피커를 무리하게 키우는 대신, 중간 천장에 **보조 딜레이 스피커**를 달아 앞과 뒤의 음량을 고르게 나눠 주는 것이 정석입니다.
 
 ---
 

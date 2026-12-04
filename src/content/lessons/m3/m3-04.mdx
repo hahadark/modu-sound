@@ -23,60 +23,60 @@ import GateLabSimulator from '../../../components/simulators/GateLabSimulator.ts
 
 ## 1. 컴프레서의 거울 쌍둥이: 연주하지 않을 때 문을 닫아 주는 문지기
 
-앞 강의에서 배운 컴프레서가 **“기준(Threshold)을 넘는 큰 소리를 눌러 주는 도구”**였다면, **<Term client:visible id="noise-gate">노이즈 게이트 (Noise Gate)</Term>**는 정확히 정반대 역할을 맡습니다. **“기준(Threshold)보다 작은 소리가 들어올 때는 아예 연주하지 않는 것으로 판단해 통로 문을 닫아 주는 자동 문지기”**입니다.
+앞 강의에서 배운 컴프레서가 <strong>“기준(Threshold)을 넘는 큰 소리를 눌러 주는 도구”</strong>였다면, <strong><Term client:visible id="noise-gate">노이즈 게이트 (Noise Gate)</Term></strong>는 정확히 정반대 역할을 맡습니다. <strong>“기준(Threshold)보다 작은 소리가 들어올 때는 아예 연주하지 않는 것으로 판단해 통로 문을 닫아 주는 자동 문지기”</strong>입니다.
 
 예배 무대 위에는 늘 10~20개의 마이크가 열려 있습니다.
-- 드러머가 1곡 내내 **플로어 탐(Floor Tom)**은 딱 네 번만 치는데, 나머지 4분 동안 플로어 탐 마이크는 바로 옆 심벌 소리와 베이스 앰프 소리, 본체 통울림(‘우웅—’)을 고스란히 빨아들여 전체 믹스를 탁하게 만듭니다.
-- 찬양 싱어 4명이 간주 중에 노래를 쉬고 있을 때도 4개의 마이크는 드럼과 웨지 모니터의 **<Term client:visible id="stage-volume">스테이지 볼륨</Term>**을 계속 주워 담습니다.
+- 드러머가 1곡 내내 <strong>플로어 탐(Floor Tom)</strong>은 딱 네 번만 치는데, 나머지 4분 동안 플로어 탐 마이크는 바로 옆 심벌 소리와 베이스 앰프 소리, 본체 통울림(‘우웅—’)을 고스란히 빨아들여 전체 믹스를 탁하게 만듭니다.
+- 찬양 싱어 4명이 간주 중에 노래를 쉬고 있을 때도 4개의 마이크는 드럼과 웨지 모니터의 <strong><Term client:visible id="stage-volume">스테이지 볼륨</Term></strong>을 계속 주워 담습니다.
 
-이때 각 채널의 문지기가 **“실제로 탐을 때리거나 입을 대고 노래할 때만 문을 활짝 열고(OPEN), 쉬고 있을 때는 조용히 볼륨을 낮춰 놓는다(CLOSED)”**면 어떨까요? 전체 믹스의 **<Term client:visible id="noise-floor">노이즈 플로어</Term>**와 무대 블리드가 거짓말처럼 깨끗해집니다!
+이때 각 채널의 문지기가 <strong>“실제로 탐을 때리거나 입을 대고 노래할 때만 문을 활짝 열고(OPEN), 쉬고 있을 때는 조용히 볼륨을 낮춰 놓는다(CLOSED)”</strong>면 어떨까요? 전체 믹스의 <strong><Term client:visible id="noise-floor">노이즈 플로어</Term></strong>와 무대 블리드가 거짓말처럼 깨끗해집니다!
 
 ---
 
 ## 2. 왜 초보자가 건 게이트는 소리가 ‘뚝뚝’ 끊길까? — Gate vs Expander
 
 그런데 의욕적으로 모든 마이크에 기본값 게이트를 걸어 본 봉사자들은 곧 당황스러운 사고를 겪습니다.
-- 목사님이 조용히 *“사랑하는 성도 여러분…”* 하고 운을 떼시는데 앞 글자 **“…랑하는 성도 여…”**처럼 말머리와 말끝이 싹둑 잘려 나갑니다!
+- 목사님이 조용히 *“사랑하는 성도 여러분…”* 하고 운을 떼시는데 앞 글자 <strong>“…랑하는 성도 여…”</strong>처럼 말머리와 말끝이 싹둑 잘려 나갑니다!
 - 게이트가 열릴 때마다 뒤에 깔린 에어컨 소리가 *‘쉭! — 뚝 — 쉭! — 뚝’* 하고 함께 튀어나와 오히려 잡음이 더 거슬립니다.
 
-원인은 두 가지입니다. 첫째는 문을 칼같이 여닫는 **일반 Gate 모드**, 둘째는 기본값으로 설정된 **`Range = 60dB` (완전 무음 차단)** 때문입니다. 이 문제를 단번에 해결해 주는 우아한 도구가 바로 **익스팬더(Downward Expander)**와 **적절한 Range 설정**입니다.
+원인은 두 가지입니다. 첫째는 문을 칼같이 여닫는 **일반 Gate 모드**, 둘째는 기본값으로 설정된 <strong><code>Range = 60dB</code> (완전 무음 차단)</strong> 때문입니다. 이 문제를 단번에 해결해 주는 우아한 도구가 바로 <strong>익스팬더(Downward Expander)</strong>와 **적절한 Range 설정**입니다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 700 245" className="w-full h-auto" role="img" aria-label="노이즈 게이트와 하향 익스팬더의 전달 곡선 및 감쇠 특성 비교 도해">
+  <svg viewBox="0 0 700 245" class="w-full h-auto" role="img" aria-label="노이즈 게이트와 하향 익스팬더의 전달 곡선 및 감쇠 특성 비교 도해">
     {/* 좌측: 일반 Gate (Range 60dB) */}
     <rect x="18" y="18" width="320" height="208" rx="10" fill="var(--bg)" stroke="var(--border)" />
-    <text x="178" y="42" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--danger)">일반 Hard Gate (Range 60dB 기본값)</text>
+    <text x="178" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">일반 Hard Gate (Range 60dB 기본값)</text>
 
     {/* 1:1 기준 점선 */}
-    <line x1="56" y1="190" x2="220" y2="54" stroke="var(--border)" strokeDasharray="3 3" />
+    <line x1="56" y1="190" x2="220" y2="54" stroke="var(--border)" stroke-dasharray="3 3" />
     {/* Threshold 선 */}
-    <line x1="145" y1="50" x2="145" y2="195" stroke="var(--amber)" strokeDasharray="3 2" />
-    <text x="145" y="210" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--amber)">Threshold</text>
+    <line x1="145" y1="50" x2="145" y2="195" stroke="var(--amber)" stroke-dasharray="3 2" />
+    <text x="145" y="210" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--amber)">Threshold</text>
 
     {/* 절벽처럼 떨어지는 Gate 커브 */}
-    <polyline points="56,190 145,190 145,116 220,54" fill="none" stroke="var(--danger)" strokeWidth="3" />
-    <text x="232" y="96" fontSize="10" fontWeight="700" fill="var(--danger)">절벽 같은 단절!</text>
-    <text x="232" y="114" fontSize="9.5" fill="var(--ink-muted)">• 문턱 살짝 아래 말끝이</text>
-    <text x="232" y="129" fontSize="9.5" fill="var(--ink-muted)">  즉시 무음(-60dB)으로 절단</text>
-    <text x="232" y="149" fontSize="9.5" fill="var(--ink-muted)">• 열릴 때마다 배경 소음이</text>
-    <text x="232" y="164" fontSize="9.5" fill="var(--ink-muted)">  ‘쉭!’ 하고 급격히 튀어나옴</text>
+    <polyline points="56,190 145,190 145,116 220,54" fill="none" stroke="var(--danger)" stroke-width="3" />
+    <text x="232" y="96" font-size="10" font-weight="700" fill="var(--danger)">절벽 같은 단절!</text>
+    <text x="232" y="114" font-size="9.5" fill="var(--ink-muted)">• 문턱 살짝 아래 말끝이</text>
+    <text x="232" y="129" font-size="9.5" fill="var(--ink-muted)">  즉시 무음(-60dB)으로 절단</text>
+    <text x="232" y="149" font-size="9.5" fill="var(--ink-muted)">• 열릴 때마다 배경 소음이</text>
+    <text x="232" y="164" font-size="9.5" fill="var(--ink-muted)">  ‘쉭!’ 하고 급격히 튀어나옴</text>
 
     {/* 우측: Expander (EXP2 + Range 12dB) */}
-    <rect x="362" y="18" width="320" height="208" rx="10" fill="var(--accent-soft)" fillOpacity="0.5" stroke="var(--accent)" strokeOpacity="0.5" />
-    <text x="522" y="42" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--accent)">✓ Expander (EXP2 · Range 10~15dB 제한)</text>
+    <rect x="362" y="18" width="320" height="208" rx="10" fill="var(--accent-soft)" fill-opacity="0.5" stroke="var(--accent)" stroke-opacity="0.5" />
+    <text x="522" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">✓ Expander (EXP2 · Range 10~15dB 제한)</text>
 
     {/* 1:1 기준 점선 */}
-    <line x1="400" y1="190" x2="564" y2="54" stroke="var(--border)" strokeDasharray="3 3" />
-    <line x1="489" y1="50" x2="489" y2="195" stroke="var(--amber)" strokeDasharray="3 2" />
-    <text x="489" y="210" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--amber)">Threshold</text>
+    <line x1="400" y1="190" x2="564" y2="54" stroke="var(--border)" stroke-dasharray="3 3" />
+    <line x1="489" y1="50" x2="489" y2="195" stroke="var(--amber)" stroke-dasharray="3 2" />
+    <text x="489" y="210" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--amber)">Threshold</text>
 
     {/* 완만한 경사 + Range 바닥 제한 커브 */}
-    <path d="M 400 158 L 438 158 Q 468 155 489 116 L 564 54" fill="none" stroke="var(--accent)" strokeWidth="3" />
-    <text x="572" y="96" fontSize="10" fontWeight="700" fill="var(--accent)">완만한 비례 감쇠!</text>
-    <text x="572" y="114" fontSize="9.5" fill="var(--ink)">• 문턱 아래로 갈수록 1:2로</text>
-    <text x="572" y="129" fontSize="9.5" fill="var(--ink)">  부드럽게 볼륨만 낮춤</text>
-    <text x="572" y="149" fontSize="9.5" fill="var(--ink)">• 최대 -12dB까지만 줄여</text>
-    <text x="572" y="164" fontSize="9.5" fill="var(--ink)">  공기감 단절 없이 말끔함!</text>
+    <path d="M 400 158 L 438 158 Q 468 155 489 116 L 564 54" fill="none" stroke="var(--accent)" stroke-width="3" />
+    <text x="572" y="96" font-size="10" font-weight="700" fill="var(--accent)">완만한 비례 감쇠!</text>
+    <text x="572" y="114" font-size="9.5" fill="var(--ink)">• 문턱 아래로 갈수록 1:2로</text>
+    <text x="572" y="129" font-size="9.5" fill="var(--ink)">  부드럽게 볼륨만 낮춤</text>
+    <text x="572" y="149" font-size="9.5" fill="var(--ink)">• 최대 -12dB까지만 줄여</text>
+    <text x="572" y="164" font-size="9.5" fill="var(--ink)">  공기감 단절 없이 말끔함!</text>
   </svg>
   <figcaption>그림 3-4. 일반 Gate는 문턱 아래에서 절벽처럼 소리를 끊지만, Expander + 적절한 Range(10~15dB)는 숙련된 엔지니어가 안 쓰는 페이더를 살짝 내려 두는 것처럼 자연스럽게 작동합니다.</figcaption>
 </figure>
@@ -85,10 +85,10 @@ import GateLabSimulator from '../../../components/simulators/GateLabSimulator.ts
 
 ## 3. 게이트/익스팬더 핵심 노브 4가지 마스터하기
 
-1. **<Term client:visible id="threshold">Threshold</Term> (문턱값):** 배경 소음(블리드) 레벨보다 **약 3~6dB 위**, 그리고 살려야 할 가장 작은 연주/목소리보다는 **아래**에 둡니다.
+1. <strong><Term client:visible id="threshold">Threshold</Term> (문턱값):</strong> 배경 소음(블리드) 레벨보다 **약 3~6dB 위**, 그리고 살려야 할 가장 작은 연주/목소리보다는 **아래**에 둡니다.
 2. **Range (감쇠 깊이, dB):** **가장 중요한 마법 노브입니다!**
-   - `60dB`로 두지 마세요. 실제로는 안 쓸 때 채널 볼륨을 **`10~15dB`(체감 절반 이하)**만 낮춰도 무대 잡음과 하울링 위험은 충분히 사라집니다! 드럼 탐도 `15~24dB`면 충분합니다.
-3. **Hold (열림 유지 시간, ms):** 신호가 잠깐 Threshold 아래로 스쳐 내려가도 문을 바로 닫지 않고 기다려 주는 시간입니다. 드럼 가죽이 울리거나 단어 사이 숨을 고를 때 게이트가 *‘드르륵’* 떨리는 **채터링(Chattering)** 현상을 막아 줍니다(`50~150ms`).
+   - `60dB`로 두지 마세요. 실제로는 안 쓸 때 채널 볼륨을 <strong><code>10~15dB</code>(체감 절반 이하)</strong>만 낮춰도 무대 잡음과 하울링 위험은 충분히 사라집니다! 드럼 탐도 `15~24dB`면 충분합니다.
+3. **Hold (열림 유지 시간, ms):** 신호가 잠깐 Threshold 아래로 스쳐 내려가도 문을 바로 닫지 않고 기다려 주는 시간입니다. 드럼 가죽이 울리거나 단어 사이 숨을 고를 때 게이트가 *‘드르륵’* 떨리는 <strong>채터링(Chattering)</strong> 현상을 막아 줍니다(`50~150ms`).
 4. **Release (닫힘 속도, ms):** Hold가 끝난 뒤 부드럽게 페이드아웃하며 닫히는 시간입니다. 탐의 통울림 길이나 보컬 말끝 여운에 맞춰 `150~350ms`로 자연스럽게 설정합니다. *(참고: 게이트의 Attack은 첫 타격이 잘리지 않도록 항상 `0.5~2ms`로 아주 빠르게 둡니다!)*
 
 ---
@@ -106,16 +106,16 @@ import GateLabSimulator from '../../../components/simulators/GateLabSimulator.ts
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **드럼 하이탐 / 플로어탐** | `Gate` 또는 `EXP4` | 옆 스네어·심벌 블리드 바로 위 | **18 ~ 25 dB** | `80ms / 250ms` | 탐 치지 않을 때 공명음을 깔끔히 지워 드럼 믹스가 2배 선명해짐! |
 | **킥 드럼** | `Gate` 또는 `EXP3` | 베이스·스네어 유입음 위 | **15 ~ 22 dB** | `50ms / 160ms` | 단단하고 절도 있는 킥 타격감 완성 |
-| **찬양 보컬 (핸드 마이크)** | **`EXP2` (1:2)** | 무대 드럼 블리드 살짝 위 (`-36dB` 부근) | **8 ~ 12 dB** | `120ms / 280ms` | 간주 중 무대 소음 유입만 절반으로 줄이고 숨소리는 자연스럽게 보존 |
-| **설교 마이크 (필요시만)** | **`EXP2` (1:2)** | 바닥 노이즈 바로 위 (`-45dB` 이하) | **6 ~ 10 dB** | `150ms / 350ms` | 작은 속삭임 기도에서도 절대 닫히지 않는지 사전 검증 필수! |
+| <strong>찬양 보컬 (핸드 마이크)</strong> | <strong><code>EXP2</code> (1:2)</strong> | 무대 드럼 블리드 살짝 위 (`-36dB` 부근) | **8 ~ 12 dB** | `120ms / 280ms` | 간주 중 무대 소음 유입만 절반으로 줄이고 숨소리는 자연스럽게 보존 |
+| <strong>설교 마이크 (필요시만)</strong> | <strong><code>EXP2</code> (1:2)</strong> | 바닥 노이즈 바로 위 (`-45dB` 이하) | **6 ~ 10 dB** | `150ms / 350ms` | 작은 속삭임 기도에서도 절대 닫히지 않는지 사전 검증 필수! |
 
 ---
 
 ## 5. 직접 체험하기: 노이즈 게이트 & 익스팬더 체험기
 
 아래 시뮬레이터에서 **OPEN / HOLD / CLOSED LED**와 파형을 보며 실습해 보세요.
-1. 먼저 **`나쁜 예: 과격한 Gate (Range 60dB 뚝 끊김!)`** 프리셋을 누르고 `소리 들어보기`를 켜 보세요. 설교 문장 뒤쪽의 작은 말끝이 사정없이 잘려 나가고 배경 잡음이 확확 끊기는 이질감을 들을 수 있습니다.
-2. 바로 이어서 **`설교 마이크 안전 세팅 (EXP 1:2)`** 또는 중앙의 **`Range 12dB (자연스러움)`** 버튼을 눌러 보세요. 말끝은 온전히 살아나면서 쉬는 시간의 잡음만 차분히 가라앉습니다!
+1. 먼저 <strong><code>나쁜 예: 과격한 Gate (Range 60dB 뚝 끊김!)</code></strong> 프리셋을 누르고 `소리 들어보기`를 켜 보세요. 설교 문장 뒤쪽의 작은 말끝이 사정없이 잘려 나가고 배경 잡음이 확확 끊기는 이질감을 들을 수 있습니다.
+2. 바로 이어서 <strong><code>설교 마이크 안전 세팅 (EXP 1:2)</code></strong> 또는 중앙의 <strong><code>Range 12dB (자연스러움)</code></strong> 버튼을 눌러 보세요. 말끝은 온전히 살아나면서 쉬는 시간의 잡음만 차분히 가라앉습니다!
 
 <GateLabSimulator client:load />
 

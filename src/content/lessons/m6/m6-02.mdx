@@ -25,11 +25,11 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 
 초보 음향 봉사자가 가장 답답해하는 현실이 있습니다. 평일에는 믹서가 꺼져 있고, 주일 아침에는 찬양팀이 오자마자 15~20분 만에 빠르게 사운드체크를 끝내야 합니다. EQ를 이것저것 실험해 보거나 컴프레서를 천천히 만져 볼 시간이 전혀 없습니다. 본 예배 중에 실험을 했다가는 성도들의 은혜를 방해할 수도 있습니다.
 
-이 딜레마를 단번에 해결해 주는 디지털 콘솔 최고의 축복이 바로 **멀티트랙 녹음(Multitrack Recording)**과 **<Term client:visible id="virtual-soundcheck">버추얼 사운드체크</Term>(Virtual Soundcheck)**입니다.
+이 딜레마를 단번에 해결해 주는 디지털 콘솔 최고의 축복이 바로 <strong>멀티트랙 녹음(Multitrack Recording)</strong>과 <strong><Term client:visible id="virtual-soundcheck">버추얼 사운드체크</Term>(Virtual Soundcheck)</strong>입니다.
 
 ### 스테레오 녹음 vs 멀티트랙 녹음의 차이
 - **스테레오(2트랙) 녹음:** 이미 EQ·컴프레서·페이더가 다 합쳐진 `Main LR` 완성본을 1개 파일로 녹음합니다. 나중에 들어보면 “보컬이 좀 작았네”는 알 수 있어도, 보컬만 키우거나 피아노 EQ를 다시 만질 수는 없습니다.
-- **멀티트랙(32트랙) 녹음:** 1번 드럼 킥, 2번 스네어, 9번 건반, 17번 인도자 보컬, 25번 설교 마이크처럼 **모든 채널의 프리앰프 직후 원본 소리(Raw Audio)**를 각각 32개의 독립 파일로 녹음합니다.
+- **멀티트랙(32트랙) 녹음:** 1번 드럼 킥, 2번 스네어, 9번 건반, 17번 인도자 보컬, 25번 설교 마이크처럼 <strong>모든 채널의 프리앰프 직후 원본 소리(Raw Audio)</strong>를 각각 32개의 독립 파일로 녹음합니다.
 
 이렇게 녹음된 멀티트랙을 평일 저녁에 X32로 다시 틀어 놓으면, **무대 위에 찬양팀과 목사님이 실제로 서 계신 것과 똑같이** 각 채널 페이더, EQ, 컴프레서, 리버브, 유튜브 방송 버스까지 마음껏 다시 믹싱해 볼 수 있습니다!
 
@@ -40,47 +40,47 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 베링거 X32/M32 뒷면에는 확장 카드 슬롯이 있습니다. 대부분의 교회는 기본 장착된 **X-USB 카드**나, SD카드 녹음이 가능한 **X-LIVE 카드**를 가지고 있습니다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 700 285" className="w-full h-auto" role="img" aria-label="X-USB 및 X-LIVE 32트랙 녹음과 버추얼 사운드체크 신호 경로 비교">
+  <svg viewBox="0 0 700 285" class="w-full h-auto" role="img" aria-label="X-USB 및 X-LIVE 32트랙 녹음과 버추얼 사운드체크 신호 경로 비교">
     {/* 상단: 주일 녹음 (Record) */}
-    <rect x="20" y="16" width="660" height="118" rx="10" fill="var(--accent-soft)" fillOpacity="0.45" stroke="var(--accent)" strokeWidth="1.5" />
-    <text x="36" y="38" fontSize="12.5" fontWeight="700" fill="var(--accent)">① 주일 예배 중 — RECORD 모드 (무대 마이크 입력 → 녹음기 저장)</text>
+    <rect x="20" y="16" width="660" height="118" rx="10" fill="var(--accent-soft)" fill-opacity="0.45" stroke="var(--accent)" stroke-width="1.5" />
+    <text x="36" y="38" font-size="12.5" font-weight="700" fill="var(--accent)">① 주일 예배 중 — RECORD 모드 (무대 마이크 입력 → 녹음기 저장)</text>
 
-    <rect x="36" y="54" width="145" height="62" rx="8" fill="var(--surface)" stroke="var(--accent)" strokeWidth="1.3" />
-    <text x="108" y="78" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--ink)">무대 입력 (Local / AES50)</text>
-    <text x="108" y="96" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">S16/DL32 마이크 · DI</text>
+    <rect x="36" y="54" width="145" height="62" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3" />
+    <text x="108" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">무대 입력 (Local / AES50)</text>
+    <text x="108" y="96" text-anchor="middle" font-size="10" fill="var(--ink-muted)">S16/DL32 마이크 · DI</text>
 
-    <path d="M 186 85 L 222 85" stroke="var(--accent)" strokeWidth="2.2" />
+    <path d="M 186 85 L 222 85" stroke="var(--accent)" stroke-width="2.2" />
 
-    <rect x="226" y="54" width="160" height="62" rx="8" fill="var(--surface)" stroke="var(--accent)" strokeWidth="1.5" />
-    <text x="306" y="76" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--ink)">X32 프리앰프 (HA Gain)</text>
-    <text x="306" y="94" textAnchor="middle" fontSize="10" fill="var(--accent)">EQ·페이더 이전 원본 분기!</text>
-    <text x="306" y="108" textAnchor="middle" fontSize="9.5" fill="var(--ink-muted)">Routing → Card Out</text>
+    <rect x="226" y="54" width="160" height="62" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+    <text x="306" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">X32 프리앰프 (HA Gain)</text>
+    <text x="306" y="94" text-anchor="middle" font-size="10" fill="var(--accent)">EQ·페이더 이전 원본 분기!</text>
+    <text x="306" y="108" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)">Routing → Card Out</text>
 
-    <path d="M 390 85 L 426 85" stroke="var(--accent)" strokeWidth="2.2" />
+    <path d="M 390 85 L 426 85" stroke="var(--accent)" stroke-width="2.2" />
 
-    <rect x="430" y="54" width="232" height="62" rx="8" fill="var(--surface)" stroke="var(--accent)" strokeWidth="1.5" />
-    <text x="546" y="76" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--ink)">X-USB (PC DAW) 또는 X-LIVE (SD카드)</text>
-    <text x="546" y="96" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">32채널 WAV 원본 트랙 독립 기록</text>
+    <rect x="430" y="54" width="232" height="62" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+    <text x="546" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">X-USB (PC DAW) 또는 X-LIVE (SD카드)</text>
+    <text x="546" y="96" text-anchor="middle" font-size="10" fill="var(--ink-muted)">32채널 WAV 원본 트랙 독립 기록</text>
 
     {/* 하단: 주중 버추얼 사운드체크 (Play) */}
-    <rect x="20" y="152" width="660" height="118" rx="10" fill="var(--amber-soft)" fillOpacity="0.55" stroke="var(--amber)" strokeWidth="1.5" />
-    <text x="36" y="174" fontSize="12.5" fontWeight="700" fill="var(--amber)">② 주중 혼자 연습 — PLAY 모드 (버추얼 사운드체크: Card 입력 → 채널 1~32)</text>
+    <rect x="20" y="152" width="660" height="118" rx="10" fill="var(--amber-soft)" fill-opacity="0.55" stroke="var(--amber)" stroke-width="1.5" />
+    <text x="36" y="174" font-size="12.5" font-weight="700" fill="var(--amber)">② 주중 혼자 연습 — PLAY 모드 (버추얼 사운드체크: Card 입력 → 채널 1~32)</text>
 
-    <rect x="36" y="190" width="205" height="62" rx="8" fill="var(--surface)" stroke="var(--amber)" strokeWidth="1.5" />
-    <text x="138" y="213" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--ink)">PC DAW / X-LIVE SD 재생</text>
-    <text x="138" y="232" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">녹음해 둔 32트랙 동시 송출</text>
+    <rect x="36" y="190" width="205" height="62" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5" />
+    <text x="138" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">PC DAW / X-LIVE SD 재생</text>
+    <text x="138" y="232" text-anchor="middle" font-size="10" fill="var(--ink-muted)">녹음해 둔 32트랙 동시 송출</text>
 
-    <path d="M 246 221 L 282 221" stroke="var(--amber)" strokeWidth="2.2" />
+    <path d="M 246 221 L 282 221" stroke="var(--amber)" stroke-width="2.2" />
 
-    <rect x="286" y="190" width="175" height="62" rx="8" fill="var(--surface)" stroke="var(--amber)" strokeWidth="1.5" />
-    <text x="373" y="213" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--ink)">Routing → Card 1-32</text>
-    <text x="373" y="232" textAnchor="middle" fontSize="10" fill="var(--amber)">Play 토글 원클릭 전환</text>
+    <rect x="286" y="190" width="175" height="62" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5" />
+    <text x="373" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Routing → Card 1-32</text>
+    <text x="373" y="232" text-anchor="middle" font-size="10" fill="var(--amber)">Play 토글 원클릭 전환</text>
 
-    <path d="M 466 221 L 502 221" stroke="var(--amber)" strokeWidth="2.2" />
+    <path d="M 466 221 L 502 221" stroke="var(--amber)" stroke-width="2.2" />
 
-    <rect x="506" y="190" width="156" height="62" rx="8" fill="var(--surface)" stroke="var(--amber)" strokeWidth="1.5" />
-    <text x="584" y="213" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--ink)">X32 채널 1~32</text>
-    <text x="584" y="232" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">EQ · 컴프 · 리버브 무한 연습</text>
+    <rect x="506" y="190" width="156" height="62" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5" />
+    <text x="584" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">X32 채널 1~32</text>
+    <text x="584" y="232" text-anchor="middle" font-size="10" fill="var(--ink-muted)">EQ · 컴프 · 리버브 무한 연습</text>
   </svg>
   <figcaption>그림 6-2. 주일에는 무대 입력을 <code>Card Out</code>으로 녹음(Record)하고, 주중에는 <code>Card 1-32</code>를 입력으로 받아(Play) 믹싱을 훈련합니다.</figcaption>
 </figure>
@@ -89,9 +89,9 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 | 확장 카드 | 연결 방식 | 장점 | 주의할 점 |
 | :--- | :--- | :--- | :--- |
 | **X-USB** *(기본 내장)* | USB-B 케이블로 노트북/PC 연결 | 추가 비용 `0원`! 노트북 화면에서 파형을 보며 원하는 구간만 무한 반복 재생 가능 | Windows는 **X-USB ASIO 드라이버** 설치 필수, PC 절전 모드·USB 끊김 주의 |
-| **X-LIVE** *(옵션 카드)* | 듀얼 SD카드 슬롯 직접 장착 (+USB 겸용) | **PC 없이 버튼 한 번으로 32트랙 녹음!** 컴퓨터 멈춤 걱정이 없어 주일 실전 안정성 최고 | SD카드는 반드시 정품 **Class 10 / UHS-I (FAT32, 32GB 권장)** 사용 |
+| **X-LIVE** *(옵션 카드)* | 듀얼 SD카드 슬롯 직접 장착 (+USB 겸용) | **PC 없이 버튼 한 번으로 32트랙 녹음!** 컴퓨터 멈춤 걱정이 없어 주일 실전 안정성 최고 | SD카드는 반드시 정품 <strong>Class 10 / UHS-I (FAT32, 32GB 권장)</strong> 사용 |
 
-> **꿀팁:** X32 <Term client:visible id="sample-rate">샘플레이트</Term>와 PC DAW 프로젝트 샘플레이트는 반드시 **똑같이 `48kHz` (24bit)**로 맞춰야 재생 속도와 음정이 변하지 않습니다.
+> **꿀팁:** X32 <Term client:visible id="sample-rate">샘플레이트</Term>와 PC DAW 프로젝트 샘플레이트는 반드시 <strong>똑같이 <code>48kHz</code> (24bit)</strong>로 맞춰야 재생 속도와 음정이 변하지 않습니다.
 
 ---
 
@@ -103,9 +103,9 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
    - `Routing` 버튼 → `Card Out` 탭으로 이동합니다.
    - 채널 1~32가 무대에서 들어오는 순서대로(`Local 1-8`, `AES50 A1-8`, `AES50 A9-16` 등) 지정되어 있는지 확인합니다. 이 설정은 프리앰프 직후(Post-HA) 깨끗한 원본 신호를 카드에 보냅니다.
 2. **Inputs(Home) 탭의 `Record / Play` 버튼 활용:**
-   - `Routing` → `Inputs` 탭 우측을 보면 **`Config` / `Play` / `Record`** 전환 영역이 있습니다.
-   - 평소 주일 예배는 **`Record`** 상태(무대 `Local` / `AES50` 입력 사용)입니다.
-   - 버추얼 사운드체크를 할 때는 **`Play`**를 한 번 누르기만 하면 즉시 32개 채널 입력이 `Card 1-32`로 바뀝니다!
+   - `Routing` → `Inputs` 탭 우측을 보면 <strong><code>Config</code> / <code>Play</code> / <code>Record</code></strong> 전환 영역이 있습니다.
+   - 평소 주일 예배는 <strong><code>Record</code></strong> 상태(무대 `Local` / `AES50` 입력 사용)입니다.
+   - 버추얼 사운드체크를 할 때는 <strong><code>Play</code></strong>를 한 번 누르기만 하면 즉시 32개 채널 입력이 `Card 1-32`로 바뀝니다!
    - 단, `Play` 모드에서는 무대 마이크 대신 녹음된 트랙이 들어오므로, **HA Gain 대신 디지털 `Trim` 노브**가 활성화됩니다.
 
 <PrincipleCard title="절대 수칙: 연습이 끝나면 반드시 ‘Record(무대 입력)’로 돌려놓기!" tag="WARNING">

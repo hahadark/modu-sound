@@ -19,6 +19,8 @@ import PracticeBox from '../../../components/edu/PracticeBox.astro';
 import BehringerTip from '../../../components/edu/BehringerTip.astro';
 import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
+import EqLabSimulator from '../../../components/simulators/EqLabSimulator.tsx';
+import CompressorLabSimulator from '../../../components/simulators/CompressorLabSimulator.tsx';
 
 ## 1. 말씀이 들리는 것이 첫 번째입니다
 
@@ -69,7 +71,17 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 | 이어셋 | 100~120Hz | 필요 시 5~7kHz -2dB | 2.5:1~3:1, GR 3~5dB |
 | 핸드 | 100~130Hz | 200~300Hz -2~-3dB | 3:1, GR 3~6dB |
 
-순서는 항상 **마이크 위치 → <Term client:visible id="gain-staging">게인</Term> → <Term client:visible id="hpf">HPF</Term> → 감산 <Term client:visible id="eq">EQ</Term> → <Term client:visible id="compressor">컴프레서</Term>** 입니다. 게인은 평소 말소리가 -18dBFS 부근, 큰 소리에도 <Term client:visible id="headroom">여유</Term>가 남게 맞춥니다. 설교 마이크에 <Term client:visible id="noise-gate">게이트</Term>를 깊게 걸면 첫 음절과 조용한 기도가 잘립니다.
+순서는 항상 <strong>마이크 위치 → <Term client:visible id="gain-staging">게인</Term> → <Term client:visible id="hpf">HPF</Term> → 감산 <Term client:visible id="eq">EQ</Term> → <Term client:visible id="compressor">컴프레서</Term></strong> 입니다. 게인은 평소 말소리가 -18dBFS 부근, 큰 소리에도 <Term client:visible id="headroom">여유</Term>가 남게 맞춥니다. 설교 마이크에 <Term client:visible id="noise-gate">게이트</Term>를 깊게 걸면 첫 음절과 조용한 기도가 잘립니다.
+
+### 실습 1: 설교 마이크 HPF & 감산 EQ 적용해 보기
+위 표의 출발점(HPF 100~120Hz, 250Hz -3dB, 3kHz +1.5dB)을 아래 EQ 스튜디오에서 직접 적용하고 Bypass와 비교해 보세요.
+
+<EqLabSimulator client:visible />
+
+### 실습 2: 설교 발성 변화에 맞는 컴프레서 GR(3~6dB) 맞추기
+조용한 묵상에서 힘찬 선포로 넘어갈 때 Ratio 3:1, GR 3~6dB가 소리를 얼마나 자연스럽게 감싸는지 체험해 보세요.
+
+<CompressorLabSimulator client:visible />
 
 ---
 

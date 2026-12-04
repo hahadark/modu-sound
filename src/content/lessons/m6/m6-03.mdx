@@ -23,54 +23,54 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 
 ## 1. 노트북 3.5mm 케이블을 꽂자마자 들리는 “웅~” 소리의 정체
 
-주일 예배 광고 영상이나 찬송가 반주를 틀기 위해 방송실 자막 노트북의 **3.5mm 이어폰 단자**에 변환 케이블을 꽂아 믹서에 연결하는 순간, 본당 스피커에서 기분 나쁜 저음 잡음(**“웅———”**)이나 마우스를 움직일 때마다 **“찌지직—”** 거리는 고주파 잡음이 날 때가 많습니다.
+주일 예배 광고 영상이나 찬송가 반주를 틀기 위해 방송실 자막 노트북의 **3.5mm 이어폰 단자**에 변환 케이블을 꽂아 믹서에 연결하는 순간, 본당 스피커에서 기분 나쁜 저음 잡음(<strong>“웅———”</strong>)이나 마우스를 움직일 때마다 <strong>“찌지직—”</strong> 거리는 고주파 잡음이 날 때가 많습니다.
 
-신기하게도 **노트북 전원 어댑터를 뽑고 배터리로만 돌리면 잡음이 싹 사라집니다!** 왜 그럴까요? 바로 **<Term client:visible id="ground-loop">그라운드 루프</Term>(Ground Loop, 60Hz 전기 험)** 때문입니다.
+신기하게도 **노트북 전원 어댑터를 뽑고 배터리로만 돌리면 잡음이 싹 사라집니다!** 왜 그럴까요? 바로 <strong><Term client:visible id="ground-loop">그라운드 루프</Term>(Ground Loop, 60Hz 전기 험)</strong> 때문입니다.
 
 - 노트북 전원 어댑터는 220V 콘센트의 접지(Ground)에 연결되어 있고, 믹서(X32)와 앰프도 또 다른 콘센트의 접지에 연결되어 있습니다.
 - 이때 3.5mm 언밸런스드(Unbalanced) 케이블로 노트북과 믹서를 직결하면, 두 장비의 접지 전압 미세 차이로 인해 **오디오 신호선 겉면(쉴드)을 타고 60Hz 교류 전류가 빙글빙글 흐릅니다.**
-- 게다가 실수로 X32 해당 채널에 **<Term client:visible id="phantom-power">48V 팬텀파워</Term>**가 켜져 있으면 3.5mm 단자로 고전압이 역류해 노트북 사운드 카드가 타 버릴 위험까지 있습니다!
+- 게다가 실수로 X32 해당 채널에 <strong><Term client:visible id="phantom-power">48V 팬텀파워</Term></strong>가 켜져 있으면 3.5mm 단자로 고전압이 역류해 노트북 사운드 카드가 타 버릴 위험까지 있습니다!
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 700 285" className="w-full h-auto" role="img" aria-label="노트북 60Hz 그라운드 루프 차단 3가지 안전한 연결 방법">
+  <svg viewBox="0 0 700 285" class="w-full h-auto" role="img" aria-label="노트북 60Hz 그라운드 루프 차단 3가지 안전한 연결 방법">
     {/* 위험한 직결 */}
-    <rect x="20" y="16" width="660" height="72" rx="10" fill="var(--danger-soft)" stroke="var(--danger)" strokeWidth="1.4" />
-    <text x="36" y="38" fontSize="12" fontWeight="700" fill="var(--danger)">❌ 피해야 할 연결: 노트북 3.5mm 이어폰 단자 → 믹서 직결</text>
-    <text x="36" y="58" fontSize="11" fill="var(--ink)">노트북 어댑터 접지 + 믹서 접지 충돌 → 60Hz ‘웅~’ 험 발생 + 48V 역류 시 노트북 사운드칩 손상 위험</text>
-    <text x="36" y="75" fontSize="10.5" fontWeight="600" fill="var(--danger)">※ 절대 전원 콘센트 접지 단자를 테이프로 막지 마세요! (감전 사고 위험)</text>
+    <rect x="20" y="16" width="660" height="72" rx="10" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1.4" />
+    <text x="36" y="38" font-size="12" font-weight="700" fill="var(--danger)">❌ 피해야 할 연결: 노트북 3.5mm 이어폰 단자 → 믹서 직결</text>
+    <text x="36" y="58" font-size="11" fill="var(--ink)">노트북 어댑터 접지 + 믹서 접지 충돌 → 60Hz ‘웅~’ 험 발생 + 48V 역류 시 노트북 사운드칩 손상 위험</text>
+    <text x="36" y="75" font-size="10.5" font-weight="600" fill="var(--danger)">※ 절대 전원 콘센트 접지 단자를 테이프로 막지 마세요! (감전 사고 위험)</text>
 
     {/* 안전한 3가지 해법 */}
-    <text x="20" y="114" fontSize="12.5" fontWeight="700" fill="var(--accent)">✅ 노이즈 없는 3가지 표준 해결책 (오디오 경로에서 접지 분리 &amp; 밸런스드 전환)</text>
+    <text x="20" y="114" font-size="12.5" font-weight="700" fill="var(--accent)">✅ 노이즈 없는 3가지 표준 해결책 (오디오 경로에서 접지 분리 &amp; 밸런스드 전환)</text>
 
     {/* 방법 1 */}
-    <rect x="20" y="128" width="210" height="142" rx="10" fill="var(--surface)" stroke="var(--accent)" strokeWidth="1.5" />
+    <rect x="20" y="128" width="210" height="142" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
     <rect x="32" y="138" width="68" height="20" rx="5" fill="var(--accent)" />
-    <text x="66" y="152" textAnchor="middle" fontSize="10" fontWeight="700" fill="#ffffff">가장 추천</text>
-    <text x="125" y="175" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--ink)">① USB 오디오 인터페이스</text>
-    <text x="125" y="196" textAnchor="middle" fontSize="10.5" fill="var(--ink-muted)">USB → 밸런스드 TRS 출력</text>
-    <text x="125" y="214" textAnchor="middle" fontSize="10.5" fill="var(--ink-muted)">→ X32 Aux In 1/2 (TRS)</text>
-    <text x="125" y="242" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--accent)">음질 최고 · 물리 볼륨 노브</text>
-    <text x="125" y="257" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">(48V 영향 안 받음)</text>
+    <text x="66" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">가장 추천</text>
+    <text x="125" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">① USB 오디오 인터페이스</text>
+    <text x="125" y="196" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">USB → 밸런스드 TRS 출력</text>
+    <text x="125" y="214" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">→ X32 Aux In 1/2 (TRS)</text>
+    <text x="125" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="var(--accent)">음질 최고 · 물리 볼륨 노브</text>
+    <text x="125" y="257" text-anchor="middle" font-size="10" fill="var(--ink-muted)">(48V 영향 안 받음)</text>
 
     {/* 방법 2 */}
-    <rect x="245" y="128" width="210" height="142" rx="10" fill="var(--surface)" stroke="var(--amber)" strokeWidth="1.5" />
+    <rect x="245" y="128" width="210" height="142" rx="10" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5" />
     <rect x="257" y="138" width="68" height="20" rx="5" fill="var(--amber)" />
-    <text x="291" y="152" textAnchor="middle" fontSize="10" fontWeight="700" fill="#ffffff">장거리 무대</text>
-    <text x="350" y="175" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--ink)">② 스테레오 패시브 DI 박스</text>
-    <text x="350" y="196" textAnchor="middle" fontSize="10.5" fill="var(--ink-muted)">3.5mm/TRS → DI (GND LIFT)</text>
-    <text x="350" y="214" textAnchor="middle" fontSize="10.5" fill="var(--ink-muted)">→ 스테이지박스 XLR 입력</text>
-    <text x="350" y="242" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--amber)">Ground Lift로 60Hz 즉시 차단</text>
-    <text x="350" y="257" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">(긴 케이블도 잡음 없음)</text>
+    <text x="291" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">장거리 무대</text>
+    <text x="350" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">② 스테레오 패시브 DI 박스</text>
+    <text x="350" y="196" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">3.5mm/TRS → DI (GND LIFT)</text>
+    <text x="350" y="214" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">→ 스테이지박스 XLR 입력</text>
+    <text x="350" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="var(--amber)">Ground Lift로 60Hz 즉시 차단</text>
+    <text x="350" y="257" text-anchor="middle" font-size="10" fill="var(--ink-muted)">(긴 케이블도 잡음 없음)</text>
 
     {/* 방법 3 */}
-    <rect x="470" y="128" width="210" height="142" rx="10" fill="var(--surface)" stroke="var(--border)" strokeWidth="1.5" />
+    <rect x="470" y="128" width="210" height="142" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" />
     <rect x="482" y="138" width="68" height="20" rx="5" fill="var(--ink-muted)" />
-    <text x="516" y="152" textAnchor="middle" fontSize="10" fontWeight="700" fill="#ffffff">간편 절연</text>
-    <text x="575" y="175" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--ink)">③ 1:1 오디오 절연 트랜스</text>
-    <text x="575" y="196" textAnchor="middle" fontSize="10.5" fill="var(--ink-muted)">PC / 인터페이스 출력 중간에</text>
-    <text x="575" y="214" textAnchor="middle" fontSize="10.5" fill="var(--ink-muted)">그라운드 루프 아이솔레이터 삽입</text>
-    <text x="575" y="242" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--ink)">전기적 접지 완전 분리</text>
-    <text x="575" y="257" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">(자기장 유도 방식으로 전달)</text>
+    <text x="516" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">간편 절연</text>
+    <text x="575" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">③ 1:1 오디오 절연 트랜스</text>
+    <text x="575" y="196" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">PC / 인터페이스 출력 중간에</text>
+    <text x="575" y="214" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">그라운드 루프 아이솔레이터 삽입</text>
+    <text x="575" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">전기적 접지 완전 분리</text>
+    <text x="575" y="257" text-anchor="middle" font-size="10" fill="var(--ink-muted)">(자기장 유도 방식으로 전달)</text>
   </svg>
   <figcaption>그림 6-3. 노트북의 60Hz 전기 험은 전원 어댑터를 빼거나 콘센트 접지를 뜯어서 해결하는 것이 아니라, 오디오 신호선 사이에 인터페이스·<Term client:visible id="di-box">DI 박스</Term>·절연 트랜스를 두어 해결합니다.</figcaption>
 </figure>
@@ -83,11 +83,11 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 
 ### 기준점: 디지털 평균 `-20 ~ -18 dBFS` (피크 `-6 dBFS` 이하)
 - **X32 → 오디오 인터페이스 → OBS PC 연결 시:**
-  - X32 출력은 프로용 라인 레벨(`+4 dBu`)입니다. 만약 이를 노트북의 분홍색/콤보 **마이크 단자(Mic In)**에 꽂으면 과도한 증폭으로 소리가 100% 찢어집니다. 반드시 **USB 오디오 인터페이스의 Line Input(또는 Pad 켠 상태)**이나 X32 `X-USB`로 직접 받아야 합니다.
-  - OBS 오디오 믹서에서 **초록색~노란색 경계(`-20 ~ -12 dBFS`)**에 평소 말이 오도록 맞추고, 최대 찬양 피크가 노란색 상단(`-6 dBFS`)을 넘지 않고 빨간색(`0 dBFS`)에 닿지 않게 유지합니다.
+  - X32 출력은 프로용 라인 레벨(`+4 dBu`)입니다. 만약 이를 노트북의 분홍색/콤보 <strong>마이크 단자(Mic In)</strong>에 꽂으면 과도한 증폭으로 소리가 100% 찢어집니다. 반드시 <strong>USB 오디오 인터페이스의 Line Input(또는 Pad 켠 상태)</strong>이나 X32 `X-USB`로 직접 받아야 합니다.
+  - OBS 오디오 믹서에서 <strong>초록색~노란색 경계(<code>-20 ~ -12 dBFS</code>)</strong>에 평소 말이 오도록 맞추고, 최대 찬양 피크가 노란색 상단(`-6 dBFS`)을 넘지 않고 빨간색(`0 dBFS`)에 닿지 않게 유지합니다.
 - **ATEM Mini / Television Studio 등 비디오 스위처 입력 시:**
-  - ATEM Mini 시리즈의 3.5mm Mic 1/2 단자는 기본적으로 Mic 레벨 또는 민감한 언밸런스 라인 레벨인 경우가 많습니다. ATEM Software Control의 **Audio 탭(기어 아이콘)**에서 해당 입력을 반드시 **Line Level**로 설정하세요.
-  - 참고로 OBS에서 캠코더 HDMI/캡처보드 오디오와 믹서 오디오 인터페이스가 동시에 켜져 있으면, 소리가 두 번 겹쳐 동굴처럼 울리므로 **사용하지 않는 캡처보드·웹캠 마이크·데스크톱 오디오는 반드시 음소거(Mute)** 해야 합니다!
+  - ATEM Mini 시리즈의 3.5mm Mic 1/2 단자는 기본적으로 Mic 레벨 또는 민감한 언밸런스 라인 레벨인 경우가 많습니다. ATEM Software Control의 <strong>Audio 탭(기어 아이콘)</strong>에서 해당 입력을 반드시 **Line Level**로 설정하세요.
+  - 참고로 OBS에서 캠코더 HDMI/캡처보드 오디오와 믹서 오디오 인터페이스가 동시에 켜져 있으면, 소리가 두 번 겹쳐 동굴처럼 울리므로 <strong>사용하지 않는 캡처보드·웹캠 마이크·데스크톱 오디오는 반드시 음소거(Mute)</strong> 해야 합니다!
 
 ---
 
@@ -97,19 +97,19 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 > *“목사님이 입을 다물었는데도 ‘아멘’ 소리가 0.1초 먼저 들렸다가 입 모양이 뒤따라와요!”*
 
 이유는 물리적 처리 속도의 차이 때문입니다.
-- **소리 경로:** 마이크 → X32(약 `0.8ms`) → 송출 PC/스위처. 소리는 **거의 실시간(1~2ms)**으로 도착합니다.
-- **영상 경로:** 카메라 센서 → SDI/HDMI 전송 → ATEM 비디오 스위처 → USB 캡처보드 → OBS 인코딩. 영상은 수십~수백만 화소 이미지를 계산하느라 보통 **`60ms ~ 150ms` (약 2~5프레임)** 늦게 도착합니다.
+- **소리 경로:** 마이크 → X32(약 `0.8ms`) → 송출 PC/스위처. 소리는 <strong>거의 실시간(1~2ms)</strong>으로 도착합니다.
+- **영상 경로:** 카메라 센서 → SDI/HDMI 전송 → ATEM 비디오 스위처 → USB 캡처보드 → OBS 인코딩. 영상은 수십~수백만 화소 이미지를 계산하느라 보통 <strong><code>60ms ~ 150ms</code> (약 2~5프레임)</strong> 늦게 도착합니다.
 
 결국 **소리가 영상보다 0.1초 먼저 도착**하므로, **방송으로 가는 오디오에만 의도적으로 `ms`(밀리초) 딜레이를 걸어 영상이 도착할 때까지 기다려 주어야** 입 모양과 소리가 딱 맞아떨어집니다!
 
 ### 간단한 립싱크 테스트 및 계산법
-1. 방송실이나 무대에서 카메라가 보이도록 서서 **크고 또렷하게 손뼉을 3번(“짝! 짝! 짝!”)** 치며 녹화하거나 송출 모니터를 봅니다. (예배 중이라면 목사님의 `ㅂ, ㅍ, ㅁ` 같은 파열음 입술 움직임을 관찰합니다.)
+1. 방송실이나 무대에서 카메라가 보이도록 서서 <strong>크고 또렷하게 손뼉을 3번(“짝! 짝! 짝!”)</strong> 치며 녹화하거나 송출 모니터를 봅니다. (예배 중이라면 목사님의 `ㅂ, ㅍ, ㅁ` 같은 파열음 입술 움직임을 관찰합니다.)
 2. 영상 프레임 기준 지연 시간 계산:
    - `30fps` 방송에서 소리가 **3프레임** 먼저 들린다면 → `3 × 33.3ms ≈ 100ms` 딜레이 필요!
    - `60fps` 방송에서 소리가 **5프레임** 먼저 들린다면 → `5 × 16.7ms ≈ 85ms` 딜레이 필요!
 3. **어디에 딜레이를 걸어야 할까요?**
    - **방법 A (X32 출력 딜레이):** `Routing → Out 1-16`(또는 `Aux Out`)에서 **오직 유튜브 방송으로 나가는 출력 포트에만** `Delay`를 켜고 `80~120ms`를 줍니다. *(주의: 본당 스피커 출력에 걸면 예배당 현장이 울립니다!)*
-   - **방법 B (OBS Sync Offset):** OBS 오디오 믹서 → 톱니바퀴 → `오디오 고급 속성` → 방송 입력 채널의 **`동기화 오프셋(ms)`**에 `+80 ~ +120`을 입력합니다.
+   - **방법 B (OBS Sync Offset):** OBS 오디오 믹서 → 톱니바퀴 → `오디오 고급 속성` → 방송 입력 채널의 <strong><code>동기화 오프셋(ms)</code></strong>에 `+80 ~ +120`을 입력합니다.
    - *(Tip: OBS에 직접 걸면 X32에서 본당 녹음이나 다른 출력에 영향 없이 방송 영상에만 깔끔하게 맞출 수 있어 편리하고, ATEM 스위처로 직접 유튜브를 송출하는 교회라면 X32 출력 포트 딜레이가 필수입니다!)*
 
 <PrincipleCard title="단 한 가지 주의: ‘모니터 헤드폰’과 ‘유튜브 출력’ 딜레이 분리" tag="PRO TIP">

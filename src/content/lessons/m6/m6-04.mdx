@@ -33,43 +33,43 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 이를 막는 전 세계 프로 음향 현장의 표준 정리법이 바로 **오버-언더(Over-Under, 8자) 감기**입니다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-  <svg viewBox="0 0 700 245" className="w-full h-auto" role="img" aria-label="오버-언더 8자 케이블 감기 4단계 도해">
+  <svg viewBox="0 0 700 245" class="w-full h-auto" role="img" aria-label="오버-언더 8자 케이블 감기 4단계 도해">
     {/* 1단계 */}
-    <rect x="16" y="18" width="154" height="206" rx="10" fill="var(--surface-subtle)" stroke="var(--border)" strokeWidth="1.3" />
-    <text x="93" y="42" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--accent)">1. 첫 번째 (Over)</text>
-    <circle cx="93" cy="108" r="36" fill="none" stroke="var(--accent)" strokeWidth="3.5" />
+    <rect x="16" y="18" width="154" height="206" rx="10" fill="var(--surface-subtle)" stroke="var(--border)" stroke-width="1.3" />
+    <text x="93" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">1. 첫 번째 (Over)</text>
+    <circle cx="93" cy="108" r="36" fill="none" stroke="var(--accent)" stroke-width="3.5" />
     <path d="M 118 82 L 128 92 L 114 96" fill="var(--accent)" />
-    <text x="93" y="168" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--ink)">손목 자연스럽게 앞으로</text>
-    <text x="93" y="186" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">바깥쪽(정방향)으로 1바퀴</text>
-    <text x="93" y="204" textAnchor="middle" fontSize="10" fill="var(--accent)">+1 회전 누적</text>
+    <text x="93" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">손목 자연스럽게 앞으로</text>
+    <text x="93" y="186" text-anchor="middle" font-size="10" fill="var(--ink-muted)">바깥쪽(정방향)으로 1바퀴</text>
+    <text x="93" y="204" text-anchor="middle" font-size="10" fill="var(--accent)">+1 회전 누적</text>
 
     {/* 2단계 */}
-    <rect x="187" y="18" width="154" height="206" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" strokeWidth="1.3" />
-    <text x="264" y="42" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--amber)">2. 두 번째 (Under)</text>
-    <circle cx="264" cy="108" r="36" fill="none" stroke="var(--amber)" strokeWidth="3.5" strokeDasharray="6 3" />
+    <rect x="187" y="18" width="154" height="206" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.3" />
+    <text x="264" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">2. 두 번째 (Under)</text>
+    <circle cx="264" cy="108" r="36" fill="none" stroke="var(--amber)" stroke-width="3.5" stroke-dasharray="6 3" />
     <path d="M 239 82 L 229 92 L 243 96" fill="var(--amber)" />
-    <text x="264" y="168" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--ink)">엄지가 몸쪽(안쪽) 향하게</text>
-    <text x="264" y="186" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">손목을 반대로 비틀어 고리 안으로</text>
-    <text x="264" y="204" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--amber)">-1 회전 상쇄 = 꼬임 0!</text>
+    <text x="264" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">엄지가 몸쪽(안쪽) 향하게</text>
+    <text x="264" y="186" text-anchor="middle" font-size="10" fill="var(--ink-muted)">손목을 반대로 비틀어 고리 안으로</text>
+    <text x="264" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="var(--amber)">-1 회전 상쇄 = 꼬임 0!</text>
 
     {/* 3단계 */}
-    <rect x="358" y="18" width="154" height="206" rx="10" fill="var(--surface-subtle)" stroke="var(--border)" strokeWidth="1.3" />
-    <text x="435" y="42" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--ink)">3. Over → Under 반복</text>
-    <ellipse cx="435" cy="96" rx="34" ry="20" fill="none" stroke="var(--accent)" strokeWidth="2.8" />
-    <ellipse cx="435" cy="120" rx="34" ry="20" fill="none" stroke="var(--amber)" strokeWidth="2.8" />
-    <text x="435" y="168" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--ink)">교대로 번갈아 감기</text>
-    <text x="435" y="186" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">벨크로(찍찍이) 타이로 고정</text>
-    <text x="435" y="204" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">(전선 매듭 묶기 절대 금지)</text>
+    <rect x="358" y="18" width="154" height="206" rx="10" fill="var(--surface-subtle)" stroke="var(--border)" stroke-width="1.3" />
+    <text x="435" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">3. Over → Under 반복</text>
+    <ellipse cx="435" cy="96" rx="34" ry="20" fill="none" stroke="var(--accent)" stroke-width="2.8" />
+    <ellipse cx="435" cy="120" rx="34" ry="20" fill="none" stroke="var(--amber)" stroke-width="2.8" />
+    <text x="435" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">교대로 번갈아 감기</text>
+    <text x="435" y="186" text-anchor="middle" font-size="10" fill="var(--ink-muted)">벨크로(찍찍이) 타이로 고정</text>
+    <text x="435" y="204" text-anchor="middle" font-size="10" fill="var(--ink-muted)">(전선 매듭 묶기 절대 금지)</text>
 
     {/* 4단계 */}
-    <rect x="529" y="18" width="154" height="206" rx="10" fill="var(--surface)" stroke="var(--accent)" strokeWidth="1.5" />
-    <text x="606" y="42" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--accent)">4. 풀 때의 마법!</text>
-    <line x1="552" y1="108" x2="660" y2="108" stroke="var(--accent)" strokeWidth="3.5" strokeLinecap="round" />
+    <rect x="529" y="18" width="154" height="206" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+    <text x="606" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">4. 풀 때의 마법!</text>
+    <line x1="552" y1="108" x2="660" y2="108" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" />
     <circle cx="552" cy="108" r="5" fill="var(--amber)" />
     <circle cx="660" cy="108" r="5" fill="var(--amber)" />
-    <text x="606" y="168" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--ink)">한쪽 끝만 잡고 바닥에 던지면</text>
-    <text x="606" y="186" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">매듭·꼬임 없이 일자로 쭉 펴짐</text>
-    <text x="606" y="204" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--accent)">심선 수명 3배 연장</text>
+    <text x="606" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">한쪽 끝만 잡고 바닥에 던지면</text>
+    <text x="606" y="186" text-anchor="middle" font-size="10" fill="var(--ink-muted)">매듭·꼬임 없이 일자로 쭉 펴짐</text>
+    <text x="606" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">심선 수명 3배 연장</text>
   </svg>
   <figcaption>그림 6-4. 정방향(Over)과 역방향(Under)을 번갈아 감으면 내부 비틀림이 `+1`과 `-1`로 매번 상쇄되어 케이블이 꼬이지 않습니다.</figcaption>
 </figure>
@@ -86,10 +86,10 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 | 구분 | 일회용 알카라인 (듀라셀 등) | 니켈수소 충전지 (에네루프 권장) | 주의해야 할 배터리 |
 | :--- | :--- | :--- | :--- |
 | **전압 특성** | 새것 `1.5V` → 쓰면서 서서히 `1.1V`까지 하락 | 완충 `1.35V` → **대부분 시간 `1.2V` 평탄 유지** → 끝에서 급감 | 망간 건전지, 초저가 이름 없는 충전지 |
-| **교체 기준** | 1회 사용 후 잔량 막대가 **절반(2칸) 이하**면 예배 전 교체 | 완충 상태에서 **주일 1~2부 예배(약 3~4시간)** 거뜬히 사용 후 즉시 충전 | 절대 본 예배에 재사용 금지 |
+| **교체 기준** | 1회 사용 후 잔량 막대가 **절반(2칸) 이하**면 예배 전 교체 | 완충 상태에서 <strong>주일 1~2부 예배(약 3~4시간)</strong> 거뜬히 사용 후 즉시 충전 | 절대 본 예배에 재사용 금지 |
 | **수명·관리** | 장기 보관 시 누액 위험 (장기 미사용 마이크에서는 꼭 분리) | **약 1~2년 주기(또는 충전 횟수 초과)로 전체 새것 교체** (라벨에 구입 날짜 적기) | 구형·신형 배터리 섞어 끼우기 금지! |
 
-> **꿀팁 — 충전지 날짜 라벨링:** 에네루프 충전지를 쓰다 보면 2년 이상 지난 노후 배터리가 섞여 “완충했는데도 30분 만에 꺼지는” 사고가 납니다. 충전지 옆면에 유성펜이나 라벨기로 **`2026-01`**처럼 구입 연월을 적어 두고, **짝수 개씩 쌍(Pair)으로 묶어** 관리하면 돌발 방전을 완벽히 막을 수 있습니다.
+> **꿀팁 — 충전지 날짜 라벨링:** 에네루프 충전지를 쓰다 보면 2년 이상 지난 노후 배터리가 섞여 “완충했는데도 30분 만에 꺼지는” 사고가 납니다. 충전지 옆면에 유성펜이나 라벨기로 <strong><code>2026-01</code></strong>처럼 구입 연월을 적어 두고, **짝수 개씩 쌍(Pair)으로 묶어** 관리하면 돌발 방전을 완벽히 막을 수 있습니다.
 
 ---
 
@@ -98,14 +98,14 @@ import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 디지털 믹서 내부에는 정밀한 모터 페이더 슬롯과 수많은 전자 기판이 들어 있습니다. 교회 방송실은 1주일 중 5~6일 동안 조용히 먼지가 내려앉는 환경이므로 작은 관리 루틴이 수십만~수백만 원의 수리비를 아껴 줍니다.
 
 ### 1) 먼지 덮개는 선택이 아니라 ‘필수 생명줄’
-예배가 끝나고 콘솔 전원을 끈 뒤 **전용 먼지 덮개(Dust Cover)**나 얇은 패브릭 커버를 꼭 덮어 두세요. 페이더 홈으로 들어간 미세먼지는 모터 페이더가 뻑뻑하게 걸리거나 접촉 불량(‘지직’ 노이즈)을 일으키는 가장 큰 원인입니다. *(단, 콘솔 전원이 켜진 상태에서 덮개를 덮으면 열기가 빠지지 않으니 반드시 완전히 끈 뒤 덮으세요!)*
+예배가 끝나고 콘솔 전원을 끈 뒤 <strong>전용 먼지 덮개(Dust Cover)</strong>나 얇은 패브릭 커버를 꼭 덮어 두세요. 페이더 홈으로 들어간 미세먼지는 모터 페이더가 뻑뻑하게 걸리거나 접촉 불량(‘지직’ 노이즈)을 일으키는 가장 큰 원인입니다. *(단, 콘솔 전원이 켜진 상태에서 덮개를 덮으면 열기가 빠지지 않으니 반드시 완전히 끈 뒤 덮으세요!)*
 
 ### 2) 정기 점검 루틴표 (주간 · 월간 · 분기별)
 | 주기 | 점검 항목 | 구체적 실행 내용 |
 | :--- | :--- | :--- |
-| **매주 (주일 후)** | 전원 역순 · 배터리 · 케이블 | 앰프 먼저 OFF → X32 Shutdown → 무선 배터리 분리·충전 → 케이블 8자 감기 → 덮개 덮기 |
-| **매월 (월 1회)** | **USB Scene 백업** & 청소 | X32 `Scenes → Show Export`로 USB 메모리에 전체 백업 보관, 콘솔·마이크 그릴 알코올 스왑 소독 |
-| **분기 (3개월)** | **단자 접점 & 페이더 캘리브레이션** | 무대 스테이지박스·XLR 잠금장치 헐거움 확인, X32 모터 페이더 동작 점검 및 캘리브레이션, 펌웨어·유튜브 싱크 재확인 |
+| <strong>매주 (주일 후)</strong> | 전원 역순 · 배터리 · 케이블 | 앰프 먼저 OFF → X32 Shutdown → 무선 배터리 분리·충전 → 케이블 8자 감기 → 덮개 덮기 |
+| <strong>매월 (월 1회)</strong> | **USB Scene 백업** & 청소 | X32 `Scenes → Show Export`로 USB 메모리에 전체 백업 보관, 콘솔·마이크 그릴 알코올 스왑 소독 |
+| <strong>분기 (3개월)</strong> | **단자 접점 & 페이더 캘리브레이션** | 무대 스테이지박스·XLR 잠금장치 헐거움 확인, X32 모터 페이더 동작 점검 및 캘리브레이션, 펌웨어·유튜브 싱크 재확인 |
 
 <PrincipleCard title="절대 하지 말아야 할 청소: 페이더 안에 ‘WD-40’ 뿌리지 마세요!" tag="MAINTENANCE">
   <p>모터 페이더가 뻑뻑하다고 일반 윤활제(WD-40 등)를 페이더 홈에 뿌리면 내부 전도성 카본 트랙이 녹아 <strong>페이더 보드를 통째로 교체해야 하는 치명적 고장</strong>이 납니다.</p>

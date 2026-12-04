@@ -2,71 +2,293 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WaveSimulator from '../components/simulators/WaveSimulator';
 import DbDistanceSimulator from '../components/simulators/DbDistanceSimulator';
-import { SIMULATORS } from '../components/simulators/registry';
+import PolarPatternSimulator from '../components/simulators/PolarPatternSimulator';
+import SignalFlowSimulator from '../components/simulators/SignalFlowSimulator';
+import GainStagingSimulator from '../components/simulators/GainStagingSimulator';
+import EqLabSimulator from '../components/simulators/EqLabSimulator';
+import CompressorLabSimulator from '../components/simulators/CompressorLabSimulator';
+import GateLabSimulator from '../components/simulators/GateLabSimulator';
+import ReverbLabSimulator from '../components/simulators/ReverbLabSimulator';
+import MixBalanceSimulator from '../components/simulators/MixBalanceSimulator';
+import X32ConsoleSimulator from '../components/simulators/X32ConsoleSimulator';
+import FeedbackTrainerSimulator from '../components/simulators/FeedbackTrainerSimulator';
+import { SIMULATORS, SIMULATOR_CATEGORIES } from '../components/simulators/registry';
 
-const plannedSims = SIMULATORS.filter((s) => !s.ready);
+const simMetaMap = new Map(SIMULATORS.map((s) => [s.id, s]));
+const getMeta = (id: string) => simMetaMap.get(id)!;
 ---
 
 <BaseLayout
-  title="인터랙티브 랩"
-  description="Web Audio API와 실시간 시각화로 음파·주파수·배음과 데시벨·거리 감쇠를 직접 체험하는 모두의 음향교실 인터랙티브 랩"
+  title="인터랙티브 랩 (12종)"
+  description="Web Audio API와 실시간 시각화로 음파·dB·지향성·신호흐름·게인·EQ·컴프레서·게이트·리버브·믹스밸런스·X32 가상 콘솔·하울링 청음까지 12종 전체를 직접 체험하는 모두의 음향교실 인터랙티브 랩"
   pageSlug="/lab"
   moduleTitle="인터랙티브 랩"
 >
-  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-    <div class="mb-8">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="mb-7">
       <span class="font-mono-num text-xs font-bold tracking-wider text-[var(--accent)] uppercase">
-        INTERACTIVE SOUND LAB · 2 LIVE / 10 ROADMAP
+        INTERACTIVE SOUND LAB · {SIMULATORS.length} LIVE SIMULATORS
       </span>
-      <h1 class="m-0 mt-1 text-3xl font-extrabold tracking-tight text-[var(--ink)]">인터랙티브 음향 랩</h1>
-      <p class="m-0 mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
+      <h1 class="m-0 mt-1 text-3xl font-extrabold tracking-tight text-[var(--ink)]">
+        인터랙티브 음향 랩 (12종 전체 공개)
+      </h1>
+      <p class="m-0 mt-2 max-w-3xl text-sm leading-relaxed text-[var(--ink-muted)]">
         눈으로만 읽던 음향 원리를 직접 소리 내고 움직여 보며 익히는 실험실입니다.
-        모든 오디오 출력에는 <strong>청력 보호 리미터</strong>가 적용되어 있으며, AI 음향 팀장이 추천한 세팅을 버튼 하나로 바로 적용할 수 있습니다.
+        모든 오디오 출력에는 <strong>청력 보호 리미터</strong>가 적용되어 있으며,
+        AI 음향 팀장이 추천한 <strong>음파·dB·EQ·컴프레서 세팅</strong>을 버튼 하나로 바로 적용할 수 있습니다.
       </p>
     </div>
 
-    <!-- 1단계 공개 시뮬레이터 2종 -->
-    <section class="space-y-8">
-      <WaveSimulator client:load />
-      <DbDistanceSimulator client:load />
-    </section>
-
-    <!-- 2~4단계 예정 시뮬레이터 8종 로드맵 -->
-    <section class="mt-14">
-      <div class="mb-5">
-        <span class="font-mono-num text-xs font-bold tracking-wider text-[var(--amber)] uppercase">
-          UPCOMING LABS · PHASE 2 ~ 3
-        </span>
-        <h2 class="m-0 mt-1 text-2xl font-extrabold text-[var(--ink)]">2~3단계 예정 시뮬레이터 8종</h2>
-        <p class="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-          추후 단계에서 EQ·컴프레서·신호 흐름·베링거 X32 가상 콘솔까지 순차적으로 확장됩니다.
-        </p>
+    <!-- 상단 카테고리 필터 + 빠른 점프 네비게이션 -->
+    <div class="sticky top-16 z-20 mb-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-4 shadow-xs backdrop-blur-md">
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="시뮬레이터 카테고리 필터">
+        <button
+          type="button"
+          data-filter-btn="전체"
+          aria-pressed="true"
+          class="lab-filter-btn rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-bold text-white transition"
+        >
+          전체 ({SIMULATORS.length})
+        </button>
+        {SIMULATOR_CATEGORIES.map((cat) => {
+          const count = SIMULATORS.filter((s) => s.category === cat).length;
+          return (
+            <button
+              type="button"
+              data-filter-btn={cat}
+              aria-pressed="false"
+              class="lab-filter-btn rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              {cat} ({count})
+            </button>
+          );
+        })}
       </div>
 
-      <div class="grid gap-4 md:grid-cols-2">
-        {plannedSims.map((sim, idx) => (
-          <div class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)]/80 p-5">
-            <div class="mb-2 flex items-center justify-between gap-2">
-              <span class="font-mono-num text-xs font-bold text-[var(--ink-muted)]">
-                SIM {String(idx + 3).padStart(2, '0')}
-              </span>
-              <span class="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
-                {sim.phase}
-              </span>
-            </div>
-            <h3 class="m-0 text-base font-bold text-[var(--ink)]">{sim.title}</h3>
-            <p class="font-mono-num m-0 mt-0.5 text-[11px] text-[var(--ink-muted)]">{sim.subtitle}</p>
-            <p class="mt-2 mb-3 text-xs leading-relaxed text-[var(--ink-muted)]">{sim.description}</p>
-            <div class="flex flex-wrap gap-1.5">
-              {sim.tags.map((tag) => (
-                <span class="rounded-md bg-[var(--bg)] border border-[var(--border)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--ink-muted)]">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
+      <!-- 빠른 점프 칩 -->
+      <div class="mt-3 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3">
+        {SIMULATORS.map((sim, idx) => (
+          <a
+            href={`#sim-${sim.id}`}
+            data-jump-category={sim.category}
+            class="lab-jump-chip inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-muted)] transition hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/50 hover:text-[var(--accent)]"
+          >
+            <span class="font-mono-num text-[10px] font-bold text-[var(--accent)]">
+              {String(idx + 1).padStart(2, '0')}
+            </span>
+            <span>{sim.title.split(' ')[0]}</span>
+          </a>
         ))}
       </div>
-    </section>
+    </div>
+
+    <!-- 12종 시뮬레이터 전체 탑재 (client:visible로 초기 로딩 최적화) -->
+    <div class="space-y-10">
+      {/* 1. WaveSimulator */}
+      <section id="sim-wave" data-sim-category={getMeta('wave').category} class="sim-section scroll-mt-40">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="font-mono-num text-xs font-bold text-[var(--accent)]">
+            01 · {getMeta('wave').category} · AI 자동 연동
+          </span>
+          <a href={`/lessons/${getMeta('wave').relatedLessonSlug}`} class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)]">
+            관련 강의 {getMeta('wave').relatedLessonSlug.toUpperCase()} 보기 →
+          </a>
+        </div>
+        <WaveSimulator client:visible />
+      </section>
+
+      {/* 2. DbDistanceSimulator */}
+      <section id="sim-db-distance" data-sim-category={getMeta('db-distance').category} class="sim-section scroll-mt-40">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="font-mono-num text-xs font-bold text-[var(--accent)]">
+            02 · {getMeta('db-distance').category} · AI 자동 연동
+          </span>
+          <a href={`/lessons/${getMeta('db-distance').relatedLessonSlug}`} class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)]">
+            관련 강의 {getMeta('db-distance').relatedLessonSlug.toUpperCase()} 보기 →
+          </a>
+        </div>
+        <DbDistanceSimulator client:visible />
+      </section>
+
+      {/* 3. PolarPatternSimulator */}
+      <section id="sim-polar-pattern" data-sim-category={getMeta('polar-pattern').category} class="sim-section scroll-mt-40">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="font-mono-num text-xs font-bold text-[var(--amber)]">
+            03 · {getMeta('polar-pattern').category}
+          </span>
+          <a href={`/lessons/${getMeta('polar-pattern').relatedLessonSlug}`} class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)]">
+            관련 강의 {getMeta('polar-pattern').relatedLessonSlug.toUpperCase()} 보기 →
+          </a>
+        </div>
+        <PolarPatternSimulator client:visible />
+      </section>
+
+      {/* 4. SignalFlowSimulator */}
+      <section id="sim-signal-flow" data-sim-category={getMeta('signal-flow').category} class="sim-section scroll-mt-40">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="font-mono-num text-xs font-bold text-[var(--amber)]">
+            04 · {getMeta('signal-flow').category}
+          </span>
+          <a href={`/lessons/${getMeta('signal-flow').relatedLessonSlug}`} class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)]">
+            관련 강의 {getMeta('signal-flow').relatedLessonSlug.toUpperCase()} 보기 →
+          </a>
+        </div>
+        <SignalFlowSimulator client:visible />
+      </section>
+
+      {/* 5. GainStagingSimulator */}
+      <section id="sim-gain-staging" data-sim-category={getMeta('gain-staging').category} class="sim-section scroll-mt-40">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="font-mono-num text-xs font-bold text-[var(--amber)]">
+            05 · {getMeta('gain-staging').category}
+          </span>
+          <a href={`/lessons/${getMeta('gain-staging').relatedLessonSlug}`} class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)]">
+            관련 강의 {getMeta('gain-staging').relatedLessonSlug.toUpperCase()} 보기 →
+          </a>
+        </div>
+        <GainStagingSimulator client:visible />
+      </section>
+
+      {/* 6. EqLabSimulator */}
+      <section id="sim-eq-lab" data-sim-category={getMeta('eq-lab').category} class="sim-section scroll-mt-40">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="font-mono-num text-xs font-bold text-[var(--accent)]">
+            06 · {getMeta('eq-lab').category} · AI 자동 연동
+          </span>
+          <a href={`/lessons/${getMeta('eq-lab').relatedLessonSlug}`} class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)]">
+            관련 강의 {getMeta('eq-lab').relatedLessonSlug.toUpperCase()} 보기 →
+          </a>
+        </div>
+        <EqLabSimulator client:visible />
+      </section>
+
+      {/* 7. CompressorLabSimulator */}
+      <section id="sim-compressor-lab" data-sim-category={getMeta('compressor-lab').category} class="sim-section scroll-mt-40">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="font-mono-num text-xs font-bold text-[var(--accent)]">
+            07 · {getMeta('compressor-lab').category} · AI 자동 연동
+          </span>
+          <a href={`/lessons/${getMeta('compressor-lab').relatedLessonSlug}`} class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)]">
+            관련 강의 {getMeta('compressor-lab').relatedLessonSlug.toUpperCase()} 보기 →
+          </a>
+        </div>
+        <CompressorLabSimulator client:visible />
+      </section>
+
+      {/* 8. GateLabSimulator */}
+      <section id="sim-gate-lab" data-sim-category={getMeta('gate-lab').category} class="sim-section scroll-mt-40">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="font-mono-num text-xs font-bold text-[var(--accent)]">
+            08 · {getMeta('gate-lab').category}
+          </span>
+          <a href={`/lessons/${getMeta('gate-lab').relatedLessonSlug}`} class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)]">
+            관련 강의 {getMeta('gate-lab').relatedLessonSlug.toUpperCase()} 보기 →
+          </a>
+        </div>
+        <GateLabSimulator client:visible />
+      </section>
+
+      {/* 9. ReverbLabSimulator */}
+      <section id="sim-reverb-lab" data-sim-category={getMeta('reverb-lab').category} class="sim-section scroll-mt-40">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="font-mono-num text-xs font-bold text-[var(--accent)]">
+            09 · {getMeta('reverb-lab').category}
+          </span>
+          <a href={`/lessons/${getMeta('reverb-lab').relatedLessonSlug}`} class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)]">
+            관련 강의 {getMeta('reverb-lab').relatedLessonSlug.toUpperCase()} 보기 →
+          </a>
+        </div>
+        <ReverbLabSimulator client:visible />
+      </section>
+
+      {/* 10. MixBalanceSimulator */}
+      <section id="sim-mix-balance" data-sim-category={getMeta('mix-balance').category} class="sim-section scroll-mt-40">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="font-mono-num text-xs font-bold text-[var(--accent)]">
+            10 · {getMeta('mix-balance').category}
+          </span>
+          <a href={`/lessons/${getMeta('mix-balance').relatedLessonSlug}`} class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)]">
+            관련 강의 {getMeta('mix-balance').relatedLessonSlug.toUpperCase()} 보기 →
+          </a>
+        </div>
+        <MixBalanceSimulator client:visible />
+      </section>
+
+      {/* 11. X32ConsoleSimulator */}
+      <section id="sim-x32-console" data-sim-category={getMeta('x32-console').category} class="sim-section scroll-mt-40">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="font-mono-num text-xs font-bold text-[var(--amber)]">
+            11 · {getMeta('x32-console').category}
+          </span>
+          <a href={`/lessons/${getMeta('x32-console').relatedLessonSlug}`} class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)]">
+            관련 강의 {getMeta('x32-console').relatedLessonSlug.toUpperCase()} 보기 →
+          </a>
+        </div>
+        <X32ConsoleSimulator client:visible />
+      </section>
+
+      {/* 12. FeedbackTrainerSimulator */}
+      <section id="sim-feedback-trainer" data-sim-category={getMeta('feedback-trainer').category} class="sim-section scroll-mt-40">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="font-mono-num text-xs font-bold text-[var(--danger)]">
+            12 · {getMeta('feedback-trainer').category}
+          </span>
+          <a href={`/lessons/${getMeta('feedback-trainer').relatedLessonSlug}`} class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)]">
+            관련 강의 {getMeta('feedback-trainer').relatedLessonSlug.toUpperCase()} 보기 →
+          </a>
+        </div>
+        <FeedbackTrainerSimulator client:visible />
+      </section>
+    </div>
   </div>
+
+  <script>
+    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.lab-filter-btn'));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('.sim-section'));
+    const jumpChips = Array.from(document.querySelectorAll<HTMLAnchorElement>('.lab-jump-chip'));
+
+    function applyFilter(category: string) {
+      filterButtons.forEach((btn) => {
+        const active = btn.dataset.filterBtn === category;
+        btn.setAttribute('aria-pressed', String(active));
+        if (active) {
+          btn.classList.add('bg-[var(--accent)]', 'text-white', 'font-bold');
+          btn.classList.remove('border', 'border-[var(--border)]', 'bg-[var(--bg)]', 'text-[var(--ink)]');
+        } else {
+          btn.classList.remove('bg-[var(--accent)]', 'text-white', 'font-bold');
+          btn.classList.add('border', 'border-[var(--border)]', 'bg-[var(--bg)]', 'text-[var(--ink)]');
+        }
+      });
+
+      sections.forEach((sec) => {
+        const show = category === '전체' || sec.dataset.simCategory === category;
+        sec.classList.toggle('hidden', !show);
+      });
+
+      jumpChips.forEach((chip) => {
+        const show = category === '전체' || chip.dataset.jumpCategory === category;
+        chip.classList.toggle('hidden', !show);
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.filterBtn || '전체');
+      });
+    });
+
+    function scrollToHashTarget() {
+      const hash = window.location.hash;
+      if (!hash || !hash.startsWith('#sim-')) return;
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      applyFilter('전체');
+      window.setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    scrollToHashTarget();
+    window.addEventListener('hashchange', scrollToHashTarget);
+  </script>
 </BaseLayout>
