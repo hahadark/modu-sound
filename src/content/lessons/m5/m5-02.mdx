@@ -1,0 +1,145 @@
+---
+id: 'm5-02'
+moduleId: 'm5'
+order: 25
+title: '찬양팀 사운드체크 15분 프로토콜'
+subtitle: '짧은 주일 아침, 빠르고 평안하게 밸런스 잡기'
+duration: '26분'
+summary: '드럼→베이스→건반→기타→보컬 순서로 라인체크·게인·모니터·전체 합주 밸런스를 15분 안에 정리하는 표준 진행 순서와 멘트 가이드를 제공합니다.'
+behringerFocus: 'X32 Talkback 마이크 설정과 Sends on Fader 빠른 모니터 응대'
+simulatorIds: ['mix-balance']
+learningGoals:
+  - '15분을 네 단계로 나누어 사운드체크를 이끌 수 있다.'
+  - '보컬 중심의 믹스 밸런스와 절제된 패닝을 판단할 수 있다.'
+  - 'Talkback으로 찬양팀이 편안하게 느끼는 말로 소통할 수 있다.'
+---
+
+import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
+import PracticeBox from '../../../components/edu/PracticeBox.astro';
+import BehringerTip from '../../../components/edu/BehringerTip.astro';
+import Term from '../../../components/edu/Term.tsx';
+import QuizBlock from '../../../components/edu/QuizBlock.tsx';
+import MixBalanceSimulator from '../../../components/simulators/MixBalanceSimulator.tsx';
+
+## 1. 순서가 있으면 마음이 평안합니다
+
+주일 아침은 늘 짧습니다. 순서 없이 “들리는 문제”부터 쫓아가면 15분이 지나도 게인조차 정해지지 않습니다. <Term client:visible id="soundcheck">사운드체크</Term>는 **앞 단계가 끝나야 다음 단계가 의미 있는** 작업입니다.
+
+시작 전 준비(15분에 포함하지 않음): 전원 순서 확인, 지난주 Scene 불러오기, 무선 배터리 교체, 채널 라벨 확인.
+
+## 2. 15분 타임라인
+
+<figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+  <svg viewBox="0 0 700 170" class="w-full h-auto" role="img" aria-label="0분에서 3분 라인체크, 3분에서 8분 게인과 악기, 8분에서 12분 모니터, 12분에서 15분 합주 밸런스">
+    <rect x="20" y="50" width="132" height="70" rx="8" fill="var(--surface-subtle)" stroke="var(--border)" />
+    <rect x="152" y="50" width="220" height="70" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" />
+    <rect x="372" y="50" width="176" height="70" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" />
+    <rect x="548" y="50" width="132" height="70" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" />
+    <text x="86" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">라인체크</text>
+    <text x="86" y="102" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">소리가 들어오나</text>
+    <text x="262" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">게인 · 악기 톤</text>
+    <text x="262" y="102" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">드럼→베이스→건반→기타→보컬</text>
+    <text x="460" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">모니터</text>
+    <text x="460" y="102" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">Sends on Fader</text>
+    <text x="614" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">합주 밸런스</text>
+    <text x="614" y="102" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">한 곡의 가장 큰 부분</text>
+    {[
+      { x: 20, t: '0분' },
+      { x: 152, t: '3분' },
+      { x: 372, t: '8분' },
+      { x: 548, t: '12분' },
+      { x: 680, t: '15분' },
+    ].map((m) => (
+      <g>
+        <line x1={m.x} y1="36" x2={m.x} y2="134" stroke="var(--ink-muted)" stroke-dasharray="3 3" />
+        <text x={m.x} y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">{m.t}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>그림 5-2. 15분 프로토콜. 앞 단계가 밀리면 모니터 요청을 줄여서라도 마지막 합주 3분은 지킵니다.</figcaption>
+</figure>
+
+### 0~3분 · 라인체크
+한 사람씩 짧게 소리를 내고 **올바른 채널의 미터가 움직이는지만** 봅니다. EQ는 아직 만지지 않습니다. 안 들어오면 케이블 → DI → 패치 → 48V/배터리 순으로 확인합니다.
+
+### 3~8분 · 게인과 악기
+드럼 → 베이스 → 건반 → 기타 → 보컬 순서로, 각자 **예배에서 가장 크게 연주하는 세기**로 들려 달라고 합니다. <Term client:visible id="gain-staging">게인</Term>을 -18dBFS 평균에 맞추고 <Term client:visible id="hpf">HPF</Term>를 켭니다. 게인은 모니터를 만들기 **전에** 확정해야 합니다. 나중에 바꾸면 모니터 음량이 함께 변합니다.
+
+### 8~12분 · 모니터
+Main을 낮추거나 유지한 채 각 버스를 선택하고 <Term client:visible id="sends-on-fader">Sends on Fader</Term>로 맞춥니다. 본인 소리 → 기준 악기(건반) → 필요한 것 순서로, **꼭 필요한 것만** 보냅니다.
+
+### 12~15분 · 합주 밸런스
+한 곡의 후렴을 함께 부르며 <Term client:visible id="unity-gain">페이더</Term>로 전체를 맞춥니다. 예배당 중앙·뒤·옆에서 들어 보면 가장 좋습니다. 끝나면 **Scene 저장**.
+
+---
+
+## 3. 보컬 중심 밸런스
+
+<PrincipleCard title="회중이 따라 부를 수 있는가" tag="BALANCE">
+  <p>예배 믹스의 중심은 <strong>인도자 목소리</strong>입니다. 서브 보컬과 건반은 그 아래를 받치고, 베이스·드럼은 중앙에서 박자를 줍니다. 무언가 안 들린다면 올리기 전에 <strong>겹치는 것을 먼저 내려</strong> 보세요(<Term client:visible id="masking">마스킹</Term>).</p>
+</PrincipleCard>
+
+예배당에서는 <Term client:visible id="panning">패닝</Term>을 좁게 씁니다. 아래 스튜디오에서 `엉망인 초기 밸런스`를 불러와 진단이 0건이 될 때까지 직접 고쳐 보세요. 그다음 표준 믹스, 말씀·기도 반주 프리셋과 비교합니다.
+
+<MixBalanceSimulator client:load />
+
+---
+
+## 4. Talkback 소통 멘트 가이드
+
+<Term client:visible id="talkback">Talkback</Term>은 방송실의 얼굴입니다. 짧고, 구체적이고, 따뜻하게 말합니다.
+
+| 상황 | 피할 말 | 권하는 말 |
+| --- | --- | --- |
+| 시작 | “빨리 소리 내세요.” | “좋은 아침입니다. 드럼부터 한 분씩 부탁드립니다.” |
+| 게인 | “너무 커요!” | “예배 때 제일 세게 치시는 만큼 한 번만 부탁드려요.” |
+| 다음 순서 | “됐어요.” | “베이스 감사합니다. 이제 건반 부탁드립니다.” |
+| 모니터 | “뭐가 문제예요?” | “어떤 소리가 더 필요하세요? 본인 소리부터 확인할게요.” |
+| 조율 불가 | “그건 안 돼요.” | “지금 올리면 울릴 수 있어서, 대신 건반을 조금 줄여 볼게요.” |
+| 마무리 | (말없이 끝) | “준비 다 됐습니다. 은혜로운 예배 되세요.” |
+
+<BehringerTip title="Talkback 설정과 확인" console="X32 / M32">
+  <ul>
+    <li>Setup/Monitor의 Talkback 화면에서 <strong>목적지를 모니터 버스로만</strong> 지정합니다. Main LR에는 보내지 않습니다.</li>
+    <li>내장 마이크 또는 외부 입력의 레벨을 미리 맞춥니다.</li>
+    <li>버튼이 고정(Latch) 방식인지 누르는 동안만 켜지는 방식인지 확인하고, <strong>예배 시작 전 꺼짐</strong>을 점검합니다.</li>
+  </ul>
+</BehringerTip>
+
+<PracticeBox mode="solo" title="혼자 해 보기: 진단 0건 만들기">
+  <ol>
+    <li>스튜디오의 초기 밸런스를 패닝 → 보컬 → 악기 순으로 고치고, 어떤 변화가 어떤 진단을 없앴는지 적어 봅니다.</li>
+    <li>표의 권하는 말을 소리 내어 읽어 봅니다.</li>
+  </ol>
+</PracticeBox>
+
+<PracticeBox mode="leader" title="팀장과 함께: 타이머 리허설">
+  <ol>
+    <li>다음 연습에서 타이머를 켜고 네 단계를 진행하며 각 단계의 실제 시간을 기록합니다.</li>
+    <li>시간을 가장 많이 쓴 원인(늦은 도착, 케이블, 모니터 요청)을 하나 골라 다음 주에 개선합니다.</li>
+  </ol>
+</PracticeBox>
+
+<QuizBlock
+  client:visible
+  questions={[
+    {
+      question: '15분 프로토콜의 첫 3분에 해야 할 일은?',
+      options: ['리버브 고르기', '각 입력이 올바른 채널로 들어오는지 확인', '전체 합주', 'EQ 세밀 조정'],
+      answerIndex: 1,
+      explanation: '라인체크로 신호부터 확인해야 이후의 게인·모니터 작업이 의미 있습니다.',
+    },
+    {
+      question: '모니터를 만들기 전에 게인을 먼저 확정해야 하는 이유는?',
+      options: ['게인을 바꾸면 모니터로 가는 음량도 함께 변하기 때문', '모니터는 게인과 무관하기 때문', '페이더가 고장 나기 때문', '48V가 꺼지기 때문'],
+      answerIndex: 0,
+      explanation: '게인은 모든 전송의 출발점입니다. Pre-Fader 모니터도 게인 변화의 영향을 받습니다.',
+    },
+    {
+      question: '보컬이 피아노에 묻힐 때 가장 먼저 시도할 방법은?',
+      options: ['Main을 크게 올린다.', '겹치는 피아노의 음량·중저역을 줄인다.', '보컬을 한쪽으로 크게 패닝한다.', '리버브를 늘린다.'],
+      answerIndex: 1,
+      explanation: '겹치는 소리를 덜어 내면 전체 음량을 키우지 않고도 보컬이 살아납니다.',
+    },
+  ]}
+/>

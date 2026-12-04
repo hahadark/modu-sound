@@ -1,0 +1,184 @@
+---
+id: 'm5-05'
+moduleId: 'm5'
+order: 28
+title: '주일 돌발 사고 대응 시뮬레이션'
+subtitle: '갑자기 소리가 안 나올 때, 잡음이 터질 때의 판단 트리'
+duration: '22분'
+summary: '예배 중 가장 흔한 6가지 돌발 상황(무선 마이크 배터리·주파수 혼선·케이블 단선·Mute Group 오작동·PC 영상 무음)의 단계별 점검 절차를 훈련합니다.'
+behringerFocus: 'X32 Mute Groups, Channel Mute, Signal LED 빠른 육안 진단'
+simulatorIds: ['signal-flow']
+learningGoals:
+  - '신호 미터를 기준으로 고장 구간을 빠르게 좁힐 수 있다.'
+  - '여섯 가지 대표 사고의 첫 조치를 말할 수 있다.'
+  - '예배 흐름을 해치지 않는 복구 행동 수칙을 지킬 수 있다.'
+---
+
+import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
+import PracticeBox from '../../../components/edu/PracticeBox.astro';
+import BehringerTip from '../../../components/edu/BehringerTip.astro';
+import Term from '../../../components/edu/Term.tsx';
+import QuizBlock from '../../../components/edu/QuizBlock.tsx';
+
+## 1. 사고는 납니다. 순서가 있으면 짧게 끝납니다
+
+원인을 추측하며 아무 버튼이나 누르면 문제가 두 개가 됩니다. <Term client:visible id="signal-flow">신호 흐름</Term>을 따라 **“신호가 어디까지 왔는가”** 를 먼저 확인하세요.
+
+## 2. 첫 갈림길: 입력 미터
+
+<figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+  <svg viewBox="0 0 700 400" class="w-full h-auto" role="img" aria-label="소리가 안 날 때 입력 미터 유무로 앞쪽 문제와 뒤쪽 문제를 나누고, 잡음은 별도로 처리하는 판단 플로우차트">
+    <defs>
+      <marker id="m505-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--ink-muted)" />
+      </marker>
+    </defs>
+    <rect x="250" y="10" width="200" height="46" rx="10" fill="var(--danger-soft)" stroke="var(--danger)" />
+    <text x="350" y="39" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">문제 발생!</text>
+    <path d="M300 56 L190 88" stroke="var(--ink-muted)" stroke-width="2" fill="none" marker-end="url(#m505-arrow)" />
+    <path d="M400 56 L560 88" stroke="var(--ink-muted)" stroke-width="2" fill="none" marker-end="url(#m505-arrow)" />
+    <text x="150" y="72" font-size="11" fill="var(--ink-muted)">소리가 안 남</text>
+    <text x="500" y="68" font-size="11" fill="var(--ink-muted)">이상한 소리</text>
+
+    <rect x="80" y="90" width="220" height="50" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" />
+    <text x="190" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">채널 입력 미터가 움직이나?</text>
+    <rect x="450" y="90" width="230" height="50" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" />
+    <text x="565" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">어떤 소리인가?</text>
+
+    <path d="M130 140 L100 178" stroke="var(--ink-muted)" stroke-width="2" fill="none" marker-end="url(#m505-arrow)" />
+    <path d="M250 140 L290 178" stroke="var(--ink-muted)" stroke-width="2" fill="none" marker-end="url(#m505-arrow)" />
+    <text x="62" y="162" font-size="11" font-weight="700" fill="var(--danger)">아니오</text>
+    <text x="298" y="160" font-size="11" font-weight="700" fill="var(--accent)">예</text>
+
+    <rect x="10" y="180" width="180" height="190" rx="10" fill="var(--surface-subtle)" stroke="var(--border)" />
+    <text x="100" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">콘솔 앞쪽 문제</text>
+    <text x="100" y="232" text-anchor="middle" font-size="11" fill="var(--ink)">① 무선 전원·배터리</text>
+    <text x="100" y="256" text-anchor="middle" font-size="11" fill="var(--ink)">② 송신기 Mute 스위치</text>
+    <text x="100" y="280" text-anchor="middle" font-size="11" fill="var(--ink)">③ 케이블·DI·패치</text>
+    <text x="100" y="304" text-anchor="middle" font-size="11" fill="var(--ink)">④ 48V·게인</text>
+    <text x="100" y="328" text-anchor="middle" font-size="11" fill="var(--ink)">⑤ 입력 Routing·Scene</text>
+    <text x="100" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">→ 예비 마이크 먼저!</text>
+
+    <rect x="210" y="180" width="180" height="190" rx="10" fill="var(--surface-subtle)" stroke="var(--border)" />
+    <text x="300" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">콘솔 뒤쪽 문제</text>
+    <text x="300" y="232" text-anchor="middle" font-size="11" fill="var(--ink)">① 채널 Mute</text>
+    <text x="300" y="256" text-anchor="middle" font-size="11" fill="var(--ink)">② Mute Group</text>
+    <text x="300" y="280" text-anchor="middle" font-size="11" fill="var(--ink)">③ 페이더·DCA</text>
+    <text x="300" y="304" text-anchor="middle" font-size="11" fill="var(--ink)">④ Main LR 할당</text>
+    <text x="300" y="328" text-anchor="middle" font-size="11" fill="var(--ink)">⑤ 출력·앰프·스피커</text>
+    <text x="300" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">→ Main 미터 확인</text>
+
+    <path d="M565 140 L565 178" stroke="var(--ink-muted)" stroke-width="2" fill="none" marker-end="url(#m505-arrow)" />
+    <rect x="430" y="180" width="260" height="190" rx="10" fill="var(--surface-subtle)" stroke="var(--border)" />
+    <text x="560" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">삐— : 하울링</text>
+    <text x="560" y="234" text-anchor="middle" font-size="11" fill="var(--ink-muted)">원인 채널 3~6dB 내리기</text>
+    <text x="560" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">지직·끊김 : 무선 혼선</text>
+    <text x="560" y="284" text-anchor="middle" font-size="11" fill="var(--ink-muted)">예비 전환 → 채널 변경은 나중에</text>
+    <text x="560" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">퍽·웅— : 팝 / 험</text>
+    <text x="560" y="334" text-anchor="middle" font-size="11" fill="var(--ink-muted)">해당 채널 Mute → 접점·접지 확인</text>
+  </svg>
+  <figcaption>그림 5-5. 입력 미터 하나가 문제를 절반으로 나눠 줍니다.</figcaption>
+</figure>
+
+---
+
+## 3. 6대 현장 사고
+
+### 사고 1. 무선 마이크 방전
+- **징후**: 갑자기 무음, 수신기 RF 표시 꺼짐, 송신기 표시등 꺼짐.
+- **즉시**: 예비 핸드 마이크를 전달하고 그 채널을 엽니다.
+- **예방**: 예배마다 완충 확인, 충전지에 번호를 붙여 순환 사용.
+
+### 사고 2. 무선 주파수 혼선
+- **징후**: 지직거림, 끊김, 낯선 소리.
+- **즉시**: 예비(가능하면 유선)로 전환합니다. 예배 중 스캔·채널 변경은 위험합니다.
+- **예방**: 송신기를 끈 상태에서 수신기 RF가 뜨는지 확인, 안테나 시야 확보, 국내 허용 주파수 대역의 장비 사용.
+
+### 사고 3. 케이블 단선·접촉 불량
+- **징후**: 움직일 때 끊김·툭툭 소리, 입력 미터 불안정.
+- **즉시**: 해당 채널 Mute → 예비 케이블로 교체.
+- **예방**: 케이블에 번호를 붙이고 불량품은 즉시 표시해 분리. 48V 채널은 **반드시 Mute 후** 뽑습니다.
+
+### 사고 4. Mute Group 오작동(눌려 있음)
+- **징후**: 입력 미터는 움직이는데 여러 채널이 동시에 무음.
+- **즉시**: <Term client:visible id="mute-group">Mute Group</Term> 버튼 점등 확인 후 해제. DCA Mute도 함께 확인.
+- **예방**: 그룹 이름표 부착, 설교 마이크는 그룹에서 제외.
+
+### 사고 5. PC 영상 무음
+- **즉시 점검 순서**: PC 음소거·출력 장치 → 재생 프로그램 볼륨 → 케이블·DI/USB 인터페이스 → 콘솔 입력 채널·Mute → 페이더·DCA.
+- **즉시**: 영상은 일시정지하고 순서를 잇습니다. 맨 처음부터 다시 재생할 수 있게 준비합니다.
+- **예방**: 예배 전 **실제 재생할 파일**로 리허설, 절전·알림·자동 업데이트 끄기.
+
+### 사고 6. 갑작스러운 팝·험
+- **팝(퍽!)**: 48V 상태에서 탈착, 전원 순서 오류가 흔한 원인입니다. <Term client:visible id="power-sequence">전원 순서</Term>를 지키세요.
+- **험(웅—)**: <Term client:visible id="ground-loop">그라운드 루프</Term>. 의심 채널을 하나씩 Mute해 찾고, DI의 Ground Lift를 사용합니다. 노트북 어댑터를 뽑아 보는 것도 단서가 됩니다.
+- **금지**: 전원 접지 단자를 제거하거나 테이프로 막지 않습니다. 감전 위험이 있습니다.
+
+---
+
+## 4. 예배 중 티 안 나게 복구하기
+
+<PrincipleCard title="복구 행동 수칙 6가지" tag="PLAYBOOK">
+  <ol>
+    <li><strong>표정과 동작을 차분하게.</strong> 방송실을 돌아보는 성도에게 불안을 전하지 않습니다.</li>
+    <li><strong>대체 먼저, 원인 분석은 나중.</strong> 예비 마이크·예비 케이블로 먼저 잇습니다.</li>
+    <li><strong>한 번에 하나만 바꿉니다.</strong> 그래야 무엇이 해결했는지 압니다.</li>
+    <li><strong>예배 중 Scene 전체 호출·재부팅은 최후 수단</strong>입니다.</li>
+    <li><strong>역할 분담</strong>: 한 사람은 콘솔, 한 사람은 무대. 수신호를 미리 정합니다.</li>
+    <li><strong>끝난 뒤 기록</strong>: 시간·증상·원인·조치를 남깁니다. 탓하지 않고 재발을 막습니다.</li>
+  </ol>
+</PrincipleCard>
+
+<BehringerTip title="X32에서 3초 육안 진단" console="X32 / M32">
+  <ul>
+    <li><strong>채널 레벨 LED / Meters 화면</strong>: 입력 신호가 있는지 즉시 확인.</li>
+    <li><strong>MUTE 버튼과 Mute Group 점등</strong>: 눌린 것이 있는지.</li>
+    <li><strong>DCA 레이어와 페이더 위치</strong>: 내려가 있거나 뮤트된 DCA가 있는지.</li>
+    <li><strong>Main LR 미터</strong>: 움직이는데 안 들리면 앰프·스피커·출력 케이블 쪽입니다.</li>
+    <li><strong>AES50 표시</strong>: 스테이지박스 입력 전체가 사라졌다면 연결 상태를 확인합니다.</li>
+  </ul>
+</BehringerTip>
+
+<PracticeBox mode="solo" title="혼자 해 보기: 사고 카드 외우기">
+  <ol>
+    <li>여섯 사고의 이름을 가리고 증상만 보며 첫 조치를 말해 봅니다.</li>
+    <li>방송실 예비품(배터리, 마이크, XLR 케이블, DI)의 위치를 적어 봅니다.</li>
+  </ol>
+</PracticeBox>
+
+<PracticeBox mode="leader" title="팀장과 함께: 고장 심기 훈련">
+  <ol>
+    <li>평일에 팀장이 몰래 문제 하나(뮤트, DCA 내림, 케이블 분리)를 만들고, 봉사자가 시간을 재며 찾습니다. 스피커 볼륨을 낮추고 48V 채널은 Mute 상태에서 진행합니다.</li>
+    <li>훈련 후 Scene을 불러와 원상 복구하고 확인합니다.</li>
+  </ol>
+</PracticeBox>
+
+<QuizBlock
+  client:visible
+  questions={[
+    {
+      question: '설교 소리가 안 납니다. 채널 입력 미터는 정상적으로 움직입니다. 다음으로 볼 곳은?',
+      options: ['송신기 배터리', 'Mute·Mute Group·DCA·Main 할당', '마이크 캡슐 청소', '48V 전압'],
+      answerIndex: 1,
+      explanation: '입력이 들어오고 있으므로 문제는 콘솔 안쪽 뒤 단계나 출력 쪽입니다.',
+    },
+    {
+      question: '설교 중 무선 마이크가 갑자기 꺼졌습니다. 가장 먼저 할 일은?',
+      options: ['주파수 재스캔', '예비 마이크를 전달하고 채널을 연다.', '콘솔 재부팅', '리버브 확인'],
+      answerIndex: 1,
+      explanation: '대체가 먼저입니다. 원인 분석은 말씀이 이어진 뒤에 합니다.',
+    },
+    {
+      question: '노트북을 연결한 채널에서 “웅—” 소리가 납니다. 올바른 대처는?',
+      options: ['전원 접지 단자를 테이프로 막는다.', 'DI의 Ground Lift나 오디오 아이솔레이터를 사용한다.', '게인을 올린다.', '48V를 보낸다.'],
+      answerIndex: 1,
+      explanation: '오디오 경로의 접지를 분리해야 합니다. 전원 접지를 없애는 것은 감전 위험이 있어 금지입니다.',
+    },
+    {
+      question: '예배 중 복구 수칙으로 알맞은 것은?',
+      options: ['여러 설정을 한꺼번에 바꾼다.', '한 번에 하나씩 바꾸고, 대체 수단을 먼저 가동한다.', '바로 Scene을 초기화한다.', '문제가 생기면 모든 전원을 내린다.'],
+      answerIndex: 1,
+      explanation: '차분히 하나씩 확인해야 문제를 키우지 않고 원인을 알 수 있습니다.',
+    },
+  ]}
+/>

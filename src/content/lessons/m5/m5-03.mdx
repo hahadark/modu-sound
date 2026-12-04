@@ -1,0 +1,160 @@
+---
+id: 'm5-03'
+moduleId: 'm5'
+order: 26
+title: '모니터 믹싱: 웨지 스피커 vs 인이어(IEM)'
+subtitle: '무대 볼륨을 줄이면 예배당 소리가 살아난다'
+duration: '25분'
+summary: '무대 웨지 스피커의 음량 경쟁(Stage Volume War)을 막는 배치법, P16-M 퍼스널 믹서와 스마트폰 인이어 연동, 모노/스테레오 IEM 운용 팁을 배웁니다.'
+behringerFocus: 'X32 Ultranet(P16-M) 16채널 출력 할당과 Pre-Fader 버스 규칙'
+simulatorIds: []
+learningGoals:
+  - '무대 음량 경쟁이 생기는 구조를 설명하고 끊을 수 있다.'
+  - '찬양팀의 표현을 음향 조치로 번역할 수 있다.'
+  - 'P16-M 16채널 배치와 모노/스테레오 인이어 운용을 설계할 수 있다.'
+---
+
+import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
+import PracticeBox from '../../../components/edu/PracticeBox.astro';
+import BehringerTip from '../../../components/edu/BehringerTip.astro';
+import Term from '../../../components/edu/Term.tsx';
+import QuizBlock from '../../../components/edu/QuizBlock.tsx';
+
+## 1. 모니터는 ‘연주를 돕는 소리’입니다
+
+모니터의 목적은 좋은 감상이 아니라 **박자·음정·호흡을 맞추는 데 필요한 정보**입니다. 그런데 무대 위 소리는 객석으로도, 마이크로도 새어 들어갑니다.
+
+## 2. 무대 음량 전쟁의 악순환
+
+<figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+  <svg viewBox="0 0 700 300" class="w-full h-auto" role="img" aria-label="내 소리가 안 들림, 모니터 올림, 무대 음량 증가, 다른 사람 소리도 묻힘이 반복되는 악순환">
+    <defs>
+      <marker id="m503-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--danger)" />
+      </marker>
+    </defs>
+    {[
+      { x: 255, y: 15, t: '① 내 소리가 안 들려요' },
+      { x: 465, y: 120, t: '② 모니터를 올린다' },
+      { x: 255, y: 225, t: '③ 무대가 시끄러워진다' },
+      { x: 45, y: 120, t: '④ 옆 사람이 묻힌다' },
+    ].map((b) => (
+      <g>
+        <rect x={b.x} y={b.y} width="190" height="56" rx="10" fill="var(--surface-subtle)" stroke="var(--border)" />
+        <text x={b.x + 95} y={b.y + 34} text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">{b.t}</text>
+      </g>
+    ))}
+    <path d="M447 45 Q540 55 560 116" stroke="var(--danger)" stroke-width="2.5" fill="none" marker-end="url(#m503-arrow)" />
+    <path d="M560 178 Q540 245 449 253" stroke="var(--danger)" stroke-width="2.5" fill="none" marker-end="url(#m503-arrow)" />
+    <path d="M253 253 Q160 245 140 180" stroke="var(--danger)" stroke-width="2.5" fill="none" marker-end="url(#m503-arrow)" />
+    <path d="M140 118 Q160 55 251 45" stroke="var(--danger)" stroke-width="2.5" fill="none" marker-end="url(#m503-arrow)" />
+    <text x="350" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="var(--danger)">무대 음량 전쟁</text>
+    <text x="350" y="167" text-anchor="middle" font-size="11" fill="var(--ink-muted)">하울링 · 객석 소리 탁함 · 청력 피로</text>
+  </svg>
+  <figcaption>그림 5-3. 고리를 끊는 방법은 ‘올리기’ 대신 ‘다른 것을 내리기’입니다.</figcaption>
+</figure>
+
+<Term client:visible id="stage-volume">스테이지 볼륨</Term>을 줄이는 방법:
+- 올려 달라는 요청에는 **먼저 다른 소리를 줄여** 봅니다.
+- <Term client:visible id="wedge-monitor">웨지</Term>는 귀를 향하게 각도를 세우고, 마이크의 <Term client:visible id="polar-pattern">지향성 사각지대</Term>에 둡니다. 카디오이드는 정후면(180°), 슈퍼카디오이드는 후측면(약 120~130°)이 가장 둔감합니다.
+- 기타 앰프는 객석이 아니라 연주자 귀를 향해 눕히고, 드럼은 연주 세기와 차폐를 함께 상의합니다.
+
+---
+
+## 3. 찬양팀 요청 언어 번역표
+
+| 찬양팀의 말 | 가능한 원인 | 시도해 볼 조치 |
+| --- | --- | --- |
+| “답답해요” | 중저역 뭉침 | 모니터의 250Hz 부근 -3dB |
+| “너무 쏴요” | 2~4kHz 과다 | 2.5~3.15kHz -2~-3dB |
+| “웅웅거려요” | 저역 공명 | HPF 올리기, 125~160Hz 컷 |
+| “내 목소리가 멀어요” | 본인 소리 부족·마스킹 | 건반·기타 전송 줄이기 → 본인 전송 +2dB |
+| “박자를 못 맞추겠어요” | 리듬 정보 부족 | 킥·스네어·클릭 추가 |
+| “음정이 안 잡혀요” | 화성 기준 부족 | 건반 전송 조금 올리기 |
+| “코맹맹이 같아요” | 800Hz~1.2kHz 과다 | 1kHz 부근 -2dB |
+| “너무 건조해요” | 인이어의 공간감 부족 | 모니터에 리버브 약간, 앰비언스 마이크 |
+
+주파수 값은 출발점입니다. 한 번에 하나만 바꾸고 “지금은 어떠세요?”라고 되물으세요.
+
+## 4. 웨지 vs 인이어
+
+| 항목 | 웨지 | <Term client:visible id="iem">인이어(IEM)</Term> |
+| --- | --- | --- |
+| 무대 음량 | 커지기 쉬움 | 크게 줄어듦 |
+| 하울링 위험 | 있음 | 매우 낮음 |
+| 개인별 믹스 | 위치별로 섞임 | 사람별로 분리 가능 |
+| 적응 | 쉬움 | 고립감에 적응 필요 |
+| 안전 | 리미터 권장 | **리미터 필수**, 볼륨 관리 |
+
+### 모노 vs 스테레오 IEM
+- **모노**: 버스 하나로 한 사람. 구성이 단순하고 버스를 아낍니다. 처음 도입할 때 좋습니다.
+- **스테레오**: 버스 두 개(링크)로 한 사람. 좌우로 소리를 벌릴 수 있어 **낮은 음량으로도 구별**이 잘 됩니다.
+- 한쪽 귀를 빼고 듣는 습관은 남은 귀의 볼륨을 올리게 만듭니다. 양쪽을 착용하고 앰비언스를 섞어 주세요.
+- 무선 IEM 송신기는 모노 믹스를 두 채널에 나눠 두 사람이 쓰는 기능을 지원하는 모델도 있습니다.
+
+<PrincipleCard title="Pre-Fader 규칙" tag="RULE">
+  <p>모니터 버스는 <strong><Term client:visible id="pre-post-fader">Pre-Fader</Term></strong>가 원칙입니다. 방송실에서 객석 믹스를 조정해도 무대가 흔들리지 않아야 합니다. 단, 게인과 (설정에 따라) 채널 EQ·컴프·뮤트는 모니터에도 영향을 줍니다.</p>
+</PrincipleCard>
+
+---
+
+## 5. P16-M: Ultranet 16채널 설계
+
+베링거 P16-M은 <span>Ultranet</span>으로 16채널을 받아 **연주자가 직접** 자기 믹스를 만드는 퍼스널 믹서입니다. 여러 대는 P16-D 분배기로 연결하면 배선이 깔끔합니다. 스마트폰으로 직접 조절하고 싶다면 공식 앱(X32-Mix, X AIR 앱)이나 Mixing Station에서 **본인 버스만** 조작하도록 안내합니다.
+
+| P16 | 소스 | P16 | 소스 |
+| --- | --- | --- | --- |
+| 1 | 인도자 | 9 | 킥 |
+| 2 | 보컬1 | 10 | 스네어 |
+| 3 | 보컬2 | 11 | 드럼 OH/기타 드럼 |
+| 4 | 건반 L | 12 | 보컬 묶음(서브) |
+| 5 | 건반 R | 13 | 트랙·패드 |
+| 6 | 어쿠스틱 | 14 | 클릭 |
+| 7 | 일렉 | 15 | 설교·사회 |
+| 8 | 베이스 | 16 | 앰비언스 마이크 |
+
+<BehringerTip title="X32의 Ultranet 할당" console="X32 / M32">
+  <ul>
+    <li>Routing 화면의 Ultranet(P16) 출력 항목에서 1~16 각각의 소스와 <strong>Tap 지점</strong>을 지정합니다.</li>
+    <li>채널 페이더 영향을 받지 않는 Pre-Fader 계열 지점을 권장합니다.</li>
+    <li>Ultranet은 LAN 케이블을 쓰지만 네트워크 신호가 아닙니다. 공유기나 AES50 포트에 섞어 꽂지 마세요.</li>
+  </ul>
+</BehringerTip>
+
+<PracticeBox mode="solo" title="혼자 해 보기: 번역 연습">
+  <ol>
+    <li>번역표를 가리고 “답답해요, 쏴요, 웅웅거려요”에 대한 첫 조치를 말해 봅니다.</li>
+    <li>우리 교회 연주자별로 꼭 필요한 소리 3가지를 적어 봅니다.</li>
+  </ol>
+</PracticeBox>
+
+<PracticeBox mode="leader" title="팀장과 함께: 웨지 하나 낮추기">
+  <ol>
+    <li>합주 중 웨지 전체를 3dB 내리고 팀의 반응을 확인합니다. 필요한 것만 다시 올립니다.</li>
+    <li>객석에서 전후의 보컬 명료도를 비교합니다.</li>
+  </ol>
+</PracticeBox>
+
+<QuizBlock
+  client:visible
+  questions={[
+    {
+      question: '“내 목소리가 안 들려요”에 대한 가장 바람직한 첫 대응은?',
+      options: ['모든 모니터를 최대로 올린다.', '본인 모니터에서 겹치는 다른 소리를 먼저 줄여 본다.', 'Main을 올린다.', '게인을 크게 올린다.'],
+      answerIndex: 1,
+      explanation: '올리기만 하면 무대 음량 전쟁이 시작됩니다. 방해하는 소리를 먼저 덜어 냅니다.',
+    },
+    {
+      question: '인이어 모니터에서 반드시 챙겨야 할 안전장치는?',
+      options: ['리미터', '리버브', '게이트', '딜레이'],
+      answerIndex: 0,
+      explanation: '돌발 피크가 귀에 바로 전달되므로 리미터와 음량 관리가 필수입니다.',
+    },
+    {
+      question: 'P16-M이 Ultranet으로 받을 수 있는 채널 수는?',
+      options: ['2', '8', '16', '48'],
+      answerIndex: 2,
+      explanation: 'Ultranet은 16채널을 전송하며, 연주자가 그 안에서 자기 믹스를 만듭니다.',
+    },
+  ]}
+/>
