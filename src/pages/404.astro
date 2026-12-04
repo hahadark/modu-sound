@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="페이지를 찾을 수 없습니다" pageSlug="/404">
+  <div class="mx-auto max-w-xl px-4 py-20 text-center">
+    <p class="font-mono-num text-sm font-bold text-[var(--accent)]">404 · SIGNAL NOT FOUND</p>
+    <h1 class="mt-2 text-2xl font-extrabold text-[var(--ink)]">요청하신 페이지를 찾을 수 없습니다</h1>
+    <p class="mt-2 text-sm text-[var(--ink-muted)]">
+      아직 준비 중인 2~4단계 강의이거나 주소가 변경되었을 수 있습니다. 커리큘럼이나 홈으로 이동해 보세요.
+    </p>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-white hover:bg-[var(--accent-hover)]"
+      >
+        홈으로 돌아가기
+      </a>
+      <a
+        href="/curriculum"
+        class="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] hover:border-[var(--accent)]"
+      >
+        전체 커리큘럼 보기
+      </a>
+    </div>
+  </div>
+</BaseLayout>

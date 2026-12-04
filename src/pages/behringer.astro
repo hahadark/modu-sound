@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLessonsByModule } from '../data/curriculum';
+
+const m4Lessons = getLessonsByModule('m4');
+---
+
+<BaseLayout
+  title="베링거 실전 허브"
+  description="한국 교회에서 가장 많이 쓰는 베링거 X32/M32, XR18/X-Air, WING 디지털 콘솔 핵심 비교와 실전 조작 요약"
+  pageSlug="/behringer"
+  moduleTitle="베링거 실전"
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <span class="font-mono-num text-xs font-bold tracking-wider text-[var(--amber)] uppercase">
+          BEHRINGER CHURCH CONSOLE HUB
+        </span>
+        <h1 class="m-0 mt-1 text-3xl font-extrabold tracking-tight text-[var(--ink)]">베링거 디지털 콘솔 실전 허브</h1>
+        <p class="m-0 mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
+          한국 교회 방송실의 표준처럼 자리 잡은 <strong>X32 / M32</strong>, <strong>XR18 (X-Air)</strong>, <strong>WING</strong>의 핵심 구조와
+          주일 예배에서 당장 써먹는 메뉴 경로를 정리했습니다.
+        </p>
+      </div>
+      <button
+        type="button"
+        onclick="window.dispatchEvent(new CustomEvent('modu-sound:open-profile'))"
+        class="shrink-0 rounded-xl border border-[var(--amber)]/45 bg-[var(--amber-soft)] px-4 py-2.5 text-xs font-bold text-[var(--amber)] hover:opacity-90"
+      >
+        우리 교회 믹서 모델 설정하기
+      </button>
+    </div>
+
+    <!-- 3대 라인업 비교 카드 -->
+    <div class="mb-10 grid gap-5 lg:grid-cols-3">
+      <div class="rounded-2xl border border-[var(--accent)]/40 bg-[var(--surface)] p-6 shadow-xs">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="font-mono-num rounded-md bg-[var(--accent)] px-2 py-0.5 text-xs font-bold text-white">한국 교회 표준</span>
+          <span class="font-mono-num text-xs text-[var(--ink-muted)]">40ch · 16 Bus · 6 MTX</span>
+        </div>
+        <h2 class="m-0 text-xl font-extrabold text-[var(--ink)]">Behringer X32 / Midas M32</h2>
+        <p class="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+          Full, Compact, Producer, Rack 모든 파생 모델과 Midas M32가 완전히 동일한 운영체제와 워크플로를 공유합니다.
+          물리 채널 스트립과 Sends on Fader, 8 DCA, 6 Matrix, 내장 RTA/Automixer로 중소형~대형 교회 모두에 최적입니다.
+        </p>
+        <ul class="mt-3 space-y-1.5 pl-4 text-xs text-[var(--ink)]">
+          <li><strong>입력 목표:</strong> HA Gain으로 채널 미터 -18dBFS 평균</li>
+          <li><strong>모니터:</strong> Bus Select → <code>Sends on Fader</code> → 조절 후 해제</li>
+          <li><strong>안전 종료:</strong> 앰프 OFF → <code>Setup → Global → Shutdown</code></li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="font-mono-num rounded-md bg-[var(--amber-soft)] px-2 py-0.5 text-xs font-bold text-[var(--amber)]">소형·청년부 인기</span>
+          <span class="font-mono-num text-xs text-[var(--ink-muted)]">18in · 6 Aux · 4 FX</span>
+        </div>
+        <h2 class="m-0 text-xl font-extrabold text-[var(--ink)]">XR18 / MR18 (X-Air)</h2>
+        <p class="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+          물리 페이더 대신 아이패드·노트북(X-Air Edit, Mixing Station)으로 제어하는 초소형 스테이지박스형 믹서입니다.
+          기본 EQ·컴프·게이트·4개 FX 엔진이 X32와 매우 유사해 원리를 그대로 옮겨 쓸 수 있습니다.
+        </p>
+        <ul class="mt-3 space-y-1.5 pl-4 text-xs text-[var(--ink)]">
+          <li><strong>필수 팁:</strong> 내장 Wi-Fi AP 대신 <strong>외부 5GHz 공유기 유선 연결</strong></li>
+          <li><strong>노트북 병행:</strong> LAN 선으로 PC 연결 시 무선 끊김 완벽 예방</li>
+          <li><strong>추천 앱:</strong> Mixing Station으로 교회 전용 커스텀 레이어 구성</li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="font-mono-num rounded-md bg-[var(--surface-subtle)] px-2 py-0.5 text-xs font-bold text-[var(--ink-muted)]">차세대 콘솔</span>
+          <span class="font-mono-num text-xs text-[var(--ink-muted)]">48 Stereo ch · 16 Bus</span>
+        </div>
+        <h2 class="m-0 text-xl font-extrabold text-[var(--ink)]">Behringer WING</h2>
+        <p class="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+          X32의 후속 세대로, 물리 입력(<strong>Source</strong>)과 믹싱 채널(<strong>Channel</strong>)을 완전히 분리해
+          스테레오 소스와 라우팅 자유도가 비약적으로 높아진 콘솔입니다.
+        </p>
+        <ul class="mt-3 space-y-1.5 pl-4 text-xs text-[var(--ink)]">
+          <li><strong>핵심 개념:</strong> <code>Routing → Sources</code>에서 이름·48V·게인 관리</li>
+          <li><strong>프로세싱:</strong> 채널당 6밴드 EQ + 다양한 빈티지 EQ/컴프 모델 내장</li>
+          <li><strong>호환:</strong> 기존 S16/S32/DL32 스테이지박스와 AES50 완벽 호환</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- X32/M32 주일 실전 60초 치트시트 -->
+    <section class="mb-10 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+        <div>
+          <h2 class="m-0 text-lg font-bold text-[var(--ink)]">X32 / M32 주일 예배 핵심 조작 치트시트</h2>
+          <p class="m-0 mt-0.5 text-xs text-[var(--ink-muted)]">가장 많이 물어보는 6가지 버튼 경로를 한눈에 정리했습니다.</p>
+        </div>
+        <button
+          type="button"
+          onclick="window.dispatchEvent(new CustomEvent('modu-sound:ask-ai', { detail: { mode: 'tutor', prompt: '베링거 X32에서 주일 예배 전에 꼭 확인해야 할 5가지 메뉴 경로를 초보자 기준으로 정리해 주세요.' } }))"
+          class="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-hover)]"
+        >
+          AI 팀장에게 X32 질문하기
+        </button>
+      </div>
+
+      <div class="grid gap-3 md:grid-cols-2">
+        {[
+          {
+            title: '1. 48V 팬텀파워 & Low Cut(HPF) 켜기',
+            path: '채널 MUTE → SELECT → 좌측 Config/Preamp 섹션 → 48V / Low Cut 버튼',
+            note: '설교·보컬은 Low Cut 90~120Hz 출발. 48V는 반드시 Mute 상태에서 조작!',
+          },
+          {
+            title: '2. RTA 보며 EQ 깎기',
+            path: '채널 SELECT → EQ 섹션 VIEW → 화면 하단 RTA ON → 4밴드 PEQ 조절',
+            note: '올리기 전에 웅웅거리는 200~400Hz부터 -2~-4dB 감산해 보세요.',
+          },
+          {
+            title: '3. 찬양팀 모니터 빠르게 조절 (SOF)',
+            path: '우측 Bus 1-8 레이어 → 모니터 버스 SELECT → 중앙 Sends on Fader 점등 → 좌측 페이더 조절',
+            note: '조절이 끝나면 반드시 Sends on Fader 버튼을 꺼서 깜빡임을 멈추세요!',
+          },
+          {
+            title: '4. Scene 저장 & USB 백업',
+            path: '상단 Scenes VIEW → Save → Utility → Export Show (USB 포트)',
+            note: '한 달에 한 번 USB 백업 + Recall Safe로 설교 채널과 라우팅 보호.',
+          },
+          {
+            title: '5. 하울링 잡는 GEQ 인서트',
+            path: 'FX 버튼 → Slot 5~8에 Dual GEQ 선택 → 모니터 버스 또는 Main에 Insert → Faders로 컷',
+            note: 'RTA에서 가장 뾰족하게 튀는 대역 2~3개만 -3~-6dB 좁게 정리.',
+          },
+          {
+            title: '6. 유튜브 방송용 분리 버스',
+            path: 'Mix Bus 11-12 Stereo Link(Post-Fader) → Routing Out/Aux/Card 할당 → Precision Limiter',
+            note: '예배당 생소리가 빠지는 보컬·설교를 방송 버스에서 +2~3dB 더 선명하게.',
+          },
+        ].map((c) => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-4">
+            <h3 class="m-0 text-sm font-bold text-[var(--ink)]">{c.title}</h3>
+            <p class="font-mono-num m-0 mt-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] px-2.5 py-1.5 text-[11.5px] font-semibold text-[var(--accent)]">
+              {c.path}
+            </p>
+            <p class="m-0 mt-1.5 text-xs text-[var(--ink-muted)]">{c.note}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3단계 가상 패널 & Module 4 로드맵 예고 -->
+    <section class="rounded-2xl border border-dashed border-[var(--amber)]/50 bg-[var(--amber-soft)]/45 p-6">
+      <div class="mb-4">
+        <span class="font-mono-num text-xs font-bold text-[var(--amber)]">PHASE 3 ROADMAP · MODULE 4</span>
+        <h2 class="m-0 mt-1 text-xl font-bold text-[var(--ink)]">3단계 공개 예정: X32 가상 콘솔 트레이너 &amp; 실전 5강</h2>
+        <p class="m-0 mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+          실제 교회 믹서를 켜지 않고도 집에서 브라우저로 Sends on Fader, DCA, Matrix, Scene 복구를 클릭해 연습하는
+          가상 패널과 Module 4 심화 강의 5편이 3단계에서 공개됩니다.
+        </p>
+      </div>
+
+      <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        {m4Lessons.map((l) => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5">
+            <span class="font-mono-num text-[11px] font-bold text-[var(--amber)]">{l.id.toUpperCase()}</span>
+            <h3 class="m-0 mt-1 text-sm font-bold text-[var(--ink)]">{l.title}</h3>
+            <p class="m-0 mt-1 text-[11.5px] text-[var(--ink-muted)]">{l.subtitle}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

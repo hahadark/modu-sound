@@ -1,0 +1,159 @@
+---
+import '../styles/global.css';
+import HeaderControls from '../components/layout/HeaderControls';
+import SearchModal from '../components/layout/SearchModal';
+import ChurchProfileModal from '../components/ai/ChurchProfileModal';
+import AiSoundTutor from '../components/ai/AiSoundTutor';
+import SelectionAskTooltip from '../components/ai/SelectionAskTooltip';
+import ProgressBar from '../components/edu/ProgressBar';
+
+interface Props {
+  title: string;
+  description?: string;
+  pageSlug?: string;
+  moduleTitle?: string;
+  showSelectionAsk?: boolean;
+}
+
+const {
+  title,
+  description = '한국 교회 음향 봉사자를 위한 원리 중심 음향 학습 포털 — 모두의 음향교실 (베링거 X32/M32 기준)',
+  pageSlug = Astro.url.pathname,
+  moduleTitle,
+  showSelectionAsk = false,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const fullTitle = title === '모두의 음향교실' ? '모두의 음향교실 — 한국 교회 음향 봉사자를 위한 원리 중심 포털' : `${title} | 모두의 음향교실`;
+
+const navLinks = [
+  { href: '/curriculum', label: '커리큘럼' },
+  { href: '/lab', label: '인터랙티브 랩' },
+  { href: '/behringer', label: '베링거 실전' },
+  { href: '/emergency', label: '사고 응급실' },
+  { href: '/glossary', label: '용어 사전' },
+  { href: '/checklist', label: '체크리스트' },
+];
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Pretendard & JetBrains Mono 웹폰트 CDN -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    />
+    <!-- 다크모드 깜빡임 방지 인라인 스크립트 -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('modu-sound:theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--ink)] antialiased">
+    <!-- 상단 고정 헤더 -->
+    <header class="no-print sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-md">
+      <div class="mx-auto flex h-15 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+        <!-- 로고 -->
+        <a href="/" class="flex items-center gap-2.5 text-[var(--ink)] no-underline">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-white shadow-xs">
+            <svg class="h-4.5 w-4.5" viewBox="0 0 32 32" fill="none">
+              <path d="M4 17.5C6.8 17.5 7.8 9.5 10.2 9.5C12.6 9.5 13.4 23 15.8 23C18.2 23 19.2 7 21.6 7C24 7 24.8 20 26.8 20C27.8 20 28.4 17.5 29.2 17.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="flex flex-col leading-tight">
+            <span class="text-[15px] font-extrabold tracking-tight text-[var(--ink)]">모두의 음향교실</span>
+            <span class="hidden sm:block text-[10px] font-medium text-[var(--ink-muted)]">예배 음향 원리 교과서</span>
+          </span>
+        </a>
+
+        <!-- 데스크톱 내비게이션 -->
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="주 메뉴">
+          {navLinks.map((link) => {
+            const active =
+              currentPath === link.href ||
+              (link.href === '/curriculum' && currentPath.startsWith('/lessons/')) ||
+              currentPath.startsWith(`${link.href}/`);
+            return (
+              <a
+                href={link.href}
+                class:list={[
+                  'rounded-lg px-2.5 py-1.5 text-[13px] font-semibold transition',
+                  active
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                    : link.href === '/emergency'
+                      ? 'text-[var(--danger)] hover:bg-[var(--danger-soft)]'
+                      : 'text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]',
+                ]}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <!-- 우측 컨트롤 -->
+        <HeaderControls client:load currentPath={currentPath} />
+      </div>
+    </header>
+
+    <!-- 본문 -->
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="no-print mt-16 border-t border-[var(--border)] bg-[var(--surface)]/70">
+      <div class="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold text-[var(--ink)]">모두의 음향교실</span>
+            <span class="font-mono-num rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent)]">
+              Phase 1 · v1.0
+            </span>
+          </div>
+          <p class="m-0 mt-1 text-xs text-[var(--ink-muted)]">
+            가장 좋은 음향은 회중이 음향을 의식하지 않고 말씀과 찬양에 집중하는 ‘보이지 않는 음향’입니다.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <ProgressBar client:load compact />
+          <div class="flex items-center gap-3 text-xs text-[var(--ink-muted)]">
+            <a href="/curriculum" class="hover:text-[var(--accent)]">커리큘럼</a>
+            <a href="/lab" class="hover:text-[var(--accent)]">시뮬레이터</a>
+            <a href="/emergency" class="hover:text-[var(--danger)]">응급실</a>
+            <a href="/checklist" class="hover:text-[var(--accent)]">인쇄 체크리스트</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 전역 인터랙티브 모달·AI 패널 -->
+    <SearchModal client:load />
+    <ChurchProfileModal client:load />
+    <AiSoundTutor
+      client:load
+      pageContext={{ title, slug: pageSlug, moduleTitle }}
+    />
+    {showSelectionAsk && <SelectionAskTooltip client:idle />}
+  </body>
+</html>

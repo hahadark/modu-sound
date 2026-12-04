@@ -1,0 +1,23 @@
+---
+interface Props {
+  title?: string;
+  tag?: string;
+}
+
+const { title = '핵심 원리', tag = 'PRINCIPLE' } = Astro.props;
+---
+
+<aside class="my-7 rounded-xl border border-[var(--accent)]/30 bg-[var(--accent-soft)]/70 p-5 sm:p-6">
+  <div class="mb-2.5 flex items-center gap-2">
+    <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[var(--accent)] text-white">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+    <span class="font-mono-num text-[11px] font-semibold tracking-wider text-[var(--accent)] uppercase">{tag}</span>
+    <span class="text-sm font-bold text-[var(--ink)]">{title}</span>
+  </div>
+  <div class="text-[0.97rem] leading-[1.78] text-[var(--ink)] [&>p:last-child]:mb-0">
+    <slot />
+  </div>
+</aside>

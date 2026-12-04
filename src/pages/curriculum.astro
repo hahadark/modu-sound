@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProgressBar from '../components/edu/ProgressBar';
+import CompletedMark from '../components/edu/CompletedMark';
+import { MODULES, TOTAL_LESSONS, READY_LESSONS, getLessonsByModule } from '../data/curriculum';
+---
+
+<BaseLayout
+  title="전체 커리큘럼 (33강)"
+  description="모두의 음향교실 7개 모듈 총 33강 전체 목차 — 1단계 공개 7강과 2~4단계 예정 강의 로드맵"
+  pageSlug="/curriculum"
+  moduleTitle="커리큘럼"
+>
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <div class="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div>
+        <span class="font-mono-num text-xs font-bold tracking-wider text-[var(--accent)] uppercase">
+          FULL CURRICULUM · 7 MODULES · {TOTAL_LESSONS} LESSONS
+        </span>
+        <h1 class="m-0 mt-1 text-3xl font-extrabold tracking-tight text-[var(--ink)]">전체 커리큘럼</h1>
+        <p class="m-0 mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
+          1단계에서는 <strong>Module 0~1 ({READY_LESSONS.length}강)</strong>이 공개되어 바로 학습할 수 있으며,
+          Module 2~6 ({TOTAL_LESSONS - READY_LESSONS.length}강)은 2~4단계에 걸쳐 순차적으로 열립니다.
+        </p>
+      </div>
+      <div class="w-full md:w-80">
+        <ProgressBar client:load />
+      </div>
+    </div>
+
+    <!-- 모듈 빠른 점프 -->
+    <div class="mb-8 flex flex-wrap gap-2">
+      {MODULES.map((m) => (
+        <a
+          href={`#${m.id}`}
+          class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        >
+          {m.code}
+        </a>
+      ))}
+    </div>
+
+    <!-- 모듈별 강의 목록 -->
+    <div class="space-y-8">
+      {MODULES.map((mod) => {
+        const lessons = getLessonsByModule(mod.id);
+        const isReadyModule = lessons.some((l) => l.ready);
+        return (
+          <section
+            id={mod.id}
+            class="scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6"
+          >
+            <div class="mb-4 flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] pb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono-num rounded-md bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-bold text-[var(--accent)]">
+                    {mod.code}
+                  </span>
+                  <span
+                    class:list={[
+                      'rounded-full px-2.5 py-0.5 text-[11px] font-semibold',
+                      isReadyModule
+                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                        : 'bg-[var(--surface-subtle)] text-[var(--ink-muted)]',
+                    ]}
+                  >
+                    {mod.phaseLabel}
+                  </span>
+                </div>
+                <h2 class="m-0 mt-2 text-xl font-bold text-[var(--ink)]">{mod.title}</h2>
+                <p class="m-0 mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">{mod.description}</p>
+              </div>
+              <span class="font-mono-num text-xs font-semibold text-[var(--ink-muted)]">
+                총 {lessons.length}강
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              {lessons.map((lesson) =>
+                lesson.ready ? (
+                  <a
+                    href={`/lessons/${lesson.slug}`}
+                    class="group flex flex-col gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-4 transition hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/30 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono-num text-xs font-bold text-[var(--accent)]">
+                          {String(lesson.order).padStart(2, '0')}. {lesson.id.toUpperCase()}
+                        </span>
+                        <span class="text-xs text-[var(--ink-muted)]">· {lesson.duration}</span>
+                        {lesson.simulatorIds.length > 0 && (
+                          <span class="rounded-full bg-[var(--amber-soft)] px-2 py-0.5 text-[10.5px] font-bold text-[var(--amber)]">
+                            시뮬레이터
+                          </span>
+                        )}
+                        <CompletedMark client:load slug={lesson.slug} />
+                      </div>
+                      <h3 class="m-0 mt-1 text-base font-bold text-[var(--ink)] group-hover:text-[var(--accent)]">
+                        {lesson.title}
+                      </h3>
+                      <p class="m-0 mt-0.5 text-xs text-[var(--ink-muted)]">{lesson.summary}</p>
+                      <p class="m-0 mt-1.5 text-[11px] font-medium text-[var(--amber)]">
+                        베링거 포커스: {lesson.behringerFocus}
+                      </p>
+                    </div>
+                    <span class="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white group-hover:bg-[var(--accent-hover)]">
+                      학습하기 →
+                    </span>
+                  </a>
+                ) : (
+                  <div class="flex flex-col gap-2 rounded-xl border border-dashed border-[var(--border)] bg-[var(--bg)]/35 p-4 opacity-85 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono-num text-xs font-semibold text-[var(--ink-muted)]">
+                          {String(lesson.order).padStart(2, '0')}. {lesson.id.toUpperCase()}
+                        </span>
+                        <span class="text-xs text-[var(--ink-muted)]">· {lesson.duration}</span>
+                        <span class="rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--ink-muted)]">
+                          {mod.phaseLabel}
+                        </span>
+                      </div>
+                      <h3 class="m-0 mt-1 text-sm font-bold text-[var(--ink)]">{lesson.title}</h3>
+                      <p class="m-0 mt-0.5 text-xs text-[var(--ink-muted)]">{lesson.summary}</p>
+                      <p class="m-0 mt-1 text-[11px] text-[var(--ink-muted)]">
+                        베링거 포커스: {lesson.behringerFocus}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onclick={`window.dispatchEvent(new CustomEvent('modu-sound:ask-ai', { detail: { mode: 'tutor', prompt: '${lesson.title} 주제의 핵심 원리와 베링거 X32 실전 팁을 미리 요약해 주세요.' } }))`}
+                      class="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)]"
+                    >
+                      AI 팀장에게 미리 묻기
+                    </button>
+                  </div>
+                ),
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>

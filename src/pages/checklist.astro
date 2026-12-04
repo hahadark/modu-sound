@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChecklistApp from '../components/checklist/ChecklistApp';
+---
+
+<BaseLayout
+  title="주일 예배 체크리스트"
+  description="전원 투입부터 사운드체크, 예배 진행, 역순 전원 차단까지 방송실 표준 주일 예배 체크리스트 (A4 인쇄 최적화)"
+  pageSlug="/checklist"
+  moduleTitle="체크리스트"
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <div class="no-print mb-7">
+      <span class="font-mono-num text-xs font-bold tracking-wider text-[var(--accent)] uppercase">
+        SUNDAY WORSHIP CHECKLIST · A4 PRINT READY
+      </span>
+      <h1 class="m-0 mt-1 text-3xl font-extrabold tracking-tight text-[var(--ink)]">주일 예배 방송실 체크리스트</h1>
+      <p class="m-0 mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
+        아무리 베테랑 엔지니어도 바쁜 주일 아침에는 사소한 버튼 하나를 놓치기 쉽습니다.
+        브라우저에서 주일마다 체크하거나 <strong>A4 인쇄하기</strong> 버튼으로 출력해 믹서 옆에 코팅해 두세요.
+      </p>
+    </div>
+
+    <ChecklistApp client:load />
+  </div>
+</BaseLayout>

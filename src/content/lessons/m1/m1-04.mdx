@@ -1,0 +1,214 @@
+---
+id: 'm1-04'
+moduleId: 'm1'
+order: 6
+title: '예배당 공간 음향과 위상(Phase)'
+subtitle: '직접음·잔향(RT60)·동위상/역위상·콤 필터링'
+duration: '26분'
+summary: '유리와 석재가 많은 한국 교회 예배당의 잔향(RT60) 특성, 두 소리가 만나 상쇄되는 위상 간섭, 강대상 마이크 두 개가 가까울 때 깡통 소리가 나는 콤 필터링 원리를 이해합니다.'
+behringerFocus: 'X32 채널 Phase Invert(Ø) 버튼 활용과 3:1 마이크 법칙'
+simulatorIds: []
+learningGoals:
+  - '직접음·초기반사음·잔향(RT60)의 차이를 알고, 울림이 긴 한국 교회 예배당에서 왜 볼륨을 키울수록 안 들리는지 이해한다.'
+  - '동위상(보강 간섭)과 역위상(상쇄 간섭)의 원리를 이해하고 믹서의 Ø(Phase Invert) 버튼을 바르게 쓸 수 있다.'
+  - '콤 필터링(Comb Filtering)이 생기는 원인과 예배 현장의 3:1 법칙·미사용 마이크 뮤트 습관을 익힌다.'
+---
+
+import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
+import PracticeBox from '../../../components/edu/PracticeBox.astro';
+import BehringerTip from '../../../components/edu/BehringerTip.astro';
+import Term from '../../../components/edu/Term.tsx';
+import QuizBlock from '../../../components/edu/QuizBlock.tsx';
+
+## 1. 예배당이라는 ‘가장 거대한 악기’
+
+똑같은 베링거 X32와 수천만 원짜리 명품 스피커를 설치했는데도, 어떤 교회는 설교가 귀에 쏙쏙 박히고 어떤 교회는 온통 웅웅거려 무슨 말인지 알아듣기 힘듭니다. 장비가 고장 나서일까요? 대부분의 경우 범인은 장비가 아니라 **예배당이라는 공간 자체의 음향 특성**입니다.
+
+스피커에서 나온 소리가 성도의 귀에 도달하는 길은 하나가 아닙니다.
+1. **직접음 (Direct Sound):** 스피커에서 벽에 부딪히지 않고 성도의 귀로 직진해 들어오는 가장 깨끗하고 또렷한 소리.
+2. **초기 반사음 (Early Reflections):** 천장, 바닥, 옆 벽에 1~2번 부딪혀 직접음보다 아주 살짝 늦게(5~50ms) 도착하는 소리. 공간의 크기와 방향감을 느끼게 합니다.
+3. **잔향 (Reverberation):** 사방의 벽과 유리창, 대리석 바닥에 수십 번 반사되며 뒤섞여 꼬리처럼 길게 남는 울림.
+
+소리가 멈춘 뒤 이 잔향이 60dB 줄어들어 거의 사라질 때까지 걸리는 시간을 **<Term client:visible id="rt60">잔향 시간 (RT60)</Term>**이라고 합니다.
+
+### 한국 교회 예배당이 유독 어려운 이유
+한국 교회는 인테리어상 **대리석 벽면, 넓은 유리창, 단단한 마루 바닥, 높은 천장, 빈 의자**가 많습니다. 이런 딱딱하고 매끈한 표면은 소리를 흡수하지 않고 거울처럼 그대로 튕겨 냅니다. 그 결과 RT60이 **2.0초~3.5초**까지 길어지곤 합니다(말씀 중심 예배당의 이상적인 RT60은 0.8~1.2초 수준).
+
+잔향이 2.5초인 예배당에서 목사님이 “하나님은 사랑이십니다”라고 말씀하시면, **‘하’ 자의 울림이 2초 넘게 공중에 떠 있는 상태에서 ‘나·님·은·사·랑’이 겹쳐 버립니다.**
+
+> **치명적 함정:** 잔향이 긴 예배당에서 “말씀이 잘 안 들린다”고 메인 볼륨을 키우면 어떻게 될까요? 직접음도 커지지만 **벽에 부딪혀 돌아오는 잔향도 똑같이 커져서** 예배당은 더 시끄럽고 말은 여전히 뭉개집니다!
+
+### 긴 잔향 예배당에서의 실전 대처 4가지
+- **불필요한 저음부터 정리하세요:** 저음은 파장이 길어 벽에 잘 흡수되지 않고 오래 맴돕니다. 설교·보컬 채널의 하이패스 필터(HPF 90~120Hz)를 꼭 켜세요.
+- **스피커가 벽이 아니라 ‘사람(청중)’을 향하게 하세요:** 스피커가 뒤쪽 유리벽이나 천장을 때리면 잔향만 폭증합니다. 회중 좌석(사람 몸과 옷이 훌륭한 흡음재입니다!)을 향해 각도를 맞추는 것이 훨씬 중요합니다.
+- **무대 생소리(<Term client:visible id="stage-volume">스테이지 볼륨</Term>)를 줄이세요:** 드럼과 기타 앰프가 무대에서 크게 울리면 사방 벽을 때려 예배당 전체가 흐려집니다.
+- **내장 리버브는 아주 아껴 쓰세요:** 이미 공간에 자연 잔향이 넘치므로, 설교에는 리버브를 0으로 두고 찬양 보컬도 최소한만 섞습니다.
+
+---
+
+## 2. 위상(Phase): 두 소리가 만나면 커지기도 하고, 사라지기도 합니다
+
+이제 보이지 않는 소리의 물리학 중 가장 신기하면서도 현장에서 엄청나게 자주 마주치는 **<Term client:visible id="phase">위상 (Phase)</Term>**을 살펴봅시다.
+
+음파는 위(+)로 올라갔다 아래(-)로 내려가는 물결입니다. 두 개의 똑같은 파형이 공기 중이나 믹서 안에서 만날 때 두 가지 극단적인 일이 벌어집니다.
+
+- **동위상 (In-Phase, 0°):** 두 파형이 똑같이 올라가고 똑같이 내려갈 때 만나면 서로 힘을 보태어 **소리가 2배(+6dB) 커집니다** (보강 간섭).
+- **역위상 (Out-of-Phase, 180°):** 한 파형이 위로 올라갈 때 다른 파형이 정확히 아래로 내려가면 `+1 + (-1) = 0`이 되어 **소리가 서로 지워져 사라지거나 저음이 텅 비어 버립니다** (상쇄 간섭).
+
+<figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+  <svg viewBox="0 0 680 245" className="w-full h-auto" role="img" aria-label="동위상 보강 간섭과 역위상 상쇄 간섭 비교 도해">
+    {/* 왼쪽: 동위상 */}
+    <rect x="16" y="16" width="308" height="212" rx="10" fill="var(--bg)" stroke="var(--accent)" strokeWidth="1.5" />
+    <text x="170" y="38" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--accent)">동위상 (0°) : 보강 간섭 (+6dB)</text>
+    {/* 파형 A + B */}
+    <line x1="36" y1="90" x2="304" y2="90" stroke="var(--border)" />
+    <path d="M 36 90 Q 70 55, 103 90 T 170 90 T 237 90 T 304 90" fill="none" stroke="var(--ink-muted)" strokeWidth="1.8" />
+    <path d="M 36 90 Q 70 58, 103 90 T 170 90 T 237 90 T 304 90" fill="none" stroke="var(--amber)" strokeWidth="1.8" strokeDasharray="4 3" />
+    <text x="170" y="128" textAnchor="middle" fontSize="11" fill="var(--ink-muted)">↓ 합쳐지면 파형이 2배로 단단해짐</text>
+    {/* 결과 파형 */}
+    <line x1="36" y1="176" x2="304" y2="176" stroke="var(--border)" />
+    <path d="M 36 176 Q 70 124, 103 176 T 170 176 T 237 176 T 304 176" fill="none" stroke="var(--accent)" strokeWidth="2.8" />
+
+    {/* 오른쪽: 역위상 */}
+    <rect x="356" y="16" width="308" height="212" rx="10" fill="var(--bg)" stroke="var(--danger)" strokeWidth="1.5" />
+    <text x="510" y="38" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--danger)">역위상 (180°) : 상쇄 간섭 (소리 소멸!)</text>
+    {/* 파형 A (정) + B (역) */}
+    <line x1="376" y1="90" x2="644" y2="90" stroke="var(--border)" />
+    <path d="M 376 90 Q 410 55, 443 90 T 510 90 T 577 90 T 644 90" fill="none" stroke="var(--ink-muted)" strokeWidth="1.8" />
+    <path d="M 376 90 Q 410 125, 443 90 T 510 90 T 577 90 T 644 90" fill="none" stroke="var(--danger)" strokeWidth="1.8" strokeDasharray="4 3" />
+    <text x="510" y="128" textAnchor="middle" fontSize="11" fill="var(--danger)">↓ 위(+)와 아래(-)가 만나 서로 지워짐</text>
+    {/* 결과 파형: 평평한 0선 */}
+    <line x1="376" y1="176" x2="644" y2="176" stroke="var(--danger)" strokeWidth="3" />
+    <text x="510" y="198" textAnchor="middle" fontSize="10.5" fill="var(--ink-muted)">소리가 얇아지거나 저음이 텅 비어 버림</text>
+  </svg>
+  <figcaption>그림 1-5. 같은 소리라도 위상이 정반대(180°)로 겹치면 소리가 커지기는커녕 서로 상쇄되어 얇고 힘없는 소리가 됩니다.</figcaption>
+</figure>
+
+실제 예배 현장에서는 언제 역위상이 생길까요?
+- **드럼 스네어 상단·하단 마이크:** 스네어 북을 치면 윗면과 아랫면이 동시에 아래로 움직이는데, 위·아래 마이크는 서로 마주 보고 있으므로 한쪽 신호가 정확히 180° 뒤집힙니다. 이때 하단 마이크의 **Ø (Phase Invert)** 버튼을 눌러 주면 저음과 타격감이 즉각 살아납니다.
+- **어쿠스틱 기타 픽업 + 마이크 동시 수음, 또는 좌·우 메인 스피커 케이블 극성 오결선:** 왼쪽 스피커와 오른쪽 스피커 중 한쪽 선의 `(+)`와 `(-)`가 거꾸로 꽂혀 있으면, 예배당 정중앙에 앉았을 때 저음이 이상하게 텅 비고 소리가 귀 바깥에서 붕 떠서 들립니다.
+
+---
+
+## 3. 콤 필터링(Comb Filtering): 마이크 두 개가 가까울 때 깡통 소리가 나는 이유
+
+이제 한국 교회에서 **가장 자주 보면서도 원인을 몰라 방치하는 현상**을 하나 소개합니다.
+
+강대상에 가 보면 안전을 위해 **구즈넥 마이크 두 개를 나란히 꽂아 두고 둘 다 페이더를 올려 놓은 교회**가 정말 많습니다. 또는 목사님이 강대상 구즈넥 마이크 앞에서 설교하시면서 동시에 옷깃에 **핀 마이크(무선)**도 함께 켜 두는 경우도 흔합니다.
+
+이때 소리가 어떻게 변할까요?
+목사님이 입을 열어 말씀하시면, 소리가 마이크 A에는 `1.0ms` 만에 도착하고, 20cm 옆에 있는 마이크 B에는 `1.6ms` 만에 도착합니다. 이 **불과 0.6ms의 미세한 시간 차이**를 가진 두 신호가 믹서 안에서 하나로 합쳐지면 어떤 일이 벌어질까요?
+
+- 어떤 주파수는 두 파형이 딱 맞아 커지고(+6dB),
+- 그 바로 옆 주파수는 정확히 180° 어긋나서 푹 꺼져 버립니다(-∞dB)!
+
+주파수 그래프를 그려 보면 마치 **머리 빗(Comb)의 빗살처럼 뾰족하게 솟았다가 깊게 파이는 무늬**가 반복됩니다. 이것이 바로 **<Term client:visible id="comb-filtering">콤 필터링 (Comb Filtering)</Term>**입니다. 귀로 들으면 **속이 빈 플라스틱 파이프나 깡통 속에서 말하는 듯한 공허하고 어색한 소리**가 나며, 고개를 살짝만 돌려도 음색이 이상하게 일렁입니다.
+
+<figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+  <svg viewBox="0 0 680 185" className="w-full h-auto" role="img" aria-label="콤 필터링 주파수 응답과 3대 1 법칙 도해">
+    {/* 왼쪽: 콤 필터링 빗살 그래프 */}
+    <rect x="16" y="16" width="320" height="152" rx="10" fill="var(--bg)" stroke="var(--border)" />
+    <text x="176" y="36" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--danger)">콤 필터링 (미세 시간차로 빗살처럼 파임)</text>
+    <line x1="36" y1="88" x2="316" y2="88" stroke="var(--border)" strokeDasharray="3 3" />
+    <path
+      d="M 36 82 Q 52 68, 66 142 Q 80 68, 98 70 Q 112 68, 126 144 Q 140 68, 158 70 Q 172 68, 186 145 Q 200 68, 218 70 Q 232 68, 246 145 Q 260 68, 278 70 Q 292 68, 306 145"
+      fill="none"
+      stroke="var(--danger)"
+      strokeWidth="2.2"
+    />
+    <text x="176" y="160" textAnchor="middle" fontSize="10" fill="var(--ink-muted)">특정 주파수들이 푹푹 빠져 깡통·파이프 소리 발생</text>
+
+    {/* 오른쪽: 3:1 법칙 도해 */}
+    <rect x="352" y="16" width="312" height="152" rx="10" fill="var(--accent-soft)" fillOpacity="0.65" stroke="var(--accent)" strokeWidth="1.5" />
+    <text x="508" y="36" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--accent)">예방법: 3 : 1 마이크 법칙</text>
+
+    {/* 싱어 A */}
+    <circle cx="412" cy="70" r="11" fill="var(--accent)" />
+    <text x="412" y="74" textAnchor="middle" fontSize="9.5" fill="#fff" fontWeight="700">A</text>
+    <line x1="412" y1="84" x2="412" y2="112" stroke="var(--ink)" strokeWidth="1.5" />
+    <circle cx="412" cy="116" r="5" fill="var(--amber)" />
+    <text x="394" y="102" fontSize="10" fontWeight="700" fill="var(--ink)">D</text>
+
+    {/* 싱어 B */}
+    <circle cx="604" cy="70" r="11" fill="var(--accent)" />
+    <text x="604" y="74" textAnchor="middle" fontSize="9.5" fill="#fff" fontWeight="700">B</text>
+    <line x1="604" y1="84" x2="604" y2="112" stroke="var(--ink)" strokeWidth="1.5" />
+    <circle cx="604" cy="116" r="5" fill="var(--amber)" />
+    <text x="620" y="102" fontSize="10" fontWeight="700" fill="var(--ink)">D</text>
+
+    {/* 마이크 간 거리 3D 이상 */}
+    <line x1="422" y1="116" x2="594" y2="116" stroke="var(--accent)" strokeWidth="2" strokeDasharray="4 3" />
+    <rect x="466" y="104" width="84" height="22" rx="11" fill="var(--accent)" />
+    <text x="508" y="119" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#ffffff">최소 3 × D 이상</text>
+    <text x="508" y="154" textAnchor="middle" fontSize="10" fill="var(--ink)">입-마이크 거리가 30cm면, 마이크끼리는 90cm 이상!</text>
+  </svg>
+  <figcaption>그림 1-6. 콤 필터링의 주파수 빗살 패턴과 이를 예방하는 3:1 법칙. 강대상 예비 마이크는 반드시 꺼 두어야 합니다.</figcaption>
+</figure>
+
+<PrincipleCard title="콤 필터링을 막는 방송실 3대 수칙" tag="PHASE RULE">
+  <ol>
+    <li><strong>강대상 예비 마이크는 반드시 Mute 해 두세요:</strong> 고장 대비용 두 번째 구즈넥이나 핀 마이크는 평소 꺼 두고, 주 마이크에 문제가 생겼을 때만 전환하세요.</li>
+    <li><strong><Term client:visible id="three-to-one-rule">3:1 법칙</Term>을 지키세요:</strong> 싱어나 성가대 마이크 여러 대를 동시에 켤 때는, <strong>마이크와 마이크 사이 거리가 ‘입과 마이크 거리’의 최소 3배 이상</strong> 되도록 배치합니다.</li>
+    <li><strong>말하지 않는 마이크는 바로 닫으세요:</strong> 대표기도가 끝난 뒤 기도자 마이크를 열어 두거나, 찬양 후 싱어 마이크를 켜 두면 무대 반사음이 여러 마이크로 동시에 들어가 전체 소리가 흐려지고 하울링 위험도 높아집니다.</li>
+  </ol>
+</PrincipleCard>
+
+<BehringerTip title="X32/M32에서 위상 반전(Ø)과 오토믹서 활용하기" console="X32 / M32 / XR18">
+  <ul>
+    <li><strong>Phase Invert (Ø) 버튼:</strong> 채널 <code>SELECT</code> → 좌측 상단 Config/Preamp 섹션의 <code>Ø</code> 버튼을 누르면 그 채널 파형을 180° 뒤집습니다. 스네어 하단 마이크, 어쿠스틱 기타(라인+마이크), 또는 베이스(DI+앰프)를 함께 쓸 때 Ø를 눌렀다 뺐다 하며 <strong>저음이 더 단단하고 꽉 차게 들리는 쪽</strong>을 선택하세요.</li>
+    <li><strong>여러 사람이 번갈아 말할 때는 <Term client:visible id="automixer">오토믹서</Term>:</strong> X32의 Ch 1~8에 내장된 Automixer(<code>Channel Home → Automix X/Y</code>)를 설교·사회·기도 마이크에 걸어 두면, 말하지 않는 사람의 마이크 게인을 자동으로 부드럽게 내려 콤 필터링과 하울링을 크게 줄여 줍니다.</li>
+  </ul>
+</BehringerTip>
+
+<PracticeBox mode="solo" title="혼자 해 보기: 박수 소리로 우리 예배당 잔향(RT60) 느껴 보기">
+  <ol>
+    <li>평일이나 주일 아침 빈 예배당 중앙에 서서 손뼉을 딱 한 번 강하게 치고, 소리가 완전히 사라질 때까지 마음속으로 초를 세어 보세요(“하나, 둘…”).</li>
+    <li>1초 안팎이면 매우 양호, 2초 이상 길게 웅웅거리며 남는다면 잔향이 긴 공간입니다. 이 경우 설교 HPF 정리와 스피커 각도가 무엇보다 중요하다는 사실을 기억하세요.</li>
+  </ol>
+</PracticeBox>
+
+<PracticeBox mode="leader" title="팀장과 함께: 강대상 마이크 1개 vs 2개 콤 필터링 직접 듣기">
+  <ol>
+    <li>강대상에 구즈넥 마이크 2개가 있거나(또는 무선 마이크 2대를 20cm 간격으로 나란히 들고), 1개만 켰을 때와 2개를 똑같이 켰을 때의 목소리를 본당에서 직접 비교해 들어 보세요.</li>
+    <li>2개를 동시에 켰을 때 고개를 좌우로 살짝 흔들면 소리가 깡통처럼 변하는 <strong>콤 필터링</strong>을 단번에 귀로 구별할 수 있게 됩니다!</li>
+  </ol>
+</PracticeBox>
+
+<QuizBlock
+  client:visible
+  questions={[
+    {
+      question: '대리석과 유리창이 많아 잔향 시간(RT60)이 2.5초 이상 긴 예배당에서 설교가 잘 안 들릴 때, 메인 볼륨만 계속 키우면 안 되는 이유는?',
+      options: [
+        '디지털 믹서가 잔향이 길면 자동으로 전원을 꺼 버리기 때문이다.',
+        '직접음과 함께 벽에 반사되는 잔향 에너지도 똑같이 커져 말소리가 더 겹치고 시끄러워지기 때문이다.',
+        '볼륨이 커지면 공기의 속도가 빨라져 음정이 올라가기 때문이다.',
+        '잔향이 긴 공간에서는 저음이 자동으로 사라지기 때문이다.',
+      ],
+      answerIndex: 1,
+      explanation: '잔향이 긴 공간에서는 볼륨을 키울수록 반사음도 정비례해 커집니다. 저음(HPF) 정리, 스피커를 벽이 아닌 청중에게 향하게 하는 지향성 관리, 무대 생소리 감소가 우선입니다.',
+    },
+    {
+      question: '강대상에 구즈넥 마이크 2개를 20cm 간격으로 나란히 세워 두고 둘 다 켜 놓았을 때 목소리가 깡통처럼 부자연스럽게 변하는 현상은?',
+      options: [
+        '등청감 곡선',
+        '역제곱 법칙',
+        '콤 필터링 (Comb Filtering)',
+        '디지털 레이턴시',
+      ],
+      answerIndex: 2,
+      explanation: '두 마이크에 도달하는 미세한 시간 차이 때문에 특정 주파수는 보강되고 바로 옆 주파수는 상쇄되어 빗살처럼 파이는 콤 필터링이 발생합니다. 예비 마이크는 반드시 Mute 해 두어야 합니다.',
+    },
+    {
+      question: '찬양팀 싱어 두 명이 각자 입에서 마이크까지 20cm 거리를 두고 노래합니다. 콤 필터링을 줄이기 위한 3:1 법칙에 따르면 두 마이크 사이는 최소 얼마나 떨어뜨리는 것이 좋을까요?',
+      options: [
+        '20cm 이상',
+        '40cm 이상',
+        '60cm 이상',
+        '3m 이상',
+      ],
+      answerIndex: 2,
+      explanation: '3:1 법칙은 마이크 간 거리를 음원-마이크 거리(20cm)의 최소 3배인 60cm 이상 떨어뜨리는 원칙입니다.',
+    },
+  ]}
+/>

@@ -1,0 +1,15 @@
+# 모두의 음향교실 — Cloudflare Pages 설정
+# 주의: DEEPSEEK_API_KEY는 절대 이 파일이나 코드에 넣지 않고
+#       Cloudflare Pages 대시보드/wrangler pages secret으로만 관리합니다.
+
+name = "modu-sound"
+compatibility_date = "2025-05-01"
+pages_build_output_dir = "dist"
+
+[vars]
+CHAT_ENABLED = "true"
+DAILY_CHAT_LIMIT = "20"
+
+[[kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "a9377a09158d429f9b6b54268b6bfc96"

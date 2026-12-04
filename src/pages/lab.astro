@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WaveSimulator from '../components/simulators/WaveSimulator';
+import DbDistanceSimulator from '../components/simulators/DbDistanceSimulator';
+import { SIMULATORS } from '../components/simulators/registry';
+
+const plannedSims = SIMULATORS.filter((s) => !s.ready);
+---
+
+<BaseLayout
+  title="인터랙티브 랩"
+  description="Web Audio API와 실시간 시각화로 음파·주파수·배음과 데시벨·거리 감쇠를 직접 체험하는 모두의 음향교실 인터랙티브 랩"
+  pageSlug="/lab"
+  moduleTitle="인터랙티브 랩"
+>
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <div class="mb-8">
+      <span class="font-mono-num text-xs font-bold tracking-wider text-[var(--accent)] uppercase">
+        INTERACTIVE SOUND LAB · 2 LIVE / 10 ROADMAP
+      </span>
+      <h1 class="m-0 mt-1 text-3xl font-extrabold tracking-tight text-[var(--ink)]">인터랙티브 음향 랩</h1>
+      <p class="m-0 mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
+        눈으로만 읽던 음향 원리를 직접 소리 내고 움직여 보며 익히는 실험실입니다.
+        모든 오디오 출력에는 <strong>청력 보호 리미터</strong>가 적용되어 있으며, AI 음향 팀장이 추천한 세팅을 버튼 하나로 바로 적용할 수 있습니다.
+      </p>
+    </div>
+
+    <!-- 1단계 공개 시뮬레이터 2종 -->
+    <section class="space-y-8">
+      <WaveSimulator client:load />
+      <DbDistanceSimulator client:load />
+    </section>
+
+    <!-- 2~4단계 예정 시뮬레이터 8종 로드맵 -->
+    <section class="mt-14">
+      <div class="mb-5">
+        <span class="font-mono-num text-xs font-bold tracking-wider text-[var(--amber)] uppercase">
+          UPCOMING LABS · PHASE 2 ~ 3
+        </span>
+        <h2 class="m-0 mt-1 text-2xl font-extrabold text-[var(--ink)]">2~3단계 예정 시뮬레이터 8종</h2>
+        <p class="m-0 mt-1 text-xs text-[var(--ink-muted)]">
+          추후 단계에서 EQ·컴프레서·신호 흐름·베링거 X32 가상 콘솔까지 순차적으로 확장됩니다.
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        {plannedSims.map((sim, idx) => (
+          <div class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)]/80 p-5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="font-mono-num text-xs font-bold text-[var(--ink-muted)]">
+                SIM {String(idx + 3).padStart(2, '0')}
+              </span>
+              <span class="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
+                {sim.phase}
+              </span>
+            </div>
+            <h3 class="m-0 text-base font-bold text-[var(--ink)]">{sim.title}</h3>
+            <p class="font-mono-num m-0 mt-0.5 text-[11px] text-[var(--ink-muted)]">{sim.subtitle}</p>
+            <p class="mt-2 mb-3 text-xs leading-relaxed text-[var(--ink-muted)]">{sim.description}</p>
+            <div class="flex flex-wrap gap-1.5">
+              {sim.tags.map((tag) => (
+                <span class="rounded-md bg-[var(--bg)] border border-[var(--border)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--ink-muted)]">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

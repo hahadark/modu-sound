@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-paper: #faf9f6;
+  --color-surface: #ffffff;
+  --color-border-warm: #e6e3dc;
+  --color-ink: #1c2026;
+  --color-ink-muted: #57606a;
+  --color-teal: #1b5e72;
+  --color-teal-hover: #144959;
+  --color-teal-soft: #eaf3f6;
+  --color-amber: #b86419;
+  --color-amber-soft: #fdf4ea;
+  --color-danger: #c23b2b;
+  --color-danger-soft: #fdf0ee;
+
+  --color-booth-bg: #12151a;
+  --color-booth-surface: #1a1f27;
+  --color-booth-elevated: #222833;
+  --color-booth-border: #2c3442;
+  --color-booth-ink: #e8eaed;
+  --color-booth-muted: #9aa4b2;
+  --color-booth-teal: #4cb3c9;
+  --color-booth-amber: #e89c45;
+  --color-booth-danger: #ef6454;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-subtle: #f3f1ec;
+  --border: #e6e3dc;
+  --ink: #1c2026;
+  --ink-muted: #565f6b;
+  --accent: #1b5e72;
+  --accent-hover: #144959;
+  --accent-soft: #e9f3f6;
+  --amber: #b86419;
+  --amber-soft: #fcf3e8;
+  --danger: #c23b2b;
+  --danger-soft: #fceeed;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #12151a;
+  --surface: #1a1f27;
+  --surface-subtle: #212731;
+  --border: #2c3442;
+  --ink: #e8eaed;
+  --ink-muted: #9aa4b2;
+  --accent: #4cb3c9;
+  --accent-hover: #69c5d8;
+  --accent-soft: rgba(76, 179, 201, 0.14);
+  --amber: #e89c45;
+  --amber-soft: rgba(232, 156, 69, 0.14);
+  --danger: #ef6454;
+  --danger-soft: rgba(239, 100, 84, 0.15);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  margin: 0;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lesson textbook prose styling */
+.lesson-prose {
+  max-width: 72ch;
+  font-size: 1.035rem;
+  line-height: 1.85;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.lesson-prose h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  scroll-margin-top: 5.5rem;
+}
+
+.lesson-prose h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+  scroll-margin-top: 5.5rem;
+}
+
+.lesson-prose p {
+  margin-top: 0;
+  margin-bottom: 1.15rem;
+}
+
+.lesson-prose ul,
+.lesson-prose ol {
+  margin-top: 0.5rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.4rem;
+}
+
+.lesson-prose ul {
+  list-style-type: disc;
+}
+
+.lesson-prose ol {
+  list-style-type: decimal;
+}
+
+.lesson-prose li {
+  margin-bottom: 0.45rem;
+  padding-left: 0.2rem;
+}
+
+.lesson-prose strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lesson-prose blockquote {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-subtle);
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--ink);
+  font-style: normal;
+}
+
+.lesson-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.3rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+.lesson-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.94rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  overflow: hidden;
+  display: block;
+  overflow-x: auto;
+}
+
+.lesson-prose thead {
+  background: var(--surface-subtle);
+}
+
+.lesson-prose th {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.lesson-prose td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.lesson-prose tr:last-child td {
+  border-bottom: none;
+}
+
+.lesson-prose figure {
+  margin: 1.75rem 0;
+}
+
+.lesson-prose figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* Custom range slider for audio consoles */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* Subtle studio grid backdrop */
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(27, 94, 114, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 94, 114, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(76, 179, 201, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(76, 179, 201, 0.06) 1px, transparent 1px);
+}
+
+/* Print optimization for A4 Sunday Checklist */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+    background: #ffffff !important;
+  }
+}

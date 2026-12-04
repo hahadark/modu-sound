@@ -1,0 +1,207 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LessonComplete from '../../components/edu/LessonComplete';
+import ProgressBar from '../../components/edu/ProgressBar';
+import CompletedMark from '../../components/edu/CompletedMark';
+import {
+  MODULES,
+  getAdjacentLessons,
+  getLessonsByModule,
+  getModuleById,
+} from '../../data/curriculum';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('lessons');
+  return entries.map((entry) => ({
+    params: { slug: entry.data.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const slug = entry.data.id;
+const mod = getModuleById(entry.data.moduleId);
+const { prev, next } = getAdjacentLessons(slug);
+
+// 사이드바: 공개된 모듈(m0, m1) + 다음 단계 요약
+const visibleModules = MODULES.filter((m) => m.id === 'm0' || m.id === 'm1');
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.summary}
+  pageSlug={`/lessons/${slug}`}
+  moduleTitle={mod ? `${mod.code}: ${mod.title}` : undefined}
+  showSelectionAsk={true}
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <!-- 좌측 목차 사이드바 -->
+      <aside class="no-print hidden lg:col-span-3 lg:block">
+        <div class="sticky top-22 space-y-5">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
+            <div class="mb-3 flex items-center justify-between">
+              <span class="text-xs font-bold text-[var(--ink)]">1단계 공개 강의</span>
+              <ProgressBar client:load compact />
+            </div>
+
+            <nav class="space-y-4" aria-label="강의 목차">
+              {visibleModules.map((m) => {
+                const list = getLessonsByModule(m.id);
+                return (
+                  <div>
+                    <div class="mb-1.5 text-[11px] font-bold text-[var(--ink-muted)]">
+                      {m.code} · {m.title.split(':')[0]}
+                    </div>
+                    <ul class="m-0 list-none space-y-1 p-0">
+                      {list.map((l) => {
+                        const isCurrent = l.slug === slug;
+                        return (
+                          <li>
+                            <a
+                              href={`/lessons/${l.slug}`}
+                              class:list={[
+                                'flex items-center justify-between gap-1.5 rounded-lg px-2.5 py-2 text-xs transition',
+                                isCurrent
+                                  ? 'bg-[var(--accent-soft)] font-bold text-[var(--accent)]'
+                                  : 'text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]',
+                              ]}
+                            >
+                              <span class="truncate">
+                                <span class="font-mono-num mr-1 opacity-75">{l.id}</span>
+                                {l.title}
+                              </span>
+                              <CompletedMark client:load slug={l.slug} />
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                );
+              })}
+            </nav>
+
+            <div class="mt-4 border-t border-[var(--border)] pt-3">
+              <a href="/curriculum" class="text-xs font-semibold text-[var(--accent)] hover:underline">
+                전체 33강 로드맵 보기 →
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)]/70 p-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+            <strong class="block text-[var(--ink)] mb-1">💡 학습 팁</strong>
+            본문에서 모르는 문장을 <strong>마우스로 드래그</strong>하거나 점선 밑줄 용어를 클릭하면
+            바로 AI 음향 팀장에게 질문할 수 있습니다.
+          </div>
+        </div>
+      </aside>
+
+      <!-- 우측 강의 본문 -->
+      <article class="min-w-0 lg:col-span-9">
+        <!-- 상단 브레드크럼 & 진도 -->
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+          <div class="flex items-center gap-1.5">
+            <a href="/curriculum" class="hover:text-[var(--accent)]">커리큘럼</a>
+            <span>/</span>
+            <span>{mod?.code}</span>
+            <span>/</span>
+            <span class="font-mono-num font-bold text-[var(--accent)]">{slug.toUpperCase()}</span>
+          </div>
+          <div class="lg:hidden">
+            <ProgressBar client:load compact />
+          </div>
+        </div>
+
+        <!-- 강의 타이틀 헤더 -->
+        <header class="mb-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
+          <div class="mb-3 flex flex-wrap items-center gap-2">
+            <span class="font-mono-num rounded-md bg-[var(--accent)] px-2.5 py-0.5 text-xs font-bold text-white">
+              {mod?.code} · {entry.data.order}강
+            </span>
+            <span class="font-mono-num rounded-md bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
+              예상 학습 {entry.data.duration}
+            </span>
+            {entry.data.simulatorIds.length > 0 && (
+              <span class="rounded-md bg-[var(--amber-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--amber)]">
+                인터랙티브 시뮬레이터 내장
+              </span>
+            )}
+          </div>
+
+          <h1 class="m-0 text-2xl font-extrabold leading-tight tracking-tight text-[var(--ink)] sm:text-3xl">
+            {entry.data.title}
+          </h1>
+          <p class="m-0 mt-2 text-base font-medium text-[var(--ink-muted)]">{entry.data.subtitle}</p>
+
+          {entry.data.behringerFocus && (
+            <div class="mt-4 rounded-xl border border-[var(--amber)]/30 bg-[var(--amber-soft)]/70 px-3.5 py-2.5 text-xs text-[var(--ink)]">
+              <strong class="text-[var(--amber)]">베링거 콘솔 포커스:</strong> {entry.data.behringerFocus}
+            </div>
+          )}
+
+          {entry.data.learningGoals.length > 0 && (
+            <div class="mt-5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/70 p-4">
+              <h2 class="m-0 mb-2 text-xs font-bold tracking-wider text-[var(--accent)] uppercase">
+                이 강의를 마치면 할 수 있어요
+              </h2>
+              <ul class="m-0 space-y-1.5 pl-4 text-sm text-[var(--ink)]">
+                {entry.data.learningGoals.map((goal) => (
+                  <li>{goal}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </header>
+
+        <!-- MDX 본문 -->
+        <div class="lesson-prose">
+          <Content />
+        </div>
+
+        <!-- 강의 완료 체크 -->
+        <div class="max-w-[72ch]">
+          <LessonComplete client:load slug={slug} lessonTitle={entry.data.title} />
+
+          <!-- 이전 / 다음 강의 내비게이션 -->
+          <nav class="mt-6 grid gap-3 sm:grid-cols-2" aria-label="이전/다음 강의">
+            {prev ? (
+              <a
+                href={`/lessons/${prev.slug}`}
+                class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 transition hover:border-[var(--accent)]"
+              >
+                <span class="block text-[11px] font-semibold text-[var(--ink-muted)]">← 이전 강의</span>
+                <span class="mt-1 block text-sm font-bold text-[var(--ink)]">{prev.title}</span>
+              </a>
+            ) : (
+              <div />
+            )}
+
+            {next && next.ready ? (
+              <a
+                href={`/lessons/${next.slug}`}
+                class="rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-soft)]/50 p-4 text-right transition hover:border-[var(--accent)]"
+              >
+                <span class="block text-[11px] font-semibold text-[var(--accent)]">다음 강의 →</span>
+                <span class="mt-1 block text-sm font-bold text-[var(--ink)]">{next.title}</span>
+              </a>
+            ) : next ? (
+              <a
+                href="/curriculum#m2"
+                class="rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-4 text-right transition hover:border-[var(--amber)]"
+              >
+                <span class="block text-[11px] font-semibold text-[var(--amber)]">2단계 예정 강의 →</span>
+                <span class="mt-1 block text-sm font-bold text-[var(--ink)]">{next.title}</span>
+                <span class="mt-0.5 block text-[11px] text-[var(--ink-muted)]">
+                  1단계 완주! 전체 커리큘럼에서 다음 여정 보기
+                </span>
+              </a>
+            ) : null}
+          </nav>
+        </div>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+interface Props {
+  title?: string;
+  console?: string;
+}
+
+const { title = '베링거 현장 적용 팁', console: consoleModel = 'X32 / M32 / XR18' } = Astro.props;
+---
+
+<aside class="my-7 rounded-xl border border-[var(--amber)]/35 bg-[var(--amber-soft)]/80 p-5 sm:p-6">
+  <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[var(--amber)] text-white">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="text-sm font-bold text-[var(--ink)]">{title}</span>
+    </div>
+    <span class="font-mono-num rounded-md border border-[var(--amber)]/30 bg-[var(--surface)]/80 px-2 py-0.5 text-[11px] font-semibold text-[var(--amber)]">
+      {consoleModel}
+    </span>
+  </div>
+  <div class="text-[0.96rem] leading-[1.78] text-[var(--ink)] [&>p:last-child]:mb-0 [&>ul]:mb-0">
+    <slot />
+  </div>
+</aside>
