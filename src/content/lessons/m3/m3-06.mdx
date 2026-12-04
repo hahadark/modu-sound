@@ -1,0 +1,223 @@
+---
+id: 'm3-06'
+moduleId: 'm3'
+order: 18
+title: '스테레오 이미지, 패닝과 전체 믹스 밸런스'
+subtitle: '예배당에서 모노와 스테레오를 어떻게 설계할까'
+duration: '20분'
+summary: '좌우 끝자리에 앉은 성도도 모든 악기를 들을 수 있는 교회용 절제된 패닝 원칙, 보컬 중심 믹스 계층 구조(Depth & Hierarchy)를 정리합니다.'
+behringerFocus: 'X32 Stereo Link 채널 운영 및 LCR/LR+M 버스 전략'
+simulatorIds: []
+learningGoals:
+  - '스튜디오 헤드폰 믹싱과 교회 예배당 라이브 패닝이 결정적으로 다른 물리적 이유(좌우 편향 청취석)를 설명할 수 있다.'
+  - '가로(Pan 넓이)·세로(EQ 주파수 높이)·앞뒤(Volume & Reverb 깊이)의 3차원 공간 안에 예배 악기를 겹치지 않게 배치할 수 있다.'
+  - '‘보컬·말씀 최우선 계층 구조’와 X32 Stereo Link 채널의 절제된 패닝(30~50%) 원칙을 주일 현장에 적용할 수 있다.'
+---
+
+import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
+import PracticeBox from '../../../components/edu/PracticeBox.astro';
+import BehringerTip from '../../../components/edu/BehringerTip.astro';
+import Term from '../../../components/edu/Term.tsx';
+import QuizBlock from '../../../components/edu/QuizBlock.tsx';
+
+## 1. 스튜디오 음반처럼 극단적으로 좌우 패닝하면 예배당에서 벌어지는 일
+
+우리는 지금까지 소리를 다듬는 세 가지 강력한 연장 — **EQ(주파수 정리), 다이내믹스(컴프레서·게이트), 공간계(리버브·딜레이)** — 를 모두 손에 넣었습니다. 이제 Module 3의 대미를 장식할 마지막 주제는 이 모든 재료를 하나의 아름다운 예배 그림으로 엮어 내는 **<Term client:visible id="panning">패닝 (Panning)</Term>과 전체 믹스 밸런스**입니다.
+
+음반이나 유튜브 믹싱 강좌를 보면 *“어쿠스틱 기타는 왼쪽 끝(`L 100%`)으로 보내고, 일렉 기타는 오른쪽 끝(`R 100%`)으로 활짝 벌려 와이드한 스테레오를 만드세요!”*라는 조언이 자주 나옵니다. 두 귀에 이어폰을 꽂고 듣는 **온라인 방송 믹스**에서는 정말 멋진 기법입니다.
+
+**하지만 교회 본당 라이브 현장에서 똑같이 따라 하면 절반의 성도가 반쪽짜리 찬양을 듣게 됩니다!**
+
+<figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+  <svg viewBox="0 0 700 255" className="w-full h-auto" role="img" aria-label="예배당 극단적 스테레오 패닝의 사각지대와 교회용 절제된 패닝 비교 평면도">
+    {/* 좌측: 잘못된 극단 패닝 (Hard L/R 100%) */}
+    <rect x="18" y="18" width="320" height="218" rx="10" fill="var(--danger-soft)" fillOpacity="0.4" stroke="var(--danger)" strokeOpacity="0.5" />
+    <text x="178" y="40" textAnchor="middle" fontSize="11.8" fontWeight="700" fill="var(--danger)">❌ 스튜디오식 극단 패닝 (기타 L100 / 건반 R100)</text>
+
+    {/* 좌우 스피커 */}
+    <rect x="48" y="56" width="58" height="22" rx="4" fill="var(--danger)" />
+    <text x="77" y="71" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#ffffff">L 스피커</text>
+    <rect x="250" y="56" width="58" height="22" rx="4" fill="var(--danger)" />
+    <text x="279" y="71" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#ffffff">R 스피커</text>
+
+    {/* 좌우 편향 음장 삼각형 */}
+    <polygon points="77,78 34,195 170,195" fill="var(--amber)" fillOpacity="0.22" />
+    <polygon points="279,78 186,195 322,195" fill="var(--accent)" fillOpacity="0.22" />
+
+    <circle cx="72" cy="152" r="9" fill="var(--danger)" />
+    <text x="72" y="175" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--ink)">좌측 성도</text>
+    <text x="72" y="189" textAnchor="middle" fontSize="8.8" fill="var(--danger)">통기타만 왕창 들리고</text>
+    <text x="72" y="201" textAnchor="middle" fontSize="8.8" fill="var(--danger)">오른쪽 건반은 실종!</text>
+
+    <circle cx="282" cy="152" r="9" fill="var(--danger)" />
+    <text x="282" y="175" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--ink)">우측 성도</text>
+    <text x="282" y="189" textAnchor="middle" fontSize="8.8" fill="var(--danger)">건반만 크게 들리고</text>
+    <text x="282" y="201" textAnchor="middle" fontSize="8.8" fill="var(--danger)">통기타는 안 들림!</text>
+
+    <text x="178" y="224" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--ink-muted)">정중앙(Sweet Spot) 20% 좌석만 정상 청취</text>
+
+    {/* 우측: 교회 정석 절제된 패닝 */}
+    <rect x="362" y="18" width="320" height="218" rx="10" fill="var(--accent-soft)" fillOpacity="0.5" stroke="var(--accent)" strokeOpacity="0.5" />
+    <text x="522" y="40" textAnchor="middle" fontSize="11.8" fontWeight="700" fill="var(--accent)">✓ 교회 본당 절제된 패닝 (핵심 C · 악기 L/R 20~45%)</text>
+
+    <rect x="392" y="56" width="58" height="22" rx="4" fill="var(--accent)" />
+    <text x="421" y="71" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#ffffff">L 스피커</text>
+    <rect x="594" y="56" width="58" height="22" rx="4" fill="var(--accent)" />
+    <text x="623" y="71" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#ffffff">R 스피커</text>
+
+    {/* 고르게 겹치는 음장 */}
+    <polygon points="421,78 378,195 635,195" fill="var(--accent)" fillOpacity="0.18" />
+    <polygon points="623,78 410,195 666,195" fill="var(--accent)" fillOpacity="0.18" />
+
+    <circle cx="420" cy="148" r="8" fill="#059669" />
+    <circle cx="522" cy="148" r="8" fill="#059669" />
+    <circle cx="624" cy="148" r="8" fill="#059669" />
+
+    <text x="522" y="176" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--ink)">왼쪽·중앙·오른쪽 어느 자리에 앉아도</text>
+    <text x="522" y="193" textAnchor="middle" fontSize="9.5" fill="var(--accent)">설교·보컬·건반·기타 모든 파트가 고르게 들림!</text>
+    <text x="522" y="224" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--ink-muted)">스테레오 개방감과 전 좌석 전달력을 동시에 달성</text>
+  </svg>
+  <figcaption>그림 3-6. 예배당 좌측 앞자리에 앉은 성도는 왼쪽 스피커에 훨씬 가깝습니다(역제곱 법칙). 악기를 한쪽 끝으로 몰아넣으면 반대편 성도에게는 그 악기가 사라집니다.</figcaption>
+</figure>
+
+### 교회 예배당 패닝 3원칙 (Narrow Stereo / Mono-Compatible)
+1. **기둥과 주인공은 무조건 정중앙(`Center, 0`):** **설교 마이크, 찬양 인도자(리드 보컬), 베이스 기타, 킥 드럼, 스네어**는 반드시 좌우 스피커에 똑같은 힘으로 나가는 정중앙(`C`)에 단단히 박아 둡니다. 특히 저음(킥·베이스)을 양쪽에 나눠 보내면 파워앰프 에너지가 두 스피커로 고르게 분산되어 헤드룸 효율이 2배 좋아집니다!
+2. **모노 반주 악기는 좌우 `15% ~ 35%`(시계 10시半 ~ 1시半) 이내로 살짝만!** 어쿠스틱 기타를 왼쪽 `25%`, 일렉 기타를 오른쪽 `25%` 정도만 비켜 놓아도 중앙의 리드 보컬 자리가 확 열리면서 반대쪽 성도에게도 충분히 잘 들립니다.
+3. **스테레오 소스(건반 L/R, 오버헤드, 리버브 리턴)도 `35% ~ 60%` 범위 추천:** 스테레오 신디사이저나 피아노 패치는 저음 건반이 왼쪽, 고음 건반이 오른쪽으로 나뉘어 녹음된 경우가 많습니다. `L100 / R100` 대신 `L45 / R45` 정도로 살짝 오므려 주면 예배당 어디서든 균형 잡힌 피아노 소리가 들립니다. *(단, 리버브 FX Return은 좌우로 넓게 벌려도 무방하며 오히려 공간감을 예쁘게 넓혀 줍니다!)*
+
+---
+
+## 2. 믹싱은 3차원 입체 방에 소리를 배치하는 예술입니다
+
+초보 시절에는 모든 악기를 오직 ‘페이더 볼륨’ 하나만으로 정리하려 합니다. 하지만 프로의 머릿속에는 스피커 너머에 **가로 × 세로 × 깊이로 이루어진 3차원 가상 무대(3D Soundstage)**가 그려져 있습니다.
+
+<figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+  <svg viewBox="0 0 700 265" className="w-full h-auto" role="img" aria-label="높이(주파수)·넓이(패닝)·깊이(볼륨과 리버브) 3차원 믹스 배치도">
+    {/* 3D 무대 외곽 원근 박스 */}
+    <polygon points="150,42 550,42 640,218 60,218" fill="var(--bg)" stroke="var(--border)" strokeWidth="1.5" />
+    <rect x="150" y="42" width="400" height="90" fill="var(--surface-subtle)" fillOpacity="0.6" stroke="var(--border)" strokeDasharray="4 3" />
+
+    {/* 축 안내 */}
+    <text x="350" y="24" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--ink-muted)">뒤쪽 (Back: 리버브 많음 · 고음 부드러움 · 코러스/패드)</text>
+    <text x="350" y="244" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--accent)">앞쪽 (Front: 직접음 선명 · Pre-Delay 확보 · 리드보컬/설교) ← 가로축: Pan 넓이 →</text>
+    <text x="42" y="135" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--amber)" transform="rotate(-90, 42, 135)">세로축: EQ 주파수 높이</text>
+
+    {/* 뒤쪽 패드 / 리버브 / 오버헤드 */}
+    <ellipse cx="350" cy="78" rx="155" ry="24" fill="#a855f7" fillOpacity="0.18" stroke="#a855f7" strokeDasharray="3 2" />
+    <text x="350" y="82" textAnchor="middle" fontSize="10" fontWeight="700" fill="#9333ea">신디 패드 · 스트링 · 리버브 공간 (넓고 뒤에서 감쌈)</text>
+
+    {/* 중간열: 코러스, 기타, 건반 */}
+    <ellipse cx="220" cy="128" rx="58" ry="20" fill="var(--amber-soft)" stroke="var(--amber)" strokeWidth="1.5" />
+    <text x="220" y="132" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--amber)">통기타 (L25%)</text>
+
+    <ellipse cx="480" cy="128" rx="58" ry="20" fill="var(--amber-soft)" stroke="var(--amber)" strokeWidth="1.5" />
+    <text x="480" y="132" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--amber)">일렉/건반 (R25%)</text>
+
+    <ellipse cx="350" cy="116" rx="64" ry="18" fill="var(--surface)" stroke="var(--ink-muted)" />
+    <text x="350" y="120" textAnchor="middle" fontSize="9.8" fontWeight="600" fill="var(--ink)">싱어 코러스 (중간 뒤)</text>
+
+    {/* 최전방 중앙: 리드보컬(위) + 킥/베이스(아래 바닥) */}
+    <ellipse cx="350" cy="196" rx="92" ry="18" fill="#475569" fillOpacity="0.88" />
+    <text x="350" y="200" textAnchor="middle" fontSize="10" fontWeight="700" fill="#ffffff">킥 드럼 · 베이스 (저역 기초 · Center)</text>
+
+    <ellipse cx="350" cy="160" rx="82" ry="22" fill="var(--accent)" />
+    <text x="350" y="164" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#ffffff">설교 · 찬양 인도자 (최전방 Center!)</text>
+  </svg>
+  <figcaption>그림 3-7. 믹스의 3차원 좌표. 패닝이 좌우(X축)를, EQ가 위아래 주파수 층(Y축)을, 볼륨과 리버브가 앞뒤 원근감(Z축)을 만듭니다.</figcaption>
+</figure>
+
+- **가로 (X축 — 넓이):** **Pan 노브**로 중앙 리드 보컬 옆자리를 살짝 비워 줍니다.
+- **세로 (Y축 — 높이):** **EQ와 HPF**로 저역(킥·베이스 40~120Hz), 중역(건반·기타·보컬 몸통), 고역(심벌·에어감 8kHz+)의 층간 교통정리를 해 **<Term client:visible id="masking">주파수 마스킹</Term>**을 없앱니다.
+- **앞뒤 (Z축 — 깊이):** **볼륨, 고역 밝기, 리버브 양**이 결정합니다. 가까운 소리는 고음이 선명하고 건조하며(Dry), 먼 소리는 고음이 부드럽게 깎여 있고 잔향(Wet)이 많습니다. 그래서 코러스나 신디 패드에 리버브를 인도자보다 조금 더 주면 페이더를 많이 내리지 않아도 자연스럽게 한 발짝 뒤로 물러나 인도자를 돋보이게 받쳐 줍니다!
+
+---
+
+## 3. 흔들리지 않는 예배 믹스 밸런스 계층 피라미드
+
+콘서트장에서는 화려한 드럼 솔로나 일렉 기타 리프가 주인공이 될 수 있지만, **예배 음향의 최우선 목적은 언제나 ‘회중이 말씀과 찬양 가사를 명확히 듣고 함께 고백하도록 돕는 것’**입니다. 페이더 밸런스가 길 잃지 않도록 4단계 우선순위를 기억하세요.
+
+| 우선순위 | 파트 구성 | 밸런스 기준 및 역할 |
+| :--- | :--- | :--- |
+| **1순위 (최전방 주인공)** | **설교자 · 찬양 인도자(리드 보컬)** | 모든 반주가 최고조로 터지는 후렴에서도 **가사의 모든 음절이 힘들이지 않고 선명하게** 들려야 합니다. |
+| **2순위 (화성·박자 기둥)** | **메인 건반(피아노) 또는 어쿠스틱 기타 + 킥/스네어** | 회중이 현재 어떤 코드와 박자 위에 서 있는지 안내하는 길잡이입니다. 리드 보컬 바로 한 계단 아래에서 든든히 받칩니다. |
+| **3순위 (풍성한 감싸기)** | **싱어 코러스 · 베이스 기타 · 세컨 건반(패드)** | 보컬과 메인 악기 주변을 따뜻하게 채웁니다. 코러스가 인도자보다 커지면 즉시 인도자의 방향성이 흐려집니다! |
+| **4순위 (색채·장식)** | **일렉 기타 솔로/리프 · 탐/심벌 · 이펙트 리턴** | 전주·간주·클라이맥스에서 잠깐 치고 올라왔다가 노래가 시작되면 즉시 보컬 뒤로 물러나는 **역동적인 주연 조력자**입니다. |
+
+<PrincipleCard title="볼륨 전쟁(Fader Creep)을 끝내는 철칙: ‘안 들리는 것을 올리지 말고, 가리는 것을 2dB 내리자!’" tag="MASTER BALANCE RULE">
+  <p>예배 시작 때는 82dB이던 음압이 마지막 찬양 때 95dB까지 치솟는 현상을 <strong>페이더 크립(Fader Creep, 야금야금 올라가는 페이더)</strong>이라고 합니다. 인도자가 안 들려서 보컬을 올리고 → 건반이 안 들려서 건반을 올리고 → 드럼이 약해 보여서 드럼을 올리는 악순환 때문입니다.</p>
+  <p>합주 중 인도자 목소리가 묻히면 인도자 페이더로 손을 뻗기 전에 <strong>전체 악기 <Term client:visible id="dca">DCA 그룹</Term>(건반·기타·드럼)을 -2 ~ -3dB 살짝 당겨 내려 보세요.</strong> 귀의 <strong><Term client:visible id="equal-loudness">등청감</Term></strong> 피로도 줄어들고, <strong><Term client:visible id="headroom">헤드룸</Term></strong>은 넓어지며, 인도자 목소리가 놀랍도록 편안하게 앞으로 살아납니다!</p>
+</PrincipleCard>
+
+---
+
+<BehringerTip title="X32 Stereo Link 주의점과 DCA 그룹 한 손 밸런싱" console="X32 / M32 / XR18">
+  <ul>
+    <li><strong>홀수-짝수 채널만 Stereo Link 가능!</strong> X32/M32에서 스테레오 건반이나 PC 소리를 묶을 때는 반드시 <strong><code>홀수+짝수</code> 쌍(예: Ch 9-10, Ch 11-12)</strong>으로 꽂아야 <code>Home → Config → Link</code>가 작동합니다. <code>Ch 10-11</code>처럼 짝수-홀수로 꽂으면 절대 링크되지 않으니 패치표를 짤 때부터 기억하세요!</li>
+    <li><strong>Link 후 Pan 폭 재조정:</strong> 두 채널을 Link 하면 X32가 자동으로 왼쪽 채널은 <code>L100(-100)</code>, 오른쪽 채널은 <code>R100(+100)</code>으로 끝까지 벌려 버립니다. 본당 좌우 편차가 큰 교회라면 Setup의 Link 설정에서 Pan 링크를 풀거나 각 채널 Pan을 <code>-45 / +45</code> 정도로 모으고, 우측 <strong>Mono(M/C) 센터/서브 출력</strong>과의 <Term client:visible id="phase">위상</Term> 호환성도 점검하세요.</li>
+    <li><strong>DCA 4개로 주일 예배를 평안하게:</strong> <code>DCA 1: 설교</code>, <code>DCA 2: 인도자</code>, <code>DCA 3: 싱어 코러스</code>, <code>DCA 4: 밴드 전체</code>로 묶어 두면, 32개 채널을 헤매지 않고 오른손 네 손가락만으로 1~4순위 계층 밸런스를 실시간 지휘하듯 맞출 수 있습니다.</li>
+  </ul>
+</BehringerTip>
+
+<PracticeBox mode="solo" title="혼자 해 보기: 좋아하는 워십 실황 음원 ‘3차원 해부 청음’">
+  <ol>
+    <li>평소 즐겨 듣는 예배 실황 음원 한 곡을 이어폰 대신 스피커(또는 모노 전환)로 틀어 놓고 눈을 감아 보세요.</li>
+    <li>① 가장 앞줄 정중앙에 누가 서 있는지(인도자), ② 건반과 어쿠스틱/일렉 기타가 좌우 몇 시 방향쯤에 놓여 있는지, ③ 코러스와 패드에는 리버브가 얼마나 묻어 뒤로 물러나 있는지 종이 위에 그림 3-7처럼 동그라미로 그려 보세요.</li>
+  </ol>
+</PracticeBox>
+
+<PracticeBox mode="leader" title="팀장과 함께: 예배당 좌측 끝·우측 끝·맨 뒷자리 순회 청취 점검">
+  <ol>
+    <li>주일 리허설 합주 때 방송실 의자에만 앉아 있지 말고, 팀장과 함께 <strong>① 본당 왼쪽 맨 끝 좌석, ② 정중앙, ③ 오른쪽 맨 끝 좌석, ④ 유아실/로비</strong>를 걸어 다니며 직접 들어 보세요.</li>
+    <li>만약 왼쪽 자리에서 건반이나 특정 악기가 아예 안 들린다면, 해당 채널의 극단적인 좌우 Pan을 중앙 쪽(<code>30~40%</code> 이내)으로 모았을 때 얼마나 고르게 개선되는지 현장에서 확인해 보세요.</li>
+  </ol>
+</PracticeBox>
+
+<QuizBlock
+  client:visible
+  questions={[
+    {
+      question: '스튜디오 음반과 달리 일반 교회 예배당 라이브 믹싱에서 어쿠스틱 기타를 왼쪽 끝(L 100%), 피아노를 오른쪽 끝(R 100%)으로 극단적 패닝하는 것을 피해야 하는 가장 큰 이유는?',
+      options: [
+        '디지털 믹서에서 Pan 노브를 끝까지 돌리면 노이즈가 발생하기 때문이다.',
+        '오른쪽 구역 좌석에 앉은 성도는 왼쪽 스피커와 멀어 어쿠스틱 기타 소리를 거의 듣지 못하는 좌석별 심각한 밸런스 불균형이 생기기 때문이다.',
+        '스테레오 케이블 가격이 더 비싸기 때문이다.',
+        '패닝을 하면 리버브 이펙트가 자동으로 꺼지기 때문이다.',
+      ],
+      answerIndex: 1,
+      explanation: '예배당 회중석 대부분은 정중앙 스위트 스팟이 아닌 좌·우측에 분포합니다. 핵심 소스는 중앙(C)에 두고 반주 악기도 20~50% 내외의 절제된 패닝을 써야 모든 성도가 온전한 반주를 듣습니다.',
+    },
+    {
+      question: '다음 중 예배 본당 믹스에서 좌우로 치우치지 않고 반드시 ‘정중앙(Center)’에 단단히 배치해야 하는 핵심 조합은?',
+      options: [
+        '어쿠스틱 기타와 세컨 신디 패드',
+        '드럼 하이햇과 라이드 심벌',
+        '설교 마이크, 찬양 리드 보컬, 킥 드럼, 베이스 기타',
+        '리버브 FX Return L/R 채널',
+      ],
+      answerIndex: 2,
+      explanation: '설교와 리드 보컬은 전달력의 중심이며, 킥과 베이스는 파장이 긴 저역 에너지를 양쪽 스피커와 앰프에 균등하게 분배해야 최대 헤드룸과 안정감을 얻을 수 있습니다.',
+    },
+    {
+      question: '베링거 X32/M32 콘솔에서 스테레오 건반 두 줄을 하나의 쌍으로 묶는 ‘Stereo Link’ 기능을 사용할 때 반드시 지켜야 하는 물리 채널 규칙은?',
+      options: [
+        '반드시 1번과 32번 채널에 꽂아야 한다.',
+        '반드시 홀수-짝수 인접 쌍(예: Ch 9-10, Ch 11-12)으로 입력해야 Link가 활성화된다.',
+        '짝수-홀수 쌍(예: Ch 10-11)으로만 링크할 수 있다.',
+        '다이내믹 마이크 채널만 링크할 수 있다.',
+      ],
+      answerIndex: 1,
+      explanation: 'X32/M32 아키텍처는 Ch 1-2, 3-4, ..., 15-16처럼 홀수-짝수 쌍 단위로만 Stereo Link를 지원합니다. Ch 2-3이나 Ch 10-11은 링크할 수 없습니다.',
+    },
+    {
+      question: '찬양 클라이맥스 합주 중 인도자 보컬이 악기 소리에 묻혀 잘 안 들릴 때, 전체 음압 상승(Fader Creep)과 하울링을 예방하는 가장 성숙한 밸런스 해결책은?',
+      options: [
+        '인도자 페이더를 +10dB 끝까지 밀어 올린다.',
+        '보컬 대역을 가리고 있는 반주 악기 그룹(DCA)을 -2~-3dB 살짝 내리고 중저역 마스킹 대역을 양보시킨다.',
+        '인도자 마이크에 긴 Hall 리버브를 더 많이 건다.',
+        '코러스 싱어 4명의 페이더를 인도자보다 더 크게 올린다.',
+      ],
+      answerIndex: 1,
+      explanation: '부족한 것을 계속 올리는 볼륨 전쟁 대신 가리는 반주 에너지를 2~3dB 덜어 주면 헤드룸과 청력 편안함을 모두 지키면서 리드 보컬이 또렷하게 앞으로 살아납니다.',
+    },
+  ]}
+/>

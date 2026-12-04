@@ -1,0 +1,214 @@
+---
+id: 'm3-02'
+moduleId: 'm3'
+order: 14
+title: '파라메트릭 EQ 완전 정복: Freq·Gain·Q'
+subtitle: '설교·보컬·피아노·기타·드럼 대역별 실전 가이드'
+duration: '28분'
+summary: '주파수(Freq), 증감폭(Gain), 대역폭(Q)의 3요소와 벨·쉘빙 필터의 차이, 설교 명료도와 찬양팀 악기 분리를 위한 실전 EQ 접근법을 익힙니다.'
+behringerFocus: 'X32 View EQ 화면, RTA 오버레이(Pre/Post), PEQ/VEQ/LShv/HShv 모드'
+simulatorIds: ['eq-lab']
+learningGoals:
+  - '파라메트릭 EQ의 3요소인 주파수(Freq), 게인(Gain), 대역폭(Q)의 역할과 상호 관계를 정확히 조작할 수 있다.'
+  - '벨(PEQ), 로우·하이 쉘빙(LShv·HShv), 노치(Notch) 필터의 곡선 차이를 구분해 적재적소에 선택할 수 있다.'
+  - '20Hz~20kHz 대역별 음색 형용사(먹먹함·코맹맹이·명료도·치찰음·공기감)를 익히고 예배 핵심 음원별 EQ와 주파수 양보 전략을 적용할 수 있다.'
+---
+
+import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
+import PracticeBox from '../../../components/edu/PracticeBox.astro';
+import BehringerTip from '../../../components/edu/BehringerTip.astro';
+import Term from '../../../components/edu/Term.tsx';
+import QuizBlock from '../../../components/edu/QuizBlock.tsx';
+import EqLabSimulator from '../../../components/simulators/EqLabSimulator.tsx';
+
+## 1. 아날로그 3노브 EQ를 넘어 ‘파라메트릭 EQ’의 세계로
+
+소형 아날로그 믹서를 써 본 분이라면 `HIGH`, `MID`, `LOW` 세 개의 고정 노브가 익숙하실 것입니다. 간편하지만 치명적인 한계가 있습니다. 예를 들어 내 목소리는 `320Hz`가 웅웅거리는데, 아날로그 믹서의 `LOW` 노브는 `100Hz`에 고정되어 있고 `MID` 노브는 `2.5kHz`에 고정되어 있다면 정작 고치고 싶은 `320Hz`는 손댈 방법이 없습니다.
+
+디지털 콘솔(X32, M32, XR18, WING)이 제공하는 **파라메트릭 EQ(Parametric Equalizer, PEQ)**는 이 한계를 완벽히 허물어 줍니다. **내가 원하는 정확한 위치로 이동해, 원하는 깊이만큼, 원하는 넓이로** 소리를 조각할 수 있는 3가지 자유도를 주기 때문입니다.
+
+1. **Freq (Frequency, 중심 주파수):** *“어디를 만질 것인가?”* — `20Hz ~ 20kHz` 스펙트럼 중 수술할 정확한 지점을 고릅니다.
+2. **Gain (증감폭, dB):** *“얼마나 깎거나 올릴 것인가?”* — `-15dB ~ +15dB` 범위에서 음량을 줄이거나(Cut) 키웁니다(Boost). `0dB`면 아무 일도 일어나지 않습니다.
+3. **<Term client:visible id="q-factor">Q 값 (대역폭, Width)</Term>:** *“주변을 얼마나 넓게 혹은 좁게 건드릴 것인가?”*
+   - **낮은 Q (0.5 ~ 1.2):** 좌우 주변 주파수까지 완만하고 넓게 감싸 안는 **넓은 붓** (자연스러운 음악적 톤 보정, 부스트 시 유리)
+   - **높은 Q (4.0 ~ 10.0):** 목표 주파수 하나만 바늘처럼 뾰족하게 집어내는 **정밀 핀셋** (공명음·하울링 주파수 제거에 유리)
+
+---
+
+## 2. 필터 모양 4형제: Bell(PEQ) · Low Shelf · High Shelf · Notch
+
+베링거 X32의 EQ `MODE` 노브를 돌리면 필터의 기하학적 모양을 바꿀 수 있습니다. 그림을 한 번만 이해하면 언제 어떤 모드를 골라야 할지 즉시 판단됩니다.
+
+<figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+  <svg viewBox="0 0 700 245" className="w-full h-auto" role="img" aria-label="파라메트릭 EQ 주요 필터 곡선 비교 도해">
+    {/* 4분할 카드 */}
+    {[
+      { x: 16, title: '1. Bell / Peaking (PEQ)', sub: '중심 대역을 종 모양으로 증감' },
+      { x: 186, title: '2. Low Shelf (LShv)', sub: '기준 아래 저역 전체를 계단처럼 조절' },
+      { x: 356, title: '3. High Shelf (HShv)', sub: '기준 위 고역 전체에 윤기·공기감 부여' },
+      { x: 526, title: '4. Narrow Cut / Notch', sub: '높은 Q(6~10)로 문제 공명만 핀셋 제거' },
+    ].map((box, idx) => (
+      <g key={idx}>
+        <rect x={box.x} y="16" width="158" height="210" rx="10" fill="var(--bg)" stroke="var(--border)" />
+        <text x={box.x + 79} y="38" textAnchor="middle" fontSize="10.8" fontWeight="700" fill="var(--ink)">
+          {box.title}
+        </text>
+        <line x1={box.x + 14} y1="122" x2={box.x + 144} y2="122" stroke="var(--border)" strokeDasharray="3 3" />
+        <text x={box.x + 79} y="206" textAnchor="middle" fontSize="9.3" fill="var(--ink-muted)">
+          {box.sub}
+        </text>
+      </g>
+    ))}
+
+    {/* 1. Bell: 넓은 Q vs 좁은 Q */}
+    <path d="M 30 122 Q 65 122 80 86 Q 95 58 110 86 Q 125 122 160 122" fill="none" stroke="var(--accent)" strokeWidth="2.6" />
+    <path d="M 30 122 Q 50 122 70 150 Q 95 176 120 150 Q 140 122 160 122" fill="none" stroke="var(--amber)" strokeWidth="2" strokeDasharray="4 2" />
+    <circle cx="95" cy="72" r="3.5" fill="var(--accent)" />
+    <text x="95" y="182" textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--accent)">가장 범용적인 주력 필터</text>
+
+    {/* 2. Low Shelf */}
+    <path d="M 200 156 L 238 156 Q 262 156 276 122 L 330 122" fill="none" stroke="var(--accent)" strokeWidth="2.6" />
+    <path d="M 200 88 L 238 88 Q 262 88 276 122 L 330 122" fill="none" stroke="var(--amber)" strokeWidth="1.8" strokeDasharray="3 3" />
+    <circle cx="256" cy="144" r="3.5" fill="var(--accent)" />
+    <text x="265" y="182" textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--accent)">건반 왼손·저음 두께 조절</text>
+
+    {/* 3. High Shelf */}
+    <path d="M 370 122 L 424 122 Q 438 86 462 86 L 500 86" fill="none" stroke="var(--amber)" strokeWidth="2.6" />
+    <path d="M 370 122 L 424 122 Q 438 156 462 156 L 500 156" fill="none" stroke="var(--accent)" strokeWidth="1.8" strokeDasharray="3 3" />
+    <circle cx="444" cy="96" r="3.5" fill="var(--amber)" />
+    <text x="435" y="182" textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--amber)">보컬·통기타 8~12kHz 에어감</text>
+
+    {/* 4. Notch (High Q) */}
+    <path d="M 540 122 L 594 122 L 605 184 L 616 122 L 670 122" fill="none" stroke="#e11d48" strokeWidth="2.5" />
+    <circle cx="605" cy="184" r="3.5" fill="#e11d48" />
+    <text x="605" y="106" textAnchor="middle" fontSize="9" fontWeight="700" fill="#e11d48">Q = 7.0 ~ 10.0</text>
+    <text x="605" y="193" textAnchor="middle" fontSize="8.5" fill="#e11d48">하울링·특정 공명 제거</text>
+  </svg>
+  <figcaption>그림 3-2. 필터 형태별 역할 비교. 좁은 문제 제거는 고Q Bell/Notch로, 고역 전체의 화사한 공기감은 High Shelf로 부드럽게 다듬습니다.</figcaption>
+</figure>
+
+---
+
+## 3. 귀로 읽는 주파수 대역별 음색 사전 (20Hz ~ 20kHz)
+
+찬양팀이나 목회자가 *“소리가 좀 벙벙해요”*, *“깡통 소리 같아요”*, *“가사가 안 들려요”*라고 표현할 때, 그 말속의 형용사를 즉각 **주파수 숫자(Hz)**로 번역할 수 있으면 고수가 됩니다.
+
+| 대역 구간 | 영문 명칭 | 적당할 때의 좋은 느낌 | 과할 때의 나쁜 증상 (깎아야 할 신호!) |
+| :--- | :--- | :--- | :--- |
+| **20 ~ 60Hz** | **Sub-Bass (초저역)** | 대형 우퍼의 가슴 울리는 진동 | 본당 바닥이 흔들리고 먹먹한 진동만 가득함 (**HPF 구간**) |
+| **60 ~ 200Hz** | **Bass (저역·두께)** | 킥·베이스의 펀치감, 목소리의 따뜻함 | **“웅웅거린다(Boomy)”** — 말끝이 구름처럼 번짐 |
+| **200 ~ 500Hz** | **Low-Mid (중저역)** | 악기의 몸통(Body)과 포근한 무게감 | **“먹먹하고 답답하다(Muddy / Boxy)”** — 종이상자 뒤에서 말하는 느낌! 예배 믹싱 1순위 정리 대역 |
+| **500Hz ~ 1.5kHz** | **Mid (중역)** | 악기 본연의 단단한 중심음 | **“코맹맹이·나팔관·깡통 소리(Honky / Nasal)”** — 오래 들으면 피곤함 |
+| **2kHz ~ 5kHz** | **High-Mid (명료도)** | **설교 자음 전달력**, 보컬 존재감, 킥 어택 | **“귀가 따갑고 쏘는 소리(Harsh)”** + 중고음 **<Term client:visible id="feedback">하울링</Term>** 최다 발생 구간 |
+| **5kHz ~ 8kHz** | **Presence / Sibilance** | 선명한 윤곽과 현악기 질감 | **“‘스, 츠, 시’ 치찰음이 찢어진다”** — **<Term client:visible id="de-esser">디에서</Term>** 관리 구간 |
+| **8kHz ~ 20kHz** | **Air (초고역·공기감)** | 숨결이 느껴지는 상쾌하고 고급스러운 개방감 | ‘쉬—’ 하는 화이트 노이즈 증가, 심벌 샤프함 과다 |
+
+---
+
+## 4. 예배 핵심 소스별 실전 EQ 레시피 & 마스킹 양보 전략
+
+Module 1에서 배운 **<Term client:visible id="masking">주파수 마스킹</Term>**을 기억하시나요? 보컬과 피아노, 통기타는 모두 `200Hz ~ 4kHz`의 황금 땅을 공유합니다. 모든 악기를 다 꽉 차고 멋지게 만들면 정작 합주할 때는 서로 싸우며 지저분해집니다. **주인공(설교·리드보컬)에게 핵심 대역을 내어 주는 ‘양보의 미학’**이 실전 EQ의 핵심입니다.
+
+| 소스 | Low Cut (HPF) | 1순위 감산 (문제 제거) | 2순위 보강 (매력 살리기) | 합주 시 양보 포인트 |
+| :--- | :--- | :--- | :--- | :--- |
+| **설교 마이크** | `90~115Hz` | `250~380Hz` (-3~-5dB, 먹먹함 제거) | `2.5~3.5kHz` (+1.5~2.5dB, 자음) | 하울링 잦은 본당은 부스트 대신 중저역 컷만! |
+| **찬양 리드 보컬** | `110~130Hz` | `300~450Hz` (-3dB, 답답함 제거) | `3kHz` 존재감 + `10kHz` HShv 공기감 | 치찰음 강하면 `6~7kHz` 좁게 -2dB 또는 디에서 |
+| **피아노 / 신디** | `75~100Hz` | **`250~350Hz` (-3~-5dB, 필수!)** | `2~3kHz` 어택 또는 `8kHz` HShv | 보컬 기본음과 겹치는 중저역을 파 주면 보컬이 확 살아남 |
+| **어쿠스틱 기타** | `95~120Hz` | `160~220Hz` (울림통 부밍 컷) | `6~8kHz` HShv (+2~3dB, 피크 윤기) | 보컬 자음과 겹치면 `2.5kHz`를 -2dB 살짝 양보 |
+| **베이스 기타** | `35~40Hz` | `250~350Hz` (-3dB, 뭉개짐 정리) | `700Hz~1.2kHz` (+2dB, 줄 어택·윤곽) | 킥 드럼이 `60Hz`면 베이스는 `90~100Hz`에 중심 배분 |
+| **킥 / 스네어** | 킥 `35Hz` / 스네어 `100Hz` | **`300~400Hz` (-5~-7dB, 종이상자 톤 제거)** | 킥 `60Hz` 펀치 + `3.5~4kHz` 비터 어택 | 저음 우퍼 없는 소형 스피커에선 `60Hz` 과도한 부스트 금지! |
+
+<PrincipleCard title="‘부스트해서 문제 주파수 찾기(Sweep & Cut)’ 기법의 올바른 사용법과 주의점" tag="PRO TECHNIQUE">
+  <p>처음에는 도대체 몇 Hz가 웅웅거리는지 귀로 바로 찍어내기 어렵습니다. 이럴 때 쓰는 고전 훈련법이 <strong>스윕 앤 컷(Sweep &amp; Cut)</strong>입니다.</p>
+  <ol>
+    <li><strong>반드시 리허설 중에만!</strong> (예배 중에는 절대 금물 — 하울링이 터질 수 있습니다.)</li>
+    <li>Q 값을 <code>3.0~4.0</code> 정도로 약간 좁히고 Gain을 과하지 않게 <code>+5~+6dB</code> 정도만 올린 뒤, Freq 노브를 <code>150Hz~800Hz</code> 사이로 천천히 쓸어 봅니다.</li>
+    <li>유독 <strong>“우웅—!” 하거나 “멍멍—!” 하고 끔찍하게 증폭되는 지점</strong>이 바로 그 마이크와 공간의 공명 문제점입니다. 그 자리에서 그대로 Gain 노브만 반대로 돌려 <code>-3~-5dB</code> 깎아 줍니다.</li>
+    <li><em>주의:</em> Q=10으로 +15dB를 올리면 멀쩡한 주파수도 전부 이상하게 들려 모든 대역을 다 깎는 실수를 범하게 됩니다. 이제는 <strong>X32의 RTA 화면</strong>을 함께 보면 부스트 없이도 불룩 솟은 문제 대역을 훨씬 안전하게 찾을 수 있습니다!</li>
+  </ol>
+</PrincipleCard>
+
+---
+
+## 5. 직접 실습하기: 4밴드 PEQ & RTA 스튜디오
+
+아래 시뮬레이터에서 **`소리 들어보기`**를 켜고 세 가지를 직접 실험해 보세요.
+1. **`핑크 노이즈`** 소스를 켠 상태에서 2번 밴드의 Gain을 `-10dB`로 내린 뒤, **`Q (폭)` 슬라이더를 `0.5`(넓은 골짜기)에서 `8.0`(바늘 같은 핀셋)으로** 움직이며 RTA 스펙트럼과 소리가 어떻게 변하는지 들어 보세요.
+2. 4번 밴드의 타입을 **`PEQ` vs `HShv` (하이 쉘빙)**로 바꿔 보며 8kHz 위쪽 공기감이 어떻게 다르게 열리지 비교해 보세요.
+3. **`어쿠스틱 기타(보컬 양보)`**와 **`드럼 킥`** 프리셋을 차례로 눌러 왜 `320Hz` 중저역을 깎는지 커브 모양을 관찰하세요.
+
+<EqLabSimulator client:load />
+
+---
+
+<BehringerTip title="X32 EQ 화면의 숨은 보물: RTA Pre/Post 비교와 VEQ 모드" console="X32 / M32 / XR18">
+  <ul>
+    <li><strong>RTA Pre vs Post 전환:</strong> X32 EQ View 화면의 4번째 레이어(또는 우측 옵션)에서 <strong><Term client:visible id="rta">RTA</Term></strong>를 켠 뒤 <code>Pre / Post</code>를 전환해 보세요. <code>Pre</code>는 EQ 거치기 전 원본 스펙트럼을, <code>Post</code>는 내가 깎은 뒤 정돈된 스펙트럼을 실시간으로 보여 줍니다.</li>
+    <li><strong>PEQ vs VEQ 차이:</strong> Mode에서 <code>PEQ</code>는 정확한 현대식 벨 필터이고, <code>VEQ</code>(Vintage EQ)는 아날로그 명기 콘솔처럼 게인을 올릴수록 Q 폭이 자연스럽게 조절되는 음악적인 벨 필터입니다. 보컬이나 통기타를 살짝 부스트할 때 <code>VEQ</code>가 부드럽게 들립니다.</li>
+    <li><strong>메인/모니터 버스 6밴드 EQ:</strong> 일반 입력 채널은 4밴드 PEQ이지만, Mix Bus와 Main LR, Matrix 출력 채널에 들어가면 무려 <strong>6밴드 PEQ</strong>를 사용할 수 있어 공간 튜닝에 넉넉합니다.</li>
+  </ul>
+</BehringerTip>
+
+<PracticeBox mode="solo" title="혼자 해 보기: 주파수 형용사 귀 매칭 훈련">
+  <ol>
+    <li>시뮬레이터에서 <code>어쿠스틱 화음</code>을 재생하고 플랫 상태에서 2번 밴드(PEQ, Q=2.5, Gain +8dB)를 각각 <code>200Hz(웅웅거림)</code> → <code>380Hz(종이상자 먹먹함)</code> → <code>900Hz(코맹맹이·깡통)</code> → <code>3kHz(따가움)</code>에 순서대로 놓아 보며 각 대역 특유의 ‘나쁜 버릇’ 소리를 외워 두세요.</li>
+    <li>기억한 뒤 Gain을 <code>-4dB</code>로 뒤집어 내렸을 때 소리가 얼마나 단정해지는지 비교해 보세요.</li>
+  </ol>
+</PracticeBox>
+
+<PracticeBox mode="leader" title="팀장과 함께: 피아노와 보컬의 300Hz 교통정리 실험">
+  <ol>
+    <li>주일 리허설 합주 중 보컬 가사가 피아노 반주에 살짝 묻힐 때, 보컬 페이더에 손대지 말고 <strong>피아노 채널 EQ에서 250~350Hz 대역을 Q=1.5로 -3.5dB 컷</strong>해 보세요.</li>
+    <li>피아노 EQ 버튼(On/Off)을 눌렀다 뗐다 하면서 팀장과 함께 “보컬 목소리가 앞으로 한 걸음 걸어 나오는 느낌”이 드는지 확인해 보세요.</li>
+  </ol>
+</PracticeBox>
+
+<QuizBlock
+  client:visible
+  questions={[
+    {
+      question: '파라메트릭 EQ에서 중심 주파수 2.8kHz에서 발생하는 뾰족한 하울링 공명을 주변 음색 손상 없이 정밀하게 깎아내려 할 때 가장 적절한 Q 값 설정은?',
+      options: [
+        'Q = 0.5 (아주 넓고 완만하게)',
+        'Q = 0.8 (1옥타브 이상 넓게)',
+        'Q = 6.0 ~ 10.0 (좁고 예리하게 핀셋처럼)',
+        'High Shelf 모드로 2.8kHz 이상을 전부 +6dB 올린다.',
+      ],
+      answerIndex: 2,
+      explanation: '하울링이나 특정 공명 주파수를 제거할 때는 Q 값을 높게(6~10) 조여 문제 주파수만 바늘처럼 깎아야 목소리 본연의 명료도 대역(2~4kHz)이 훼손되지 않습니다.',
+    },
+    {
+      question: '소리가 마치 종이상자나 이불 뒤에서 말하는 것처럼 “먹먹하고 답답하게(Muddy/Boxy)” 들릴 때 가장 먼저 의심하고 덜어내야 할 대역은?',
+      options: [
+        '30Hz ~ 50Hz (초저역)',
+        '250Hz ~ 450Hz (중저역)',
+        '3kHz ~ 4kHz (중고역)',
+        '10kHz ~ 16kHz (에어 대역)',
+      ],
+      answerIndex: 1,
+      explanation: '200~500Hz(특히 250~400Hz) 중저역은 목소리, 피아노, 기타 에너지가 집중적으로 겹쳐 먹먹함과 답답함을 유발하는 대표 구간입니다.',
+    },
+    {
+      question: '여성 찬양 보컬이나 어쿠스틱 기타에 숨결이 살아 있는 듯한 화사한 ‘공기감(Air)’을 8kHz 이상 전체에 부드럽게 더하고 싶을 때 가장 적합한 필터 타입은?',
+      options: [
+        'Low Cut (HPF)',
+        'High Shelf (HShv)',
+        'Notch 필터 (Q=10)',
+        'Low Shelf (LShv)',
+      ],
+      answerIndex: 1,
+      explanation: 'High Shelf(HShv) 필터는 지정한 주파수(예: 8~10kHz) 이상의 고역 전체를 선반처럼 매끄럽게 살짝 들어 올려 인위적인 피크 없이 상쾌한 공기감을 더해 줍니다.',
+    },
+    {
+      question: '찬양 합주 중 인도자 보컬이 피아노 소리에 가려 가사가 잘 안 들릴 때(주파수 마스킹), 가장 현명한 EQ 대처법은?',
+      options: [
+        '보컬 채널과 피아노 채널 모두 300Hz를 +6dB씩 올린다.',
+        '피아노 채널의 250~350Hz 중저역을 -3~-4dB 정도 살짝 파 주어 보컬이 자리 잡을 공간을 양보한다.',
+        '피아노의 Low Cut을 2kHz까지 올려 반주를 없앤다.',
+        '메인 스피커 볼륨을 +10dB 올린다.',
+      ],
+      answerIndex: 1,
+      explanation: '주파수 마스킹은 볼륨 경쟁으로 해결되지 않습니다. 광대역 반주 악기(피아노·기타)에서 보컬 핵심 대역과 겹치는 구간을 2~4dB 양보시키면 전체 음압을 높이지 않고도 보컬이 선명하게 분리됩니다.',
+    },
+  ]}
+/>
