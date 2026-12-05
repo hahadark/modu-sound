@@ -6,7 +6,7 @@ import remarkGfm from 'remark-gfm';
 
 export default defineConfig({
   output: 'static',
-  site: 'https://modu-sound.pages.dev',
+  site: 'https://sound.ingonglab.com',
   markdown: {
     gfm: false,
     remarkPlugins: [[remarkGfm, { singleTilde: false }]],
