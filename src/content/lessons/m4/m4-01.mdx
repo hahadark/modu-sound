@@ -3,15 +3,15 @@ id: 'm4-01'
 moduleId: 'm4'
 order: 19
 title: '베링거 X32/M32 전체 구조와 채널 스트립'
-subtitle: '물리 노브·레이어·화면의 구조'
+subtitle: '공용 노브·페이더 레이어·화면으로 이루어진 조작 구조'
 duration: '26분'
-summary: 'X32 Full / Compact / Producer / Rack 및 M32의 하드웨어 레이아웃, Select 중심 조작 방식, Scribble Strip 색상·아이콘 정리 원칙.'
-behringerFocus: 'X32 채널 스트립 7개 섹션(Config/Gate/Dyn/EQ/Bus/Main)의 구성'
+summary: 'X32 Full·Compact·Producer·Rack과 M32의 입출력과 페이더 구성을 비교하고, SELECT한 채널 하나를 공용 노브와 화면으로 다루는 조작 방식, 페이더 레이어, 채널 스트립의 신호 순서, Scribble Strip의 이름과 색 규칙을 정리한다.'
+behringerFocus: 'X32 상판 채널 스트립 섹션(Config/Preamp·Gate·Dynamics·EQ·Bus Sends·Main Bus)과 SELECT·VIEW 조작'
 simulatorIds: ['x32-console']
 learningGoals:
-  - 'X32/M32 계열 모델의 차이를 알고, 교회 장비의 물리 입출력 수를 확인할 수 있다.'
-  - 'SELECT → 노브 → 화면 순서로 임의의 채널을 조작할 수 있다.'
-  - '채널 스트립의 신호 순서와 Scribble Strip 색상 규칙을 설명하고 적용할 수 있다.'
+  - 'X32/M32 계열 모델의 공통 구성과 차이를 알고, 교회 장비의 본체·스테이지박스 입출력을 파악할 수 있다.'
+  - 'SELECT로 대상 채널을 고른 뒤 공용 노브와 화면으로 조작하고, 페이더 레이어를 오가며 채널을 찾을 수 있다.'
+  - '채널 스트립의 신호 순서를 따라 문제를 앞에서부터 점검하고, 팀 공통의 Scribble Strip 이름·색 규칙을 적용할 수 있다.'
 ---
 
 import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
@@ -21,35 +21,39 @@ import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 import X32ConsoleSimulator from '../../../components/simulators/X32ConsoleSimulator.tsx';
 
-## 1. 디지털 콘솔의 노브 공유 구조
+## 1. 노브 한 벌을 모든 채널이 나누어 쓴다
 
-아날로그 믹서는 채널마다 물리 노브가 따로 있다. 채널이 32개면 게인 노브도 32개다. 디지털 콘솔은 노브 한 벌을 모든 채널이 공유한다. 따라서 X32 조작에서 먼저 확인할 것은 현재 노브가 어느 채널에 연결되어 있는가이다.
+아날로그 믹서는 채널마다 노브가 한 줄씩 붙어 있어 노브의 위치가 곧 채널을 뜻한다. X32 같은 디지털 콘솔은 노브를 한 벌만 두고 모든 채널이 나누어 쓰므로, 상판의 노브는 지금 선택된 채널 하나의 값을 다루고 다른 채널을 고르면 그 채널의 값을 다룬다.
 
-<PrincipleCard title="SELECT 원칙: 채널 선택 후 조작" tag="WORKFLOW">
-  <p>① SELECT(대상 채널 선택) → ② 노브(변경할 파라미터 조작) → ③ 화면(변경 결과 확인).</p>
-  <p>예배 중 조작 사고의 상당수는 <strong>다른 채널이 SELECT된 상태</strong>에서 노브를 돌려서 발생한다. 노브를 만지기 전에 불 켜진 SELECT 버튼과 화면 상단의 채널 이름을 확인한다.</p>
+채널은 <Term client:visible id="select-button">SELECT 버튼</Term>으로 고르며, 선택된 채널은 버튼에 불이 들어오고 화면에 이름이 표시된다. 페이더와 MUTE는 채널마다 따로 있지만 게인, Low Cut, 게이트, 컴프레서, EQ, 버스 전송처럼 노브로 바꾸는 값은 선택된 채널에만 적용된다.
+
+<PrincipleCard title="노브를 만지기 전에 SELECT를 확인한다" tag="WORKFLOW">
+  <p>조작은 SELECT로 대상 채널을 고르고, 노브로 값을 바꾸고, 화면에서 결과를 확인하는 세 단계로 이루어진다.</p>
+  <p>예배 중 엉뚱한 채널의 소리가 바뀌는 사고는 대개 다른 채널이 선택된 채로 노브를 돌려서 생기므로, 노브에 손을 대기 전에 SELECT 버튼과 화면의 채널 이름을 읽는다.</p>
 </PrincipleCard>
 
 ---
 
-## 2. X32·M32 모델 비교
+## 2. X32·M32 계열의 모델
 
-X32·M32 계열은 내부 믹싱 엔진이 같은 계열이어서 조작법이 거의 같다. 모델 간 차이는 물리 입출력 수와 페이더 수다. 모든 모델은 40개 입력 처리 채널, 16 <Term client:visible id="mix-bus">Mix Bus</Term>, 6 <Term client:visible id="matrix">Matrix</Term>, 8 <Term client:visible id="dca">DCA</Term>, 6 <Term client:visible id="mute-group">Mute Group</Term>을 갖는다.
+베링거 X32와 미다스 M32 계열은 믹싱 엔진의 구성이 거의 같아서 한 기종에서 익힌 조작을 다른 기종에도 대부분 그대로 쓸 수 있다. 어느 모델이든 입력 채널 32개와 Aux 입력 8개, 모두 40개의 입력 채널을 믹스하고 이와 별도로 이펙터 리턴 채널 8개가 있다. 출력 쪽에는 <Term client:visible id="mix-bus">Mix Bus</Term> 16개, <Term client:visible id="matrix">Matrix</Term> 6개, 메인 LR과 Mono/Center 버스가 있고, <Term client:visible id="dca">DCA</Term> 8개와 <Term client:visible id="mute-group">Mute Group</Term> 6개, 이펙터 슬롯 8개를 갖춘다. 모델 사이의 차이는 본체의 입출력 단자 수와 페이더 수, 크기에 있다.
 
-| 모델 | 로컬 마이크 입력 | 로컬 XLR 출력 | 모터 페이더 | 적합한 환경 |
+| 모델 | 본체 마이크 입력 | 본체 XLR 출력 | 모터 페이더 | 특징 |
 | --- | --- | --- | --- | --- |
-| X32 (Full) | 32 | 16 | 25 | 방송실에 입력을 직접 많이 연결하는 중대형 교회 |
-| X32 Compact | 16 | 8 | 17 | 공간이 좁고 스테이지박스를 함께 쓰는 중형 교회 |
-| X32 Producer | 16 | 8 | 17 | 19인치 랙에 장착하거나 이동이 잦은 팀 |
-| X32 Rack | 16 | 8 | 없음 | 태블릿·PC 원격 조작 위주 |
-| M32 LIVE | 32 (Midas PRO) | 16 | 25 | 프리앰프·페이더 내구성을 중시하는 교회 |
-| M32R LIVE | 16 (Midas PRO) | 8 | 17 | M32 특성을 작은 크기로 쓰려는 교회 |
+| X32 (Full) | 32 | 16 | 25 | 입력 페이더 16개, 그룹 페이더 8개, 메인 |
+| X32 Compact | 16 | 8 | 17 | 레이어를 더 자주 바꾼다 |
+| X32 Producer | 16 | 8 | 17 | 랙에 장착할 수 있는 크기 |
+| X32 Rack | 16 | 8 | 없음 | 태블릿·PC 조작 위주 |
+| M32 LIVE | 32 | 16 | 25 | 미다스 풀사이즈 모델 |
+| M32R LIVE | 16 | 8 | 17 | 미다스 소형 모델 |
 
-로컬 입력이 부족하면 <Term client:visible id="aes50">AES50</Term>으로 <Term client:visible id="stagebox">스테이지박스</Term>를 연결해 입력을 늘린다. 처리 채널은 최대 입력 32개 + Aux/USB/FX 리턴 8개다. 스테이지박스를 추가해도 동시에 믹스할 수 있는 채널 수는 이 한도를 넘지 않는다.
+본체 입력이 모자라면 <Term client:visible id="aes50">AES50</Term> 포트에 <Term client:visible id="stagebox">디지털 스테이지박스</Term>를 연결해 무대 쪽에서 입력을 받는다. 단자가 늘어나도 한꺼번에 믹스하는 입력 채널은 40개를 넘지 않으며, 어느 단자를 어느 채널로 받을지는 라우팅 설정에서 정한다.
 
 ---
 
-## 3. 본체의 네 구역
+## 3. 상판의 네 구역과 페이더 레이어
+
+풀사이즈 X32의 상판은 왼쪽 위의 채널 스트립 노브, 오른쪽 위의 화면과 그 아래 노브 6개, 아래쪽의 입력 페이더 16개와 그룹 페이더 8개, 메인 페이더로 나뉜다(그림 4-1).
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
   <svg viewBox="0 0 700 300" class="w-full h-auto" role="img" aria-label="X32 본체를 채널 스트립, 화면, 입력 페이더, 그룹 페이더의 네 구역으로 나눈 배치도">
@@ -71,19 +75,23 @@ X32·M32 계열은 내부 믹싱 엔진이 같은 계열이어서 조작법이 �
     <text x="551" y="208" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">DCA / Bus 1-8 / Bus 9-16 / Matrix</text>
     <text x="551" y="250" text-anchor="middle" font-size="22" fill="var(--ink-muted)">▮ ▮ ▮ ▮ ▮ ▮ ▮ ▮ ▮</text>
   </svg>
-  <figcaption>그림 4-1. X32 Full 기준의 구역 개념도. Compact·Producer는 페이더 수가 적고 구성 원리는 같다.</figcaption>
+  <figcaption>그림 4-1. 풀사이즈 X32 상판의 구역 개념도. Compact·Producer는 페이더 수가 적을 뿐 구성 원리는 같다.</figcaption>
 </figure>
 
-**레이어**는 같은 물리 페이더에 서로 다른 채널을 겹쳐 배정한 층이다. “설교 페이더가 사라졌다”는 상황은 대부분 다른 레이어가 선택된 상태다. 예배 중 자주 조작하는 채널은 DCA에 배정한다. DCA에 배정한 채널은 레이어 전환과 관계없이 조작할 수 있다.
+입력 페이더 16개는 레이어 버튼에 따라 1~16번 채널, 17~32번 채널, Aux 입력과 FX 리턴, 버스 마스터를 번갈아 맡고, 그룹 페이더 8개도 DCA, 버스 1~8, 버스 9~16, Matrix 가운데 하나를 맡는다. 같은 물리 페이더에 서로 다른 대상을 겹쳐 배정한 각 층을 <strong>레이어</strong>(layer)라고 부르며, 레이어를 바꾸면 모터 페이더가 새 대상의 위치로 움직이고 표시창의 이름과 색도 바뀐다.
+
+설교 페이더가 사라졌다는 말이 나오면 대개 다른 레이어가 눌려 있는 경우이므로 불이 켜진 레이어 버튼부터 본다. 언제든 손이 닿아야 하는 설교 마이크나 밴드 전체는 DCA에 배정해 두면 입력 레이어와 관계없이 조작할 수 있다.
 
 ---
 
-## 4. 채널 스트립 7구역의 신호 순서
+## 4. 채널 스트립의 신호 순서
+
+한 입력 채널이 거치는 처리 단계를 모아 놓은 것이 <Term client:visible id="channel-strip">채널 스트립</Term>이다. X32 상판의 노브 구역은 왼쪽부터 Config/Preamp, Gate, Dynamics, Equalizer, Bus Sends, Main Bus 순서로 놓여 있어 대체로 신호가 지나가는 순서와 같다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
   <svg viewBox="0 0 700 150" class="w-full h-auto" role="img" aria-label="Config, Preamp, Gate, Dynamics, EQ, Bus Sends, Main Bus 순서의 채널 스트립 신호 흐름">
     {[
-      { n: '1 Config', d: '소스·이름' },
+      { n: '1 Config', d: '입력·이름' },
       { n: '2 Preamp', d: 'Gain·48V·HPF' },
       { n: '3 Gate', d: '잡음 차단' },
       { n: '4 Dynamics', d: '컴프레서' },
@@ -95,70 +103,70 @@ X32·M32 계열은 내부 믹싱 엔진이 같은 계열이어서 조작법이 �
         <rect x={8 + i * 99} y="45" width="88" height="62" rx="8" fill={i < 2 ? 'var(--amber-soft)' : 'var(--accent-soft)'} stroke="var(--border)" />
         <text x={52 + i * 99} y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">{box.n}</text>
         <text x={52 + i * 99} y="92" text-anchor="middle" font-size="10" fill="var(--ink-muted)">{box.d}</text>
-        {i < 6 && <text x={102 + i * 99} y="80" text-anchor="middle" font-size="12" fill="var(--accent)">▶</text>}
+        {i < 6 && <text x={102 + i * 99} y="80" text-anchor="middle" font-size="12" fill="var(--accent)">▸</text>}
       </g>
     ))}
     <text x="350" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-muted)">입력 (마이크·악기) → 출력 방향</text>
     <text x="350" y="135" text-anchor="middle" font-size="11" fill="var(--ink-muted)">EQ와 Dynamics의 순서, 버스 전송 지점(Pre/Post)은 설정으로 변경 가능.</text>
   </svg>
-  <figcaption>그림 4-2. 채널 스트립의 기본 신호 순서. 앞 단계에서 생긴 문제는 뒤 단계에서 고치기 어렵다.</figcaption>
+  <figcaption>그림 4-2. 채널 스트립의 대표적인 신호 순서. 앞 단계에서 생긴 문제는 뒤 단계에서 바로잡기 어렵다.</figcaption>
 </figure>
 
-1. **Config**: 이 채널이 받을 입력(Local, AES50, Card) 선택, 이름·색·아이콘, 스테레오 링크.
-2. **Preamp**: <Term client:visible id="gain-staging">HA Gain</Term>, <Term client:visible id="phantom-power">48V</Term>, <Term client:visible id="phase">위상 반전(Ø)</Term>, <Term client:visible id="hpf">Low Cut</Term>.
-3. **Gate**: <Term client:visible id="noise-gate">게이트/익스팬더</Term>. 설교 마이크에는 신중하게 적용한다.
-4. **Dynamics**: <Term client:visible id="compressor">컴프레서</Term>. GR 미터를 보며 조절한다.
-5. **EQ**: 4밴드 파라메트릭 <Term client:visible id="eq">EQ</Term>.
-6. **Bus Sends**: 16개 Mix Bus로 보내는 양.
-7. **Main Bus**: Main LR·Mono/Center 할당과 <Term client:visible id="panning">패닝</Term>.
+Config에서는 받을 입력 단자와 이름, 색, 아이콘을 정하고, Preamp에서는 <Term client:visible id="ha-gain">HA 게인</Term>으로 신호를 다루기 좋은 크기까지 키우며 필요하면 <Term client:visible id="phantom-power">48V</Term>, 극성 반전(Ø), <Term client:visible id="hpf">Low Cut</Term>을 쓴다. 여기서 게인이 너무 낮으면 뒤에서 올릴 때 잡음이 함께 커지고 너무 높아 찌그러진 신호는 되돌릴 수 없으므로, <Term client:visible id="gain-staging">게인 스테이징</Term>의 기준을 따른다.
+
+가운데의 <Term client:visible id="noise-gate">게이트</Term>, <Term client:visible id="compressor">컴프레서</Term>, 4밴드 <Term client:visible id="eq">EQ</Term>는 Module 3에서 다룬 처리이며, Dynamics와 EQ의 순서는 설정으로 바꿀 수 있으므로 그림은 대표적인 흐름으로 읽는다.
+
+다듬어진 신호는 Bus Sends에서 16개 Mix Bus로 보내는 양을 정해 모니터, 이펙터, 방송 믹스로 갈라지고, Main Bus에서 메인 LR 할당과 <Term client:visible id="panning">패닝</Term>을 정해 본당으로 간다. 페이더 앞에서 갈라지는 전송과 뒤에서 갈라지는 전송의 차이는 다음 강의에서 다룬다.
+
+순서를 알면 문제를 앞에서부터 찾을 수 있다. 소리가 나지 않을 때 입력 미터가 멈춰 있으면 입력 선택과 게인, 48V를, 미터는 움직이는데 들리지 않으면 뮤트, 페이더, 메인 할당을 차례로 본다.
 
 ---
 
-## 5. Scribble Strip 색상 코딩 추천안
+## 5. Scribble Strip의 이름과 색
 
-<Term client:visible id="x32-scribble">Scribble Strip</Term>은 채널을 빠르게 식별하기 위한 표시창이다. X32가 제공하는 색(빨강·초록·노랑·파랑·자홍·청록·흰색, 끔 및 반전 표시) 안에서 팀 규칙을 정한다.
+<Term client:visible id="x32-scribble">Scribble Strip</Term>은 페이더마다 붙은 작은 표시창으로 채널 번호와 이름, 아이콘을 보여 주고 배경색을 바꿀 수 있다. 레이어를 바꾸면 표시도 바뀌므로 봉사자는 페이더 위치보다 이름과 색으로 채널을 찾는다. 색은 빨강, 초록, 노랑, 파랑, 자홍, 청록, 흰색과 끔 가운데에서 고르고, 이름은 X32의 표시가 영문과 숫자 위주이므로 짧은 영문 약어로 쓴다.
 
-| 색상 | 대상 | 이름 예시 |
+| 색 | 대상 | 이름 예 |
 | --- | --- | --- |
-| 노랑 | 설교·기도·사회 (가장 중요) | 설교, 기도, 사회 |
-| 파랑 | 보컬 | 인도자, 보컬1, 보컬2 |
-| 초록 | 건반·기타 | 피아노, 어쿠스틱 |
-| 자홍 | 베이스 | 베이스 |
-| 빨강 | 드럼 | 킥, 스네어, OH |
-| 청록 | 영상·PC·무선 예비 | PC, 영상, 핸드예비 |
-| 흰색 | FX 리턴·버스·마스터 | HallRtn, 웨지1 |
+| 노랑 | 설교·기도·사회 마이크 | SERMON, PRAYER, MC |
+| 파랑 | 보컬 | LEAD, VOX1, VOX2 |
+| 초록 | 건반·기타 | PIANO, KEYS, AG |
+| 자홍 | 베이스 | BASS |
+| 빨강 | 드럼 | KICK, SNARE, OH |
+| 청록 | 영상·PC·예비 무선 | PC, VIDEO, SPARE |
+| 흰색 | FX 리턴·버스·출력 | REV, WEDGE1 |
 
-채널 이름에는 사람 이름 대신 역할을 쓴다. 역할로 쓰면 봉사자가 바뀌어도 라벨을 고칠 필요가 없다.
+말하는 마이크를 눈에 띄는 한 색으로 모으면 급히 찾을 때 실수가 줄고, 이름을 사람이 아니라 역할로 붙이면 봉사자가 바뀌어도 고칠 필요가 없다. 이름과 색도 Scene에 저장해야 다음 주에 남는다.
 
 ---
 
-## 6. 가상 콘솔 실습
+## 6. 가상 콘솔로 구조 익히기
 
-1. 아래 트레이너에서 `SEL`로 채널을 바꾼다.
-2. 위쪽 채널 스트립이 선택한 채널로 함께 바뀌는지 확인한다.
-3. 초기 상태에서는 설교 채널에 신호가 없다. 원인은 Preamp 패널에서 찾는다(미션 3의 힌트).
+아래 트레이너는 X32를 8채널, 4버스, 4 DCA로 줄인 학습용 모형으로, 소리는 나지 않고 미터가 신호를 흉내 낸다. 위쪽에 선택한 채널의 `Config / Preamp`부터 `Main Bus`까지 여섯 패널이, 아래쪽에 채널마다 `SEL`, `MUTE`, 페이더, IN·OUT 미터가 있으며, 처음 상태에서는 Ch1 설교에 신호가 없다.
+
+1. `SEL`을 차례로 누르며 위쪽의 SELECTED 표시와 패널 값이 선택한 채널로 바뀌는지 본다.
+2. Ch5 피아노를 선택해 `LO MID 400`을 -3dB로 내린 뒤 Ch2 인도자를 선택한다. 같은 슬라이더가 이번에는 인도자의 값인 0dB를 보여 준다.
+3. Ch1 설교의 신호가 없는 원인을 `Config / Preamp` 패널에서 찾는다. 콘덴서 마이크라 48V가 필요하며, 충격음이 스피커로 나가지 않도록 `MUTE`, `48V`, `MUTE` 해제 순서로 누른다(미션 3).
+4. `Main Bus` 패널에서 채널 페이더와 DCA 값이 합쳐진 실제 출력을 읽는다.
 
 <X32ConsoleSimulator client:load />
 
-<BehringerTip title="VIEW 버튼: 구역별 상세 화면 이동" console="X32 / M32">
-  <p>각 채널 스트립 구역의 <code>VIEW</code> 버튼을 누르면 화면이 해당 구역의 상세 페이지로 이동한다. 메뉴를 거치지 않고 조작할 구역의 VIEW 버튼으로 상세 페이지에 들어간다.</p>
-  <ul>
-    <li>EQ 상세 화면에서는 <Term client:visible id="rta">RTA</Term>를 겹쳐 표시해 문제 대역을 확인할 수 있다.</li>
-    <li>메뉴 위치와 명칭은 펌웨어 버전에 따라 조금 다를 수 있다. 교회 콘솔의 펌웨어 버전을 기록해 둔다.</li>
-  </ul>
+<BehringerTip title="VIEW 버튼으로 섹션의 상세 화면 열기" console="X32 / M32 / XR18">
+  <p>X32와 M32의 채널 스트립 섹션마다 있는 <code>VIEW</code> 버튼을 누르면 선택한 채널의 해당 섹션 상세 화면이 열리고, 상판에 없는 세부 값은 화면 아래 노브 6개로 조정한다. EQ 상세 화면에서는 곡선 위에 <Term client:visible id="rta">RTA</Term>를 겹쳐 볼 수 있다.</p>
+  <p>화면 구성은 펌웨어 버전에 따라 조금씩 다르므로 교회 콘솔의 버전을 기록해 둔다. 물리 노브와 화면이 없는 XR18은 앱의 채널 화면에서 조작한다.</p>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 실습: SELECT 습관">
+<PracticeBox mode="solo" title="혼자 하기: SELECT 습관 들이기">
   <ol>
-    <li>트레이너에서 채널을 무작위로 고르고 “HPF 켜기 → EQ LO MID -3dB”를 반복한다. 노브를 만지기 전마다 SELECTED 표시를 소리 내어 읽는다.</li>
-    <li>위 표를 참고해 교회의 채널 목록과 색상안을 종이에 적는다.</li>
+    <li>트레이너에서 채널을 바꿔 가며 <code>HPF</code> 켜기와 <code>LO MID 400</code> -3dB를 다섯 번 되풀이하되, 슬라이더를 만지기 전마다 SELECTED 표시를 소리 내어 읽는다.</li>
+    <li>소속 교회의 채널 목록을 적고 5절의 표를 참고해 채널마다 색과 영문 약어 이름을 정한다.</li>
   </ol>
 </PracticeBox>
 
-<PracticeBox mode="leader" title="팀장과 실습: 교회 콘솔 지도 작성">
+<PracticeBox mode="leader" title="팀장과 함께: 교회 콘솔 지도 만들기">
   <ol>
-    <li>모델명과 펌웨어, 로컬 입력·출력 사용 현황, 스테이지박스 연결 여부를 확인한다.</li>
-    <li>콘솔 사진 위에 레이어별 채널 배치를 표시해 방송실에 붙여 둔다.</li>
+    <li>모델명과 펌웨어 버전, 본체와 스테이지박스에서 실제로 쓰는 입출력 단자를 표로 적는다.</li>
+    <li>레이어별 페이더 배치와 DCA 배정을 콘솔 사진 위에 표시해 방송실에 붙이고, 합의한 색 규칙을 적용해 Scene에 저장한다.</li>
   </ol>
 </PracticeBox>
 
@@ -166,28 +174,48 @@ X32·M32 계열은 내부 믹싱 엔진이 같은 계열이어서 조작법이 �
   client:visible
   questions={[
     {
-      question: '설교 채널의 EQ를 바꿀 때 가장 먼저 할 일은?',
-      options: ['EQ Gain 노브를 천천히 돌린다.', '설교 채널의 SELECT 버튼을 눌러 대상 채널을 확인한다.', 'Main LR 페이더를 내린다.', 'Scene을 새로 불러온다.'],
-      answerIndex: 1,
-      explanation: '채널 스트립 노브는 SELECT된 채널에 작동한다. 대상 채널을 먼저 확인해야 다른 채널을 바꾸는 사고를 막는다.',
-    },
-    {
-      question: '물리 페이더 없이 원격 조작을 전제로 설계된 모델은?',
-      options: ['X32 Full', 'X32 Compact', 'X32 Rack', 'M32 LIVE'],
+      question: '설교 음성의 중저역을 줄이려고 EQ의 LO MID 노브를 돌렸는데 설교 소리가 달라지지 않았다. 가장 먼저 의심할 것은?',
+      options: [
+        '설교 채널의 EQ 밴드가 고장 났다.',
+        'Main LR 페이더가 내려가 있다.',
+        '다른 채널이 SELECT되어 있다.',
+        '설교 채널의 Low Cut이 꺼져 있다.',
+      ],
       answerIndex: 2,
-      explanation: 'X32 Rack은 페이더가 없는 랙 타입이며 주로 태블릿·PC에서 조작한다.',
+      explanation: '상판 노브는 SELECT된 채널 하나에만 작동하므로, 다른 채널이 선택되어 있었다면 그 채널의 EQ가 바뀌었다.',
     },
     {
-      question: '“방금까지 있던 설교 페이더가 사라졌어요.”라는 보고를 받았을 때 가장 먼저 의심할 것은?',
-      options: ['콘솔 고장', '페이더 레이어가 바뀌었다', '48V가 꺼졌다', '샘플레이트가 바뀌었다'],
-      answerIndex: 1,
-      explanation: '같은 페이더를 여러 레이어가 공유한다. 입력 레이어 버튼을 확인한다.',
+      question: '다음 가운데 X32 Full과 X32 Compact가 같은 것은?',
+      options: [
+        '믹스할 수 있는 입력 채널 수',
+        '본체의 마이크 입력 수',
+        '모터 페이더 수',
+        '본체의 XLR 출력 수',
+      ],
+      answerIndex: 0,
+      explanation: 'X32·M32 계열은 모델과 관계없이 40개의 입력 채널을 믹스하며, 본체 입출력 단자와 페이더 수만 다르다.',
     },
     {
-      question: '채널 스트립의 신호 순서로 알맞은 것은?',
-      options: ['EQ → Preamp → Main → Gate', 'Preamp → Gate → Dynamics/EQ → Bus·Main', 'Bus → Preamp → EQ → Gate', 'Main → Dynamics → Preamp → EQ'],
+      question: '예배 중 설교 페이더가 사라졌다는 말을 들었을 때 먼저 확인할 것은?',
+      options: [
+        '설교 채널의 Low Cut 주파수',
+        '설교 마이크의 48V',
+        '설교 채널의 Scribble Strip 색',
+        '불이 켜진 입력 페이더의 레이어 버튼',
+      ],
+      answerIndex: 3,
+      explanation: '같은 페이더를 여러 레이어가 나누어 쓰므로 다른 레이어가 선택되면 설교 채널이 사라진 것처럼 보인다. 원래 레이어로 돌아오면 된다.',
+    },
+    {
+      question: 'Ch1의 입력(IN) 미터가 전혀 움직이지 않을 때 가장 먼저 살펴볼 곳은?',
+      options: [
+        'Equalizer 섹션의 밴드 값',
+        'Config의 입력 선택과 Preamp의 게인·48V',
+        'Bus Sends 섹션의 전송량',
+        'Main Bus 섹션의 패닝',
+      ],
       answerIndex: 1,
-      explanation: '프리앰프에서 받은 신호를 게이트·다이내믹스·EQ로 처리한 뒤 버스와 메인으로 보낸다. Dynamics와 EQ의 순서는 설정으로 바꿀 수 있다.',
+      explanation: '입력 미터에 신호가 없다면 그 뒤의 EQ, 버스 전송, 패닝은 원인이 될 수 없으므로 앞부분부터 확인한다.',
     },
   ]}
 />

@@ -57,7 +57,7 @@ const PRESETS: EqPreset[] = [
       { freq: 2800, gain: 0, q: 1.4, type: 'PEQ' },
       { freq: 8500, gain: 0, q: 1.0, type: 'HShv' },
     ],
-    note: '모든 대역이 0dB인 원본 상태다. HPF를 먼저 켜고 중저역을 깎으며 소리 변화를 비교한다.',
+    note: '네 밴드가 모두 0dB이고 HPF가 꺼진 상태다. 여기서 HPF를 먼저 켜고 중저역을 깎아 가며 소리의 변화를 비교한다.',
   },
   {
     id: 'male-sermon',
@@ -71,7 +71,7 @@ const PRESETS: EqPreset[] = [
       { freq: 2800, gain: 2.5, q: 1.5, type: 'PEQ' },
       { freq: 6500, gain: -2.0, q: 3.0, type: 'PEQ' },
     ],
-    note: 'HPF로 100Hz 이하 팝·진동을 정리하고, 320Hz 먹먹함을 줄인 뒤 2.8kHz 자음 전달력을 약간 올린 기본 세팅이다.',
+    note: '100Hz HPF로 팝 노이즈와 진동을 줄이고 155Hz와 320Hz를 깎아 먹먹함을 덜어 낸 뒤, 2.8kHz만 2.5dB 올려 자음을 조금 또렷하게 한 설정이다. 6.5kHz는 치찰음을 고려해 2dB 낮췄다.',
   },
   {
     id: 'female-vocal',
@@ -85,7 +85,7 @@ const PRESETS: EqPreset[] = [
       { freq: 3200, gain: 2.0, q: 1.4, type: 'PEQ' },
       { freq: 10000, gain: 2.5, q: 0.9, type: 'HShv' },
     ],
-    note: '125Hz HPF로 무대 저음 블리드를 막고, 420Hz 답답함을 줄인 뒤 10kHz 하이 쉘빙으로 공기감을 더한 세팅이다.',
+    note: '125Hz HPF로 무대에서 새어 드는 저음을 줄이고 230Hz와 420Hz를 깎아 답답함을 덜어 낸 다음, 3.2kHz와 10kHz 하이 셸빙을 조금 올려 밝기를 더한 설정이다.',
   },
   {
     id: 'acoustic-guitar',
@@ -99,7 +99,7 @@ const PRESETS: EqPreset[] = [
       { freq: 2400, gain: -1.5, q: 1.8, type: 'PEQ' },
       { freq: 7500, gain: 3.0, q: 0.9, type: 'HShv' },
     ],
-    note: '통기타의 175Hz 부밍과 보컬과 겹치는 360Hz·2.4kHz를 약간 낮춰 보컬에 양보하고, 7.5kHz 스트로크 고역을 살린 세팅이다.',
+    note: '175Hz의 울림과 보컬과 겹치는 360Hz, 2.4kHz를 조금씩 낮춰 보컬이 들어갈 자리를 비우고, 7.5kHz 하이 셸빙을 올려 스트로크의 고역을 살린 설정이다.',
   },
   {
     id: 'piano',
@@ -113,7 +113,7 @@ const PRESETS: EqPreset[] = [
       { freq: 2200, gain: 1.5, q: 1.4, type: 'PEQ' },
       { freq: 8500, gain: 2.0, q: 0.9, type: 'HShv' },
     ],
-    note: '광대역 악기인 피아노의 왼손 중저역(250~300Hz)을 깎아 인도자 목소리가 들어갈 자리를 만든다.',
+    note: '피아노는 넓은 대역을 차지하므로 보컬과 겹치는 270Hz 부근을 4.5dB 깎고 130Hz 로우 셸빙을 조금 내려, 인도자의 목소리가 들어갈 자리를 만든 설정이다.',
   },
   {
     id: 'kick',
@@ -127,7 +127,7 @@ const PRESETS: EqPreset[] = [
       { freq: 3800, gain: 3.5, q: 1.8, type: 'PEQ' },
       { freq: 9000, gain: -3.0, q: 1.0, type: 'HShv' },
     ],
-    note: '38Hz 아래 초저역 진동을 자르고, 62Hz 펀치와 3.8kHz 비터 어택을 살리며, 320Hz 벙벙함을 크게 깎는다.',
+    note: '38Hz HPF로 그 아래의 초저역을 줄이고, 62Hz와 3.8kHz를 올려 묵직함과 비터가 헤드를 때리는 소리를 살리며, 320Hz의 벙벙한 울림은 6.5dB 깎은 설정이다. 고르면 청음 소스가 핑크 노이즈로 바뀐다.',
   },
 ];
 
@@ -948,7 +948,7 @@ export default function EqLabSimulator() {
             </h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            베링거 X32 PEQ 화면과 같은 구성으로 HPF와 4개 밴드(Freq·Gain·Q·필터 타입)를 조작하고, 실시간 RTA와 음색 변화를 듣는다.
+            X32 채널 EQ처럼 HPF와 4개 밴드(Freq·Gain·Q·필터 타입)를 조작하면서 EQ 곡선과 RTA, 소리의 변화를 함께 확인한다. 청음 소스는 합성음이다.
           </p>
         </div>
 
@@ -978,7 +978,7 @@ export default function EqLabSimulator() {
             {isPlaying ? (
               <>
                 <VolumeX className="h-4 w-4" />
-                🔇 소리 끄기
+                소리 끄기
               </>
             ) : (
               <>
@@ -1122,7 +1122,7 @@ export default function EqLabSimulator() {
                 하이패스 필터 (20Hz ~ 400Hz · 12dB/oct)
               </span>
               <span className="block text-[11px] text-[var(--ink-muted)]">
-                에어컨 바람·발걸음 진동·팝 노이즈를 제거하는 믹싱 첫 단계
+                냉난방기 소음, 바닥 진동, 팝 노이즈 같은 낮은 대역의 잡음을 줄인다
               </span>
             </div>
           </div>
@@ -1285,7 +1285,7 @@ export default function EqLabSimulator() {
       <div className="rounded-xl bg-[var(--surface-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--ink)]">
         <strong className="text-[var(--accent)]">세팅 해설:</strong>{' '}
         {currentPresetNote ??
-          '사용자 정의 세팅이다. 부스트(+)보다 먼저 먹먹한 중저역을 깎는 감산 EQ를 적용하고, BYPASS 버튼으로 음색이 자연스러운지 점검한다.'}
+          '직접 조정한 설정이다. 올리기 전에 남는 대역을 먼저 깎고, EQ ON / BYPASS를 번갈아 눌러 음색이 실제로 나아졌는지 확인한다. 비교할 때에는 음량이 아니라 음색의 차이를 듣는다.'}
       </div>
     </div>
   );

@@ -49,7 +49,7 @@ export default function ChecklistApp() {
             {doneItems} / {totalItems} 점검 완료
           </div>
           <span className="text-xs text-[var(--ink-muted)] hidden sm:inline">
-            주일마다 화면에서 체크하거나 A4로 인쇄해 방송실 콘솔 옆에 붙여 둔다.
+            주일마다 화면에서 체크하거나, A4로 인쇄해 방송실 콘솔 옆에 붙여 두고 쓴다.
           </span>
         </div>
 
@@ -77,7 +77,7 @@ export default function ChecklistApp() {
       <div className="print-only hidden mb-4 border-b-2 border-slate-800 pb-2">
         <div className="flex items-baseline justify-between">
           <h1 className="m-0 text-xl font-bold">모두의 음향교실 — 주일 예배 방송실 표준 체크리스트</h1>
-          <span className="text-xs">날짜: 202__년 __월 __일 / 담당자: ____________</span>
+          <span className="text-xs">날짜: 20__년 __월 __일 / 담당자: ____________</span>
         </div>
       </div>
 
@@ -136,7 +136,7 @@ export default function ChecklistApp() {
                         </span>
                         {item.tip && (
                           <span className="mt-1 block text-xs text-[var(--ink-muted)]">
-                            💡 {item.tip}
+                            {item.tip}
                           </span>
                         )}
                       </span>

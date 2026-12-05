@@ -87,7 +87,7 @@ export default function QuizBlock({ title = '강의 이해도 확인 퀴즈', qu
           <div>
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">{title}</h3>
             <p className="m-0 text-xs text-[var(--ink-muted)]">
-              강의에서 다룬 원리를 예배 현장 상황에 적용해 점검하는 문항이다 ({questions.length}문항)
+              강의에서 다룬 원리를 예배 현장의 상황에 적용해 보는 문항이다 ({questions.length}문항)
             </p>
           </div>
         </div>

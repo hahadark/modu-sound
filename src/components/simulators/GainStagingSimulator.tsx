@@ -14,9 +14,9 @@ interface Source {
 }
 
 const SOURCES: Source[] = [
-  { id: 'whisper', name: '작은 속삭임 설교', base: -62, crest: 10, freq: 130, harmonics: [1, 0.55, 0.35, 0.2, 0.1], note: '출력이 매우 작아 Gain을 많이 올려야 한다.' },
-  { id: 'praise', name: '강한 찬양 보컬', base: -42, crest: 10, freq: 260, harmonics: [1, 0.5, 0.3, 0.18, 0.1], note: '리허설보다 본 예배에서 더 커지기 쉬우므로 가장 큰 후렴을 기준으로 맞춘다.' },
-  { id: 'keys', name: '고출력 건반', base: -16, crest: 8, freq: 330, harmonics: [1, 0.35, 0.2, 0.08], note: '라인 출력이라 레벨이 이미 크다. Gain을 거의 올리지 않거나 낮춘다.' },
+  { id: 'whisper', name: '작은 속삭임 설교', base: -62, crest: 10, freq: 130, harmonics: [1, 0.55, 0.35, 0.2, 0.1], note: '마이크에 들어오는 소리가 작아서 Gain을 많이 올려야 한다.' },
+  { id: 'praise', name: '강한 찬양 보컬', base: -42, crest: 10, freq: 260, harmonics: [1, 0.5, 0.3, 0.18, 0.1], note: '본 예배에서는 리허설보다 소리가 커지기 쉬우므로 가장 큰 후렴을 기준으로 Gain을 정한다.' },
+  { id: 'keys', name: '고출력 건반', base: -16, crest: 8, freq: 330, harmonics: [1, 0.35, 0.2, 0.08], note: '라인 레벨 출력이어서 신호가 이미 크다. Gain을 거의 올리지 않거나 오히려 0dB 아래로 낮춘다.' },
 ];
 
 const GAIN_MIN = -12;
@@ -114,16 +114,16 @@ export default function GainStagingSimulator() {
   const snr = Math.round(inAvg - SYSTEM_NOISE);
 
   const status = clipping
-    ? { label: '입력 클리핑', cls: 'bg-[var(--danger)] text-white', tip: 'A/D 입력에서 이미 파형이 잘렸다. 페이더를 내려도 일그러짐은 남는다. HA Gain을 내려야 한다.' }
+    ? { label: '입력 클리핑', cls: 'bg-[var(--danger)] text-white', tip: '프리앰프와 A/D 변환 단계에서 이미 파형이 잘렸으므로 페이더를 내려도 일그러짐은 그대로 남는다. HA Gain을 내린다.' }
     : outClipping
-      ? { label: '출력 과다', cls: 'bg-[var(--danger)] text-white', tip: '입력은 정상이지만 페이더 부스트로 출력 쪽이 넘친다. 페이더를 내려야 한다.' }
+      ? { label: '출력 과다', cls: 'bg-[var(--danger)] text-white', tip: '입력은 정상이지만 페이더를 0dB 위로 올려 출력 쪽 신호가 넘친다. 페이더를 내린다.' }
       : rawAvg > -12
-        ? { label: '헤드룸 부족', cls: 'bg-[var(--amber)] text-white', tip: '조금만 크게 외쳐도 클리핑된다. Gain을 낮춰 -18dBFS 부근으로 맞춰야 한다.' }
+        ? { label: '헤드룸 부족', cls: 'bg-[var(--amber)] text-white', tip: '피크까지 남은 여유가 작아 조금만 크게 소리 내도 클리핑된다. Gain을 낮춰 평균을 -18dBFS 부근으로 맞춘다.' }
         : rawAvg >= -22
-          ? { label: '스위트 스팟', cls: 'bg-emerald-600 text-white', tip: '평균이 -18dBFS 부근이다. 음량 균형은 페이더로 맞춘다.' }
+          ? { label: '스위트 스팟', cls: 'bg-emerald-600 text-white', tip: '평균이 -18dBFS 부근이어서 피크까지의 여유와 잡음과의 거리가 모두 충분하다. 음량 균형은 이제 페이더로 맞춘다.' }
           : rawAvg >= -30
-            ? { label: '조금 낮음', cls: 'bg-[var(--amber)] text-white', tip: '사용은 가능하지만 신호 대 잡음비를 더 확보할 수 있다.' }
-            : { label: '너무 낮음 (노이즈)', cls: 'bg-[var(--amber)] text-white', tip: '신호가 바닥 잡음에 가깝다. 뒤 단계에서 키우면 \'쉬—\' 하는 잡음도 함께 커진다.' };
+            ? { label: '조금 낮음', cls: 'bg-[var(--amber)] text-white', tip: '쓸 수는 있지만 Gain을 조금 더 올리면 신호 대 잡음비가 나아진다.' }
+            : { label: '너무 낮음 (노이즈)', cls: 'bg-[var(--amber)] text-white', tip: '신호가 바닥 잡음에 가까워서, 뒤 단계에서 키우면 \'쉬—\' 하는 잡음도 함께 커진다.' };
 
   // 청음 파라미터: 음질 비교를 위해 낮은 Gain은 음량을 보정해 들려줍니다.
   const driveLin = dbToLin(Math.min(18, rawPeak));
@@ -244,7 +244,7 @@ export default function GainStagingSimulator() {
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">게인 스테이징 &amp; 헤드룸 미터 랩</h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            HA Gain과 페이더를 움직이며 미터·파형·음질을 비교한다. 처음에는 기기 볼륨을 낮추고 시작한다. (안전 리미터 적용)
+            HA Gain과 페이더를 움직이며 미터와 파형, 소리의 변화를 비교한다. 출력에는 안전 리미터가 걸려 있지만 처음에는 기기 볼륨을 낮추고 시작한다.
           </p>
         </div>
         <button
@@ -257,7 +257,7 @@ export default function GainStagingSimulator() {
           {isPlaying ? (
             <>
               <VolumeX className="h-4 w-4" />
-              🔇 소리 끄기
+              소리 끄기
             </>
           ) : (
             <>

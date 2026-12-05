@@ -13,11 +13,11 @@ interface Pattern {
 }
 
 const PATTERNS: Pattern[] = [
-  { id: 'cardioid', name: '단일지향성 (Cardioid)', a: 0.5, nulls: [180], note: '정면 감도가 높고 정후방(180°)을 가장 강하게 거부한다. 웨지 1대는 마이크 바로 뒤쪽에 두는 것이 기본이다.' },
-  { id: 'supercardioid', name: '초지향성 (Supercardioid)', a: 0.366, nulls: [126, 234], note: '카디오이드보다 옆 소리를 더 막지만 정후방에 작은 감도(후면 로브)가 있다. 웨지는 뒤쪽 좌우 126°/234° 방향에 두는 것이 유리하다.' },
-  { id: 'hypercardioid', name: '하이퍼카디오이드 (Hypercardioid)', a: 0.25, nulls: [110, 250], note: '정면 집중도가 더 높고 후면 로브도 더 크다. 입이 축에서 조금만 벗어나도 음색과 음량이 변한다.' },
-  { id: 'omni', name: '무지향성 (Omnidirectional)', a: 1, nulls: [], note: '모든 방향을 같은 감도로 받는다. 사각지대가 없으므로 웨지 각도로는 하울링을 줄일 수 없다.' },
-  { id: 'figure8', name: '양지향성 (Figure-8)', a: 0, nulls: [90, 270], note: '앞과 뒤를 같은 감도로 받고 좌우 90°를 거부한다. 마주 보는 대담용 배치나 리본 마이크에서 쓰인다.' },
+  { id: 'cardioid', name: '단일지향성 (Cardioid)', a: 0.5, nulls: [180], note: '정면 감도가 가장 높고 정후방(180°)의 감도가 가장 낮다. 웨지가 1대라면 마이크 바로 뒤쪽에 두는 것이 기본이다.' },
+  { id: 'supercardioid', name: '초지향성 (Supercardioid)', a: 0.366, nulls: [126, 234], note: '카디오이드보다 옆에서 오는 소리를 덜 받지만 정후방에 작은 감도(후면 로브)가 있다. 따라서 웨지는 정후방보다 뒤쪽 좌우 126°/234° 부근에 두는 편이 유리하다.' },
+  { id: 'hypercardioid', name: '하이퍼카디오이드 (Hypercardioid)', a: 0.25, nulls: [110, 250], note: '초지향성보다 옆에서 오는 소리를 더 적게 받지만 후면 로브는 더 크다. 사각지대는 뒤쪽 좌우 110°/250° 부근이다.' },
+  { id: 'omni', name: '무지향성 (Omnidirectional)', a: 1, nulls: [], note: '모든 방향의 소리를 같은 감도로 받는다. 사각지대가 없으므로 웨지의 각도를 바꾸어도 하울링 여유는 달라지지 않는다.' },
+  { id: 'figure8', name: '양지향성 (Figure-8)', a: 0, nulls: [90, 270], note: '앞과 뒤를 같은 감도로 받고 옆(90°/270°)의 소리는 거의 받지 않는다. 리본 마이크에 많은 패턴이며, 마주 앉은 두 사람을 마이크 하나로 받을 때 쓰기도 한다.' },
 ];
 
 interface Preset {
@@ -30,11 +30,11 @@ interface Preset {
 }
 
 const PRESETS: Preset[] = [
-  { id: 'pulpit', name: '강대상 구즈넥', pattern: 'cardioid', mouth: 20, wedge: 150, note: '설교자는 마이크 축에서 약간 비켜 말하는 경우가 많다. 강대상 모니터가 후면 150°에 있을 때의 여유를 확인한 뒤 180°로 옮겨 비교한다.' },
-  { id: 'praise', name: '찬양 보컬 SM58 + 웨지', pattern: 'cardioid', mouth: 0, wedge: 180, note: '카디오이드 핸드 마이크는 웨지를 정후방에 두는 것이 기본이다. 마이크를 수평에 가깝게 들수록 마이크 뒤쪽이 바닥 웨지 방향에서 벗어난다.' },
-  { id: 'beta', name: '초지향성 보컬 + 웨지 2대', pattern: 'supercardioid', mouth: 0, wedge: 126, note: 'Beta 58A 같은 초지향성 마이크는 웨지를 좌우 뒤(126°/234°)에 나눠 둔다.' },
-  { id: 'choir', name: '성가대 콘덴서', pattern: 'cardioid', mouth: 35, wedge: 140, note: '성가대 마이크는 음원이 넓고 멀어 정면에서 벗어난 소리도 받는다. 모니터는 필요한 만큼만 마이크 뒤쪽에서 보낸다.' },
-  { id: 'lapel', name: '무선 핀 마이크 (무지향)', pattern: 'omni', mouth: 20, wedge: 160, note: '핀 마이크는 대부분 무지향성이다. 각도 조정으로는 효과가 없으므로 모니터 음량을 줄이고 마이크를 입에 가깝게 단다.' },
+  { id: 'pulpit', name: '강대상 구즈넥', pattern: 'cardioid', mouth: 20, wedge: 150, note: '설교자는 구즈넥 마이크의 축에서 조금 비켜 말하는 경우가 많아 입을 20°에 두었다. 강대상 모니터가 150°에 있을 때의 여유를 확인한 뒤 180°로 옮겨 비교한다.' },
+  { id: 'praise', name: '찬양 보컬 SM58 + 웨지', pattern: 'cardioid', mouth: 0, wedge: 180, note: '카디오이드 핸드 마이크라면 웨지를 정후방에 두는 것이 기본이다. 다만 마이크를 수평에 가깝게 들수록 마이크 뒤쪽이 바닥의 웨지에서 벗어나므로 여유가 줄어든다.' },
+  { id: 'beta', name: '초지향성 보컬 + 웨지 2대', pattern: 'supercardioid', mouth: 0, wedge: 126, note: 'Beta 58A 같은 초지향성 마이크라면 웨지 2대를 뒤쪽 좌우(126°/234° 부근)에 나누어 둔다.' },
+  { id: 'choir', name: '성가대 콘덴서', pattern: 'cardioid', mouth: 35, wedge: 140, note: '성가대 마이크는 넓게 퍼진 음원을 멀리서 받으므로 정면에서 벗어난 방향의 소리도 함께 받는다. 모니터는 필요한 만큼만, 마이크 뒤쪽에서 보낸다.' },
+  { id: 'lapel', name: '무선 핀 마이크 (무지향)', pattern: 'omni', mouth: 20, wedge: 160, note: '핀 마이크는 무지향성이 많다. 각도를 바꾸어도 하울링 여유가 달라지지 않으므로 모니터 음량을 줄이고 마이크를 입에 가깝게 단다.' },
 ];
 
 const FLOOR_DB = -25; // 실제 마이크는 사각지대에서도 완전한 0이 되지 않습니다.
@@ -81,8 +81,8 @@ export default function PolarPatternSimulator() {
     margin <= -12
       ? { label: '안전', cls: 'bg-emerald-600 text-white', desc: '모니터 소리가 목소리보다 12dB 이상 덜 수음된다.' }
       : margin <= -6
-        ? { label: '주의', cls: 'bg-[var(--amber)] text-white', desc: '여유가 6~12dB이다. 모니터 볼륨을 올리면 하울링이 나기 쉽다.' }
-        : { label: '위험', cls: 'bg-[var(--danger)] text-white', desc: '모니터 소리가 목소리와 비슷한 크기로 수음된다. 배치나 마이크를 바꿔야 한다.' };
+        ? { label: '주의', cls: 'bg-[var(--amber)] text-white', desc: '모니터 소리가 목소리보다 6~12dB 덜 수음된다. 모니터 볼륨을 올리면 하울링이 나기 쉽다.' }
+        : { label: '위험', cls: 'bg-[var(--danger)] text-white', desc: '모니터 소리와 목소리의 수음 차이가 6dB도 되지 않는다. 웨지의 위치나 마이크의 종류를 바꾼다.' };
 
   const path =
     Array.from({ length: 181 }, (_, i) => {
@@ -155,7 +155,7 @@ export default function PolarPatternSimulator() {
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">마이크 지향성 &amp; 모니터 배치 시뮬레이터</h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            파란 점(입)과 주황 점(웨지)을 끌거나 슬라이더로 움직이면 수음 감도와 하울링 안전도가 표시된다.
+            파란 점(입)과 주황 점(웨지)을 끌거나 슬라이더로 움직이면, 마이크가 각 방향의 소리를 얼마나 받는지와 그에 따른 하울링 안전도가 표시된다.
           </p>
         </div>
         <button
@@ -368,7 +368,7 @@ export default function PolarPatternSimulator() {
         {pattern.note}
         {preset && <span className="mt-1 block text-[var(--ink-muted)]">• {preset.note}</span>}
         <span className="mt-1 block text-[var(--ink-muted)]">
-          • 이론 모델이다. 실제 지향성은 주파수마다 다르고 벽 반사음도 있으므로, 최종 확인은 현장에서 낮은 볼륨부터 해야 한다.
+          • 1차 지향성 공식으로 계산한 이론 모델이다. 실제 마이크의 지향성은 주파수마다 다르고 벽에서 반사된 소리도 들어오므로, 현장에서는 낮은 볼륨부터 올리며 확인한다.
         </span>
       </div>
     </div>

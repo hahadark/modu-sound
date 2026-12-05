@@ -6,7 +6,7 @@ import { EMERGENCY_CASES } from '../data/emergency';
 
 <BaseLayout
   title="방송실 응급실"
-  description="예배 중 하울링, 무음, 60Hz 잡음, 클리핑, 유튜브 송출 사고에 대한 증상별 인터랙티브 응급 진단 트리, 전원 ON/OFF 순서 시뮬레이터, 3초 응급처치, AI 응급실"
+  description="예배 중 하울링, 소리 끊김, 60Hz 잡음, 클리핑, 유튜브 송출 문제를 증상별로 진단하는 도구와 먼저 할 응급조치, 전원 켜고 끄는 순서 연습, AI 응급 진단을 모았다."
   pageSlug="/emergency"
   moduleTitle="사고 응급실"
 >
@@ -19,11 +19,12 @@ import { EMERGENCY_CASES } from '../data/emergency';
             EMERGENCY MODE · INTERACTIVE DIAGNOSIS
           </span>
           <h1 class="m-0 mt-2 text-2xl font-extrabold tracking-tight text-[var(--ink)] sm:text-3xl">
-            방송실 응급실: 3초 조치 우선
+            방송실 응급실: 응급조치 먼저, 원인은 그다음
           </h1>
           <p class="m-0 mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--ink)]">
-            증상을 선택하면 <strong>단계별 인터랙티브 진단 트리</strong>와 <strong>전원 ON/OFF 순서 시뮬레이터</strong>가 실행된다.
-            현장 상황이 복잡한 경우 <strong>AI 응급실 모드</strong>에서 1:1 진단을 받는다.
+            예배 중 사고가 나면 먼저 소리를 안전하게 멈추거나 줄이는 조치를 하고, 그다음에 원인을 찾는다.
+            아래 진단 도구에서 증상을 고르면 확인할 곳을 단계별로 좁혀 갈 수 있고, 전원을 켜고 끄는 순서도 연습할 수 있다.
+            상황이 복잡하면 AI 응급실 모드에서 증상을 설명하고 점검 순서를 물을 수 있다.
           </p>
         </div>
 
@@ -48,9 +49,9 @@ import { EMERGENCY_CASES } from '../data/emergency';
         <span class="font-mono-num text-xs font-bold tracking-wider text-[var(--danger)] uppercase">
           QUICK REFERENCE CARDS
         </span>
-        <h2 class="m-0 mt-0.5 text-xl font-extrabold text-[var(--ink)]">대표 응급 상황 6종 3초 조치 요약</h2>
+        <h2 class="m-0 mt-0.5 text-xl font-extrabold text-[var(--ink)]">대표 응급 상황과 응급조치 요약</h2>
         <p class="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-          각 카드에 전체 절차가 정리되어 있다. 카드의 버튼을 누르면 해당 증상이 AI 응급실로 전달된다.
+          카드마다 먼저 할 조치와 점검 순서, X32/M32에서 확인할 곳을 정리했다. 카드의 버튼을 누르면 그 증상을 AI 응급실에 바로 물을 수 있다.
         </p>
       </div>
 
@@ -82,7 +83,7 @@ import { EMERGENCY_CASES } from '../data/emergency';
             <!-- 3초 응급조치 박스 -->
             <div class="mb-4 rounded-xl border border-[var(--danger)]/40 bg-[var(--danger-soft)]/80 px-4 py-3">
               <span class="block font-mono-num text-[11px] font-extrabold text-[var(--danger)]">
-                3초 최우선 응급조치
+                3초 응급조치
               </span>
               <p class="m-0 mt-0.5 text-sm font-bold text-[var(--ink)]">{item.threeSecondAction}</p>
             </div>

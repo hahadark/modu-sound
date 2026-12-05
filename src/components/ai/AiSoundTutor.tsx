@@ -341,7 +341,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
             {
               id: `e-${Date.now()}`,
               role: 'assistant',
-              content: data?.error || '일시적인 오류가 발생했다. 잠시 후 다시 시도해야 한다.',
+              content: data?.error || '일시적인 오류가 생겼다. 잠시 후 다시 시도한다.',
               isError: true,
             },
           ]);
@@ -366,7 +366,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
           {
             id: `e-${Date.now()}`,
             role: 'assistant',
-            content: '네트워크 연결을 확인해야 한다. 로컬 개발 환경에서는 `npm run cf:dev`로 Pages Functions를 실행해야 한다.',
+            content: '네트워크 연결을 확인한다. 로컬 개발 환경에서는 `npm run cf:dev`로 Pages Functions를 실행해야 AI 기능이 동작한다.',
             isError: true,
           },
         ]);
@@ -466,7 +466,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
             </span>
             <div>
               <h2 className="m-0 text-sm font-bold text-[var(--ink)]">
-                {mode === 'emergency' ? '🚨 방송실 응급실 AI' : 'AI 음향 팀장'}
+                {mode === 'emergency' ? '방송실 응급실 AI' : 'AI 음향 팀장'}
               </h2>
               <p className="m-0 text-[11px] text-[var(--ink-muted)]">
                 {quota ? `오늘 남은 질문 ${quota.remaining} / ${quota.limit}회` : '우리 교회 장비 맞춤 · 하루 100회 질문 가능'}
@@ -509,7 +509,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
               }`}
             >
-              📘 일반 학습 튜터
+              일반 학습 튜터
             </button>
             <button
               type="button"
@@ -520,7 +520,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
                   : 'text-[var(--ink-muted)] hover:text-[var(--danger)]'
               }`}
             >
-              🚨 방송실 응급실
+              방송실 응급실
             </button>
           </div>
 
@@ -561,7 +561,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
                         onClick={() => sendMessage(item.prompt, 'emergency')}
                         className="rounded-xl border border-[var(--danger)]/35 bg-[var(--surface)] px-3 py-2.5 text-left text-xs font-bold text-[var(--ink)] transition hover:border-[var(--danger)] hover:bg-[var(--danger)] hover:text-white"
                       >
-                        🚨 {item.label}
+                        {item.label}
                       </button>
                     ))}
                   </div>
@@ -609,7 +609,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
                   {msg.emergencyBanner && (
                     <div className="mb-2.5 rounded-xl bg-[var(--danger)] px-3 py-2 text-xs font-bold text-white shadow-xs">
                       <span className="block text-[10px] uppercase tracking-wider opacity-85">
-                        ⚡ 3초 응급조치
+                        3초 응급조치
                       </span>
                       {msg.emergencyBanner}
                     </div>

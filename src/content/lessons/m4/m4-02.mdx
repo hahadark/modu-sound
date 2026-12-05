@@ -3,15 +3,15 @@ id: 'm4-02'
 moduleId: 'm4'
 order: 20
 title: 'Mix Bus·Subgroup·DCA·Matrix 구분'
-subtitle: '디지털 믹서의 네 가지 라우팅 도구'
+subtitle: '디지털 믹서의 네 가지 묶음·보내기 도구'
 duration: '30분'
-summary: '모니터용 Pre-Fader Mix Bus, 묶음 프로세싱용 Subgroup, 볼륨 원격 제어용 DCA, 로비·유아실·방송실 출력용 Matrix의 차이를 구성도로 정리한다.'
-behringerFocus: 'X32 Sends on Fader 버튼과 16 Mix Bus / 8 DCA / 6 Matrix 설계'
+summary: '오디오가 실제로 지나가는지와 무엇을 모아 어디로 보내는지를 기준으로 Mix Bus·Subgroup·DCA·Matrix를 구별하고, Pre/Post 전송 지점, Sends on Fader 조작, 교회용 버스·DCA·Matrix 배치표를 정리한다.'
+behringerFocus: 'X32 Sends on Fader와 16 Mix Bus·8 DCA·6 Matrix 배치'
 simulatorIds: ['x32-console']
 learningGoals:
-  - 'Mix Bus·Subgroup·DCA·Matrix의 차이를 오디오 통과 여부를 기준으로 설명할 수 있다.'
-  - 'Sends on Fader로 모니터 요청을 처리하고, 작업 후 해제할 수 있다.'
-  - '교회에 맞는 16 Bus / 8 DCA / 6 Matrix 배치표를 만들 수 있다.'
+  - 'Mix Bus·Subgroup·DCA·Matrix를 오디오 통과 여부와 모으는 대상, 보내는 곳으로 구별할 수 있다.'
+  - 'Pre-Fader와 Post-Fader 전송의 차이를 알고, Sends on Fader로 모니터 요청을 처리한 뒤 해제할 수 있다.'
+  - '교회 편성에 맞는 Mix Bus·DCA·Matrix 배치표를 만들고 번호를 고정해 운용할 수 있다.'
 ---
 
 import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
@@ -21,23 +21,24 @@ import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 import X32ConsoleSimulator from '../../../components/simulators/X32ConsoleSimulator.tsx';
 
-## 1. 네 가지 도구의 구분 기준
+## 1. 묶고 보내는 네 가지 도구
 
-보컬을 한 번에 줄이는 작업, 찬양팀 모니터를 따로 만드는 작업, 로비에 설교를 보내는 작업은 모두 묶기·보내기에 해당한다. 그러나 콘솔 안에서는 각각 다른 도구를 쓴다. 구분 기준은 두 가지다.
-
-1. 오디오가 실제로 그 안을 지나가는지 여부
-2. 모으는 대상과 보내는 곳
+인도자 웨지에 피아노를 더 넣는 일, 보컬 셋을 한 번에 줄이는 일, 로비에 예배 소리를 보내는 일은 모두 채널을 묶거나 보내는 작업이지만 콘솔에서는 서로 다른 도구를 쓴다. 도구를 가르는 기준은 오디오가 실제로 그 안을 지나가는가와, 무엇을 모아 어디로 보내는가의 두 가지다.
 
 | 구분 | 오디오 통과 | 모으는 대상 | EQ·컴프 | 대표 용도 |
 | --- | --- | --- | --- | --- |
-| <Term client:visible id="mix-bus">Mix Bus</Term> | O | 입력 채널 (채널별 전송량 따로) | O | 웨지·인이어 모니터, FX 전송, 방송 믹스 |
-| Subgroup (버스의 한 타입) | O | 입력 채널 (페이더 그대로) | O | 보컬 전체 컴프, 악기 묶음 EQ |
-| <Term client:visible id="dca">DCA</Term> | X | 채널의 페이더·뮤트 원격 제어 | X | 예배 흐름에 따른 큰 볼륨 조절 |
-| <Term client:visible id="matrix">Matrix</Term> | O | 버스와 Main (입력 채널 아님) | O | 로비·자모실·녹음·딜레이 스피커 |
+| <Term client:visible id="mix-bus">Mix Bus</Term> | 지나감 | 입력 채널 (채널마다 보내는 양을 따로 정함) | 있음 | 웨지·인이어 모니터, 이펙터 전송, 방송 믹스 |
+| <Term client:visible id="subgroup">Subgroup</Term> | 지나감 | 입력 채널 (페이더를 거친 소리 그대로) | 있음 | 보컬 묶음 컴프, 악기 묶음 EQ |
+| <Term client:visible id="dca">DCA</Term> | 지나가지 않음 | 채널의 페이더·뮤트를 원격 조절 | 없음 | 예배 흐름에 따른 큰 음량 조절 |
+| <Term client:visible id="matrix">Matrix</Term> | 지나감 | 버스와 메인 (입력 채널은 직접 못 받음) | 있음 | 로비·자모실·녹음·딜레이 스피커 |
+
+X32에서 Subgroup은 별도의 장치가 아니라 16개 Mix Bus 가운데 하나를 묶음 용도로 설정해 쓰는 것이다.
 
 ---
 
-## 2. 라우팅 구성도
+## 2. 신호 경로로 보기
+
+그림 4-3에서 입력 채널의 소리는 Mix Bus를 거쳐 무대 모니터로, Subgroup을 거치거나 곧바로 Main LR로 가서 본당 스피커로 나간다. Matrix는 Main LR과 버스의 소리를 다시 받으므로 믹스의 가장 끝에 놓이고, DCA는 오디오 경로 밖에서 채널 페이더에 명령만 보낸다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
   <svg viewBox="0 0 700 330" class="w-full h-auto" role="img" aria-label="입력 채널에서 Mix Bus와 Subgroup, Main LR, Matrix로 이어지는 라우팅과 오디오가 지나가지 않는 DCA">
@@ -81,102 +82,110 @@ import X32ConsoleSimulator from '../../../components/simulators/X32ConsoleSimula
     <text x="127" y="298" text-anchor="middle" font-size="11" fill="var(--ink-muted)">오디오는 지나가지 않음</text>
     <path d="M90 250 L80 194" stroke="var(--danger)" stroke-width="2" stroke-dasharray="5 4" fill="none" />
   </svg>
-  <figcaption>그림 4-3. 실선은 오디오 경로, 점선은 제어 신호다. Matrix는 입력 채널이 아닌 버스·Main에서 신호를 받는다.</figcaption>
+  <figcaption>그림 4-3. 네 도구의 신호 경로. 실선은 오디오, 점선은 제어 신호이며, Matrix는 입력 채널이 아니라 버스와 Main에서 신호를 받는다.</figcaption>
 </figure>
 
 ---
 
-## 3. 도구별 동작
+## 3. Mix Bus와 전송 지점
 
-### Mix Bus
-Mix Bus는 채널마다 보내는 양을 따로 정한다. 모니터용 버스는 <strong><Term client:visible id="pre-post-fader">Pre-Fader</Term></strong>로 설정한다. 이렇게 해야 FOH 페이더를 내려도 찬양팀이 계속 듣는다. 리버브 전송과 방송 믹스는 보통 <strong>Post-Fader</strong>로 설정하여 메인 믹스의 변화를 따라가게 한다. X32에서 전송 지점과 버스 타입은 버스 설정에서 지정한다. 이 설정은 홀수·짝수 쌍(1/2, 3/4 …) 단위로 적용된다.
+Mix Bus는 채널마다 보내는 양을 따로 정해 메인과 다른 믹스를 만드는 버스여서, 인도자 웨지에는 목소리와 피아노를, 드럼 모니터에는 베이스와 킥을 많이 보내는 식으로 듣는 사람마다 다른 믹스를 줄 수 있다.
 
-### Subgroup
-버스 타입을 Sub Group으로 설정하면 채널 페이더를 거친 소리가 그대로 모인다. 보컬 전체에 컴프레서 하나를 걸 때 쓴다. <strong>채널의 Main LR 직접 전송을 꺼야 한다.</strong> 끄지 않으면 원래 소리와 그룹 소리가 겹쳐 두 배로 커진다.
+이때 채널의 어느 지점에서 신호를 떼어 보내는지가 중요하다. 채널 페이더 앞에서 떼어 보내는 것을 Pre-Fader, 뒤에서 떼어 보내는 것을 Post-Fader라고 하며, 이 둘을 묶어 <Term client:visible id="pre-post-fader">프리/포스트 페이더</Term>라고 부른다. 무대 모니터는 Pre로 보내야 본당 음량을 맞추느라 페이더를 움직여도 연주자가 듣는 소리가 흔들리지 않고, 리버브 전송과 방송 믹스는 Post로 보내야 페이더를 내릴 때 함께 줄어든다. X32에서는 버스마다 전송 지점과 동작 방식을 설정 화면에서 정하며, 메뉴 위치는 펌웨어에 따라 다르므로 콘솔에서 확인한다.
 
-### DCA
-DCA는 소속 채널의 페이더를 한꺼번에 올리고 내리는 효과를 낸다. 오디오는 DCA를 지나가지 않는다. 채널 페이더 자체는 움직이지 않는다. Post-Fader 전송(리버브·방송)은 DCA 조작을 함께 따른다. <strong>Pre-Fader 모니터는 DCA 페이더를 내려도 변하지 않는다.</strong>
+## 4. Subgroup
 
-### Matrix
-Matrix는 Main LR과 Mix Bus를 다시 섞어 별도 공간으로 보낸다. 공간마다 EQ·딜레이·음량을 독립적으로 조절한다.
+Subgroup은 여러 채널의 소리를 실제로 한 버스에 모은 뒤 그 버스를 다시 메인으로 보내는 방식이다. 채널 페이더를 거친 소리가 그대로 모이므로, 보컬 다섯 명의 합에 <Term client:visible id="compressor">컴프레서</Term> 하나를 걸거나 악기 묶음 전체에 EQ를 거는 일처럼 묶음 단위로 처리할 때 쓴다.
 
-<PrincipleCard title="도구 선택 기준" tag="DECISION">
+이때 묶은 채널의 메인 LR 직접 할당은 꺼야 한다. 켜져 있으면 같은 소리가 채널에서 한 번, Subgroup을 거쳐 또 한 번 메인에 더해져 음량이 커지고, 처리되지 않은 소리가 섞여 Subgroup의 처리 효과도 흐려진다.
+
+## 5. DCA
+
+DCA는 소속 채널의 페이더 값에 같은 양을 더하거나 빼는 원격 조절기다. DCA 페이더를 6dB 내리면 소속 채널이 모두 6dB 내린 것처럼 동작하지만, 오디오가 DCA를 지나가는 것은 아니며 채널 페이더 자체도 움직이지 않는다. 그래서 DCA에는 EQ나 컴프레서를 걸 수 없다.
+
+DCA는 페이더 값을 바꾸는 것과 같으므로 Post 전송은 DCA를 따라 줄고 Pre 모니터는 영향을 받지 않는다. 설교로 넘어갈 때 밴드 DCA를 내리면 리버브 잔향은 함께 줄고 연주자의 모니터는 그대로 남는다. 한 채널을 여러 DCA에 넣으면 각 DCA의 값이 더해진다.
+
+## 6. Matrix
+
+Matrix는 완성된 Main LR과 Mix Bus의 소리를 다시 섞어 다른 공간으로 내보내는 출력이다. 로비, 자모실, 녹음기, 중층 <Term client:visible id="delay-speaker">딜레이 스피커</Term>처럼 듣는 곳마다 음량과 EQ를 따로 맞추므로 본당 믹스를 건드리지 않는다. 자모실에 설교를 더 크게 들려주려면 설교만 보내는 Mix Bus를 만들어 Matrix에서 Main LR과 함께 섞는다.
+
+<PrincipleCard title="도구를 고르는 질문" tag="DECISION">
   <ul>
-    <li>채널별로 따로 믹스해야 하면 Mix Bus를 쓴다.</li>
-    <li>여러 채널을 함께 프로세싱해야 하면 Subgroup을 쓴다.</li>
-    <li>여러 채널을 함께 올리고 내려야 하면 DCA를 쓴다.</li>
-    <li>완성된 믹스를 다른 공간에 다시 보내야 하면 Matrix를 쓴다.</li>
+    <li>듣는 사람마다 다른 비율의 믹스가 필요하면 Mix Bus를 쓴다.</li>
+    <li>여러 채널의 합에 같은 처리를 걸어야 하면 Subgroup을 쓴다.</li>
+    <li>여러 채널을 한꺼번에 올리고 내리기만 하면 되면 DCA를 쓴다.</li>
+    <li>완성된 믹스를 다른 공간이나 장비로 다시 보내야 하면 Matrix를 쓴다.</li>
   </ul>
 </PrincipleCard>
 
 ---
 
-## 4. Sends on Fader 사용 절차
+## 7. Sends on Fader로 모니터 요청 처리하기
 
-예: 인도자가 “제 모니터에 피아노 조금만요”라고 요청한다.
+<Term client:visible id="sends-on-fader">Sends on Fader</Term>(SOF)는 입력 페이더가 일시적으로 채널 음량 대신 선택한 버스로 보내는 양을 조절하게 바꾸는 기능이다. 인도자가 모니터에 피아노를 조금 더 달라고 하면 다음 순서로 처리한다.
 
 1. 인도자 모니터 버스를 선택한다.
-2. <Term client:visible id="sends-on-fader">SENDS ON FADER</Term>를 누른다. 버튼이 깜빡이고, 입력 페이더가 그 버스로 보내는 양을 조절하는 상태로 바뀐다.
-3. 피아노 페이더를 2~3dB 올리고 인도자의 반응을 확인한다.
-4. <strong>SOF를 끈다.</strong> 켜 둔 상태로 두면 이후 메인을 줄이려는 동작이 모니터 전송량을 바꾼다.
+2. `SENDS ON FADER`를 누른다. 버튼이 깜빡이고 입력 페이더가 그 버스로 보내는 양의 위치로 움직인다.
+3. 피아노 페이더를 2~3dB쯤 올리고 인도자의 반응을 확인한다.
+4. SOF를 다시 눌러 끈다. 켜 둔 채로 두면 나중에 본당 음량을 줄이려던 손이 모니터 전송량을 바꾸게 된다.
 
-아래 트레이너의 미션 1은 이 절차를 따른다. 웨지1과 방송송출을 번갈아 선택하면 Pre와 Post의 차이를 확인할 수 있다. 확인 항목: 설교 채널을 MUTE하지 않고 FOH 페이더만 내렸을 때 남아 있는 SND 미터.
+아래 트레이너의 버스는 `웨지1`(Bus 1, Pre), `웨지2`(Bus 2, Pre), `인이어`(Bus 3, Pre), `방송송출`(Bus 9, Post)이고, DCA는 설교, 보컬, 악기, 전체의 넷이다.
+
+1. 버스 선택에서 `웨지1`을 고르고 `SENDS ON FADER`를 켠다. 오른쪽 표시가 `페이더 = 웨지1 전송량`으로 바뀐다.
+2. Ch5 피아노 페이더를 -10dB 이상으로 올린 뒤 `SENDS ON FADER`를 꺼서 표시가 `페이더 = 메인(FOH) 볼륨`으로 돌아오게 한다. 미션 1이 완료된다.
+3. SOF를 끈 채 Ch2 인도자 페이더를 맨 아래로 내리고, 버스 선택을 `웨지1`과 `방송송출`로 번갈아 바꾸며 오른쪽 `BUS` 미터를 본다. Pre인 웨지1은 그대로이고 Post인 방송송출은 인도자 몫만큼 줄어든다.
+4. 인도자 페이더를 되돌린 뒤 `DCA2`(보컬)를 내리고 `웨지2`를 선택한다. 메인 미터는 줄지만 웨지2의 `BUS` 미터는 변하지 않는다.
 
 <X32ConsoleSimulator client:load />
 
 ---
 
-## 5. 교회용 표준 설계 템플릿
+## 8. 교회용 배치표
 
-아래 템플릿은 교회 상황에 맞게 바꿔 쓴다. <strong>한 번 정한 번호는 모든 Scene에서 같게 유지해야 한다.</strong>
+배치표는 편성에 맞게 바꾸어 쓰되 한 번 정한 번호는 모든 Scene에서 같게 유지해야, 다른 Scene을 불러왔을 때 모니터가 엉뚱한 곳으로 나가지 않는다.
 
-### 16 Mix Bus
-
-| Bus | 용도 | 타입 |
+| Bus | 용도 | 전송 지점 |
 | --- | --- | --- |
-| 1 | 설교자·강대상 모니터 | Pre |
-| 2 | 인도자 웨지 | Pre |
-| 3 | 보컬 웨지 | Pre |
+| 1 | 인도자 웨지 | Pre |
+| 2 | 싱어 웨지 | Pre |
+| 3 | 건반 인이어 | Pre |
 | 4 | 드럼 모니터 | Pre |
-| 5-6 | 건반 인이어 (스테레오) | Pre |
+| 5 | 강대상 모니터 | Pre |
+| 6 | 예비 모니터 | Pre |
 | 7-8 | 밴드 인이어 (스테레오) | Pre |
-| 9-10 | 유튜브 방송 믹스 (스테레오) | Post |
-| 11 | 보컬 서브그룹 | Sub Group |
-| 12 | 악기 서브그룹 | Sub Group |
-| 13-16 | FX 전송 (리버브·딜레이) | Post |
-
-### 8 DCA
+| 9-10 | 방송 믹스 (스테레오) | Post |
+| 11 | 보컬 서브그룹 | Subgroup |
+| 12 | 자모실용 설교 보내기 | Post |
+| 13-16 | 이펙터 FX 1~4 전송 | Post |
 
 | DCA | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 이름 | 설교 | 보컬 | 건반 | 기타·베이스 | 드럼 | 성가대 | 영상·PC | FX 리턴 |
+| 이름 | 설교·사회 | 보컬 | 악기 전체 | 건반 | 기타·베이스 | 드럼 | 성가대 | 영상·PC |
 
-### 6 Matrix
-
-| MTX | 보내는 곳 | 주 소스 | 확인할 것 |
+| Matrix | 보내는 곳 | 소스 | 확인할 것 |
 | --- | --- | --- | --- |
-| 1 | 로비 | Main LR | 음량·HPF |
-| 2 | 유아실·자모실 | Main LR + 설교 서브 | 낮은 음량, 리미터 |
+| 1 | 로비 | Main LR | 음량, 고역 |
+| 2 | 자모실·유아실 | Main LR + Bus 12 | 낮은 음량, 설교 비중 |
 | 3 | 녹음기 | Main LR | 레벨 여유 |
-| 4 | 중층 딜레이 스피커 | Main LR | 딜레이 시간(ms) |
-| 5 | 서브우퍼 계통 | Main LR 또는 M/C | 크로스오버 |
-| 6 | 예비 | — | 사용 시 라벨 갱신 |
+| 4 | 중층 딜레이 스피커 | Main LR | 딜레이 시간 |
+| 5 | 소예배실 | Main LR | 음량 |
+| 6 | 예비 | 없음 | 사용할 때 이름 붙이기 |
 
-<BehringerTip title="Subgroup 대신 DCA로 충분한 경우" console="X32 / M32">
-  <p>보컬 전체 음량만 줄이려면 DCA를 쓰는 편이 안전하다. 버스를 소모하지 않고, 이중 전송 실수도 생기지 않는다. Subgroup은 여러 채널을 함께 압축하거나 EQ해야 할 때만 쓴다.</p>
+<BehringerTip title="음량만 묶을 때는 Subgroup보다 DCA" console="X32 / M32">
+  <p>보컬 전체의 음량만 한꺼번에 조절하려면 Subgroup보다 DCA가 안전하다. 버스를 쓰지 않고, 메인 직접 할당을 끄지 않아 소리가 두 번 더해지는 실수도 생기지 않는다. Subgroup은 여러 채널의 합에 컴프레서나 EQ를 걸어야 할 때 쓴다.</p>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 해 보기: 상황별 도구 고르기">
+<PracticeBox mode="solo" title="혼자 하기: 상황별 도구 고르기">
   <ol>
-    <li>다음 네 상황에 각각 어떤 도구를 쓰는지 적는다: “성가대 전체를 설교 때 한 번에 닫기”, “베이스 연주자에게 클릭 크게”, “자모실에 설교만 크게”, “보컬 셋에 컴프 하나”.</li>
-    <li>트레이너에서 DCA 2를 내렸을 때 OUT 미터와 웨지의 SND 미터가 움직이는 차이를 비교한다.</li>
+    <li>성가대 마이크 전체를 한 번에 내리기, 베이스 인이어에 클릭 크게 넣기, 자모실에 설교를 더 크게 보내기, 보컬 셋의 합에 컴프레서 걸기에 쓸 도구를 이유와 함께 적는다.</li>
+    <li>트레이너에서 <code>웨지2</code>를 고르고 SOF를 켠 채 <code>DCA2</code>를 내려 보컬 채널의 SND 미터를 본 뒤, SOF를 끄고 OUT 미터와 비교한다.</li>
   </ol>
 </PracticeBox>
 
-<PracticeBox mode="leader" title="팀장과 함께: 교회 버스 배치표 확정">
+<PracticeBox mode="leader" title="팀장과 함께: 교회 버스 배치표 확정하기">
   <ol>
-    <li>현재 콘솔의 버스 이름과 타입을 모두 기록한다. 쓰지 않는 버스와 이름 없는 버스를 정리한다.</li>
-    <li>변경 전에 현재 Scene을 저장·백업해야 한다. 버스 타입 변경은 소리에 즉시 영향을 준다.</li>
+    <li>현재 콘솔의 버스, DCA, Matrix의 이름과 용도, 전송 지점을 모두 기록하고, 쓰지 않거나 이름이 없는 것을 정리한다.</li>
+    <li>버스 설정을 바꾸면 소리가 곧바로 달라지므로 현재 Scene을 먼저 저장하고 예배가 없는 시간에 작업한다.</li>
   </ol>
 </PracticeBox>
 
@@ -184,28 +193,43 @@ Matrix는 Main LR과 Mix Bus를 다시 섞어 별도 공간으로 보낸다. 공
   client:visible
   questions={[
     {
-      question: '오디오 신호가 그 안을 지나가지 않고 볼륨·뮤트만 원격으로 제어하는 것은?',
-      options: ['Mix Bus', 'Subgroup', 'DCA', 'Matrix'],
+      question: '오디오가 그 안을 지나가지 않고 소속 채널의 음량과 뮤트만 원격으로 조절하는 것은?',
+      options: ['Mix Bus', 'Subgroup', 'Matrix', 'DCA'],
+      answerIndex: 3,
+      explanation: 'DCA는 소속 채널의 페이더 값을 원격으로 바꿀 뿐 소리가 지나가지 않으므로 EQ나 컴프레서를 걸 수 없다.',
+    },
+    {
+      question: '보컬 서브그룹을 만들어 컴프레서를 걸었더니 보컬이 갑자기 커지고 컴프레서 효과도 잘 들리지 않는다. 가장 가능성이 높은 원인은?',
+      options: [
+        '서브그룹 버스를 Pre 전송으로 설정했다.',
+        '보컬 채널의 메인 LR 직접 할당을 끄지 않았다.',
+        '보컬 채널을 DCA에 배정하지 않았다.',
+        '서브그룹 버스를 Matrix로 보냈다.',
+      ],
+      answerIndex: 1,
+      explanation: '직접 할당이 켜져 있으면 같은 보컬이 채널과 서브그룹 두 경로로 메인에 더해져, 음량이 커지고 처리되지 않은 소리가 컴프레서의 효과를 흐린다.',
+    },
+    {
+      question: '보컬 채널이 속한 DCA를 6dB 내렸을 때 일어나는 일로 옳은 것은?',
+      options: [
+        'Post로 보내는 방송 믹스의 보컬은 함께 줄고, Pre로 보내는 웨지의 보컬은 그대로다.',
+        '보컬 채널의 페이더가 모두 6dB 아래로 움직인다.',
+        '웨지와 방송 믹스의 보컬이 모두 6dB 줄어든다.',
+        '보컬 소리가 DCA를 지나며 6dB 줄어든 뒤 메인으로 간다.',
+      ],
+      answerIndex: 0,
+      explanation: 'DCA는 채널 페이더 값을 바꾼 것과 같으므로 페이더 뒤에서 갈라지는 Post 전송만 영향을 받는다. 채널 페이더는 움직이지 않으며 오디오도 DCA를 지나가지 않는다.',
+    },
+    {
+      question: '본당 믹스는 그대로 두고 자모실에만 설교를 조금 더 크게 보내려 할 때 알맞은 방법은?',
+      options: [
+        '자모실용 DCA를 하나 만들어 설교 채널을 배정한다.',
+        'Pre 전송 Mix Bus에 모든 채널을 같은 양으로 보낸다.',
+        'Matrix에서 Main LR과 설교만 보내는 버스를 함께 섞어 자모실로 보낸다.',
+        'Mute Group으로 자모실 스피커를 묶는다.',
+      ],
       answerIndex: 2,
-      explanation: 'DCA는 원격 제어 기능이다. 소리가 지나가지 않으므로 EQ나 컴프레서를 걸 수 없다.',
-    },
-    {
-      question: 'FOH 페이더를 내려도 찬양팀 모니터 음량이 변하지 않게 하는 모니터 버스 설정은?',
-      options: ['Post-Fader', 'Pre-Fader', 'Sub Group', 'Matrix 소스'],
-      answerIndex: 1,
-      explanation: 'Pre-Fader 전송은 채널 페이더 앞에서 분기한다. 따라서 메인 믹스 조작의 영향을 받지 않는다.',
-    },
-    {
-      question: '자모실에 Main LR 믹스를 보내면서 음량·EQ를 따로 조절하는 방법은?',
-      options: ['DCA에 배정', 'Matrix 출력 사용', 'Mute Group 사용', '채널 Pan 조절'],
-      answerIndex: 1,
-      explanation: 'Matrix는 Main과 버스를 다시 섞어 독립된 EQ·딜레이·음량으로 내보낸다.',
-    },
-    {
-      question: 'Sends on Fader 작업을 마친 직후 해야 할 일은?',
-      options: ['Scene을 초기화한다.', 'SOF를 꺼서 페이더를 메인 볼륨 모드로 되돌린다.', '모든 채널을 MUTE한다.', '48V를 끈다.'],
-      answerIndex: 1,
-      explanation: 'SOF가 켜져 있으면 페이더는 버스 전송량을 조절한다. 끄지 않으면 의도와 다른 값을 바꾸게 된다.',
+      explanation: 'Matrix는 Main LR과 버스를 다시 섞어 별도의 음량과 EQ로 내보내므로 본당 믹스에 영향을 주지 않는다. DCA는 출력을 따로 만들지 못한다.',
     },
   ]}
 />

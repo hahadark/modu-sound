@@ -3,15 +3,15 @@ id: 'm3-04'
 moduleId: 'm3'
 order: 16
 title: '노이즈 게이트(Gate)와 익스팬더 활용'
-subtitle: '사용하지 않는 마이크의 잡음과 드럼 블리드 감쇠'
+subtitle: '쉬는 마이크의 잡음과 블리드를 줄이는 방법'
 duration: '22분'
-summary: '게이트가 소리를 차단할 때 부자연스러워지는 원인, Range(깊이)를 조절하는 익스팬더 사용법, 설교 마이크에 게이트를 제한적으로 써야 하는 이유를 다룬다.'
-behringerFocus: 'X32 Gate 섹션의 EXP2/EXP3 모드와 Range 10~15dB 설정'
+summary: '게이트와 하향 익스팬더가 Threshold 아래의 작은 소리를 줄이는 방식의 차이, Range·Hold·Release가 말끝 잘림과 채터링에 미치는 영향, 드럼과 보컬과 설교 마이크에서 각각 어느 정도로 쓰는지를 다룬다.'
+behringerFocus: 'X32 채널 게이트의 모드(GATE·EXP2·EXP3 등)와 Range·Hold·Release, 키 필터 활용'
 simulatorIds: ['gate-lab']
 learningGoals:
-  - '컴프레서와 반대 지점(Threshold 아래의 작은 소리)에서 작동하는 노이즈 게이트와 익스팬더의 원리를 구분할 수 있다.'
-  - '게이트의 Range(감쇠 깊이)를 60dB 대신 10~18dB로 제한하고 Hold·Release를 조절해 채터링과 단절감을 없앨 수 있다.'
-  - '드럼 탐·스네어 블리드 정리 세팅과, 설교 마이크에 강한 게이트 대신 익스팬더(EXP2)·오토믹서를 써야 하는 이유를 설명할 수 있다.'
+  - '게이트와 하향 익스팬더가 Threshold 아래의 신호를 줄이는 방식의 차이를 설명하고, 컴프레서와 동작하는 구간이 반대라는 점을 구별할 수 있다.'
+  - 'Range를 필요한 만큼으로 제한하고 Hold와 Release를 소리의 여운에 맞추어 말끝 잘림과 채터링을 줄일 수 있다.'
+  - '드럼 탐의 블리드 정리와 보컬 마이크의 간주 블리드 정리에 알맞은 설정을 고르고, 설교 마이크에는 게이트를 쓰지 않거나 아주 약하게 쓰는 이유를 설명할 수 있다.'
 ---
 
 import PrincipleCard from '../../../components/edu/PrincipleCard.astro';
@@ -21,35 +21,25 @@ import Term from '../../../components/edu/Term.tsx';
 import QuizBlock from '../../../components/edu/QuizBlock.tsx';
 import GateLabSimulator from '../../../components/simulators/GateLabSimulator.tsx';
 
-## 1. 노이즈 게이트의 정의와 역할
+## 1. 쉬는 마이크가 받아들이는 소리
 
-앞 강의의 컴프레서는 기준(Threshold)을 넘는 큰 소리를 누르는 도구다. <strong><Term client:visible id="noise-gate">노이즈 게이트 (Noise Gate)</Term></strong>는 반대 역할을 한다. 기준(Threshold)보다 작은 소리가 들어오면 연주하지 않는 것으로 판단하고 채널의 통로를 닫는다.
+앞 강의의 컴프레서는 Threshold를 넘는 큰 소리를 줄였다. <Term client:visible id="noise-gate">노이즈 게이트</Term>는 반대로 Threshold 아래의 작은 소리를 줄인다. 신호가 Threshold를 넘으면 문을 열어 소리를 통과시키고, 그 아래로 내려가면 연주하지 않는 것으로 보고 문을 닫아 레벨을 낮추는 장치다.
 
-예배 무대에는 보통 10~20개의 마이크가 열려 있다.
-- 드러머가 1곡 동안 플로어 탐(Floor Tom)을 네 번만 치는 경우가 있다. 나머지 4분 동안 플로어 탐 마이크는 옆의 심벌 소리, 베이스 앰프 소리, 드럼 본체의 통울림을 받아들인다. 이 소리가 전체 믹스를 탁하게 만든다.
-- 찬양 싱어 4명이 간주 중에 노래를 쉬는 동안에도 4개의 마이크는 드럼과 웨지 모니터의 <Term client:visible id="stage-volume">스테이지 볼륨</Term>을 계속 받아들인다.
+이런 장치가 필요한 것은 쉬고 있는 마이크도 계속 소리를 받아들이기 때문이다. 플로어 탐은 한 곡에서 몇 번 맞지 않지만 그 마이크는 곡 내내 심벌과 스네어, 베이스 앰프 소리를 받아들이고, 간주 동안 노래를 쉬는 싱어의 마이크에는 드럼과 모니터 스피커 소리가 들어온다. 이렇게 다른 소리가 새어 드는 <Term client:visible id="stage-volume">스테이지 볼륨</Term>의 블리드는 원래 마이크로 들어온 같은 소리와 시간차를 두고 섞여 믹스를 탁하게 하고, 채널마다 조금씩 있는 잡음은 모여서 전체의 <Term client:visible id="noise-floor">노이즈 플로어</Term>를 높인다.
 
-각 채널의 게이트가 탐을 치거나 노래할 때만 열리고(OPEN), 쉬는 동안 볼륨을 낮추면(CLOSED) 전체 믹스의 <Term client:visible id="noise-floor">노이즈 플로어</Term>와 무대 블리드가 줄어든다.
+열려 있는 마이크의 수는 하울링과도 관계가 있다. 같은 크기로 열린 마이크가 두 배로 늘 때마다 하울링이 나기 전까지 올릴 수 있는 여유는 대략 3dB씩 줄어든다. 쉬는 마이크의 레벨을 자동으로 낮추면 그만큼 <Term client:visible id="gain-before-feedback">하울링 여유</Term>를 되찾을 수 있다. 다만 게이트는 소리가 날 때에는 열려 있으므로, 연주하거나 말하는 동안 함께 들어오는 블리드와 잡음은 줄이지 못한다는 한계가 있다.
 
----
+## 2. 게이트와 익스팬더
 
-## 2. 게이트의 단절 현상과 Gate·Expander 비교
+게이트와 <Term client:visible id="expander">익스팬더</Term>는 둘 다 Threshold 아래를 줄이지만 줄이는 방식이 다르다. 게이트는 신호가 Threshold 아래로 내려가는 순간 정해진 깊이만큼 한꺼번에 낮춘다. 하향 익스팬더는 Threshold 아래로 내려간 정도에 비례해서 줄이므로, 1:2 익스팬더라면 Threshold보다 1dB 낮은 신호는 출력에서 2dB 낮아지고 5dB 낮은 신호는 10dB 낮아진다. Threshold 바로 아래에 있는 작은 말끝은 조금만 줄고 훨씬 작은 배경 소음은 많이 줄어들기 때문에 경계가 덜 드러난다.
 
-모든 마이크에 기본값 게이트를 걸면 다음 문제가 생긴다.
-- 목사님이 작은 소리로 *“사랑하는 성도 여러분…”* 하고 말을 시작하면 *“…랑하는 성도 여…”*처럼 말머리와 말끝이 잘린다.
-- 게이트가 열릴 때마다 배경의 에어컨 소리가 함께 나타났다가 닫힐 때 사라진다. 이 반복 때문에 잡음이 더 두드러진다.
-
-원인은 두 가지다.
-1. 문을 즉시 여닫는 일반 Gate 모드
-2. 기본값 <code>Range = 60dB</code> (완전 무음 차단) 설정
-
-해결 방법은 <strong>익스팬더(Downward Expander)</strong> 사용과 Range 조정이다.
+어느 쪽이든 얼마나 깊이 줄일지는 <Term client:visible id="gate-range">Range</Term>로 정한다. Range를 60dB처럼 깊게 두면 닫힐 때 소리가 거의 사라지고, 다시 열릴 때마다 배경 소리가 갑자기 나타났다 사라지는 것이 오히려 귀에 띈다. 말소리가 작게 시작하거나 작게 끝나면 그 부분이 Threshold 아래에 걸려 말머리와 말끝이 잘리기도 한다. 반면 Range를 10~15dB 정도로 제한하면 닫혀도 배경 소리가 조금 남아 있어 여닫힘이 덜 드러나고, 10dB만 줄여도 귀에는 대략 절반 정도의 크기로 들리므로 블리드를 정리하는 효과는 충분한 경우가 많다. 그림 3-4는 두 방식의 입출력 관계를 비교한 것이다.
 
 <figure class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
   <svg viewBox="0 0 700 245" class="w-full h-auto" role="img" aria-label="노이즈 게이트와 하향 익스팬더의 전달 곡선 및 감쇠 특성 비교 도해">
     {/* 좌측: 일반 Gate (Range 60dB) */}
     <rect x="18" y="18" width="320" height="208" rx="10" fill="var(--bg)" stroke="var(--border)" />
-    <text x="178" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">일반 Hard Gate (Range 60dB 기본값)</text>
+    <text x="178" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">게이트 (Range 60dB)</text>
 
     {/* 1:1 기준 점선 */}
     <line x1="56" y1="190" x2="220" y2="54" stroke="var(--border)" stroke-dasharray="3 3" />
@@ -61,13 +51,13 @@ import GateLabSimulator from '../../../components/simulators/GateLabSimulator.ts
     <polyline points="56,190 145,190 145,116 220,54" fill="none" stroke="var(--danger)" stroke-width="3" />
     <text x="232" y="96" font-size="10" font-weight="700" fill="var(--danger)">급격한 단절</text>
     <text x="232" y="114" font-size="9.5" fill="var(--ink-muted)">• 문턱 바로 아래 말끝이</text>
-    <text x="232" y="129" font-size="9.5" fill="var(--ink-muted)">  즉시 무음(-60dB)으로 차단</text>
+    <text x="232" y="129" font-size="9.5" fill="var(--ink-muted)">  곧바로 60dB 감쇠</text>
     <text x="232" y="149" font-size="9.5" fill="var(--ink-muted)">• 열릴 때마다 배경 소음이</text>
-    <text x="232" y="164" font-size="9.5" fill="var(--ink-muted)">  급격히 함께 들림</text>
+    <text x="232" y="164" font-size="9.5" fill="var(--ink-muted)">  갑자기 함께 들림</text>
 
     {/* 우측: Expander (EXP2 + Range 12dB) */}
     <rect x="362" y="18" width="320" height="208" rx="10" fill="var(--accent-soft)" fill-opacity="0.5" stroke="var(--accent)" stroke-opacity="0.5" />
-    <text x="522" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">Expander (EXP2 · Range 10~15dB 제한)</text>
+    <text x="522" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">익스팬더 (1:2 · Range 10~15dB)</text>
 
     {/* 1:1 기준 점선 */}
     <line x1="400" y1="190" x2="564" y2="54" stroke="var(--border)" stroke-dasharray="3 3" />
@@ -78,73 +68,79 @@ import GateLabSimulator from '../../../components/simulators/GateLabSimulator.ts
     <path d="M 400 158 L 438 158 Q 468 155 489 116 L 564 54" fill="none" stroke="var(--accent)" stroke-width="3" />
     <text x="572" y="96" font-size="10" font-weight="700" fill="var(--accent)">완만한 비례 감쇠</text>
     <text x="572" y="114" font-size="9.5" fill="var(--ink)">• 문턱 아래로 갈수록 1:2로</text>
-    <text x="572" y="129" font-size="9.5" fill="var(--ink)">  볼륨만 비례해 낮춤</text>
+    <text x="572" y="129" font-size="9.5" fill="var(--ink)">  점점 더 줄임</text>
     <text x="572" y="149" font-size="9.5" fill="var(--ink)">• 최대 -12dB까지만 줄여</text>
-    <text x="572" y="164" font-size="9.5" fill="var(--ink)">  배경음 단절 없음</text>
+    <text x="572" y="164" font-size="9.5" fill="var(--ink)">  끊김이 덜 들림</text>
   </svg>
-  <figcaption>그림 3-4. 일반 Gate는 문턱 아래에서 소리를 급격히 차단한다. Expander와 적절한 Range(10~15dB)는 사용하지 않는 채널의 레벨을 일정량만 낮춘다.</figcaption>
+  <figcaption>그림 3-4. 가로축은 입력 레벨, 세로축은 출력 레벨이며 점선은 처리하지 않았을 때다. 게이트는 Threshold 아래에서 Range만큼 한꺼번에 떨어지고, 1:2 익스팬더는 Threshold에서 멀어질수록 더 줄이다가 Range에서 멈춘다.</figcaption>
 </figure>
 
----
+## 3. 시간을 정하는 값: Attack, Hold, Release
 
-## 3. 게이트/익스팬더의 주요 파라미터 4가지
+Threshold 외에 게이트의 동작을 정하는 값은 세 가지다. Attack은 신호가 Threshold를 넘었을 때 문이 열리는 속도로, 드럼 타격이나 말머리의 첫 순간이 잘리지 않도록 보통 아주 빠르게 둔다. 다만 저음이 많은 소스에서 지나치게 빠르면 열리는 순간 딸깍 하는 소리가 날 수 있으므로, 그런 소리가 들리면 조금 늦춘다.
 
-1. <Term client:visible id="threshold">Threshold</Term> (문턱값): 배경 소음(블리드) 레벨보다 약 3~6dB 위에 둔다. 살려야 할 가장 작은 연주·목소리보다는 아래에 둔다.
-2. Range (감쇠 깊이, dB): 가장 중요한 파라미터다.
-   - `60dB`로 두지 않는다. 사용하지 않는 동안 채널 볼륨을 <code>10~15dB</code>(체감 절반 이하)만 낮춰도 무대 잡음과 하울링 위험은 충분히 줄어든다. 드럼 탐은 `15~24dB`면 충분하다.
-3. Hold (열림 유지 시간, ms): 신호가 잠깐 Threshold 아래로 내려가도 문을 바로 닫지 않고 유지하는 시간이다. 드럼 가죽이 울리거나 단어 사이에 숨을 쉴 때 게이트가 빠르게 열리고 닫히는 <strong>채터링(Chattering)</strong> 현상을 막는다(`50~150ms`).
-4. Release (닫힘 속도, ms): Hold가 끝난 뒤 페이드아웃하며 닫히는 시간이다. 탐의 통울림 길이나 보컬 말끝의 여운에 맞춰 `150~350ms`로 설정한다.
+<Term client:visible id="hold-time">Hold</Term>는 신호가 Threshold 아래로 내려간 뒤에도 문을 바로 닫지 않고 열어 두는 시간이다. 탐의 울림이나 말소리처럼 레벨이 Threshold 근처에서 오르내리는 소리에 Hold가 너무 짧으면 게이트가 짧은 간격으로 열렸다 닫히기를 되풀이하면서 소리가 떨리듯 끊기는데, 이 현상을 채터링(chattering)이라고 부른다. Hold를 대략 50~150ms로 두면 단어 사이의 짧은 쉼이나 울림의 굴곡에서 문이 닫히지 않는다.
 
-참고: 게이트의 Attack은 첫 타격이 잘리지 않도록 항상 `0.5~2ms`로 빠르게 둔다.
+Release는 Hold가 끝난 뒤 Range만큼 줄어들기까지 걸리는 시간이다. 너무 짧으면 탐의 여운이나 말끝이 뚝 끊기고, 너무 길면 문이 닫히는 동안 블리드가 계속 들린다. 탐이면 울림이 자연스럽게 사라지는 길이, 말소리면 말끝의 여운에 맞추어 대략 150~400ms 사이에서 찾는다.
 
----
+Threshold는 쉬는 동안 들어오는 블리드나 잡음보다 몇 dB 위, 살려야 할 가장 작은 연주나 말소리보다는 아래에 둔다. 두 레벨의 차이가 작으면 어디에 두어도 블리드에 열리거나 작은 소리가 잘리므로, 이때에는 게이트보다 마이크 위치나 무대 음량을 먼저 살핀다.
 
-## 4. 드럼과 설교 마이크의 적용 차이
+## 4. 드럼, 보컬, 설교 마이크에서의 쓰임
 
-<PrincipleCard title="설교 마이크에 강한 게이트를 걸지 않는 이유" tag="CRITICAL WARNING">
-  <p>설교는 음악 반주가 없는 조용한 환경에서 진행된다. 음량 폭은 기도의 속삭임부터 큰 소리의 선포까지 넓다. 여기에 일반 Gate를 걸면 <strong>작게 시작하는 첫 단어의 자음(‘하나님…’의 ‘하’)이 잘리거나, 문장마다 배경 공기 소리가 나타났다 사라져 회중이 피로를 느낀다</strong>.</p>
-  <p>설교 마이크가 1개뿐이면 게이트를 걸지 않는 것이 가장 자연스럽다. 에어컨 소음이나 온라인 방송의 화이트 노이즈 때문에 정리가 필요하면 <strong>반드시 <code>Expander 1:2 (X32 EXP2)</code> 모드, 낮은 Threshold(<code>-45 ~ -38dB</code>), 얕은 Range(<code>6 ~ 10dB</code>)로 약하게 건다</strong>. 강대상 마이크 여러 대가 동시에 켜져 있으면 게이트 대신 <Term client:visible id="automixer">오토믹서 (Automixer)</Term>나 수동 <Term client:visible id="mute-group">뮤트</Term>를 쓴다.</p>
+게이트가 가장 잘 맞는 곳은 드럼 탐처럼 소리가 띄엄띄엄 나고, 칠 때의 레벨과 쉴 때 들어오는 블리드의 레벨 차이가 큰 채널이다. 킥도 비슷하지만, 스네어는 작게 치는 고스트 노트가 블리드와 비슷한 크기여서 게이트를 걸면 그 음이 잘리기 쉬우므로 걸지 않거나 Range를 얕게 둔다. 보컬 마이크는 간주 동안 들어오는 드럼과 모니터 소리를 줄이려고 익스팬더를 얕게 거는 정도로 쓴다.
+
+<PrincipleCard title="설교 마이크에는 게이트를 걸지 않는 것이 기본이다" tag="CAUTION">
+  <p>설교는 반주 없이 조용한 공간에서 진행되고, 기도하듯 낮게 시작하는 말과 크게 선포하는 말 사이의 폭이 넓다. 여기에 게이트를 걸면 작게 시작하는 말머리와 흐려지는 말끝이 잘리고, 말할 때마다 공조기 소리 같은 배경이 나타났다 사라져 오히려 잡음이 두드러진다. 설교 마이크가 하나라면 게이트 없이 쓰는 편이 자연스럽다.</p>
+  <p>공조기 소음이나 방송 송출의 잡음 때문에 꼭 정리해야 한다면 1:2 익스팬더를 쓰고, Threshold는 가장 작은 말소리보다 충분히 낮게, Range는 6~10dB 정도로 얕게 둔다. 그리고 설교자가 가장 작게 기도하는 대목에서도 말끝이 잘리지 않는지 미리 확인한다. 강대상과 사회자 마이크처럼 말하는 마이크가 여러 개라면 게이트보다 <Term client:visible id="automixer">오토믹서</Term>나 수동 뮤트, <Term client:visible id="mute-group">뮤트 그룹</Term>으로 쓰지 않는 마이크를 정리하는 편이 낫다.</p>
 </PrincipleCard>
 
-### 교회 현장 권장 게이트/익스팬더 세팅표
+아래 표는 처음 설정할 때의 출발점이다. Threshold는 채널마다 블리드와 소리의 레벨이 다르므로 표에 넣지 않았으며, 소리를 내 보며 맞춘다.
 
-| 채널 종류 | 권장 모드 | Threshold 기준 | Range (깊이) | Hold / Release | 비고 |
+| 채널 | 모드 | Range | Hold | Release | 확인할 점 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 드럼 하이탐 / 플로어탐 | `Gate` 또는 `EXP4` | 옆 스네어·심벌 블리드 바로 위 | 18 ~ 25 dB | `80ms / 250ms` | 탐을 치지 않을 때 공명음을 제거해 드럼 믹스가 2배 선명해짐 |
-| 킥 드럼 | `Gate` 또는 `EXP3` | 베이스·스네어 유입음 위 | 15 ~ 22 dB | `50ms / 160ms` | 킥 타격음이 단단하고 명확해짐 |
-| 찬양 보컬 (핸드 마이크) | <code>EXP2</code> (1:2) | 무대 드럼 블리드 바로 위 (`-36dB` 부근) | 8 ~ 12 dB | `120ms / 280ms` | 간주 중 무대 소음 유입을 절반으로 줄이고 숨소리는 보존 |
-| 설교 마이크 (필요시만) | <code>EXP2</code> (1:2) | 바닥 노이즈 바로 위 (`-45dB` 이하) | 6 ~ 10 dB | `150ms / 350ms` | <strong>작은 속삭임 기도에서도 닫히지 않는지 사전 검증 필수</strong> |
+| 드럼 탐 | 게이트 또는 깊은 익스팬더 | 15~25dB | 50~150ms | 200~400ms | 탐의 울림이 자연스럽게 사라지는지 |
+| 킥 드럼 | 게이트 또는 익스팬더 | 10~20dB | 30~100ms | 100~250ms | 빠른 연타에서도 모든 타격이 통과하는지 |
+| 찬양 보컬 | 익스팬더 1:2~1:3 | 6~12dB | 100~200ms | 200~400ms | 숨소리와 작게 부르는 첫 음이 남는지 |
+| 설교 (필요할 때만) | 익스팬더 1:2 | 6~10dB | 150ms 이상 | 300ms 이상 | 가장 작은 기도 소리에서도 닫히지 않는지 |
 
----
+## 5. 시뮬레이터로 확인하기
 
-## 5. 시뮬레이터 실습: 노이즈 게이트와 익스팬더
+아래 시뮬레이터는 배경 블리드가 계속 깔린 입력에 게이트나 익스팬더를 걸고, 그 상태를 `OPEN (열림)`, `HOLD (여운 대기)`, `CLOSED (감쇠)` 표시와 파형, 소리로 보여 준다. 동작 모드는 `Gate (칼같이 개폐)`, `Expander 1:2 (X32 EXP2·완만)`, `Expander 1:3 (X32 EXP3·중간)` 가운데 고르고, 입력 상황은 `드럼 스네어 + 심벌 블리드`와 `설교 목소리 + 공조기 소음` 가운데 고른다. Threshold는 -60~-10dB, Range는 0~60dB, Hold는 10~500ms, Release는 50~1000ms 범위에서 움직이며, 소리는 합성음이다.
 
-아래 시뮬레이터에서 OPEN / HOLD / CLOSED LED와 파형을 확인하며 실습한다.
-1. <code>나쁜 예: 과격한 Gate (Range 60dB 뚝 끊김!)</code> 프리셋을 누르고 `소리 들어보기`를 켠다. 설교 문장 끝의 작은 말끝이 잘리고 배경 잡음이 끊겼다 이어지는 것을 들을 수 있다.
-2. 이어서 <code>설교 마이크 안전 세팅 (EXP 1:2)</code> 또는 중앙의 <code>Range 12dB (자연스러움)</code> 버튼을 누른다. 말끝은 유지되고 쉬는 구간의 잡음만 줄어든다.
+1. `나쁜 예: 과격한 Gate (Range 60dB 뚝 끊김!)` 프리셋을 고르고 `소리 들어보기`를 누른다. Threshold -20dB에 걸려 작아지는 말끝이 잘리고, 게이트가 여닫힐 때마다 배경 소음이 나타났다 사라지는 것을 듣는다.
+2. `설교 마이크 안전 세팅 (EXP 1:2)` 프리셋으로 바꾸어 같은 입력에서 말끝이 남는지 비교한다. 다시 나쁜 예로 돌아가 `Range 12dB (자연스러움)` 버튼만 눌러 보고, Range 하나만 바꾸었을 때의 차이도 확인한다.
+3. 입력 상황을 `드럼 스네어 + 심벌 블리드`로 바꾸고 `드럼 스네어·탐 정석 (Range 18dB)` 프리셋을 고른다. Hold를 10ms 근처로 줄였을 때와 85ms 안팎일 때 상태 표시가 닫히는 시점과 여운의 길이가 어떻게 달라지는지 비교한다.
 
 <GateLabSimulator client:load />
 
----
+## 6. 콘솔에서의 조작과 점검
 
-<BehringerTip title="X32 Gate 섹션의 EXP2 모드와 드럼 Key Filter(주파수 트리거)" console="X32 / M32 / XR18">
+<BehringerTip title="X32/M32 게이트 모드와 키 필터" console="X32 / M32 / XR18">
   <ul>
-    <li>EXP2 / EXP3 전환: 채널을 선택하고 Gate 섹션 <code>VIEW</code> → 첫 화면의 <code>Mode</code> 노브를 기본값 <code>GATE</code>에서 <code>EXP2</code>(2:1 익스팬더)로 돌린다. 이어서 <code>Range</code> 노브를 기본 <code>60dB</code>에서 <code>10~15dB</code>로 줄인다. 이 두 가지 조정으로 자연스러운 잡음 정리가 된다.</li>
-    <li>심벌 소리에 탐 게이트가 열리는 경우 (Key Filter): X32 Gate 화면 우측의 Key Solo / Filter를 켜고, 주파수를 탐의 몸통 주파수(예: <code>120~180Hz</code> Bandpass)에 맞춘다. 이렇게 하면 심벌 고음(5kHz)이 크게 들어와도 게이트가 열리지 않고, 탐 가죽이 울릴 때만 열린다.</li>
+    <li>채널을 <code>SELECT</code>한 뒤 게이트 화면에서 모드를 고른다. X32/M32의 채널 게이트에는 GATE 외에 EXP2, EXP3 같은 익스팬더 모드가 있으며, EXP2는 1:2, EXP3는 1:3 익스팬더다. 모드와 함께 Range, Attack, Hold, Release를 정한다.</li>
+    <li>보컬과 설교 채널에 게이트가 켜져 있다면 모드와 Range부터 확인한다. 깊은 Range의 GATE 모드라면 익스팬더 모드로 바꾸고 Range를 10dB 안팎으로 줄인 뒤 말끝을 들어 본다.</li>
+    <li>게이트에는 열고 닫는 판단에 쓰는 신호에만 필터를 거는 키 필터가 있다. 탐 마이크가 심벌 소리에 열린다면 키 필터를 탐의 몸통이 있는 낮은 대역 쪽으로 맞추어, 높은 심벌 소리가 판단에 덜 반영되게 한다. 필터는 판단에만 쓰이고 채널의 소리에는 걸리지 않는다.</li>
+    <li>XR18은 물리 버튼과 화면이 없으므로 <Term client:visible id="x32-edit">X AIR Edit</Term> 같은 앱의 채널 게이트 화면에서 조절한다. 고를 수 있는 모드와 범위는 앱 화면에서 확인한다.</li>
   </ul>
 </BehringerTip>
 
-<PracticeBox mode="solo" title="혼자 해 보기: 드럼 스네어 블리드 정리">
+현장에서 자주 보는 실수는 세 가지다. 첫째는 채널을 솔로로 들으며 게이트를 맞추는 것으로, 솔로에서는 깨끗해도 전체 믹스에서는 여닫힘이 오히려 드러날 수 있다. 둘째는 씬이나 채널 설정을 복사하면서 드럼용 게이트가 보컬이나 설교 채널에 그대로 남는 경우다. 말머리가 이유 없이 잘리면 게이트가 켜져 있지 않은지부터 확인한다. 셋째는 게이트로 잡음 문제를 해결하려는 것이다. 게이트는 쉬는 동안에만 효과가 있으므로, 잡음 자체는 원인 장비와 게인 구조에서 먼저 줄인다.
+
+<PracticeBox mode="solo" title="개인 실습: 탐 블리드를 정리하는 Threshold 찾기">
   <ol>
-    <li>위 Gate Lab 시뮬레이터에서 입력 상황을 <code>드럼 스네어 + 심벌 블리드</code>로 선택한다. <code>BYPASS</code>로 원본 배경 잡음을 먼저 확인한다.</li>
-    <li><code>GATE ON</code> 상태에서 <code>Threshold</code>를 조절한다. 너무 낮으면 항상 OPEN 상태가 되고, 너무 높으면 타격 여운이 빨리 잘린다. 그 사이에서 타격할 때만 초록색 <code>OPEN</code> 불이 켜지는 지점을 찾는다.</li>
+    <li>시뮬레이터에서 입력 상황을 <code>드럼 스네어 + 심벌 블리드</code>로 두고 모드를 <code>Gate (칼같이 개폐)</code>로 고른다. 화면 위쪽의 <code>GATE ON (동작 중)</code> 버튼으로 바이패스와 번갈아 들으며 원래의 블리드를 먼저 확인한다.</li>
+    <li>Threshold를 -60dB 쪽에서 천천히 올린다. 너무 낮으면 블리드에도 계속 열려 있고, 너무 높으면 타격의 여운까지 일찍 닫힌다.</li>
+    <li>타격할 때에만 <code>OPEN (열림)</code>이 켜지고 사이사이 튀는 블리드에는 열리지 않는 범위를 찾아 그 값을 적는다.</li>
+    <li>Range를 60dB와 18dB로 바꾸어 들으며, 닫혔을 때 소리가 자연스럽게 이어지는 쪽을 고른다.</li>
   </ol>
 </PracticeBox>
 
-<PracticeBox mode="leader" title="팀장과 함께: 교회 드럼 탐 채널 Range & Hold 점검">
+<PracticeBox mode="leader" title="팀 실습: 드럼 채널 게이트 점검">
   <ol>
-    <li>찬양팀 드럼 마이크(킥, 스네어, 탐 1·2·3) 채널의 Gate 탭을 열고, 현재 <code>Range</code>가 <code>60dB</code>로 되어 있는지 팀장과 함께 확인한다.</li>
-    <li>드러머에게 탐을 한 번씩 쳐 달라고 요청한다. 울림 꼬리가 끊기지 않도록 <code>Range</code>를 <code>18~22dB</code>, <code>Release</code>를 <code>200~300ms</code>로 조정하고 전후 소리를 비교한다.</li>
+    <li>드럼 마이크 채널의 게이트 화면을 차례로 열어 모드와 Range, Hold, Release를 팀장과 함께 기록한다.</li>
+    <li>드러머에게 탐을 하나씩 세게, 작게 쳐 달라고 부탁하고, 작게 친 타격도 열리는지와 울림이 끊기지 않는지 듣는다.</li>
+    <li>울림이 끊기면 Release를 늘리고, 닫힌 뒤의 블리드가 거슬리지 않는 범위에서 Range를 15~25dB 사이로 맞춘다.</li>
+    <li>보컬과 설교 채널에는 드럼용 게이트가 복사되어 있지 않은지 함께 확인한다.</li>
   </ol>
 </PracticeBox>
 
@@ -152,37 +148,37 @@ import GateLabSimulator from '../../../components/simulators/GateLabSimulator.ts
   client:visible
   questions={[
     {
-      question: '컴프레서와 노이즈 게이트(익스팬더)의 작동 기준(Threshold) 차이를 가장 정확하게 설명한 것은?',
+      question: 'Threshold가 -40dB인 1:2 하향 익스팬더에 -45dB의 신호가 들어오면, Range 제한에 걸리지 않을 때 출력은 얼마인가?',
       options: [
-        '둘 다 Threshold를 넘는 큰 소리를 압축한다.',
-        '컴프레서는 Threshold를 넘는 큰 소리를 줄이고, 게이트/익스팬더는 Threshold 아래로 떨어지는 작은 구간(배경 잡음·블리드)을 줄인다.',
-        '게이트는 고음만 줄이고 컴프레서는 저음만 줄인다.',
-        '게이트는 스피커 볼륨을 키우는 증폭기이다.',
+        '-45dB (변화 없음)',
+        '-47.5dB',
+        '-105dB (완전 차단)',
+        '-50dB',
       ],
-      answerIndex: 1,
-      explanation: '컴프레서는 문턱 위의 과도한 피크를 눌러 다이내믹을 조정한다. 게이트와 하향 익스팬더는 문턱 아래 비연주 구간의 잡음과 블리드를 감쇠시킨다.',
+      answerIndex: 3,
+      explanation: '1:2 익스팬더는 Threshold 아래로 내려간 정도를 두 배로 넓힌다. 입력이 Threshold보다 5dB 낮으므로 출력은 Threshold보다 10dB 낮은 -50dB가 되고, 감쇠량은 5dB다. 레벨과 관계없이 정해진 깊이만큼 한꺼번에 줄이는 것은 게이트다.',
     },
     {
-      question: '게이트가 닫히는 순간 배경 공기가 급격히 끊겨 어색하게 들릴 때 가장 효과적인 조정은?',
+      question: '보컬 채널의 게이트가 닫힐 때마다 배경 소리가 뚝 끊겨 어색하게 들린다. 먼저 해 볼 조정으로 알맞은 것은?',
       options: [
-        'Range(감쇠 깊이)를 60dB에서 10~15dB 정도로 줄이고, 모드를 Expander(EXP2)로 전환한다.',
-        'Threshold를 -10dB까지 최대한 높인다.',
-        'Hold와 Release를 모두 0ms로 줄인다.',
-        '프리앰프 48V를 껐다 켠다.',
+        'Threshold를 -10dB까지 올린다.',
+        'Hold와 Release를 모두 가장 짧게 줄인다.',
+        '모드를 익스팬더로 바꾸고 Range를 10dB 안팎으로 줄인다.',
+        'Range를 60dB로 늘려 배경을 완전히 없앤다.',
+      ],
+      answerIndex: 2,
+      explanation: 'Range가 깊은 게이트는 닫힐 때 배경이 거의 사라졌다가 열릴 때 갑자기 나타나므로 여닫힘이 귀에 띈다. 익스팬더로 바꾸고 Range를 얕게 두면 닫혀도 배경이 조금 남아 경계가 덜 드러난다. Threshold를 올리거나 시간을 줄이면 말끝이 더 잘린다.',
+    },
+    {
+      question: '탐의 울림이 이어지는 동안 게이트가 짧은 간격으로 열렸다 닫히며 소리가 떨리듯 끊길 때 먼저 늘려 볼 값은?',
+      options: [
+        'Hold',
+        'Range',
+        'Attack',
+        '메이크업 게인',
       ],
       answerIndex: 0,
-      explanation: 'Range를 10~15dB 내외로 제한하고 완만한 Expander 모드를 사용하면 사용하지 않는 구간의 잡음은 충분히 낮아진다. 동시에 무음 단절(Pumping/Chattering)이 없는 자연스러운 연결이 된다.',
-    },
-    {
-      question: '드럼 탐(Tom) 마이크에서 타격 직후 게이트가 빠르게 열렸다 닫혔다 하는 현상(Chattering)을 막기 위해 늘려야 하는 시간 파라미터는?',
-      options: [
-        'Low Cut 주파수',
-        'Hold (열림 유지 시간) 및 Release 시간',
-        'Pan (좌우 위치)',
-        'Make-up Gain',
-      ],
-      answerIndex: 1,
-      explanation: '파형이 Threshold 경계 근처에서 오르내릴 때 Hold 시간을 60~120ms 확보하면 게이트가 바로 닫히지 않는다. 여운이 통과한 뒤 Release 설정에 따라 부드럽게 닫힌다.',
+      explanation: '울림의 레벨이 Threshold 근처에서 오르내리면 게이트가 계속 열렸다 닫히는 채터링이 생긴다. Hold는 Threshold 아래로 내려간 뒤에도 문을 열어 두는 시간이므로, 이를 늘리면 짧은 굴곡에서 닫히지 않는다. 필요하면 Release도 늘려 닫힘을 부드럽게 한다.',
     },
   ]}
 />

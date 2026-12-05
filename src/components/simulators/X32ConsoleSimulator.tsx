@@ -400,7 +400,7 @@ export default function X32ConsoleSimulator() {
   const [safeSermon, setSafeSermon] = useState(false);
   const [flags, setFlags] = useState<MissionFlags>({ sofPiano: false, safePhantom: false, savedSunday: false });
   const [done, setDone] = useState<boolean[]>(() => MISSIONS.map(() => false));
-  const [message, setMessage] = useState('Ch1을 SELECT한 뒤 노브를 조작한다. 아래 미션 5개는 자동 채점된다.');
+  const [message, setMessage] = useState('Ch1을 SELECT한 뒤 노브를 조작한다. 아래 미션 5개는 조작에 따라 자동으로 채점된다.');
   const [tick, setTick] = useState(0);
 
   // 저장된 Scene 복원
@@ -496,9 +496,9 @@ export default function X32ConsoleSimulator() {
     patchChannel(selected, { phantom: next });
     if (selected === 0 && next) setFlags((f) => ({ ...f, safePhantom: ch.mute }));
     if (!ch.mute) {
-      setMessage('경고: MUTE 없이 48V를 전환했다. 실제 현장에서는 스피커에 충격음이 난다. 순서는 MUTE → 48V → 해제이다.');
+      setMessage('경고: MUTE 없이 48V를 전환했다. 실제 현장에서는 이때 생기는 충격음이 스피커로 나갈 수 있다. 순서는 MUTE → 48V → 해제다.');
     } else {
-      setMessage('MUTE 상태에서 48V를 전환했다. 몇 초 안정된 뒤 MUTE를 해제한다.');
+      setMessage('MUTE 상태에서 48V를 전환했다. 몇 초 기다려 전원이 안정된 뒤 MUTE를 해제한다.');
     }
   };
 
@@ -566,7 +566,7 @@ export default function X32ConsoleSimulator() {
             <h3 style={{ margin: 0 }} className="m-0 text-lg font-bold">베링거 X32 가상 콘솔</h3>
           </div>
           <div className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            학습용 모형이다(8채널 · 4버스 · 4 DCA). 소리는 나지 않으며 미터는 신호를 모사한다.
+            X32의 조작 흐름을 익히기 위한 학습용 모형으로 8채널, 4버스, 4 DCA만 있다. 소리는 나지 않으며 미터는 계산으로 흉내 낸 신호 레벨을 보여 준다.
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -842,7 +842,7 @@ export default function X32ConsoleSimulator() {
           </div>
           {doneCount === MISSIONS.length && (
             <div className="m-0 mt-2 rounded-lg bg-[var(--accent-soft)] px-3 py-2 text-xs font-bold text-[var(--accent)]">
-              모든 미션 완료. 실제 콘솔에서도 같은 순서로 연습한다.
+              모든 미션을 완료했다. 실제 콘솔에서도 같은 순서로 연습한다.
             </div>
           )}
         </div>

@@ -30,7 +30,7 @@ const PRESETS: GatePreset[] = [
     rangeDb: 18,
     holdMs: 85,
     releaseMs: 220,
-    note: '타격 순간에 즉시 열린다(OPEN). Hold 85ms 동안 울림을 유지한 뒤 배경 심벌 블리드만 -18dB 낮춘다.',
+    note: '타격음이 Threshold를 넘으면 바로 열리고(OPEN), Hold 85ms 동안 열린 채로 울림을 통과시킨 뒤 닫히면서 타격 사이에 들어오는 심벌 블리드를 18dB 낮춘다.',
   },
   {
     id: 'sermon-exp2',
@@ -41,7 +41,7 @@ const PRESETS: GatePreset[] = [
     rangeDb: 12,
     holdMs: 140,
     releaseMs: 320,
-    note: 'Gate 대신 완만한 Expander(1:2)와 Range 12dB를 사용한다. 말머리·숨소리는 잘리지 않고 에어컨 잡음만 내려간다.',
+    note: 'Gate 대신 Threshold 아래를 완만하게 줄이는 Expander(1:2)를 쓰고 Range를 12dB로 제한한 설정이다. 작은 말머리와 말끝이 갑자기 잘리지 않으면서, 말이 멈춘 사이에 들리는 공조기 소음이 줄어든다.',
   },
   {
     id: 'vocal-exp3',
@@ -52,7 +52,7 @@ const PRESETS: GatePreset[] = [
     rangeDb: 15,
     holdMs: 110,
     releaseMs: 250,
-    note: '노래하지 않는 간주 구간에 드럼·웨지 소리가 보컬 마이크로 새어 들어오는 양을 줄인다.',
+    note: '노래하지 않는 간주 구간에 드럼과 모니터 소리가 보컬 마이크로 새어 드는 양을 줄이는 설정이다. 이 시뮬레이터에서는 설교 목소리 입력으로 동작을 확인한다.',
   },
   {
     id: 'bad-chatter',
@@ -63,7 +63,7 @@ const PRESETS: GatePreset[] = [
     rangeDb: 60,
     holdMs: 15,
     releaseMs: 60,
-    note: 'Threshold가 너무 높고 Range가 60dB(완전 무음)인 세팅이다. 작은 말끝이 잘린다. 배경 공기음이 켜졌다 꺼지기를 반복한다.',
+    note: 'Threshold를 -20dB로 높게 두고 Range를 60dB로 깊게 잡은 설정이다. 작은 말끝이 Threshold 아래로 내려가 잘리고, 게이트가 열리고 닫힐 때마다 배경 소음이 나타났다 사라지기를 되풀이한다.',
   },
 ];
 
@@ -538,18 +538,18 @@ export default function GateLabSimulator() {
       ? {
           badge: '자연스러운 감쇠 (권장 Range 8~15dB)',
           tone: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-          desc: '배경 잡음을 충분히 낮추면서 공간의 공기감은 끊기지 않는다. 예배 중 게이트 동작이 드러나지 않는다.',
+          desc: '배경 잡음을 줄이면서도 닫혔을 때 공간의 소리가 완전히 사라지지는 않으므로, 게이트가 열리고 닫히는 것이 덜 드러난다.',
         }
       : rangeDb <= 30
         ? {
             badge: '드럼·타악기 정리 구간 (Range 16~30dB)',
             tone: 'border-[var(--accent)]/40 bg-[var(--accent-soft)] text-[var(--accent)]',
-            desc: '드럼 탐·킥 여운 정리에 적합하다. 설교나 보컬 마이크에 쓰면 말끝이 어색해질 수 있다.',
+            desc: '탐이나 킥의 여운과 다른 악기의 블리드를 정리할 때 쓰는 깊이다. 설교나 보컬 마이크에 쓰면 말끝이 어색하게 끊길 수 있다.',
           }
         : {
             badge: `과도한 완전 차단 주의 (Range ${rangeDb}dB)`,
             tone: 'border-rose-500/50 bg-[var(--danger-soft)] text-[var(--danger)]',
-            desc: '게이트가 닫힐 때 완전 무음(-60dB)으로 떨어진다. 다시 열릴 때마다 배경 소음이 갑자기 나타나 소리가 부자연스럽게 끊겨 들린다.',
+            desc: '게이트가 닫히면 신호가 거의 들리지 않을 만큼 줄어든다. 다시 열릴 때마다 배경 소음이 갑자기 나타나므로 소리가 부자연스럽게 끊겨 들린다.',
           };
 
   return (
@@ -568,7 +568,7 @@ export default function GateLabSimulator() {
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">노이즈 게이트 &amp; 익스팬더 체험기</h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            OPEN / CLOSED 상태 LED와 Range(감쇠 깊이) 설정에 따라 무대 잡음이 정리되는 정도를 확인한다.
+            Threshold와 Range(감쇠 깊이), Hold, Release를 바꾸어 가며 게이트가 열리고 닫히는 모습과 배경 잡음이 줄어드는 정도를 OPEN / CLOSED 표시와 소리로 확인한다. 소리는 합성음이다.
           </p>
         </div>
 
@@ -598,7 +598,7 @@ export default function GateLabSimulator() {
             {isPlayingAudio ? (
               <>
                 <VolumeX className="h-4 w-4" />
-                🔇 소리 끄기
+                소리 끄기
               </>
             ) : (
               <>
@@ -864,7 +864,7 @@ export default function GateLabSimulator() {
             className="studio-slider w-full"
             aria-label="Threshold"
           />
-          <span className="mt-1 block text-[10px] text-[var(--ink-muted)]">배경 소음보다 살짝 위에 설정</span>
+          <span className="mt-1 block text-[10px] text-[var(--ink-muted)]">배경 소음보다 조금 위에 둔다</span>
         </div>
 
         <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-3">
@@ -935,7 +935,7 @@ export default function GateLabSimulator() {
       <div className="rounded-xl bg-[var(--surface-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--ink)]">
         <strong className="text-[var(--accent)]">세팅 해설:</strong>{' '}
         {currentPresetNote ??
-          '사용자 정의 세팅이다. 설교 마이크 입력 상황에서 나쁜 예(Range 60dB, 높은 Threshold)와 안전 세팅(EXP 1:2, Range 12dB)의 말끝 차이를 비교한다.'}
+          '직접 조정한 설정이다. 입력 상황을 설교 목소리로 두고, 나쁜 예(Range 60dB, 높은 Threshold)와 설교 마이크 안전 세팅(EXP 1:2, Range 12dB)에서 말끝이 어떻게 다르게 들리는지 비교한다.'}
       </div>
     </div>
   );

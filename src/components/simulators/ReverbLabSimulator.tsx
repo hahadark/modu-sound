@@ -30,7 +30,7 @@ const PRESETS: ReverbPreset[] = [
     wetPct: 26,
     hpfHz: 280,
     lpfHz: 7200,
-    note: '32ms Pre-Delay로 가사 자음이 잔향보다 먼저 들린다. 애비 로드 EQ(280Hz~7.2kHz)로 먹먹함과 치찰음 번짐을 제거한다. 보컬용 기본 세팅이다.',
+    note: 'Pre-Delay를 32ms 두어 직접음의 자음이 잔향과 겹치지 않고 먼저 들리게 하고, 잔향에 HPF 280Hz와 LPF 7.2kHz를 걸어 저역의 먹먹함과 치찰음의 번짐을 줄인 보컬용 설정이다.',
   },
   {
     id: 'wet-sanctuary',
@@ -41,7 +41,7 @@ const PRESETS: ReverbPreset[] = [
     wetPct: 14,
     hpfHz: 360,
     lpfHz: 6000,
-    note: '대리석·유리로 물리 잔향이 이미 긴 본당용 세팅이다. 짧은 Decay(1.1s), 높은 HPF(360Hz), 낮은 Wet 비율로 초기 일체감만 약간 더한다.',
+    note: '예배당 자체의 잔향이 이미 긴 경우를 위한 설정이다. Room 알고리즘의 Decay를 1.1초로 짧게, HPF를 360Hz로 높게, Wet을 14%로 낮게 두어 공간의 잔향과 겹치지 않을 만큼만 소리를 조금 감싼다.',
   },
   {
     id: 'dry-chapel',
@@ -52,7 +52,7 @@ const PRESETS: ReverbPreset[] = [
     wetPct: 34,
     hpfHz: 220,
     lpfHz: 8500,
-    note: '흡음재가 많아 잔향이 적은 지하 교육관·소예배실용 세팅이다. Hall 리버브를 많이 섞어 찬양 소리의 풍성함을 보완한다.',
+    note: '흡음재가 많아 잔향이 짧은 교육관이나 소예배실을 위한 설정이다. Decay 2.5초의 Hall 리버브를 Wet 34%로 섞어 공간에 모자란 울림을 보탠다.',
   },
   {
     id: 'bad-cave',
@@ -63,7 +63,7 @@ const PRESETS: ReverbPreset[] = [
     wetPct: 58,
     hpfHz: 80,
     lpfHz: 15500,
-    note: 'Pre-Delay 0ms, 저음 HPF 미적용, 과도한 Wet 비율 상태다. 자음이 잔향에 즉시 묻히고 저음이 웅웅거려 가사가 뭉개진다.',
+    note: 'Pre-Delay 0ms, 가장 낮은 HPF(80Hz), Decay 3.9초, Wet 58%로 잡은 나쁜 예다. 잔향이 직접음과 곧바로 겹쳐 자음을 가리고 저역의 잔향이 쌓여 가사가 뭉개진다.',
   },
 ];
 
@@ -502,7 +502,7 @@ export default function ReverbLabSimulator() {
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">예배당 리버브 &amp; Pre-Delay 체험기</h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            직접음과 잔향 사이의 Pre-Delay 간격과 리버브 EQ(HPF·LPF)가 가사 명료도에 미치는 영향을 청음으로 확인한다.
+            직접음과 잔향 사이의 간격(Pre-Delay), 잔향의 길이와 양, 잔향에 거는 HPF·LPF에 따라 가사가 얼마나 또렷하게 들리는지 소리로 확인한다. 잔향은 합성한 임펄스 응답으로 만든다.
           </p>
         </div>
 
@@ -528,7 +528,7 @@ export default function ReverbLabSimulator() {
             {isLooping ? (
               <>
                 <VolumeX className="h-4 w-4" />
-                🔇 소리 끄기
+                소리 끄기
               </>
             ) : (
               <>
@@ -639,7 +639,7 @@ export default function ReverbLabSimulator() {
           <span className="font-mono-num text-[10px] text-amber-300">
             {preDelayMs >= 20
               ? `✓ 가사 자음 보호 공간 ${preDelayMs}ms 확보됨`
-              : '⚠️ Pre-Delay 부족: 직접음과 잔향이 겹쳐 발음이 흐려질 수 있음'}
+              : 'Pre-Delay 부족: 직접음과 잔향이 겹쳐 발음이 흐려질 수 있음'}
           </span>
         </div>
 
@@ -927,7 +927,7 @@ export default function ReverbLabSimulator() {
       <div className="rounded-xl bg-[var(--surface-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--ink)]">
         <strong className="text-[var(--accent)]">세팅 해설:</strong>{' '}
         {currentPresetNote ??
-          '사용자 정의 세팅이다. 박수·림샷 샘플로 바꾼 뒤 Pre-Delay를 0ms와 90ms로 번갈아 설정하면 첫 타격과 잔향의 분리를 청음으로 확인할 수 있다.'}
+          '직접 조정한 설정이다. 샘플을 박수·림샷으로 바꾸고 Pre-Delay를 0ms와 90ms로 번갈아 맞추면, 첫 타격과 잔향이 떨어져 들리는 정도를 귀로 비교할 수 있다.'}
       </div>
     </div>
   );

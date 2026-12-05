@@ -11,18 +11,18 @@ const GEQ_BANDS = [
 ];
 
 const TARGETS: Record<number, { name: string; character: string; cause: string }> = {
-  125: { name: '125Hz · 붕~', character: '바닥이 울리는 낮고 둔한 “붕—” 소리다. 귀보다 몸으로 먼저 느껴진다.', cause: '방 공명, 구즈넥 근접 효과, 벽·모서리 옆 모니터. HPF를 먼저 확인한다.' },
-  250: { name: '250Hz · 웅~', character: '통 속에서 울리는 듯한 “웅—” 소리다. 말소리가 먹먹해지는 대역이다.', cause: '핀 마이크의 가슴 울림, 강대상 상판 반사에서 흔하다.' },
-  400: { name: '400Hz · 워~', character: '상자 안에서 “워—” 하는 답답한 소리.', cause: '작은 예배당의 공명, 마이크를 감싸 쥐는 습관.' },
-  500: { name: '500Hz · 오~', character: '둥근 “오—” 모음 같은 소리.', cause: '웨지 모니터와 보컬 마이크 조합에서 자주 생긴다.' },
-  800: { name: '800Hz · 아~', character: '코맹맹이·확성기 느낌의 “아—”.', cause: '딱딱한 뒷벽 반사, 메인 스피커 앞 마이크.' },
-  1000: { name: '1kHz · 삐(낮은)', character: '시보 알림음과 비슷한 또렷한 “뚜—” 소리다. 기준 음으로 외워 둔다.', cause: '모니터·메인 레벨 과다 시 가장 알아차리기 쉬운 피드백.' },
-  1600: { name: '1.6kHz · 이~', character: '“에/이” 사이의 날 선 소리다. 전화기 소리와 비슷하다.', cause: '핸드 마이크를 내려 웨지를 향하게 할 때.' },
-  2000: { name: '2kHz · 히~', character: '찌르는 느낌이 시작되는 “히—”.', cause: '보컬 마이크 존재감 피크 + 웨지 고음.' },
-  2500: { name: '2.5kHz · 삐~', character: '귀가 아주 민감한 날카로운 “삐—”.', cause: '구즈넥·보컬 마이크에서 가장 흔한 대역 중 하나다.' },
-  3150: { name: '3.15kHz · 삐이~', character: '휘파람보다 날카로운 “삐이—”.', cause: '콘덴서 마이크 감도 피크, 높은 게인.' },
-  4000: { name: '4kHz · 찌~', character: '금속성의 가늘고 센 “찌—”.', cause: '모니터 혼 정면에 마이크가 놓였을 때.' },
-  6300: { name: '6.3kHz · 씨~', character: '“ㅅ” 발음처럼 아주 가늘게 “씨—”.', cause: '핀·이어셋 콘덴서, 과한 고음 부스트.' },
+  125: { name: '125Hz · 붕~', character: '바닥이 울리는 듯한 낮고 둔한 “붕—” 소리다. 귀보다 몸으로 먼저 느껴지기도 한다.', cause: '방의 저역 공명, 입에 가까운 마이크의 근접 효과, 벽이나 모서리 가까이 놓인 모니터 스피커처럼 저역이 불어나는 조건에서 생기기 쉽다. HPF 설정부터 확인한다.' },
+  250: { name: '250Hz · 웅~', character: '통 속에서 울리는 듯한 “웅—” 소리다. 말소리가 먹먹해지는 대역이기도 하다.', cause: '가슴에 단 핀 마이크나 강대상 상판의 반사 때문에 이 대역이 불어나 있을 때 생길 수 있다.' },
+  400: { name: '400Hz · 워~', character: '상자 안에서 울리는 듯한 답답한 “워—” 소리다.', cause: '작은 공간의 공명이 있거나, 마이크 그릴을 손으로 감싸 쥐어 지향성이 흐트러졌을 때 생길 수 있다.' },
+  500: { name: '500Hz · 오~', character: '둥근 “오—” 모음 같은 소리다.', cause: '바닥 모니터(웨지)의 소리가 보컬 마이크로 다시 들어가는 경로에서 생길 수 있는 중역 하울링이다.' },
+  800: { name: '800Hz · 아~', character: '콧소리나 확성기 같은 느낌의 “아—” 소리다.', cause: '딱딱한 뒷벽에서 되돌아오는 반사가 강하거나, 마이크가 메인 스피커의 방사 범위 안에 들어갔을 때 생길 수 있다.' },
+  1000: { name: '1kHz · 삐(낮은)', character: '방송 테스트 톤으로 흔히 쓰는 1kHz 사인파의 또렷한 “뚜—” 소리다. 다른 대역을 가늠하는 기준 음으로 익혀 둔다.', cause: '모니터나 메인의 레벨이 지나칠 때 생길 수 있으며, 귀에 잘 띄어 알아차리기 쉽다.' },
+  1600: { name: '1.6kHz · 이~', character: '“에”와 “이” 사이의 날 선 소리로, 전화기 소리와 비슷한 느낌이다.', cause: '핸드 마이크를 내려 들어 마이크 앞면이 바닥 모니터를 향할 때 생기기 쉽다.' },
+  2000: { name: '2kHz · 히~', character: '찌르는 느낌이 나기 시작하는 “히—” 소리다.', cause: '보컬 마이크와 모니터 스피커가 모두 잘 재생하는 중고역이어서, 모니터 레벨이 높을 때 생길 수 있다.' },
+  2500: { name: '2.5kHz · 삐~', character: '귀의 감도가 높은 대역의 날카로운 “삐—” 소리다.', cause: '구즈넥이나 보컬 마이크에서 날 수 있다. 실제 하울링 주파수는 마이크와 스피커, 공간에 따라 달라진다.' },
+  3150: { name: '3.15kHz · 삐이~', character: '휘파람보다 날카로운 “삐이—” 소리다.', cause: '감도가 높은 콘덴서 마이크를 쓰거나 게인을 높게 올렸을 때 생길 수 있다.' },
+  4000: { name: '4kHz · 찌~', character: '금속성의 가늘고 센 “찌—” 소리다.', cause: '마이크가 모니터 스피커의 고음 유닛(혼) 정면에 놓였을 때 생길 수 있다.' },
+  6300: { name: '6.3kHz · 씨~', character: '“ㅅ” 발음처럼 아주 가는 “씨—” 소리다.', cause: '핀 마이크나 이어셋 같은 콘덴서 마이크에 고음을 많이 올렸을 때 생길 수 있다.' },
 };
 
 const TARGET_FREQS = Object.keys(TARGETS).map(Number).sort((a, b) => a - b);
@@ -174,14 +174,14 @@ export default function FeedbackTrainerSimulator() {
     setStatus('ringing');
     setRounds((r) => r + 1);
     peeked.current = level === 'beginner';
-    setMessage('하울링이 발생했다. GEQ에서 해당 밴드를 -6dB 깎는다.');
+    setMessage('하울링이 시작됐다. 울리는 대역을 찾아 GEQ에서 그 밴드를 -6dB 깎는다.');
     void playTone(next);
   };
 
   const replay = () => {
     if (target === null) return;
     setStatus('ringing');
-    setMessage('다시 재생 중이다. 해당 밴드를 -6dB 깎는다.');
+    setMessage('다시 재생하고 있다. 울리는 밴드를 찾아 -6dB 깎는다.');
     void playTone(target);
   };
 
@@ -205,7 +205,7 @@ export default function FeedbackTrainerSimulator() {
       setMessage(
         Math.abs(octaves) <= 0.4
           ? `${label(freq)}Hz 바로 근처다. ${direction} 쪽을 확인한다.`
-          : `${label(freq)}Hz는 아니다. 아직 울린다. 정답은 ${direction} 대역이다.`,
+          : `${label(freq)}Hz는 아니어서 소리가 계속 울린다. 정답은 ${direction} 대역에 있다.`,
       );
     }
   };
@@ -248,7 +248,7 @@ export default function FeedbackTrainerSimulator() {
             <h3 style={{ margin: 0 }} className="m-0 text-lg font-bold">하울링 청음 & 링잉아웃 트레이너</h3>
           </div>
           <div className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            12개 교회 피드백 대역 중 하나가 출제된다. 사인파 · 낮은 볼륨 상한 · 8초 자동 정지.
+            125Hz부터 6.3kHz까지 12개 대역 가운데 하나에서 하울링을 흉내 낸 사인파가 울린다. 음량에는 상한이 있고, 8초가 지나면 자동으로 멈춘다.
           </div>
         </div>
         <button
@@ -263,7 +263,7 @@ export default function FeedbackTrainerSimulator() {
       </div>
 
       <div className="mb-3 rounded-lg border border-[var(--danger)]/40 bg-[var(--danger-soft)] px-3 py-2 text-xs">
-        <strong>귀 보호:</strong> 기기 볼륨을 작게 한 상태에서 시작한다. 이어폰은 특히 주의하고, 불편하면 즉시 <strong>정지</strong>(또는 ESC)를 누른다. 예배당 메인 스피커에 연결한 채 사용하지 않는다.
+        <strong>귀 보호:</strong> 기기 볼륨을 작게 해 두고 시작한다. 이어폰으로 들을 때에는 더 작게 하고, 불편하면 바로 <strong>즉시 정지</strong> 버튼이나 ESC 키를 누른다. 예배당 메인 스피커에 연결한 채로 쓰지 않는다.
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -366,7 +366,7 @@ export default function FeedbackTrainerSimulator() {
           })}
         </div>
       </div>
-      <div className="m-0 mt-1 text-[11px] text-[var(--ink-muted)]">밴드 이름을 누르면 바로 -6dB 컷된다. 페이더를 끌어내려도 된다. 좁은 화면에서는 좌우로 밀어서 본다.</div>
+      <div className="m-0 mt-1 text-[11px] text-[var(--ink-muted)]">밴드 이름을 누르면 그 밴드가 바로 -6dB 깎이며, 페이더를 끌어내려도 된다. 화면이 좁으면 좌우로 밀어 나머지 밴드를 본다.</div>
 
       <div className="mt-3 rounded-xl bg-[var(--surface-subtle)] px-4 py-3 text-xs leading-relaxed" role="status">
         <strong className={status === 'solved' ? 'text-emerald-700 dark:text-emerald-400' : 'text-[var(--accent)]'}>{message}</strong>

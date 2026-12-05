@@ -32,7 +32,7 @@ const PRESETS: CompPreset[] = [
     release: 120,
     makeup: 2.5,
     kneeDb: 8,
-    note: '평소 말씀은 압축 없이 통과시키고 강조 외침에서만 GR 3~5dB가 완만하게 걸리게 한 Soft Knee 설교 표준값이다.',
+    note: 'Ratio 3:1을 Soft Knee로 완만하게 거는 설교용 출발점이다. 이 시뮬레이터의 입력에서는 평상시 말소리 구간에 GR이 최대 4dB 정도 걸리고, 소리를 높이는 외침 구간에서는 대략 8~12dB가 걸린다. 외침에서 GR을 줄이려면 Threshold를 올린다.',
   },
   {
     id: 'lead-vocal',
@@ -43,7 +43,7 @@ const PRESETS: CompPreset[] = [
     release: 100,
     makeup: 3.5,
     kneeDb: 6,
-    note: '조용한 1절과 힘 있는 후렴의 음량 편차를 줄여 가사가 반주 위에서 일정한 음량으로 들리게 한다.',
+    note: '조용한 1절과 힘 있는 후렴 사이의 음량 차이를 줄여 가사가 반주에 묻히지 않게 하는 설정이다. 설교 프리셋보다 Threshold가 낮고 Ratio가 높아 압축이 조금 더 깊다.',
   },
   {
     id: 'acoustic',
@@ -54,7 +54,7 @@ const PRESETS: CompPreset[] = [
     release: 90,
     makeup: 2.0,
     kneeDb: 3,
-    note: '아르페지오와 강한 스트로크가 전환될 때 피크 어택은 일부 살리고(8ms) 튀는 볼륨만 정돈한다.',
+    note: '아르페지오와 강한 스트로크가 번갈아 나올 때의 음량 차이를 줄이는 설정이다. Attack을 8ms로 두어 줄을 튕기는 순간의 어택은 일부 그대로 통과시킨다.',
   },
   {
     id: 'broadcast-limiter',
@@ -65,7 +65,7 @@ const PRESETS: CompPreset[] = [
     release: 60,
     makeup: 4.0,
     kneeDb: 0,
-    note: '유튜브 방송 Bus 끝단에서 돌발 박수·외침이 0dBFS를 넘지 않게 막는 Hard Knee 리미터다.',
+    note: '방송 송출 버스의 끝에 걸어 갑작스러운 박수나 외침의 피크를 강하게 누르는 Hard Knee 설정이다. Ratio 20:1은 리미터에 가까운 동작이며, 평상시 말소리는 Threshold 아래에 있어 거의 압축되지 않는다.',
   },
 ];
 
@@ -357,7 +357,7 @@ export default function CompressorLabSimulator() {
       }
       setBypass(false);
       setActivePreset('ai');
-      setAiBanner(detail.label || p.label || 'AI 음향 팀장이 추천한 컴프레서 세팅을 적용했다.');
+      setAiBanner(detail.label || p.label || 'AI 음향 팀장이 추천한 컴프레서 설정을 적용했다.');
     };
 
     const pending = consumePendingSimulatorAction('compressor-lab');
@@ -611,7 +611,7 @@ export default function CompressorLabSimulator() {
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">컴프레서 다이내믹스 시각화 랩</h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            입출력 전달 곡선과 실시간 Gain Reduction(GR) 미터로 작은 속삭임과 큰 외침의 음량 차이가 줄어드는 과정을 확인한다.
+            입출력 곡선과 Gain Reduction(GR) 미터를 보면서 조용한 말소리와 큰 외침 사이의 음량 차이가 압축으로 줄어드는 과정을 확인한다. 입력은 말소리의 크기 변화를 흉내 낸 합성음이다.
           </p>
         </div>
 
@@ -641,7 +641,7 @@ export default function CompressorLabSimulator() {
             {isPlayingAudio ? (
               <>
                 <VolumeX className="h-4 w-4" />
-                🔇 소리 끄기
+                소리 끄기
               </>
             ) : (
               <>
@@ -906,7 +906,7 @@ export default function CompressorLabSimulator() {
             className="studio-slider w-full"
             aria-label="Threshold"
           />
-          <span className="mt-1 block text-[10px] text-[var(--ink-muted)]">압축이 시작되는 기준 문턱</span>
+          <span className="mt-1 block text-[10px] text-[var(--ink-muted)]">입력이 이 레벨을 넘으면 압축이 시작된다</span>
         </div>
 
         {/* Ratio */}
@@ -1012,7 +1012,7 @@ export default function CompressorLabSimulator() {
       <div className="rounded-xl bg-[var(--surface-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--ink)]">
         <strong className="text-[var(--accent)]">세팅 해설:</strong>{' '}
         {currentPresetNote ??
-          '사용자 정의 세팅이다. 강조 외침에서 빨간 GR 막대가 3~6dB 내려왔다가 짧은 호흡 구간에서 0dB로 완만하게 돌아오는지 확인한다.'}
+          '직접 조정한 설정이다. 외침 구간에서 빨간 GR 막대가 얼마나 내려가는지 보고, 짧은 호흡 구간에서 0dB로 돌아오는 빠르기가 Release 값에 따라 어떻게 달라지는지 확인한다.'}
       </div>
     </div>
   );

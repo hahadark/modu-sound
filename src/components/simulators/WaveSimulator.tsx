@@ -25,49 +25,49 @@ const PRESETS: WavePreset[] = [
     name: '순음 (Sine 440Hz)',
     freq: 440,
     harmonics: [0, 0, 0, 0],
-    note: '배음이 없는 라(A4)음이다. 테스트 톤으로 쓴다.',
+    note: '배음이 없는 440Hz 사인파로, 음높이는 라(A4)다. 배음을 더하기 전의 기준 소리로 쓴다.',
   },
   {
     id: 'flute',
     name: '플루트 (부드러운 배음)',
     freq: 523,
     harmonics: [0.32, 0.12, 0.04, 0.02],
-    note: '기본음 비중이 크고 2·3차 배음이 소량 섞인다. 음색이 맑고 부드럽다.',
+    note: '기본음이 강하고 2·3차 배음이 조금 섞인 합성음이다. 높은 차수의 배음이 약해 사인파에 가까운 맑은 음색이 난다.',
   },
   {
     id: 'male-sermon',
     name: '남성 설교 (130Hz)',
     freq: 130,
     harmonics: [0.65, 0.45, 0.28, 0.18],
-    note: '남성 목회자의 기본음 대역이다. 배음이 충분해야 웅웅거리지 않고 또렷하게 들린다.',
+    note: '130Hz는 성인 남성 말소리의 기본 주파수(대략 85~180Hz) 안에 든다. 이 합성음의 배음은 650Hz까지만 있으므로, 실제 목소리의 명료도를 좌우하는 2~4kHz 대역의 자음 성분은 들어 있지 않다.',
   },
   {
     id: 'female-vocal',
     name: '여성 보컬 (260Hz)',
     freq: 260,
     harmonics: [0.55, 0.35, 0.24, 0.15],
-    note: '여성 싱어의 주요 기본음이다. 2~4배음이 따뜻함과 윤기를 만든다.',
+    note: '260Hz는 가온 도(C4) 부근으로, 여성이 노래할 때 흔히 쓰는 음역이다. 여성이 말할 때의 기본 주파수(대략 165~255Hz)보다는 조금 높다.',
   },
   {
     id: 'clarity',
     name: '명료도 대역 (2.5kHz)',
     freq: 2500,
     harmonics: [0.15, 0.05, 0, 0],
-    note: '설교 자음 전달력을 결정하는 대역이다. 귀가 가장 민감한 대역이므로 작은 음량으로 듣는다.',
+    note: '말의 내용을 알아듣는 데 중요한 대략 2~4kHz 대역에 속한다. 귀의 감도가 높은 대역이므로 작은 음량으로 짧게 듣는다.',
   },
   {
     id: 'sibilance',
     name: '치찰음 (6kHz)',
     freq: 6000,
     harmonics: [0, 0, 0, 0],
-    note: '‘스, 쓰, 치’ 발음이 날카롭게 튀는 대역이다. 디에서(De-Esser)로 관리하는 구간이다.',
+    note: '‘스’, ‘쓰’, ‘치’ 같은 치찰음이 나타나는 대략 5~8kHz 대역에 속한다. 치찰음이 지나칠 때에는 디에서(De-Esser)나 EQ로 이 대역을 줄인다.',
   },
   {
     id: 'feedback',
     name: '하울링 주의 (2.8kHz)',
     freq: 2800,
     harmonics: [0.05, 0, 0, 0],
-    note: '예배당 강대상·웨지 모니터에서 자주 발생하는 고음 피드백 대역이다.',
+    note: '하울링이 났을 때 들리는 높은 지속음의 한 예다. 실제 하울링 주파수는 마이크와 스피커, 공간에 따라 달라진다.',
   },
 ];
 
@@ -90,12 +90,12 @@ function formatFreq(hz: number): string {
 }
 
 function getBandGuide(hz: number): { label: string; desc: string } {
-  if (hz < 80) return { label: '초저역 (Sub)', desc: '에어컨·발걸음 진동 구간이다. 보컬·설교는 HPF로 정리한다.' };
-  if (hz < 250) return { label: '저역 (Warmth)', desc: '목소리의 두께와 따뜻함을 담당한다. 과하면 예배당이 웅웅거린다.' };
-  if (hz < 500) return { label: '중저역 (Body/Mud)', desc: '피아노·보컬이 겹쳐 먹먹해지기 쉬운 마스킹 구간이다.' };
-  if (hz < 1500) return { label: '중역 (Mid)', desc: '목소리의 중심 몸통이다. 과하면 코맹맹이·확성기 같은 소리가 난다.' };
-  if (hz < 4500) return { label: '중고역 (Presence)', desc: '설교 자음 명료도와 존재감 구간이다. 하울링 주의 대역이기도 하다.' };
-  return { label: '고역 (Sibilance / Air)', desc: '치찰음(5~8kHz)과 공기감 구간이다. 귀가 빨리 피로해지므로 조심스럽게 다룬다.' };
+  if (hz < 80) return { label: '초저역 (Sub)', desc: '냉난방기 소음과 바닥 진동이 섞여 드는 대역이다. 설교와 보컬 채널에서는 HPF로 줄인다.' };
+  if (hz < 250) return { label: '저역 (Warmth)', desc: '말소리의 기본음이 놓이는 대역으로 목소리의 두께와 관련되며, 지나치면 소리가 웅웅거린다.' };
+  if (hz < 500) return { label: '중저역 (Body/Mud)', desc: '보컬의 낮은 배음과 피아노·기타의 몸통이 겹치는 대역이어서 여러 채널이 합쳐지면 먹먹해지기 쉽다.' };
+  if (hz < 1500) return { label: '중역 (Mid)', desc: '목소리의 배음이 많이 모여 있는 대역이다. 지나치면 콧소리나 확성기를 거친 듯한 소리가 된다.' };
+  if (hz < 4500) return { label: '중고역 (Presence)', desc: '말의 내용을 알아듣는 데 중요한 자음 성분이 놓이는 대역이다. 귀의 감도가 높아 조금만 지나쳐도 날카롭게 들린다.' };
+  return { label: '고역 (Sibilance / Air)', desc: '치찰음(대략 5~8kHz)과 그 위의 고역이 놓이는 대역이다. 지나치면 귀가 쉽게 피로해진다.' };
 }
 
 export default function WaveSimulator() {
@@ -264,7 +264,7 @@ export default function WaveSimulator() {
         ]);
       }
       setActivePreset('ai');
-      setAiBanner(detail.label || p.label || 'AI 팀장 추천 세팅이 적용되었다.');
+      setAiBanner(detail.label || p.label || 'AI 팀장이 추천한 설정을 적용했다.');
     };
 
     const pending = consumePendingSimulatorAction('wave');
@@ -410,7 +410,7 @@ export default function WaveSimulator() {
             <h3 className="m-0 text-lg font-bold text-[var(--ink)]">음파·주파수·배음 시뮬레이터</h3>
           </div>
           <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
-            기본 주파수와 2~5차 배음을 조합해 파형과 음색 변화를 화면과 소리로 확인한다. (청력 보호 리미터 적용)
+            기본 주파수의 사인파에 2~5차 배음을 더해 파형과 음색이 어떻게 달라지는지 화면과 소리로 확인한다. 소리는 합성음이며 출력에는 청력 보호용 리미터가 걸려 있다.
           </p>
         </div>
 
@@ -427,7 +427,7 @@ export default function WaveSimulator() {
             {isPlaying ? (
               <>
                 <VolumeX className="h-4 w-4" />
-                🔇 소리 끄기
+                소리 끄기
               </>
             ) : (
               <>

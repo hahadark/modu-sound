@@ -54,7 +54,7 @@ export default function ProgressBar({ compact = false }: ProgressBarProps) {
         {completedCount === 0
           ? 'Module 0 첫 강의부터 시작한다. 진도는 브라우저에 자동으로 기록된다.'
           : completedCount >= readyCount
-            ? '33강 전 과정을 완료했다. 12종 인터랙티브 랩과 AI 팀장으로 현장 운용을 계속 연습할 수 있다.'
+            ? '전 과정을 완료했다. 인터랙티브 랩과 AI 팀장으로 현장 운용을 계속 연습할 수 있다.'
             : `전체 ${TOTAL_LESSONS}강 중 ${TOTAL_LESSONS - completedCount}강이 남았다.`}
       </p>
     </div>

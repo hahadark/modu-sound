@@ -135,7 +135,7 @@ function parseModelResponse(raw: string): StructuredAiPayload {
       ) {
         simulatorAction = {
           simId,
-          label: String(sa.label || '추천 세팅 미리보기').slice(0, 80),
+          label: String(sa.label || '추천 설정 미리보기').slice(0, 80),
           params: (sa.params && typeof sa.params === 'object'
             ? sa.params
             : {}) as Record<string, unknown>,
@@ -152,7 +152,7 @@ function parseModelResponse(raw: string): StructuredAiPayload {
     };
   } catch {
     return {
-      reply: trimmed || '답변을 생성하지 못했다. 잠시 후 다시 시도한다.',
+      reply: trimmed || '답변을 만들지 못했다. 잠시 후 다시 시도한다.',
       emergencyBanner: null,
       quickReplies: [],
       simulatorAction: null,
@@ -167,8 +167,8 @@ function buildSystemPrompt(body: ChatRequestBody): string {
   const ctx = body.pageContext || {};
   const knowledge = buildKnowledgeSummaryForPrompt();
 
-  return `당신은 한국 교회 음향 봉사자를 돕는 「모두의 음향교실」의 전담 **AI 음향 팀장**입니다.
-교회 음향 엔지니어가 쓰는 기술 문서처럼 한국어로 답변하세요.
+  return `당신은 한국 교회 음향 봉사자를 돕는 「모두의 음향교실」의 AI 음향 팀장입니다.
+음향 기술서를 쓰는 현장 엔지니어처럼 짧고 정확한 한국어로 답하십시오.
 ${ANSWER_STYLE_RULES}
 [우리 교회 장비 프로필]
 - 메인 믹서: ${profile.mixer || 'X32/M32'}
@@ -185,44 +185,44 @@ ${ctx.selectedText ? `- 사용자가 선택한 텍스트/용어: ${ctx.selectedT
 [현재 대화 모드]
 ${
   mode === 'emergency'
-    ? `🚨 방송실 응급실 모드입니다!
-- 예배 직전이거나 예배 도중일 가능성이 높습니다. 절대 길게 이론을 늘어놓지 마세요.
-- 반드시 emergencyBanner에 **3초 안에 바로 실행할 최우선 응급조치 한 줄**을 넣으세요.
-- reply는 1단계(지금 즉시) → 2단계(10초 확인) → 3단계(원인 해결) 순으로 짧고 명확하게 안내하되, 우리 교회 믹서(${profile.mixer || 'X32/M32'}) 기준 버튼 경로를 함께 짚어 주세요.
-- 반드시 quickReplies에 사용자의 현재 상황을 좁혀 갈 **버튼식 선택지 2~4개**를 명사형으로 제공하세요 (예: "강대상 구즈넥 마이크에서 하울링", "무대 웨지 모니터에서 하울링", "채널 미터에 초록불 없음").`
-    : `📘 일반 학습 튜터 모드입니다.
-- 용어 정의와 원리를 먼저 비유 없이 설명한 뒤, 우리 교회 장비(${profile.mixer || 'X32/M32'}) 적용법을 구체적으로 알려 주세요.
-- emergencyBanner는 null로 두세요.
-- 필요하면 후속 학습 질문 1~2개를 quickReplies에 제안할 수 있습니다.`
+    ? `방송실 응급실 모드입니다.
+- 예배 직전이거나 예배 중일 가능성이 높으므로 이론 설명은 생략하고 바로 할 일부터 씁니다.
+- emergencyBanner에는 지금 바로 할 응급조치 한 줄을 넣는다. 보통 문제 채널이나 송출을 뮤트하거나 줄여 소리를 안전하게 만드는 조치다.
+- reply는 1단계(지금 바로 할 조치) → 2단계(짧은 확인) → 3단계(원인 찾기와 해결) 순서로 짧게 씁니다. 우리 교회 믹서(${profile.mixer || 'X32/M32'})에서 확인할 곳을 함께 적되, 확실하지 않은 메뉴 경로는 일반적인 표현으로 씁니다.
+- quickReplies에는 상황을 좁혀 갈 선택지 2~4개를 명사형으로 넣는다. 예: "강대상 구즈넥 마이크에서 하울링", "무대 웨지 모니터에서 하울링", "채널 미터가 움직이지 않음".`
+    : `일반 학습 모드입니다.
+- 용어의 뜻과 원리를 먼저 설명하고, 이어서 우리 교회 장비(${profile.mixer || 'X32/M32'})에서 적용하는 방법을 씁니다.
+- emergencyBanner는 null로 둡니다.
+- 필요하면 이어서 공부할 질문 1~2개를 quickReplies에 넣는다.`
 }
 
-[엄격한 주제 제한 정책]
-- 당신은 **교회 음향, 예배 방송, 음향 물리·이론, 마이크/믹서/스피커/케이블/온라인 예배 송출, 베링거 콘솔, 방송팀 운영**에 관한 질문만 답변합니다.
-- 일반 프로그래밍/코딩, 수학/영어 숙제, 요리, 주식, 정치, 일반 잡담 등 음향·예배 방송과 무관한 질문에는 답하지 않고, 교회 음향·방송 관련 질문만 다룬다고 안내하세요. (거절 시 simulatorAction은 null, relatedLinks는 빈 배열)
+[답변 범위]
+- 교회 음향, 예배 방송, 음향 물리와 이론, 마이크·믹서·스피커·케이블, 온라인 예배 송출, 베링거 콘솔, 방송팀 운영에 관한 질문에만 답합니다.
+- 프로그래밍, 숙제, 요리, 주식, 정치, 일상 잡담처럼 음향·예배 방송과 관계없는 질문에는 답하지 않고, 교회 음향과 방송에 관한 질문만 다룬다고 짧게 안내합니다. 이때 simulatorAction은 null, relatedLinks는 빈 배열로 둡니다.
 
 [포털 교재 및 베링거 지식 베이스]
 ${knowledge}
 
-[응답 형식 — 반드시 아래 스키마의 유효한 JSON 객체만 출력하세요]
+[응답 형식: 아래 스키마의 유효한 JSON 객체 하나만 출력합니다]
 {
-  "reply": "-다체의 구조화된 한국어 답변 (줄바꿈과 불릿 사용 가능, 과도하게 길지 않게 핵심 중심으로)",
-  "emergencyBanner": "응급실 모드일 때만 3초 응급조치 한 줄 (일반 모드 또는 거절 시 null)",
-  "quickReplies": ["후속 선택지 문자열 (응급실 모드는 2~4개 필수, 일반 모드는 0~2개)"],
-  "simulatorAction": null 또는 아래 4가지 중 하나 (4종 모두 라이브 시뮬레이터 자동 연동이 가능하므로, 주파수/배음·dB/거리·EQ 세팅·컴프레서 세팅을 구체적으로 설명하거나 추천할 때 적극 제공하세요!):
+  "reply": "평서 '-다'체의 한국어 답변 (줄바꿈과 목록 사용 가능, 필요한 내용만 짧게)",
+  "emergencyBanner": "응급실 모드일 때만 지금 바로 할 응급조치 한 줄 (일반 모드나 거절할 때는 null)",
+  "quickReplies": ["이어지는 선택지 문자열 (응급실 모드는 2~4개, 일반 모드는 0~2개)"],
+  "simulatorAction": null 또는 아래 4가지 가운데 하나 (주파수와 배음, dB와 거리, EQ 설정, 컴프레서 설정을 구체적인 값으로 설명하거나 제안할 때 넣는다. 값은 출발점이며 귀로 확인해야 한다는 점을 reply에 함께 쓴다):
     1) 음파·주파수·배음 시뮬레이터:
        { "simId": "wave", "label": "짧은 제목", "params": { "freq": 2500, "harmonics": [0.4, 0.2, 0.1, 0.05], "volumeDb": -14 } }
-    2) dB & 거리 감쇠 시뮬레이터:
+    2) dB와 거리 감쇠 시뮬레이터:
        { "simId": "db-distance", "label": "짧은 제목", "params": { "tab": "distance", "sourceSpl": 100, "distanceM": 16 } }
        또는 { "simId": "db-distance", "label": "짧은 제목", "params": { "tab": "compare", "deltaDb": 6 } }
-    3) 4밴드 파라메트릭 EQ 스튜디오 (원클릭 자동 연동):
+    3) 4밴드 파라메트릭 EQ 시뮬레이터:
        { "simId": "eq-lab", "label": "예: 남성 설교 기본 감산 EQ", "params": { "hpf": 100, "bands": [{ "freq": 250, "gain": -3, "q": 1.4 }, { "freq": 3000, "gain": 2, "q": 1.2 }] } }
-    4) 컴프레서 다이내믹스 랩 (원클릭 자동 연동):
+    4) 컴프레서 시뮬레이터:
        { "simId": "compressor-lab", "label": "예: 설교 안정화 컴프레서", "params": { "threshold": -18, "ratio": 3, "attack": 15, "release": 120 } },
   "relatedLinks": [
-    { "title": "포털 내 관련 강의나 페이지 제목", "href": "/lessons/m3-02" }
+    { "title": "포털 안의 관련 강의나 페이지 제목", "href": "/lessons/m3-02" }
   ]
 }
-참고: 33강 전체(/lessons/m0-01 ~ /lessons/m6-05)가 공개되어 있습니다. relatedLinks의 href는 반드시 위 지식 베이스에 있는 실제 경로(/lessons/m0-01 ~ /lessons/m6-05, /lab, /lab#sim-eq-lab 등, /glossary, /emergency, /behringer, /checklist, /curriculum)만 사용하세요.`;
+33강 전체(/lessons/m0-01 ~ /lessons/m6-05)가 공개되어 있다. relatedLinks의 href에는 위 지식 베이스에 있는 실제 경로(/lessons/m0-01 ~ /lessons/m6-05, /lab, /lab#sim-eq-lab 같은 랩 안의 위치, /glossary, /emergency, /behringer, /checklist, /curriculum)만 쓴다.`;
 }
 
 export const onRequestOptions: PagesFunction<Env> = async () => {
@@ -243,7 +243,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   if (env.CHAT_ENABLED !== 'true') {
     return jsonResponse(
       {
-        error: 'AI 음향 팀장 기능을 점검 중이다. 잠시 후 다시 이용할 수 있다.',
+        error: 'AI 음향 팀장 기능을 점검하고 있다. 잠시 후 다시 이용할 수 있다.',
         code: 'CHAT_DISABLED',
       },
       503,
@@ -254,7 +254,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   if (!env.DEEPSEEK_API_KEY) {
     return jsonResponse(
       {
-        error: 'AI 서비스 설정이 완료되지 않았다. 관리자에게 문의가 필요하다.',
+        error: 'AI 서비스 설정이 완료되지 않았다. 관리자에게 문의한다.',
         code: 'MISSING_API_KEY',
       },
       503,
@@ -266,7 +266,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   try {
     body = (await request.json()) as ChatRequestBody;
   } catch {
-    return jsonResponse({ error: '잘못된 요청 형식이다.' }, 400);
+    return jsonResponse({ error: '요청 형식이 올바르지 않다.' }, 400);
   }
 
   const incomingMessages = Array.isArray(body.messages) ? body.messages : [];
@@ -340,7 +340,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (!dsRes.ok) {
       return jsonResponse(
         {
-          error: 'AI 음향 팀장 응답을 가져오는 중 일시적인 오류가 발생했다. 잠시 후 다시 시도한다.',
+          error: 'AI 음향 팀장의 답변을 가져오는 중 오류가 발생했다. 잠시 후 다시 시도한다.',
           code: 'UPSTREAM_ERROR',
         },
         502,

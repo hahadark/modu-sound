@@ -8,7 +8,7 @@ const m4Lessons = getLessonsByModule('m4');
 
 <BaseLayout
   title="베링거 실전 허브"
-  description="베링거 X32 가상 콘솔 트레이너, X32/M32·XR18/X-Air·WING 비교 요약, Module 4 실전 5강 바로가기"
+  description="베링거 X32 가상 콘솔 트레이너, X32/M32·XR18/X-Air·WING 구조 비교, 주일 예배에 자주 쓰는 X32 조작 요약, Module 4 다섯 강의 바로가기"
   pageSlug="/behringer"
   moduleTitle="베링거 실전"
 >
@@ -20,8 +20,9 @@ const m4Lessons = getLessonsByModule('m4');
         </span>
         <h1 class="m-0 mt-1 text-3xl font-extrabold tracking-tight text-[var(--ink)]">베링거 디지털 콘솔 실전 허브</h1>
         <p class="m-0 mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
-          이 페이지는 <strong>X32 / M32</strong>, <strong>XR18 (X-Air)</strong>, <strong>WING</strong>의 구조 요약과
-          브라우저에서 조작하는 <strong>X32 가상 콘솔 트레이너</strong>를 제공한다. X32 / M32는 한국 교회 방송실에서 표준처럼 쓰이는 콘솔이다.
+          한국 교회 방송실에서 널리 쓰이는 베링거 계열 디지털 믹서 X32/M32, XR18(X-Air), WING의 구조를 비교하고,
+          브라우저에서 X32 가상 콘솔을 조작해 보는 페이지다. 메뉴 이름과 버튼 위치는 기종과 펌웨어에 따라 조금씩 다르므로
+          실제 장비에서는 화면 표시와 설명서로 확인한다.
         </p>
       </div>
       <button
@@ -54,7 +55,7 @@ const m4Lessons = getLessonsByModule('m4');
           <span class="font-mono-num text-xs font-bold text-[var(--accent)]">MODULE 4 · 5 LESSONS OPEN</span>
           <h2 class="m-0 mt-1 text-xl font-bold text-[var(--ink)]">베링거 디지털 콘솔 실전 5강 바로가기</h2>
           <p class="m-0 mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
-            다루는 범위: 채널 스트립, Sends on Fader, DCA·Matrix, Scene/Recall Safe, XR18·WING 비교, 내장 Automixer·GEQ.
+            채널 스트립, Sends on Fader와 DCA·Matrix, 씬과 Safe 관리, XR18·WING과의 차이, 내장 이펙터와 GEQ·Automixer를 다룬다.
           </p>
         </div>
         <a href="/curriculum#m4" class="text-xs font-semibold text-[var(--accent)] hover:underline">
@@ -88,52 +89,52 @@ const m4Lessons = getLessonsByModule('m4');
       <div class="grid gap-5 lg:grid-cols-3">
         <div class="rounded-2xl border border-[var(--accent)]/40 bg-[var(--surface)] p-6 shadow-xs">
           <div class="mb-2 flex items-center justify-between">
-            <span class="font-mono-num rounded-md bg-[var(--accent)] px-2 py-0.5 text-xs font-bold text-white">한국 교회 표준</span>
+            <span class="font-mono-num rounded-md bg-[var(--accent)] px-2 py-0.5 text-xs font-bold text-white">교회에서 널리 쓰임</span>
             <span class="font-mono-num text-xs text-[var(--ink-muted)]">40ch · 16 Bus · 6 MTX</span>
           </div>
           <h3 class="m-0 text-xl font-extrabold text-[var(--ink)]">Behringer X32 / Midas M32</h3>
           <p class="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-            Full, Compact, Producer, Rack 파생 모델과 Midas M32는 같은 운영체제와 워크플로를 쓴다.
-            물리 채널 스트립, Sends on Fader, 8 DCA, 6 Matrix, 내장 RTA/Automixer를 갖추며 중소형부터 대형 교회까지 쓰인다.
+            X32에는 풀사이즈, Compact, Producer, Rack 등 여러 형태가 있고, Midas M32도 같은 구조와 조작 체계를 쓴다.
+            16개 Mix Bus와 6개 Matrix, 8개 DCA를 갖추고 RTA와 Automixer가 들어 있다. 상판 형태가 기종마다 다르므로 버튼 위치는 기종별로 확인한다.
           </p>
           <ul class="mt-3 space-y-1.5 pl-4 text-xs text-[var(--ink)]">
-            <li><strong>입력 목표:</strong> HA Gain으로 채널 미터 평균 -18dBFS</li>
-            <li><strong>모니터:</strong> Bus Select → <code>Sends on Fader</code> → 조절 후 해제</li>
-            <li><strong>안전 종료:</strong> 앰프 OFF → <code>Setup → Global → Shutdown</code></li>
+            <li>입력 레벨: 게인으로 채널 평균 레벨을 -18dBFS 부근에 맞추는 것이 출발점</li>
+            <li>모니터: 모니터 버스 SELECT → <code>Sends on Fader</code> 켜기 → 조절 후 끄기</li>
+            <li>전원 끄기: 앰프와 액티브 스피커를 먼저 끈 뒤 콘솔을 끈다</li>
           </ul>
         </div>
 
         <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
           <div class="mb-2 flex items-center justify-between">
-            <span class="font-mono-num rounded-md bg-[var(--amber-soft)] px-2 py-0.5 text-xs font-bold text-[var(--amber)]">소형·청년부 인기</span>
+            <span class="font-mono-num rounded-md bg-[var(--amber-soft)] px-2 py-0.5 text-xs font-bold text-[var(--amber)]">소형 예배실</span>
             <span class="font-mono-num text-xs text-[var(--ink-muted)]">18in · 6 Aux · 4 FX</span>
           </div>
           <h3 class="m-0 text-xl font-extrabold text-[var(--ink)]">XR18 / MR18 (X-Air)</h3>
           <p class="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-            물리 페이더 없이 아이패드·노트북(X-Air Edit, Mixing Station)으로 제어하는 소형 스테이지박스형 믹서다.
-            기본 EQ·컴프·게이트와 4개 FX 엔진의 구조가 X32와 유사하므로 X32의 조작 원리를 그대로 적용할 수 있다.
+            물리 페이더와 화면 없이 태블릿이나 노트북의 앱(X AIR Edit, Mixing Station)으로 조작하는 소형 랙형 믹서다.
+            채널의 게인, 게이트, EQ, 컴프레서와 버스 구조가 X32와 비슷해 원리는 그대로 통하지만, 버스와 이펙트 수가 적고 X32의 물리 버튼 조작법은 적용되지 않는다.
           </p>
           <ul class="mt-3 space-y-1.5 pl-4 text-xs text-[var(--ink)]">
-            <li><strong>권장 구성:</strong> 내장 Wi-Fi AP 대신 <strong>외부 5GHz 공유기 유선 연결</strong></li>
-            <li><strong>노트북 병행:</strong> LAN 선으로 PC를 연결하면 무선 끊김의 영향을 받지 않는다</li>
-            <li><strong>추천 앱:</strong> Mixing Station으로 교회 전용 커스텀 레이어 구성</li>
+            <li>네트워크: 내장 Wi-Fi보다 외부 공유기를 유선으로 연결하는 구성이 안정적이다</li>
+            <li>노트북: LAN 선으로 연결해 두면 무선이 끊겨도 조작할 수 있다</li>
+            <li>앱: Mixing Station에서는 자주 쓰는 채널만 모은 레이어를 만들 수 있다</li>
           </ul>
         </div>
 
         <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
           <div class="mb-2 flex items-center justify-between">
-            <span class="font-mono-num rounded-md bg-[var(--surface-subtle)] px-2 py-0.5 text-xs font-bold text-[var(--ink-muted)]">차세대 콘솔</span>
+            <span class="font-mono-num rounded-md bg-[var(--surface-subtle)] px-2 py-0.5 text-xs font-bold text-[var(--ink-muted)]">상위 기종</span>
             <span class="font-mono-num text-xs text-[var(--ink-muted)]">48 Stereo ch · 16 Bus</span>
           </div>
           <h3 class="m-0 text-xl font-extrabold text-[var(--ink)]">Behringer WING</h3>
           <p class="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-            X32의 후속 세대 콘솔이다. 물리 입력(<strong>Source</strong>)과 믹싱 채널(<strong>Channel</strong>)을 분리하며,
-            이 구조 때문에 스테레오 소스 처리와 라우팅 자유도가 X32보다 높다.
+            X32보다 뒤에 나온 상위 기종으로, 물리 입력인 Source와 믹싱 채널인 Channel을 나누어 다룬다.
+            입력을 채널에 자유롭게 연결할 수 있고 채널 하나가 스테레오 소스도 받을 수 있어, 라우팅 방식이 X32와 다르다.
           </p>
           <ul class="mt-3 space-y-1.5 pl-4 text-xs text-[var(--ink)]">
-            <li><strong>Source 관리:</strong> <code>Routing → Sources</code>에서 이름·48V·게인 관리</li>
-            <li><strong>프로세싱:</strong> 채널당 6밴드 EQ + 빈티지 EQ/컴프 모델 내장</li>
-            <li><strong>호환:</strong> AES50으로 기존 S16/S32/DL32 스테이지박스와 호환</li>
+            <li>Source: 입력의 이름, 48V, 게인은 Source 쪽 설정에서 관리한다</li>
+            <li>프로세싱: 채널 EQ는 6밴드이며, 여러 방식의 EQ와 컴프레서 모델을 고를 수 있다</li>
+            <li>호환: AES50 단자로 S16, S32, DL32 같은 기존 스테이지박스를 연결할 수 있다</li>
           </ul>
         </div>
       </div>
@@ -144,7 +145,7 @@ const m4Lessons = getLessonsByModule('m4');
       <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
         <div>
           <h2 class="m-0 text-lg font-bold text-[var(--ink)]">X32 / M32 주일 예배 조작 치트시트</h2>
-          <p class="m-0 mt-0.5 text-xs text-[var(--ink-muted)]">자주 묻는 조작 6가지의 버튼 경로다.</p>
+          <p class="m-0 mt-0.5 text-xs text-[var(--ink-muted)]">주일에 자주 하는 조작 여섯 가지의 순서다. 위치와 화면 이름은 기종과 펌웨어에 따라 다를 수 있다.</p>
         </div>
         <button
           type="button"
@@ -159,33 +160,33 @@ const m4Lessons = getLessonsByModule('m4');
         {[
           {
             title: '1. 48V 팬텀파워 & Low Cut(HPF) 켜기',
-            path: '채널 MUTE → SELECT → 좌측 Config/Preamp 섹션 → 48V / Low Cut 버튼',
-            note: '설교·보컬은 Low Cut 90~120Hz에서 시작한다. 경고: 48V는 반드시 Mute 상태에서 조작한다.',
+            path: '채널 MUTE → SELECT → Config/Preamp 섹션 → 48V / LOW CUT 버튼과 주파수 노브',
+            note: '48V는 채널을 뮤트한 상태에서 켜고 끈다. 설교·보컬의 Low Cut은 80~120Hz에서 시작해 귀로 맞춘다.',
           },
           {
             title: '2. RTA를 보며 EQ 감산',
-            path: '채널 SELECT → EQ 섹션 VIEW → 화면 하단 RTA ON → 4밴드 PEQ 조절',
-            note: '부스트하기 전에 웅웅거리는 200~400Hz 대역을 먼저 -2~-4dB 감산한다.',
+            path: '채널 SELECT → EQ 섹션 VIEW → EQ 화면에서 RTA 표시 → 4밴드 PEQ 조절',
+            note: '먹먹하면 고역을 올리기 전에 200~400Hz 부근이 과하지 않은지 확인하고, 줄일 때는 2~4dB부터 시작한다.',
           },
           {
             title: '3. 찬양팀 모니터 조절 (SOF)',
-            path: '우측 Bus 1-8 레이어 → 모니터 버스 SELECT → 중앙 Sends on Fader 점등 → 좌측 페이더 조절',
-            note: '조절이 끝나면 반드시 Sends on Fader 버튼을 꺼서 깜빡임을 멈춘다.',
+            path: '모니터 버스 SELECT → Sends on Fader 켜기 → 채널 페이더로 보내는 양 조절 → Sends on Fader 끄기',
+            note: 'Sends on Fader가 켜져 있는 동안 채널 페이더는 메인이 아니라 선택한 버스로 보내는 양을 바꾸므로, 조절이 끝나면 끈다.',
           },
           {
             title: '4. Scene 저장 & USB 백업',
-            path: '상단 Scenes VIEW → Save → Utility → Export Show (USB 포트)',
-            note: 'USB 백업은 한 달에 한 번 한다. Recall Safe로 설교 채널과 라우팅을 보호한다.',
+            path: '씬 화면에서 현재 설정 저장 → USB 메모리로 쇼 파일 내보내기',
+            note: '설정을 크게 바꾼 뒤에는 USB 메모리에 백업해 둔다. 씬을 불러올 때 바뀌면 안 되는 채널이나 라우팅은 Safe 설정으로 보호한다.',
           },
           {
             title: '5. 하울링 억제용 GEQ 인서트',
-            path: 'FX 버튼 → Slot 5~8에 Dual GEQ 선택 → 모니터 버스 또는 Main에 Insert → Faders로 컷',
-            note: 'RTA에서 가장 뾰족하게 튀는 대역 2~3개만 -3~-6dB 좁게 컷한다.',
+            path: 'FX 랙의 빈 슬롯에 GEQ 불러오기 → 모니터 버스나 Main의 Insert로 지정 → 문제 밴드 컷',
+            note: '하울링이 나는 주파수를 귀와 RTA로 찾아 그 밴드만 3~6dB 정도 줄인다. 여러 밴드를 깊게 깎으면 소리 전체가 얇아진다.',
           },
           {
             title: '6. 유튜브 방송용 분리 버스',
-            path: 'Mix Bus 11-12 Stereo Link(Post-Fader) → Routing Out/Aux/Card 할당 → Precision Limiter',
-            note: '방송 신호에는 예배당 생소리가 빠지므로 보컬·설교를 방송 버스에서 +2~3dB 올린다.',
+            path: '남는 Mix Bus 두 개를 스테레오로 묶기(Post-Fader) → 송출 장비로 가는 출력에 할당 → 리미터 인서트',
+            note: '방송에는 예배당의 생소리가 들어가지 않으므로, 드럼과 악기 앰프처럼 생소리가 큰 소스는 방송 버스에서 따로 보충한다.',
           },
         ].map((c) => (
           <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-4">

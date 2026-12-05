@@ -7,7 +7,7 @@ import { MODULES, TOTAL_LESSONS, getLessonsByModule } from '../data/curriculum';
 
 <BaseLayout
   title="전체 커리큘럼 (33강)"
-  description="모두의 음향교실 7개 모듈 33강 전체 목차. 구성: 오리엔테이션, 소리 물리, 장비·신호, 믹싱 4대 도구, 베링거 X32, 예배 현장, 온라인 송출. 모든 강의가 공개되어 있다."
+  description="모두의 음향교실 7개 모듈 33강의 전체 목차. 오리엔테이션, 소리의 물리, 장비와 신호, 믹싱 도구, 베링거 콘솔, 예배 현장 운영, 온라인 송출 순서로 이어지며 모든 강의가 공개되어 있다."
   pageSlug="/curriculum"
   moduleTitle="커리큘럼"
 >
@@ -19,8 +19,9 @@ import { MODULES, TOTAL_LESSONS, getLessonsByModule } from '../data/curriculum';
         </span>
         <h1 class="m-0 mt-1 text-3xl font-extrabold tracking-tight text-[var(--ink)]">전체 커리큘럼</h1>
         <p class="m-0 mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
-          <strong>Module 0~6 전체 {TOTAL_LESSONS}강</strong>은 모두 공개되어 있다.
-          기초부터 순서대로 수강할 수 있다. 이번 주일 방송실 운영에 필요한 모듈부터 선택해 수강할 수도 있다.
+          Module 0부터 Module 6까지 {TOTAL_LESSONS}강이 모두 공개되어 있다.
+          뒤의 강의는 앞에서 설명한 원리를 바탕으로 하므로 처음이라면 순서대로 읽는 편이 좋고,
+          당장 주일 방송실에서 필요한 주제가 있으면 해당 모듈부터 읽어도 된다.
         </p>
       </div>
       <div class="w-full md:w-80">
