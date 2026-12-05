@@ -341,7 +341,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
             {
               id: `e-${Date.now()}`,
               role: 'assistant',
-              content: data?.error || '일시적인 오류가 생겼다. 잠시 후 다시 시도한다.',
+              content: data?.error || '일시적인 오류가 생겼습니다. 잠시 후 다시 시도해 주십시오.',
               isError: true,
             },
           ]);
@@ -353,7 +353,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
           {
             id: `a-${Date.now()}`,
             role: 'assistant',
-            content: data.reply || '답변을 불러오지 못했다.',
+            content: data.reply || '답변을 불러오지 못했습니다.',
             emergencyBanner: data.emergencyBanner || null,
             quickReplies: Array.isArray(data.quickReplies) ? data.quickReplies : [],
             simulatorAction: data.simulatorAction || null,
@@ -366,7 +366,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
           {
             id: `e-${Date.now()}`,
             role: 'assistant',
-            content: '네트워크 연결을 확인한다. 로컬 개발 환경에서는 `npm run cf:dev`로 Pages Functions를 실행해야 AI 기능이 동작한다.',
+            content: '네트워크 연결을 확인해 주십시오. 로컬 개발 환경에서는 `npm run cf:dev`로 Pages Functions를 실행해야 AI 기능이 동작합니다.',
             isError: true,
           },
         ]);
@@ -548,10 +548,10 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
               {mode === 'emergency' ? (
                 <div className="rounded-xl border border-[var(--danger)]/35 bg-[var(--danger-soft)] p-4">
                   <p className="m-0 text-xs font-bold text-[var(--danger)]">
-                    예배 중 돌발 상황에서는 해당 증상 버튼을 누른다.
+                    예배 중 돌발 상황에서는 해당 증상 버튼을 누르십시오.
                   </p>
                   <p className="m-0 mt-1 text-xs leading-relaxed text-[var(--ink)]">
-                    <strong>즉시 할 응급조치 한 줄</strong>과 우리 교회 장비({profile.mixer}) 기준 단계별 점검 절차를 안내한다.
+                    <strong>즉시 할 응급조치 한 줄</strong>과 우리 교회 장비({profile.mixer}) 기준 단계별 점검 절차를 안내합니다.
                   </p>
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     {EMERGENCY_QUICK_SYMPTOMS.map((item) => (
@@ -573,7 +573,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
                   </p>
                   <p className="m-0 mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
                     현재 페이지 <strong>{pageContext.title}</strong> 내용과 교회({profile.mixer},{' '}
-                    {profile.roomSize}) 실전 세팅에 관한 질문에 답한다.
+                    {profile.roomSize}) 실전 세팅에 관한 질문에 답합니다.
                   </p>
                   <div className="mt-3 space-y-1.5">
                     {TUTOR_STARTERS.map((q) => (
@@ -686,8 +686,8 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
               }}
               placeholder={
                 mode === 'emergency'
-                  ? '현재 방송실 상황을 짧게 입력… (Enter 전송)'
-                  : '음향 원리나 베링거 X32 조작법 질문 입력…'
+                  ? '현재 방송실 상황을 짧게 입력해 주세요… (Enter 전송)'
+                  : '음향 원리나 베링거 X32 조작법을 질문해 주세요…'
               }
               className="flex-1 resize-none rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
             />
@@ -705,7 +705,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
             </button>
           </div>
           <p className="m-0 mt-1.5 text-[10px] text-[var(--ink-muted)]">
-            음향·예배 방송 외 주제는 답변하지 않는다 · Shift+Enter 줄바꿈
+            음향·예배 방송 외 주제는 답변하지 않습니다 · Shift+Enter 줄바꿈
           </p>
         </form>
       </aside>

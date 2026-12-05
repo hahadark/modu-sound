@@ -152,7 +152,7 @@ function parseModelResponse(raw: string): StructuredAiPayload {
     };
   } catch {
     return {
-      reply: trimmed || '답변을 만들지 못했다. 잠시 후 다시 시도한다.',
+      reply: trimmed || '답변을 만들지 못했습니다. 잠시 후 다시 시도해 주십시오.',
       emergencyBanner: null,
       quickReplies: [],
       simulatorAction: null,
@@ -187,8 +187,8 @@ ${
   mode === 'emergency'
     ? `방송실 응급실 모드입니다.
 - 예배 직전이거나 예배 중일 가능성이 높으므로 이론 설명은 생략하고 바로 할 일부터 씁니다.
-- emergencyBanner에는 지금 바로 할 응급조치 한 줄을 넣는다. 보통 문제 채널이나 송출을 뮤트하거나 줄여 소리를 안전하게 만드는 조치다.
-- reply는 1단계(지금 바로 할 조치) → 2단계(짧은 확인) → 3단계(원인 찾기와 해결) 순서로 짧게 씁니다. 우리 교회 믹서(${profile.mixer || 'X32/M32'})에서 확인할 곳을 함께 적되, 확실하지 않은 메뉴 경로는 일반적인 표현으로 씁니다.
+- emergencyBanner에는 지금 바로 할 응급조치 한 줄을 존댓말('~하십시오')로 넣는다. 보통 문제 채널이나 송출을 뮤트하거나 줄여 소리를 안전하게 만드는 조치다.
+- reply는 1단계(지금 바로 할 조치) → 2단계(짧은 확인) → 3단계(원인 찾기와 해결) 순서로 짧게 씁니다. 각 항목은 존댓말('~하십시오', '~합니다')로 끝냅니다. 우리 교회 믹서(${profile.mixer || 'X32/M32'})에서 확인할 곳을 함께 적되, 확실하지 않은 메뉴 경로는 일반적인 표현으로 씁니다.
 - quickReplies에는 상황을 좁혀 갈 선택지 2~4개를 명사형으로 넣는다. 예: "강대상 구즈넥 마이크에서 하울링", "무대 웨지 모니터에서 하울링", "채널 미터가 움직이지 않음".`
     : `일반 학습 모드입니다.
 - 용어의 뜻과 원리를 먼저 설명하고, 이어서 우리 교회 장비(${profile.mixer || 'X32/M32'})에서 적용하는 방법을 씁니다.
@@ -198,17 +198,17 @@ ${
 
 [답변 범위]
 - 교회 음향, 예배 방송, 음향 물리와 이론, 마이크·믹서·스피커·케이블, 온라인 예배 송출, 베링거 콘솔, 방송팀 운영에 관한 질문에만 답합니다.
-- 프로그래밍, 숙제, 요리, 주식, 정치, 일상 잡담처럼 음향·예배 방송과 관계없는 질문에는 답하지 않고, 교회 음향과 방송에 관한 질문만 다룬다고 짧게 안내합니다. 이때 simulatorAction은 null, relatedLinks는 빈 배열로 둡니다.
+- 프로그래밍, 숙제, 요리, 주식, 정치, 일상 잡담처럼 음향·예배 방송과 관계없는 질문에는 답하지 않고, 교회 음향과 방송에 관한 질문만 다룬다고 존댓말로 짧게 안내합니다. 이때 simulatorAction은 null, relatedLinks는 빈 배열로 둡니다.
 
 [포털 교재 및 베링거 지식 베이스]
 ${knowledge}
 
 [응답 형식: 아래 스키마의 유효한 JSON 객체 하나만 출력합니다]
 {
-  "reply": "평서 '-다'체의 한국어 답변 (줄바꿈과 목록 사용 가능, 필요한 내용만 짧게)",
-  "emergencyBanner": "응급실 모드일 때만 지금 바로 할 응급조치 한 줄 (일반 모드나 거절할 때는 null)",
+  "reply": "존댓말 '-습니다/-ㅂ니다'체의 한국어 답변 (줄바꿈과 목록 사용 가능, 필요한 내용만 짧게)",
+  "emergencyBanner": "응급실 모드일 때만 지금 바로 할 응급조치 한 줄, 존댓말 (일반 모드나 거절할 때는 null)",
   "quickReplies": ["이어지는 선택지 문자열 (응급실 모드는 2~4개, 일반 모드는 0~2개)"],
-  "simulatorAction": null 또는 아래 4가지 가운데 하나 (주파수와 배음, dB와 거리, EQ 설정, 컴프레서 설정을 구체적인 값으로 설명하거나 제안할 때 넣는다. 값은 출발점이며 귀로 확인해야 한다는 점을 reply에 함께 쓴다):
+  "simulatorAction": null 또는 아래 4가지 가운데 하나 (주파수와 배음, dB와 거리, EQ 설정, 컴프레서 설정을 구체적인 값으로 설명하거나 제안할 때 넣는다. 값은 출발점이며 귀로 확인해야 한다는 점을 reply에 존댓말로 함께 쓴다):
     1) 음파·주파수·배음 시뮬레이터:
        { "simId": "wave", "label": "짧은 제목", "params": { "freq": 2500, "harmonics": [0.4, 0.2, 0.1, 0.05], "volumeDb": -14 } }
     2) dB와 거리 감쇠 시뮬레이터:
@@ -243,7 +243,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   if (env.CHAT_ENABLED !== 'true') {
     return jsonResponse(
       {
-        error: 'AI 음향 팀장 기능을 점검하고 있다. 잠시 후 다시 이용할 수 있다.',
+        error: 'AI 음향 팀장 기능을 점검하고 있습니다. 잠시 후 다시 이용해 주십시오.',
         code: 'CHAT_DISABLED',
       },
       503,
@@ -254,7 +254,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   if (!env.DEEPSEEK_API_KEY) {
     return jsonResponse(
       {
-        error: 'AI 서비스 설정이 완료되지 않았다. 관리자에게 문의한다.',
+        error: 'AI 서비스 설정이 완료되지 않았습니다. 관리자에게 문의해 주십시오.',
         code: 'MISSING_API_KEY',
       },
       503,
@@ -266,7 +266,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   try {
     body = (await request.json()) as ChatRequestBody;
   } catch {
-    return jsonResponse({ error: '요청 형식이 올바르지 않다.' }, 400);
+    return jsonResponse({ error: '요청 형식이 올바르지 않습니다.' }, 400);
   }
 
   const incomingMessages = Array.isArray(body.messages) ? body.messages : [];
@@ -285,7 +285,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     }));
 
   if (sanitizedMessages.length === 0 || sanitizedMessages[sanitizedMessages.length - 1].role !== 'user') {
-    return jsonResponse({ error: '질문 내용이 없다.' }, 400);
+    return jsonResponse({ error: '질문 내용이 없습니다.' }, 400);
   }
 
   // 4. KV 기반 IP별 일일 횟수 제한
@@ -302,7 +302,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       if (currentUsed >= dailyLimit) {
         return jsonResponse(
           {
-            error: `오늘 질문 한도(${dailyLimit}회)를 모두 사용했다. 내일 다시 이용할 수 있다.`,
+            error: `오늘 질문 한도(${dailyLimit}회)를 모두 사용했습니다. 내일 다시 이용해 주십시오.`,
             code: 'RATE_LIMIT_EXCEEDED',
             quota: { used: currentUsed, limit: dailyLimit, remaining: 0 },
           },
@@ -340,7 +340,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (!dsRes.ok) {
       return jsonResponse(
         {
-          error: 'AI 음향 팀장의 답변을 가져오는 중 오류가 발생했다. 잠시 후 다시 시도한다.',
+          error: 'AI 음향 팀장의 답변을 가져오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주십시오.',
           code: 'UPSTREAM_ERROR',
         },
         502,
@@ -354,7 +354,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   } catch {
     return jsonResponse(
       {
-        error: 'AI 서버에 연결하지 못했다. 네트워크를 확인한 뒤 다시 시도한다.',
+        error: 'AI 서버에 연결하지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주십시오.',
         code: 'UPSTREAM_NETWORK_ERROR',
       },
       502,
