@@ -130,15 +130,15 @@ export const SIMULATORS: SimulatorMeta[] = [
   },
   {
     id: 'mix-balance',
-    title: '찬양팀 믹스 밸런스 & 패닝 스튜디오',
-    subtitle: 'Worship Band Fader & Panning Lab',
+    title: '12트랙 실제 녹음 믹싱 실습',
+    subtitle: 'Live Multitrack Mixing Lab',
     description:
-      '리드 보컬, 코러스, 건반, 기타, 베이스, 드럼의 페이더와 패닝을 조절하며 리드 보컬을 중심에 둔 찬양팀 밸런스를 잡는다.',
+      '교회 행사 라이브 녹음 12트랙을 페이더, 팬, HPF, EQ, 보컬 컴프레서로 믹스한다. 일부러 틀어 놓은 믹스를 고치고 기준 믹스와 A/B로 비교한다.',
     category: '믹싱·이펙트',
     phase: '믹싱·이펙트',
     ready: true,
     relatedLessonSlug: 'm3-06',
-    tags: ['Web Audio', '패닝', '믹스 밸런스', 'LCR'],
+    tags: ['Web Audio', '멀티트랙', '믹스 밸런스', 'A/B 비교'],
   },
   {
     id: 'x32-console',

@@ -29,6 +29,13 @@ src/
   pages/                     # /, /curriculum, /lessons/[slug], /lab, /behringer, /emergency, /glossary, /checklist
 ```
 
+## 믹싱 실습 음원 (R2)
+
+- 버킷 `modu-sound-media`의 `stems/jeoncheong-2026/s1…s6/<채널>.{webm,m4a}`. `functions/media/[[path]].ts`가 `/media/…`로 내보낸다(Range, CORS, 1년 immutable 캐시).
+- 298초를 6구간으로 나눈 것은 디코드 메모리 때문이다(전곡 12트랙은 약 915MB, 한 구간은 약 153MB).
+- 음원은 저장소에 넣지 않는다. 다시 만들 때는 `python scripts/stems/split.py <원본 폴더> <출력 폴더>`(ffmpeg, numpy) 후 `wrangler r2 object put … --remote`. 캐시가 길어서 내용을 바꾸면 경로의 판본 이름도 바꾼다.
+- 로컬 확인: 같은 키로 `--local`에 올린 뒤 `npm run build && npm run cf:dev`.
+
 ## 학습자와 동기화
 
 - 진도·퀴즈 결과는 학습자별로 localStorage에 저장한다. 교회 장비 프로필은 기기 공용이다.

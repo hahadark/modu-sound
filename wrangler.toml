@@ -18,3 +18,8 @@ id = "a9377a09158d429f9b6b54268b6bfc96"
 [[kv_namespaces]]
 binding = "PROGRESS_KV"
 id = "3c57e619ce5c43ecabc50981c23b2aad"
+
+# 믹싱 실습 음원 (stems/…). functions/media/[[path]].ts가 내보낸다. 음원 파일은 저장소에 넣지 않는다.
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "modu-sound-media"
