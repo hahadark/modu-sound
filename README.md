@@ -10,6 +10,7 @@
 ```text
 functions/
   api/chat.ts                # Cloudflare Pages Function (DeepSeek + KV 일일 한도)
+  api/sync/                  # 동기화 코드 생성·조회·병합 (KV: PROGRESS_KV)
 src/
   content.config.ts          # Astro Content Layer (lessons 컬렉션)
   content/lessons/
@@ -27,6 +28,12 @@ src/
     layout/                  # HeaderControls, SearchModal
   pages/                     # /, /curriculum, /lessons/[slug], /lab, /behringer, /emergency, /glossary, /checklist
 ```
+
+## 학습자와 동기화
+
+- 진도·퀴즈 결과는 학습자별로 localStorage에 저장한다. 교회 장비 프로필은 기기 공용이다.
+- 6자리 동기화 코드를 만든 학습자만 서버(KV `modu-sound-progress`)에 저장한다. 마지막 쓰기 후 1년이 지나면 삭제된다.
+- 병합 규칙은 `src/lib/sync-shared.ts`에 있다. 로컬에서 API까지 확인하려면 `npm run build` 후 `npm run cf:dev`를 쓴다.
 
 ## 개발 및 배포 명령어
 

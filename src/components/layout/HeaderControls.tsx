@@ -7,6 +7,7 @@ import {
   setTheme,
   type ChurchProfile,
 } from '../../lib/storage';
+import LearnerMenu from './LearnerMenu';
 
 const NAV_LINKS = [
   { href: '/curriculum', label: '커리큘럼' },
@@ -44,7 +45,9 @@ export default function HeaderControls({ currentPath }: { currentPath: string })
 
   return (
     <>
-      <div className="flex items-center gap-1.5 sm:gap-2">
+      <div className="flex items-center gap-1 sm:gap-2">
+        <LearnerMenu />
+
         {/* 검색 버튼 */}
         <button
           type="button"
@@ -85,7 +88,7 @@ export default function HeaderControls({ currentPath }: { currentPath: string })
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent('modu-sound:toggle-ai'))}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--accent-hover)]"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-2 py-1.5 sm:px-3 text-xs font-semibold text-white transition hover:bg-[var(--accent-hover)]"
         >
           <Sparkles className="h-3.5 w-3.5" />
           <span className="hidden xs:inline sm:inline">AI 팀장</span>

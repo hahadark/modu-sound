@@ -13,3 +13,8 @@ DAILY_CHAT_LIMIT = "100"
 [[kv_namespaces]]
 binding = "RATE_LIMIT_KV"
 id = "a9377a09158d429f9b6b54268b6bfc96"
+
+# 동기화 코드로 저장하는 학습자 이름·진도 (마지막 쓰기 후 1년 TTL)
+[[kv_namespaces]]
+binding = "PROGRESS_KV"
+id = "3c57e619ce5c43ecabc50981c23b2aad"

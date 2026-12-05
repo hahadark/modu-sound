@@ -71,16 +71,16 @@ const navLinks = [
   <body class="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--ink)] antialiased">
     <!-- 상단 고정 헤더 -->
     <header class="no-print sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-md">
-      <div class="mx-auto flex h-15 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div class="mx-auto flex h-15 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
         <!-- 로고 -->
         <a href="/" class="flex items-center gap-2.5 text-[var(--ink)] no-underline">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-white shadow-xs">
+          <span class="hidden h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-white shadow-xs min-[400px]:inline-flex">
             <svg class="h-4.5 w-4.5" viewBox="0 0 32 32" fill="none">
               <path d="M4 17.5C6.8 17.5 7.8 9.5 10.2 9.5C12.6 9.5 13.4 23 15.8 23C18.2 23 19.2 7 21.6 7C24 7 24.8 20 26.8 20C27.8 20 28.4 17.5 29.2 17.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </span>
           <span class="flex flex-col leading-tight">
-            <span class="text-[15px] font-extrabold tracking-tight text-[var(--ink)]">모두의 음향교실</span>
+            <span class="whitespace-nowrap text-sm font-extrabold tracking-tight text-[var(--ink)] sm:text-[15px]">모두의 음향교실</span>
             <span class="hidden sm:block text-[10px] font-medium text-[var(--ink-muted)]">예배 음향 원리 교과서</span>
           </span>
         </a>

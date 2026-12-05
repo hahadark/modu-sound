@@ -1,5 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
+import { getActiveLearner, getQuizResult, saveQuizResult } from '../../lib/storage';
+
+function currentLessonSlug(): string | null {
+  return window.location.pathname.match(/^\/lessons\/([^/]+)/)?.[1] ?? null;
+}
 
 export interface QuizQuestion {
   question: string;
@@ -16,6 +21,45 @@ interface QuizBlockProps {
 export default function QuizBlock({ title = '강의 이해도 확인 퀴즈', questions }: QuizBlockProps) {
   const [selected, setSelected] = useState<Record<number, number>>({});
   const [submitted, setSubmitted] = useState(false);
+
+  // 화면에 반영한 저장 결과(학습자·시각). 바뀌었을 때만 다시 불러온다.
+  const shown = useRef('');
+
+  useEffect(() => {
+    const slug = currentLessonSlug();
+    if (!slug) return;
+    const sync = () => {
+      const learnerId = getActiveLearner().id;
+      const saved = getQuizResult(slug);
+      const key = `${learnerId}:${saved?.at ?? ''}`;
+      if (key === shown.current) return;
+      const switched = !shown.current.startsWith(`${learnerId}:`);
+      shown.current = key;
+      // 문항이 바뀐 예전 결과는 쓰지 않는다.
+      const usable =
+        saved &&
+        saved.answers.length === questions.length &&
+        saved.answers.every((a, i) => a < questions[i].options.length);
+      if (usable) {
+        setSelected(Object.fromEntries(saved.answers.map((a, i) => [i, a])));
+        setSubmitted(true);
+      } else if (switched) {
+        setSelected({});
+        setSubmitted(false);
+      }
+    };
+    sync();
+    window.addEventListener('modu-sound:progress-changed', sync);
+    return () => window.removeEventListener('modu-sound:progress-changed', sync);
+  }, [questions]);
+
+  const handleSubmit = () => {
+    setSubmitted(true);
+    const slug = currentLessonSlug();
+    if (!slug) return;
+    const answers = questions.map((_, i) => selected[i]);
+    saveQuizResult(slug, { answers, correct: correctCount, total: questions.length });
+  };
 
   const answeredCount = Object.keys(selected).length;
   const correctCount = questions.reduce(
@@ -143,7 +187,7 @@ export default function QuizBlock({ title = '강의 이해도 확인 퀴즈', qu
           </span>
           <button
             type="button"
-            onClick={() => setSubmitted(true)}
+            onClick={handleSubmit}
             disabled={answeredCount < questions.length}
             className="rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45"
           >
