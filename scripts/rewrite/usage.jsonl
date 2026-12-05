@@ -1,0 +1,2 @@
+{"at":"2026-12-05T00:58:13.825Z","label":"m1-01","model":"claude-fable-5-2","effort":"high","stop_reason":"end_turn","input_tokens":17442,"output_tokens":33193,"cache_creation_input_tokens":2348,"cache_read_input_tokens":0,"usd":1.4907}
+{"at":"2026-12-05T00:59:49.578Z","label":"m3-01","model":"claude-fable-5-2","effort":"high","stop_reason":"end_turn","input_tokens":20772,"output_tokens":42798,"cache_creation_input_tokens":2348,"cache_read_input_tokens":0,"usd":1.9016}

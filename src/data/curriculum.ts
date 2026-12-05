@@ -144,10 +144,10 @@ export const LESSONS: LessonMeta[] = [
     subtitle: '공기 진동과 음색의 관계',
     duration: '25분',
     summary:
-      '주파수(Hz)와 옥타브, 진폭과 음량, 같은 음높이에서 피아노와 플루트의 소리가 달라지는 원인인 배음(Harmonics)의 원리를 파형 시뮬레이터로 확인한다.',
+      '소리를 공기 압력의 변화로 이해하고, 음높이를 정하는 주파수와 옥타브, 소리의 크기와 관련된 진폭, 음색을 만드는 배음과 소리의 시작·감쇠 모양을 파형 시뮬레이터로 확인한다.',
     ready: true,
     simulatorIds: ['wave'],
-    behringerFocus: 'X32 RTA(실시간 주파수 분석기)로 설교 목소리와 악기 대역 읽기',
+    behringerFocus: 'X32 RTA(실시간 주파수 분석기)로 설교 음성과 악기의 주파수 분포 읽기',
   },
   {
     id: 'm1-02',
@@ -288,10 +288,10 @@ export const LESSONS: LessonMeta[] = [
     subtitle: 'HPF로 시작하는 채널 음색 정리',
     duration: '24분',
     summary:
-      'HPF(Low Cut)로 불필요한 초저역을 정리하는 설정 기준과, 부스트하기 전에 불필요한 대역을 먼저 깎는 감산 EQ가 예배 음향을 자연스럽게 만드는 원리를 다룬다.',
+      'HPF(Low Cut)가 차단 주파수 아래를 경사를 두고 줄이는 원리와 소스별 출발 주파수를 정리하고, 모자란 대역을 올리기 전에 남는 대역을 먼저 줄이는 감산 EQ의 근거를 헤드룸·하울링 여유·청감의 관점에서 다룬다.',
     ready: true,
     simulatorIds: ['eq-lab'],
-    behringerFocus: 'X32 Preamp 섹션 Low Cut(80~120Hz) 설정과 4밴드 PEQ 운용',
+    behringerFocus: 'X32 Config/Preamp 섹션의 Low Cut(설교·보컬 80~120Hz 출발)과 4밴드 PEQ의 감산 운용',
   },
   {
     id: 'm3-02',

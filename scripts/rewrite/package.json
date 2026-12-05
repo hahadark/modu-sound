@@ -1,0 +1,8 @@
+{
+  "name": "modu-sound-rewrite",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}
