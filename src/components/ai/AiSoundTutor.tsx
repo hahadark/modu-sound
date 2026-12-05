@@ -551,7 +551,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
                     예배 중 돌발 상황에서는 해당 증상 버튼을 누른다.
                   </p>
                   <p className="m-0 mt-1 text-xs leading-relaxed text-[var(--ink)]">
-                    <strong>3초 응급조치 한 줄</strong>과 우리 교회 장비({profile.mixer}) 기준 단계별 점검 절차를 안내한다.
+                    <strong>즉시 할 응급조치 한 줄</strong>과 우리 교회 장비({profile.mixer}) 기준 단계별 점검 절차를 안내한다.
                   </p>
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     {EMERGENCY_QUICK_SYMPTOMS.map((item) => (
@@ -609,7 +609,7 @@ export default function AiSoundTutor({ pageContext }: AiSoundTutorProps) {
                   {msg.emergencyBanner && (
                     <div className="mb-2.5 rounded-xl bg-[var(--danger)] px-3 py-2 text-xs font-bold text-white shadow-xs">
                       <span className="block text-[10px] uppercase tracking-wider opacity-85">
-                        3초 응급조치
+                        즉시 응급조치
                       </span>
                       {msg.emergencyBanner}
                     </div>

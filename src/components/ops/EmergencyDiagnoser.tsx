@@ -92,11 +92,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
             result: {
               title: '보컬 마이크와 웨지 모니터 사이의 피드백',
               cause:
-                '보컬 마이크가 웨지 모니터나 메인 스피커 쪽을 향해 있거나 모니터 버스로 보내는 양이 지나치게 많아서, 모니터에서 나온 소리가 다시 마이크로 들어가 특정 대역(보컬 마이크에서는 대개 2~4kHz 부근)이 되먹임되고 있다. 모니터 전송은 보통 프리 페이더이므로 채널 페이더를 내려도 모니터에서 나는 하울링은 줄지 않는다.',
+                '보컬 마이크가 웨지 모니터나 메인 스피커 쪽을 향해 있거나 모니터 버스로 보내는 양이 지나치게 많아서, 모니터에서 나온 소리가 다시 마이크로 들어가 루프 게인이 가장 높은 특정 주파수가 되먹임되고 있다. 모니터 전송은 보통 프리 페이더이므로 채널 페이더를 내려도 모니터에서 나는 하울링은 줄지 않는다.',
               x32Steps: [
                 '해당 모니터 버스를 SELECT 하고 Sends on Fader를 켠 뒤, 울리는 보컬 채널의 전송을 3~4dB 줄인다. 급하면 그 모니터 버스의 마스터 페이더를 먼저 내린다.',
                 '작업이 끝나면 Sends on Fader를 끈다. 켜 둔 채로 두면 다음 페이더 조작이 메인 믹스가 아니라 모니터 전송을 바꾼다.',
-                '모니터 버스에 그래픽 EQ(GEQ)를 인서트해 두었다면 RTA에서 가장 솟은 주파수(대개 2~4kHz 부근)의 밴드를 3~5dB 내린다.',
+                '모니터 버스에 그래픽 EQ(GEQ)를 인서트해 두었다면 RTA에서 가장 솟은 주파수에 가까운 밴드를 3~5dB 내린다.',
                 '찬양팀에게 마이크 그릴을 손으로 감싸 쥐지 말고(컵핑), 마이크 뒤쪽이 모니터를 향하도록 잡도록 안내한다.',
               ],
               lessonHref: '/lessons/m5-04',
@@ -119,7 +119,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
                 '같은 공간에서 열린 마이크 수가 2배가 될 때마다 하울링이 나기 전까지 올릴 수 있는 이득이 대략 3dB씩 줄어든다. 두 마이크가 같은 소리를 받아 섞이면 콤 필터링으로 특정 대역이 솟기도 해서 고음 하울링이 쉽게 난다.',
               x32Steps: [
                 '지금 쓰지 않는 예비 구즈넥, 사회, 성가대 마이크 채널의 MUTE를 누른다.',
-                '설교 채널을 SELECT 하고 EQ 화면에서 RTA를 켠 뒤 솟아오른 주파수(대개 2~5kHz 부근)를 찾아, 그 대역의 밴드를 Q 6~8로 좁혀 4dB 안팎 깎는다.',
+                '설교 채널을 SELECT 하고 EQ 화면에서 RTA를 켠 뒤 솟아오른 주파수를 찾아, 그 대역의 밴드를 Q 6~8로 좁혀 4dB 안팎 깎는다.',
                 '강대상 마이크 여러 개를 열어 두어야 한다면 X32의 Automix(입력 채널 1~8에서 동작)로 말하는 마이크 쪽에 이득이 모이게 하는 방법을 검토한다.',
               ],
               lessonHref: '/lessons/m5-04',
@@ -908,7 +908,7 @@ export default function EmergencyDiagnoser() {
               </span>
               <div>
                 <span className="font-mono-num block text-[11px] font-extrabold tracking-wide text-[var(--danger)]">
-                  3초 최우선 응급처치 ({activeFlow.label})
+                  최우선 응급조치 ({activeFlow.label})
                 </span>
                 <p className="m-0 mt-1 text-sm font-bold leading-relaxed text-[var(--ink)]">
                   {activeFlow.threeSecondBanner}

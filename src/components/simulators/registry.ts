@@ -25,7 +25,7 @@ export const SIMULATORS: SimulatorMeta[] = [
     title: '음파·주파수·배음 시뮬레이터',
     subtitle: 'Wave, Frequency & Harmonics Lab',
     description:
-      '기본 주파수(60Hz~8kHz)와 2~5차 배음 비율을 조절하고, 실시간 오실로스코프 파형과 스펙트럼, 실제 소리의 음색 변화를 확인한다.',
+      '기본 주파수(60Hz~8kHz)와 2~5차 배음의 비율을 바꾸며 파형과 스펙트럼, 합성음의 음색이 어떻게 달라지는지 확인한다.',
     category: '소리·물리',
     phase: '소리·물리',
     ready: true,
@@ -37,7 +37,7 @@ export const SIMULATORS: SimulatorMeta[] = [
     title: 'dB 체감 & 예배당 거리 감쇠 모델러',
     subtitle: 'Decibel & Inverse Square Law Lab',
     description:
-      '+3dB/+6dB/+10dB 소리 크기 차이를 귀로 비교하고, 역제곱 법칙에 따라 예배당 앞·중간·뒷자리 음압(dBSPL)이 어떻게 변하는지 시각화한다.',
+      '+3dB, +6dB, +10dB의 크기 차이를 귀로 비교하고, 역제곱 법칙으로 계산한 예배당 앞·중간·뒷자리의 직접음 음압(dBSPL)을 본다.',
     category: '소리·물리',
     phase: '소리·물리',
     ready: true,
@@ -49,7 +49,7 @@ export const SIMULATORS: SimulatorMeta[] = [
     title: '마이크 지향성 & 모니터 배치 시뮬레이터',
     subtitle: 'Polar Pattern & Null Point Lab',
     description:
-      '단일지향성(Cardioid)·초지향성(Supercardioid)·무지향성 마이크와 웨지 모니터 각도를 바꿔 가며 하울링 사각지대(Null Point)를 찾는다.',
+      '마이크의 지향 패턴과 웨지 모니터의 각도를 바꾸며 감도가 가장 낮은 방향(널 포인트)과 하울링 여유의 관계를 확인한다.',
     category: '장비·신호',
     phase: '장비·신호',
     ready: true,
@@ -61,7 +61,7 @@ export const SIMULATORS: SimulatorMeta[] = [
     title: '신호 흐름(Signal Flow) 진단 보드',
     subtitle: 'Interactive Signal Chain Tracer',
     description:
-      '마이크→프리앰프→인서트→페이더→버스→매트릭스→스피커 경로 중 고장 지점을 추적하고 Pre/Post Fader 분기를 실습한다.',
+      '마이크에서 스피커까지의 신호 경로를 블록으로 나누어 고장 지점을 찾고, 페이더 앞과 뒤에서 갈라지는 Pre/Post 분기를 확인한다.',
     category: '장비·신호',
     phase: '장비·신호',
     ready: true,
@@ -73,7 +73,7 @@ export const SIMULATORS: SimulatorMeta[] = [
     title: '게인 스테이징 & 헤드룸 미터 랩',
     subtitle: 'Gain Staging & Clipping Sandbox',
     description:
-      'HA Gain과 페이더 조합에 따라 노이즈 플로어와 디지털 클리핑(0dBFS)이 어떻게 달라지는지 실시간 미터와 음질로 비교한다.',
+      'HA 게인과 페이더를 바꾸며 노이즈 플로어와 디지털 클리핑(0dBFS) 사이에서 입력 레벨이 어디에 놓이는지 미터와 소리로 비교한다.',
     category: '장비·신호',
     phase: '장비·신호',
     ready: true,
@@ -85,7 +85,7 @@ export const SIMULATORS: SimulatorMeta[] = [
     title: '4밴드 파라메트릭 EQ & RTA 스튜디오',
     subtitle: 'Interactive Church PEQ & HPF Lab',
     description:
-      '설교·보컬·피아노 샘플에 HPF와 4밴드 PEQ(Freq/Gain/Q)를 적용하고 실시간 커브와 마스킹 해소 효과를 귀로 확인한다.',
+      '합성한 목소리와 악기 음원에 HPF와 4밴드 PEQ(Freq/Gain/Q)를 걸고 EQ 곡선과 소리의 변화를 함께 확인한다.',
     category: '믹싱·이펙트',
     phase: '믹싱·이펙트',
     ready: true,
@@ -97,7 +97,7 @@ export const SIMULATORS: SimulatorMeta[] = [
     title: '컴프레서 다이내믹스 시각화 랩',
     subtitle: 'Threshold, Ratio, Attack & Release Lab',
     description:
-      '설교의 작은 속삭임과 큰 외침 파형에 컴프레서를 걸어 Gain Reduction(GR) 움직임과 음량 안정화 원리를 확인한다.',
+      '작은 말소리와 큰 외침이 섞인 파형에 컴프레서를 걸고 Threshold와 Ratio에 따라 Gain Reduction(GR)이 어떻게 움직이는지 본다.',
     category: '믹싱·이펙트',
     phase: '믹싱·이펙트',
     ready: true,
@@ -109,7 +109,7 @@ export const SIMULATORS: SimulatorMeta[] = [
     title: '노이즈 게이트 & 익스팬더 랩',
     subtitle: 'Noise Gate, Range & Downward Expander Lab',
     description:
-      '드럼 블리드와 설교 마이크 잡음 상황에서 Gate와 Expander(EXP2/EXP3), Range·Hold 설정 차이를 실시간 파형과 소리로 비교한다.',
+      '드럼 블리드와 설교 마이크 잡음을 예로 게이트와 익스팬더(EXP2/EXP3), Range·Hold 설정의 차이를 파형과 소리로 비교한다.',
     category: '믹싱·이펙트',
     phase: '믹싱·이펙트',
     ready: true,
@@ -121,7 +121,7 @@ export const SIMULATORS: SimulatorMeta[] = [
     title: '예배당 리버브 & Pre-Delay 체험기',
     subtitle: 'Space & Clarity Reverb Lab',
     description:
-      'Pre-Delay, Decay Time, 리버브 HPF/LPF(Abbey Road EQ) 설정에 따라 보컬 가사 명료도와 공간감이 어떻게 바뀌는지 비교한다.',
+      'Pre-Delay, Decay Time, 리버브 리턴의 HPF/LPF 설정에 따라 가사의 명료도와 공간감이 어떻게 달라지는지 비교한다.',
     category: '믹싱·이펙트',
     phase: '믹싱·이펙트',
     ready: true,
@@ -133,7 +133,7 @@ export const SIMULATORS: SimulatorMeta[] = [
     title: '찬양팀 믹스 밸런스 & 패닝 스튜디오',
     subtitle: 'Worship Band Fader & Panning Lab',
     description:
-      '리드보컬·코러스·건반·기타·베이스·드럼의 페이더와 좌우 패닝을 조절해 교회 예배당 전 좌석에 고르게 들리는 밸런스를 설계한다.',
+      '리드 보컬, 코러스, 건반, 기타, 베이스, 드럼의 페이더와 패닝을 조절하며 리드 보컬을 중심에 둔 찬양팀 밸런스를 잡는다.',
     category: '믹싱·이펙트',
     phase: '믹싱·이펙트',
     ready: true,
@@ -145,7 +145,7 @@ export const SIMULATORS: SimulatorMeta[] = [
     title: '베링거 X32 가상 콘솔 트레이너',
     subtitle: 'Virtual X32/M32 Workflow Simulator',
     description:
-      '실제 교회 콘솔을 켜지 않고 X32 채널 스트립, Sends on Fader, DCA, Matrix, Scene 저장·복구를 연습하는 가상 패널이다.',
+      '실제 콘솔 없이 X32의 채널 스트립, Sends on Fader, DCA, Matrix, Scene 저장과 불러오기를 연습하는 가상 패널이다. 실제 화면 구성과는 다르다.',
     category: '베링거·현장',
     phase: '베링거·현장',
     ready: true,
@@ -157,7 +157,7 @@ export const SIMULATORS: SimulatorMeta[] = [
     title: '하울링 주파수 청음 & 링잉아웃 트레이너',
     subtitle: 'Feedback Frequency Ear Trainer',
     description:
-      '무작위로 발생하는 하울링 주파수를 RTA와 귀로 3초 안에 찾아 31밴드 GEQ에서 깎아내는 훈련 게임이다.',
+      '무작위로 고른 하울링 주파수를 귀와 RTA로 찾아 31밴드 GEQ에서 해당 밴드를 내리는 청음 훈련이다.',
     category: '베링거·현장',
     phase: '베링거·현장',
     ready: true,
