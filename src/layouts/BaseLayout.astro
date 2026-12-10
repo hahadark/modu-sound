@@ -24,7 +24,44 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
-const fullTitle = title === '모두의 음향교실' ? '모두의 음향교실 — 한국 교회 음향 봉사자를 위한 원리 중심 포털' : `${title} | 모두의 음향교실`;
+const isHome = currentPath === '/';
+const isNotFound = pageSlug === '/404';
+const fullTitle = isHome ? '모두의 음향교실 — 교회 음향 강의와 X32 믹서 시뮬레이터' : `${title} | 모두의 음향교실`;
+
+// 검색·공유용 정보. 주소는 Cloudflare Pages 가 보내는 끝 빗금 형태에 맞춘다.
+const siteUrl = 'https://sound.ingonglab.com';
+const canonical = new URL(currentPath.endsWith('/') ? currentPath : `${currentPath}/`, siteUrl).href;
+const ogImage = `${siteUrl}/og.jpg`;
+const org = { '@type': 'Organization', '@id': 'https://ingonglab.com/#org', name: '인공랩', url: 'https://ingonglab.com/' };
+const website = { '@type': 'WebSite', '@id': `${siteUrl}/#website`, name: '모두의 음향교실', url: `${siteUrl}/`, inLanguage: 'ko', publisher: { '@id': org['@id'] } };
+const isLesson = currentPath.startsWith('/lessons/');
+const page = {
+  '@type': isLesson ? 'LearningResource' : 'WebPage',
+  '@id': canonical,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'ko',
+  isAccessibleForFree: true,
+  isPartOf: { '@id': website['@id'] },
+  publisher: { '@id': org['@id'] },
+};
+const crumbs = [
+  { name: '모두의 음향교실', item: `${siteUrl}/` },
+  ...(isLesson ? [{ name: '커리큘럼', item: `${siteUrl}/curriculum/` }] : []),
+  { name: title, item: canonical },
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    website,
+    org,
+    page,
+    ...(isHome
+      ? []
+      : [{ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) }]),
+  ],
+};
 
 const navLinks = [
   { href: '/curriculum', label: '커리큘럼' },
@@ -43,6 +80,28 @@ const navLinks = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {isNotFound ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content={isLesson ? 'article' : 'website'} />
+        <meta property="og:locale" content="ko_KR" />
+        <meta property="og:site_name" content="모두의 음향교실" />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="모두의 음향교실 첫 화면" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={fullTitle} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Pretendard & JetBrains Mono 웹폰트 CDN -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
